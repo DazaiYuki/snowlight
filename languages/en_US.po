@@ -1585,3 +1585,18 @@ msgstr "Enable deduplicated reading counts"
 
 msgid "单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。"
 msgstr "Counts a visible article after about 12 seconds, at most once per browser per day. No raw IP or permanent identifier is retained. Old theme counts stay separate."
+
+
+#: inc/admin-settings.php
+msgid "旧页面模板检查"
+msgstr "Legacy page template check"
+
+
+#: inc/admin-settings.php
+msgid "以下已发布页面使用当前主题没有提供的模板。原正文仍可显示；请检查空白页面，必要时重新指定模板或补充内容。不会自动更改页面。"
+msgstr "These published pages use templates unavailable in the current theme. Existing content remains visible. Check empty pages and choose a template or add content if needed. No pages are changed automatically."
+
+
+#: inc/admin-settings.php
+msgid "仅显示前 20 条，请在页面列表中继续检查。"
+msgstr "Only the first 20 are shown. Continue checking in the Pages list."

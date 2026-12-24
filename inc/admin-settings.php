@@ -181,6 +181,41 @@ function snowlight_admin_render_field( $key, $spec ) {
     echo '</div></div>';
 }
 
+/**
+ * Report published pages whose previous template is not available.
+ * Only on the settings overview; never modify saved page assignments.
+ */
+function snowlight_admin_migration_check() {
+    if ( ! current_user_can( 'edit_pages' ) ) return;
+    $known = array_merge( array( '', 'default', 'page-archive.php', 'user/page-links.php' ), array_keys( wp_get_theme()->get_page_templates( null, 'page' ) ) );
+    $pages = get_posts( array(
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'posts_per_page' => 21,
+        'orderby' => 'ID',
+        'order' => 'ASC',
+        'no_found_rows' => true,
+        'update_post_term_cache' => false,
+        'meta_query' => array( array( 'key' => '_wp_page_template', 'value' => $known, 'compare' => 'NOT IN' ) ),
+    ) );
+    if ( ! $pages ) return;
+    $visible = array_filter( array_slice( $pages, 0, 20 ), static function ( $page ) { return current_user_can( 'edit_post', $page->ID ); } );
+    if ( ! $visible ) return;
+    echo '<section class="notice notice-warning inline sl-admin-migration"><h3>' . esc_html__( '旧页面模板检查', 'snowlight' ) . '</h3>';
+    echo '<p>' . esc_html__( '以下已发布页面使用当前主题没有提供的模板。原正文仍可显示；请检查空白页面，必要时重新指定模板或补充内容。不会自动更改页面。', 'snowlight' ) . '</p><ul class="ul-disc">';
+    foreach ( $visible as $page ) {
+        $edit = get_edit_post_link( $page->ID, 'raw' );
+        $title = get_the_title( $page );
+        echo '<li>';
+        if ( $edit ) echo '<a href="' . esc_url( $edit ) . '">' . esc_html( $title ?: '#' . $page->ID ) . '</a>';
+        else echo esc_html( $title ?: '#' . $page->ID );
+        echo ' <code>' . esc_html( get_page_template_slug( $page ) ) . '</code></li>';
+    }
+    echo '</ul>';
+    if ( count( $pages ) > 20 ) echo '<p>' . esc_html__( '仅显示前 20 条，请在页面列表中继续检查。', 'snowlight' ) . '</p>';
+    echo '</section>';
+}
+
 function snowlight_admin_render() {
     if (!current_user_can('edit_theme_options')) wp_die(esc_html__('You do not have permission to edit theme options.'));
     $tab=snowlight_admin_tab(isset($_GET['tab'])?wp_unslash($_GET['tab']):'overview');$tabs=snowlight_admin_tabs();$theme=wp_get_theme();
@@ -194,7 +229,9 @@ function snowlight_admin_render() {
     if('overview'===$tab){
         echo '<p class="description">'.esc_html__('从常用选项开始，所有设置保存至 WordPress 原有数据。','snowlight').'</p><div class="sl-admin-summary">';
         foreach(array(__('主题版本','snowlight')=>$theme->get('Version'),'WordPress'=>get_bloginfo('version'),'PHP'=>PHP_VERSION,__('站点语言','snowlight')=>get_locale()) as $label=>$value)echo '<div class="sl-admin-card"><span>'.esc_html($label).'</span><strong>'.esc_html($value).'</strong></div>';
-        echo '</div><div class="sl-admin-shortcuts">';
+        echo '</div>';
+        snowlight_admin_migration_check();
+        echo '<div class="sl-admin-shortcuts">';
         foreach($tabs as $k=>$details){if(in_array($k,array('overview','performance'),true))continue;echo '<a class="sl-admin-card" href="'.esc_url(snowlight_admin_page_url($k)).'"><span class="dashicons '.esc_attr($details[1]).'" aria-hidden="true"></span><strong>'.esc_html($details[0]).'</strong><span aria-hidden="true">→</span></a>';}
         echo '</div><div class="sl-admin-links"><a class="button" href="'.esc_url(admin_url('customize.php')).'">'.esc_html__('实时自定义','snowlight').'</a><a class="button" href="'.esc_url(home_url('/')).'" target="_blank" rel="noopener">'.esc_html__('查看站点','snowlight').'</a></div>';
     } elseif('ai'===$tab){

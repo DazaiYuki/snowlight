@@ -18,6 +18,7 @@ WordPress 保留原有文章、评论、页面、用户及菜单数据；主题�
 
 3. 外观：主题设置各自独立，重新核对站点标识、首页头图、壁纸、分页、目录、评论显示和页脚备注。头图与壁纸使用媒体库图片，页脚备注支持纯文本。
 4. 文章和作者：自动精选使用原生特色图片，核对旧文章未迁移的自定义缩略图、作者信息和本地头像。
+5. Iro 的第三方账号展示模板（如 `user/page-steam.php`、`user/page-followVideos.php`、`user/page-bilibiliFavList.php`、`user/page-bangumi.php`）不由 SnowLight 复刻。原页面、模板赋值及内容不会被改写；切换后由 WordPress 原生页面显示现有正文。若正文为空，建议先补充独立内容或保留相关展示插件，避免产生空页面。不要迁移第三方 Cookie 或 API 密钥。「外观 → SnowLight → 概览」会列出已发布且当前主题缺少模板的页面，方便逐项检查（最多 20 条）；此工具只读。
 
 ## 常用外观与功能设置
 以下可选项均在「外观 -> 自定义」中按需配置：
@@ -61,4 +62,4 @@ Settings use authenticated encryption (XChaCha20-Poly1305 when available; AES-25
 Both jobs use one endpoint, model and encrypted API key. Each has its own editable, localized default prompt. Restore either prompt without changing the other, then save; a blank prompt resolves to the built-in default. Plain-text summaries and JSON annotations retain their output contracts even when the prompt is customized. Saved articles and cached outputs are unchanged until an independent background regeneration is requested.
 
 ## 友情链接
-保留 Iro 的 page-links.php 页面模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。
+兼容 Iro 的根目录 `page-links.php` 与 3.x 的 `user/page-links.php` 两种已保存模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。

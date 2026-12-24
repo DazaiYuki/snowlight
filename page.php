@@ -58,7 +58,7 @@ while ( have_posts() ) :
 			<?php
 			the_content();
 
-			if ( is_page_template( 'page-links.php' ) && ! post_password_required() ) {
+			if ( is_page_template( array( 'page-links.php', 'user/page-links.php' ) ) && ! post_password_required() ) {
 				snowlight_render_friend_links();
 			}
 

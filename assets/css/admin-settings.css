@@ -89,3 +89,5 @@
 .sl-admin .sl-ai-links {justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-block:15px;}
 .sl-admin .sl-admin-content .sl-admin-field-input p{margin:8px 0 0}
 @media(max-width:480px){.sl-admin .sl-ai-links .button{flex:1 1 100%;text-align:center}}
+
+.sl-admin .sl-admin-migration h3{margin:12px 0 6px;color:#1d2327}.sl-admin .sl-admin-migration li{overflow-wrap:anywhere}.sl-admin .sl-admin-migration code{font-size:12px;white-space:normal}
