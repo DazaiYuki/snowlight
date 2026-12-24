@@ -1,0 +1,1561 @@
+# Snowlight theme UI catalog.
+msgid ""
+msgstr ""
+"Project-Id-Version: Snowlight 1.0.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0800\n"
+"PO-Revision-Date: 2026-12-22 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_HK\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: index.php:224
+#, php-format
+msgid "%1$s：%2$s"
+msgstr "%1$s：%2$s"
+
+#: functions.php:469
+#, php-format
+msgid "%s 子菜单"
+msgstr "%s 子選單"
+
+#: index.php:224
+#, php-format
+msgid "%s 条评论"
+msgid_plural "%s 条评论"
+msgstr[0] "%s 則留言"
+
+#: comments.php:21
+#, php-format
+msgctxt "comments title"
+msgid "%s 条评论"
+msgid_plural "%s 条评论"
+msgstr[0] "%s 則留言"
+
+#: index.php:65
+#, php-format
+msgid "%s 篇"
+msgstr "%s 篇"
+
+#: inc/author-profile.php:143
+#, php-format
+msgid "%s 篇公开文章"
+msgstr "%s 篇公開文章"
+
+#: inc/comment-device.php:127
+msgid "Android"
+msgstr "Android"
+
+#: inc/comment-device.php:111
+msgid "Chrome"
+msgstr "Chrome"
+
+#: inc/comment-device.php:136
+msgid "ChromeOS"
+msgstr "ChromeOS"
+
+#: inc/comment-device.php:103
+msgid "Edge"
+msgstr "Edge"
+
+#: inc/comment-device.php:109
+msgid "Firefox"
+msgstr "Firefox"
+
+#: inc/comment-device.php:147
+msgid "Linux"
+msgstr "Linux"
+
+#: inc/comment-device.php:105
+msgid "Opera"
+msgstr "Opera"
+
+#: inc/comment-device.php:113
+msgid "Safari"
+msgstr "Safari"
+
+#: inc/comment-device.php:107
+msgid "Samsung Internet"
+msgstr "Samsung Internet"
+
+#: inc/comment-device.php:138
+msgid "Windows"
+msgstr "Windows"
+
+#: inc/comment-device.php:118
+msgid "Windows Phone"
+msgstr "Windows Phone"
+
+#: functions.php:384
+msgctxt "yearly archive date format"
+msgid "Y 年"
+msgstr "Y 年"
+
+#: functions.php:386
+msgctxt "monthly archive date format"
+msgid "Y 年 n 月"
+msgstr "Y 年 n 月"
+
+#: inc/legacy-archive-page.php:164
+msgctxt "archive year-month heading format"
+msgid "Y年n月"
+msgstr "Y年n月"
+
+#: inc/comment-device.php:124
+msgid "iOS"
+msgstr "iOS"
+
+#: inc/comment-device.php:121
+msgid "iPadOS / iOS"
+msgstr "iPadOS / iOS"
+
+#: inc/legacy-archive-page.php:165
+msgctxt "archive item date format"
+msgid "m-d"
+msgstr "m-d"
+
+#: inc/comment-device.php:141
+msgid "macOS"
+msgstr "macOS"
+
+#: footer.php:20
+#, php-format
+msgid "© %1$s %2$s"
+msgstr "© %1$s %2$s"
+
+#: functions.php:672
+msgid "“更早的文章”按钮（无刷新追加）"
+msgstr "「較早的文章」按鈕（免重新整理載入）"
+
+#: single.php:67 single.php:68
+msgid "、"
+msgstr "、"
+
+#: single.php:154
+msgid "上一篇"
+msgstr "上一篇"
+
+#: inc/legacy-archive-page.php:268 index.php:287 index.php:312
+msgid "上一页"
+msgstr "上一頁"
+
+#: single.php:163
+msgid "下一篇"
+msgstr "下一篇"
+
+#: inc/legacy-archive-page.php:288 index.php:313
+msgid "下一页"
+msgstr "下一頁"
+
+#: functions.php:59 header.php:83
+msgid "主导航"
+msgstr "主要導覽"
+
+#: functions.php:1102
+msgid "仅支持本地上传的 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "僅支援本機上載的 JPEG、PNG、WebP 或 AVIF 圖片（不支援 SVG 與 GIF）。"
+
+#: inc/comment-device.php:32
+msgid "从 WordPress 已保存的浏览器标识推断大致类别，可能不准确。不显示版本、具体型号、IP 或位置，也不会额外收集信息。"
+msgstr "依據 WordPress 已儲存的瀏覽器識別資訊推斷大致類別，可能不準確。不顯示版本、具體型號、IP 或位置，也不會額外收集資訊。"
+
+#: comments.php:94 functions.php:379 inc/author-profile.php:28 inc/author-profile.php:174
+msgid "作者"
+msgstr "作者"
+
+#: single.php:114
+msgid "作者简介"
+msgstr "作者簡介"
+
+#: index.php:203 index.php:218
+#, php-format
+msgid "作者：%s"
+msgstr "作者：%s"
+
+#: functions.php:1251
+#, php-format
+msgid "共%d条回复，点击查看"
+msgstr "共 %d 則回覆，點此檢視"
+
+#: index.php:52
+#, php-format
+msgid "共找到 %s 篇内容。"
+msgstr "共找到 %s 篇內容。"
+
+#: functions.php:478
+msgid "关闭搜索"
+msgstr "關閉搜尋"
+
+#: functions.php:479
+msgid "关闭目录"
+msgstr "關閉目錄"
+
+#: functions.php:366
+msgid "分类"
+msgstr "分類"
+
+#: index.php:237 single.php:77
+#, php-format
+msgid "分类：%s"
+msgstr "分類：%s"
+
+#: functions.php:645
+msgid "分页设置"
+msgstr "分頁設定"
+
+#: header.php:73
+msgid "切换导航菜单"
+msgstr "切換導覽選單"
+
+#: index.php:280
+msgid "加载失败，再次点击将直接打开下一页"
+msgstr "載入失敗，再次點擊將直接開啟下一頁"
+
+#: index.php:233
+msgid "历史"
+msgstr "歷史"
+
+#: index.php:233
+msgid "历史浏览（非实时）"
+msgstr "歷史瀏覽（非即時）"
+
+#: index.php:232
+#, php-format
+msgid "历史浏览：%s 次"
+msgstr "歷史瀏覽：%s 次"
+
+#: inc/author-profile.php:188
+msgid "发布的文章"
+msgstr "發布的文章"
+
+#: index.php:323
+msgid "可以尝试更简短或不同的关键词，或返回首页浏览最新内容。"
+msgstr "可以嘗試更簡短或不同的關鍵字，或返回首頁瀏覽最新內容。"
+
+#: functions.php:1080
+msgid "可选的前端背景壁纸。仅允许当前站点媒体库中的本地 JPEG、PNG、WebP 或 AVIF 图片，未设置时保持默认纯色背景。"
+msgstr "選用的前台背景桌布。僅允許目前網站媒體庫中的本機 JPEG、PNG、WebP 或 AVIF 圖片，未設定時維持預設純色背景。"
+
+#: functions.php:574
+msgid "可选纯文本备注，如备案号、许可证或版权补充说明。支持换行，不支持 HTML；留空则不显示。"
+msgstr "選用的純文字備註，例如備案號、授權條款或版權補充說明。支援換行，不支援 HTML；留空則不顯示。"
+
+#: header.php:163
+msgid "后台"
+msgstr "後台"
+
+#: comments.php:163
+msgid "回复"
+msgstr "回覆"
+
+#: comments.php:165
+#, php-format
+msgid "回复 %s"
+msgstr "回覆 %s"
+
+#: comments.php:103
+#, php-format
+msgid "回复 @%s："
+msgstr "回覆 @%s："
+
+#: functions.php:1125
+msgid "壁纸显色强度"
+msgstr "背景桌布顯色強度"
+
+#: functions.php:210
+msgid "头图媒体"
+msgstr "頁首媒體"
+
+#: functions.php:245
+msgid "头图展示模式"
+msgstr "頁首顯示模式"
+
+#: functions.php:227
+msgid "头图短标题"
+msgstr "頁首短標題"
+
+#: functions.php:470
+msgid "子菜单"
+msgstr "子選單"
+
+#: functions.php:475
+#, php-format
+msgid "展开导航菜单：%s"
+msgstr "展開導覽選單：%s"
+
+#: index.php:278
+#, php-format
+msgid "已加载 %d 篇更早的文章"
+msgstr "已載入 %d 篇較早的文章"
+
+#: functions.php:1253
+msgid "已展开全部回复"
+msgstr "已展開全部回覆"
+
+#: functions.php:1254
+msgid "已收起部分回复"
+msgstr "已收合部分回覆"
+
+#: header.php:155
+msgid "已登录"
+msgstr "已登入"
+
+#: index.php:279 index.php:304
+msgid "已经到底了，没有更多文章了"
+msgstr "已經到底了，沒有更多文章了"
+
+#: inc/comment-device.php:122 inc/comment-device.php:130
+msgid "平板"
+msgstr "平板"
+
+#: functions.php:362 functions.php:373
+msgid "归档"
+msgstr "彙整"
+
+#: inc/legacy-archive-page.php:265
+msgid "归档分页"
+msgstr "彙整分頁"
+
+#: inc/legacy-archive-page.php:299
+msgid "当前归档页超出范围，暂无可显示的文章。"
+msgstr "目前的彙整頁面超出範圍，目前沒有可顯示的文章。"
+
+#: functions.php:1255
+msgid "当前正在回复此条评论，已保持展开"
+msgstr "目前正在回覆此則留言，已保持展開"
+
+#: header.php:154
+msgid "当前账户"
+msgstr "目前帳戶"
+
+#: index.php:281
+msgid "当前页暂无新文章，可继续点击加载更早的文章"
+msgstr "目前頁面暫無新文章，可繼續點擊載入較早的文章"
+
+#: inc/comment-device.php:119 inc/comment-device.php:125 inc/comment-device.php:132
+msgid "手机"
+msgstr "手機"
+
+#: 404.php:14
+msgid "抱歉，访问的页面不存在或已被移除，可以尝试搜索站内内容。"
+msgstr "抱歉，您造訪的頁面不存在或已移除，可以嘗試搜尋站內內容。"
+
+#: functions.php:1126
+msgid "控制背景壁纸在浅色与深色模式下的柔和程度，各档位均保持正文高可读性。"
+msgstr "控制背景桌布在淺色與深色模式下的柔和程度，各層級皆可維持內文的高可讀性。"
+
+#: functions.php:415 functions.php:476 searchform.php:15
+msgid "搜索"
+msgstr "搜尋"
+
+#: functions.php:477 searchform.php:12
+msgid "搜索文章"
+msgstr "搜尋文章"
+
+#: searchform.php:13
+msgid "搜索文章…"
+msgstr "搜尋文章…"
+
+#: index.php:334
+msgid "搜索站内文章"
+msgstr "搜尋站內文章"
+
+#: index.php:47
+#, php-format
+msgid "搜索结果：%s"
+msgstr "搜尋結果：%s"
+
+#: index.php:247
+msgid "摘要"
+msgstr "摘要"
+
+#: functions.php:1252
+msgid "收起回复"
+msgstr "收合回覆"
+
+#: functions.php:671
+msgid "数字分页（默认）"
+msgstr "數字分頁（預設）"
+
+#: functions.php:422 index.php:43
+msgid "文章"
+msgstr "文章"
+
+#: single.php:59
+msgid "文章分页"
+msgstr "文章分頁"
+
+#: index.php:271
+msgid "文章分页导航"
+msgstr "文章分頁導覽"
+
+#: inc/legacy-archive-page.php:223
+msgid "文章归档"
+msgstr "文章彙整"
+
+#: functions.php:473
+msgid "文章目录"
+msgstr "文章目錄"
+
+#: single.php:177
+msgid "无标题文章"
+msgstr "無標題文章"
+
+#: functions.php:382
+msgid "日期归档"
+msgstr "日期彙整"
+
+#: inc/legacy-archive-page.php:222
+msgid "时间轴归档"
+msgstr "時間軸彙整"
+
+#: inc/comment-device.php:39
+msgid "显示操作系统类别"
+msgstr "顯示作業系統類別"
+
+#: inc/comment-device.php:38
+msgid "显示浏览器类别"
+msgstr "顯示瀏覽器類別"
+
+#: inc/comment-device.php:40
+msgid "显示设备类别"
+msgstr "顯示裝置類別"
+
+#: inc/legacy-archive-page.php:300
+msgid "暂无可显示的公开文章。"
+msgstr "目前沒有可顯示的公開文章。"
+
+#: index.php:275 index.php:292
+msgid "更早的文章"
+msgstr "較早的文章"
+
+#: index.php:56
+msgid "最新手记"
+msgstr "最新手記"
+
+#: header.php:157
+msgid "未登录"
+msgstr "未登入"
+
+#: functions.php:1130
+msgid "柔和（默认）"
+msgstr "柔和（預設）"
+
+#: single.php:132
+#, php-format
+msgid "查看作者 %s 的文章归档"
+msgstr "檢視作者 %s 的文章彙整"
+
+#: functions.php:369
+msgid "标签"
+msgstr "標籤"
+
+#: single.php:88
+#, php-format
+msgid "标签：%s"
+msgstr "標籤：%s"
+
+#: functions.php:471 index.php:276
+msgid "正在加载…"
+msgstr "正在載入…"
+
+#: index.php:277
+msgid "正在加载更早的文章…"
+msgstr "正在載入較早的文章…"
+
+#: functions.php:524
+msgid "浅色"
+msgstr "淺色"
+
+#: functions.php:525
+msgid "深色"
+msgstr "深色"
+
+#: inc/comment-device.php:139 inc/comment-device.php:144 inc/comment-device.php:148
+msgid "电脑"
+msgstr "電腦"
+
+#: header.php:167
+msgid "登录"
+msgstr "登入"
+
+#: comments.php:164
+msgid "登录后回复"
+msgstr "登入後回覆"
+
+#: functions.php:472
+msgid "目录"
+msgstr "目錄"
+
+#: functions.php:1079
+msgid "站点壁纸"
+msgstr "網站桌布"
+
+#: functions.php:251
+msgid "站点封面"
+msgstr "網站封面"
+
+#: header.php:214
+msgid "精选"
+msgstr "精選"
+
+#: header.php:191
+#, php-format
+msgid "精选：%s"
+msgstr "精選：%s"
+
+#: single.php:171
+msgid "继续阅读"
+msgstr "繼續閱讀"
+
+#: functions.php:1101
+msgid "背景壁纸图片"
+msgstr "背景桌布圖片"
+
+#: functions.php:250
+msgid "自动精选文章"
+msgstr "自動精選文章"
+
+#: functions.php:246
+msgid "自定义上传头图仍独立生效；选择“站点封面”时沿用首页已有查询中的文章配图，且不会将该文章从列表中隐藏。"
+msgstr "自訂上載的頁首圖片仍獨立生效；選擇「網站封面」時會沿用首頁現有查詢中的文章配圖，且不會將該文章從清單中隱藏。"
+
+#: header.php:80
+msgid "菜单"
+msgstr "選單"
+
+#: functions.php:646
+msgid "设置首页文章列表的翻页交互方式，归档与搜索页保持数字分页。"
+msgstr "設定首頁文章清單的分頁互動方式，彙整與搜尋頁面維持數字分頁。"
+
+#: comments.php:188
+msgid "评论已关闭。"
+msgstr "留言功能已關閉。"
+
+#: inc/comment-device.php:31
+msgid "评论设备信息"
+msgstr "留言裝置資訊"
+
+#: header.php:126
+msgid "账户与外观"
+msgstr "帳戶與外觀"
+
+#: header.php:141
+msgid "账户面板"
+msgstr "帳戶面板"
+
+#: header.php:123
+#, php-format
+msgid "账户：%s"
+msgstr "帳戶：%s"
+
+#: functions.php:523
+msgid "跟随系统"
+msgstr "跟隨系統"
+
+#: header.php:53
+msgid "跳至正文"
+msgstr "跳至主要內容"
+
+#: functions.php:1132
+msgid "较强（仍保持高可读）"
+msgstr "較強（仍維持高可讀性）"
+
+#: comments.php:181
+msgid "较新评论"
+msgstr "較新留言"
+
+#: comments.php:180
+msgid "较早评论"
+msgstr "較舊留言"
+
+#: 404.php:18
+msgid "输入关键词查找文章，或返回首页继续阅读。"
+msgstr "輸入關鍵字尋找文章，或返回首頁繼續閱讀。"
+
+#: inc/legacy-archive-page.php:306
+msgid "返回第一页"
+msgstr "返回第一頁"
+
+#: 404.php:23 index.php:341
+msgid "返回首页"
+msgstr "返回首頁"
+
+#: index.php:325
+msgid "这里暂时还没有发布内容，可以先返回首页或搜索站内文章。"
+msgstr "這裡暫時還沒有發布內容，可以先返回首頁或搜尋站內文章。"
+
+#: header.php:165
+msgid "退出登录"
+msgstr "登出"
+
+#: functions.php:1131
+msgid "适中"
+msgstr "適中"
+
+#: functions.php:516 functions.php:522
+msgid "阅读外观"
+msgstr "閱讀外觀"
+
+#: inc/legacy-archive-page.php:126 page.php:37 single.php:59
+msgid "页码："
+msgstr "頁碼："
+
+#: functions.php:573
+msgid "页脚备注"
+msgstr "頁尾備註"
+
+#: footer.php:44 functions.php:60
+msgid "页脚导航"
+msgstr "頁尾導覽"
+
+#: functions.php:555
+msgid "页脚设置"
+msgstr "頁尾設定"
+
+#: inc/legacy-archive-page.php:126 page.php:37
+msgid "页面分页"
+msgstr "頁面分頁"
+
+#: 404.php:13
+msgid "页面未找到"
+msgstr "找不到頁面"
+
+#: functions.php:666
+msgid "首页分页样式"
+msgstr "首頁分頁樣式"
+
+#: functions.php:193
+msgid "首页头图"
+msgstr "首頁頁首圖片"
+
+#: functions.php:667
+msgid "默认保持数字分页；选择“更早的文章”后，仅首页支持无刷新追加旧文章。"
+msgstr "預設維持數字分頁；選擇「較早的文章」後，僅首頁支援免重新整理載入較舊文章。"
+
+#: functions.php:141 header.php:183 inc/legacy-archive-page.php:199
+msgid "（无标题）"
+msgstr "（無標題）"
+
+#: user/page-archive.php:3
+msgid "归档页（兼容）"
+msgstr "彙整頁（相容）"
+
+#: user/page-timeline.php:3
+msgid "时间轴归档（兼容）"
+msgstr "時間軸彙整（相容）"
+
+#: inc/legacy-archive-page.php:357
+msgid "年份筛选"
+msgstr "年份篩選"
+
+#: inc/legacy-archive-page.php:368 inc/legacy-archive-page.php:381
+msgid "全部年份"
+msgstr "全部年份"
+
+#: inc/legacy-archive-page.php:377
+msgid "筛选"
+msgstr "篩選"
+
+#: inc/legacy-archive-page.php:387
+msgid "更早年份可在“全部年份”中查看。"
+msgstr "更早年份可在「全部年份」中查看。"
+
+#: functions.php:449
+msgid "阅读"
+msgstr "閱讀"
+
+#: functions.php:470
+msgid "自动生成文章目录"
+msgstr "自動生成文章目錄"
+
+#: functions.php:471
+msgid "默认开启，单篇内容包含至少 4 个可用的 H2/H3 标题时生成目录。关闭后仅停用主题自动目录，不影响手动目录或标题锚点链接。"
+msgstr "預設開啟，內容包含至少 4 個可用的 H2/H3 標題時會自動生成目錄。關閉後只停用主題自動生成的文章目錄，不會影響手動編寫的目錄內容或標題錨點連結。"
+
+#: inc/hero-styles.php
+msgid "经典默认（保持现有头图）"
+msgstr "經典預設（保持現有頁首主圖）"
+
+#: inc/hero-styles.php
+msgid "电影感全幅图"
+msgstr "電影感全幅圖"
+
+#: inc/hero-styles.php
+msgid "编辑分栏式"
+msgstr "編輯分欄式"
+
+#: inc/hero-styles.php
+msgid "公告 / 活动轮播"
+msgstr "公告 / 活動輪播"
+
+#: inc/hero-styles.php
+msgid "头图样式"
+msgstr "頁首主圖樣式"
+
+#: inc/hero-styles.php
+msgid "默认为经典样式，保持现有头图与设置不变；可切换为电影感全幅图、编辑分栏式或公告 / 活动轮播。"
+msgstr "預設為經典樣式，保持現有頁首主圖及設定不變；可切換為電影感全幅圖、編輯分欄式或公告 / 活動輪播。"
+
+#: inc/hero-styles.php
+msgid "头图副标题 / 导语（可选）"
+msgstr "頁首主圖副標題 / 導語（可選）"
+
+#: inc/hero-styles.php
+msgid "用于电影感全幅图或编辑分栏式的自定义封面；自动精选文章时默认提取文章摘要。"
+msgstr "用於電影感全幅圖或編輯分欄式的自訂封面；自動精選文章時預設擷取文章摘要。"
+
+#: inc/hero-styles.php
+msgid "头图链接 URL（可选）"
+msgstr "頁首主圖連結 URL（可選）"
+
+#: inc/hero-styles.php
+msgid "仅在非自动精选文章模式下生效，支持 http(s) 链接或站内相对路径（如 /about/）。"
+msgstr "僅在非自動精選文章模式下生效，支援 http(s) 連結或站內相對路徑（如 /about/）。"
+
+#: inc/hero-styles.php
+msgid "头图按钮文案（可选）"
+msgstr "頁首主圖按鈕文字（可選）"
+
+#: inc/hero-styles.php
+msgid "留空时链接直接作用于标题；填写后显示独立行动按钮。"
+msgstr "留空時連結直接套用於標題；填寫後顯示獨立行動按鈕。"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "%d 张"
+msgstr "%d 張"
+
+#: inc/hero-styles.php
+msgid "轮播张数（3–5 张）"
+msgstr "輪播張數（3–5 張）"
+
+#: inc/hero-styles.php
+msgid "限制为 3 至 5 张幻灯片；未配置图片与标题的空槽位不会渲染。"
+msgstr "限制為 3 至 5 張幻燈片；未設定圖片及標題的空位不會顯示。"
+
+#: inc/hero-styles.php
+msgid "启用自动轮播"
+msgstr "啟用自動輪播"
+
+#: inc/hero-styles.php
+msgid "系统开启“减少动态效果”、悬停、聚焦、标签页隐藏或用户主动操作时将自动暂停。"
+msgstr "系統開啟「減少動態效果」、懸停、聚焦、分頁隱藏或用戶主動操作時將自動暫停。"
+
+#: inc/hero-styles.php
+msgid "自动切换间隔（秒）"
+msgstr "自動切換間隔（秒）"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：媒体库图片"
+msgstr "幻燈片 %d：媒體庫圖片"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：标签（可选，如公告 / 活动）"
+msgstr "幻燈片 %d：標籤（可選，如公告 / 活動）"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：标题"
+msgstr "幻燈片 %d：標題"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：副标题"
+msgstr "幻燈片 %d：副標題"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：跳转链接（可选）"
+msgstr "幻燈片 %d：跳轉連結（可選）"
+
+#: inc/hero-styles.php
+msgctxt "carousel role description"
+msgid "轮播"
+msgstr "輪播"
+
+#: inc/hero-styles.php
+msgctxt "slide role description"
+msgid "幻灯片"
+msgstr "幻燈片"
+
+#: inc/hero-styles.php
+msgid "暂停自动轮播"
+msgstr "暫停自動輪播"
+
+#: inc/hero-styles.php
+msgid "开始自动轮播"
+msgstr "開始自動輪播"
+
+#: inc/hero-styles.php
+msgid "已暂停自动轮播"
+msgstr "已暫停自動輪播"
+
+#: inc/hero-styles.php
+msgid "已开启自动轮播"
+msgstr "已開啟自動輪播"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "第 %1$d 张，共 %2$d 张：%3$s"
+msgstr "第 %1$d 張，共 %2$d 張：%3$s"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "第 %1$d 张，共 %2$d 张"
+msgstr "第 %1$d 張，共 %2$d 張"
+
+#: inc/hero-styles.php
+msgid "查看详情"
+msgstr "查看詳情"
+
+#: inc/hero-styles.php
+msgid "站点公告与活动轮播"
+msgstr "網站公告及活動輪播"
+
+#: inc/hero-styles.php
+msgid "上一张幻灯片"
+msgstr "上一張幻燈片"
+
+#: inc/hero-styles.php
+msgid "下一张幻灯片"
+msgstr "下一張幻燈片"
+
+#: inc/hero-styles.php
+msgid "选择幻灯片"
+msgstr "選擇幻燈片"
+
+#: inc/hero-styles.php
+msgid "幻灯片快速跳转"
+msgstr "幻燈片快速跳轉"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d"
+msgstr "幻燈片 %d"
+
+#: inc/comment-device.php:57
+msgid "还需在 WordPress 的“设置 → 讨论”中启用头像。"
+msgstr "還需在 WordPress 的「設定 → 討論」中啟用頭像。"
+
+#: functions.php:415
+msgid "已设置轮播幻灯片时，此项不生效。"
+msgstr "已設定輪播幻燈片時，此項設定不生效。"
+
+#: inc/hero-styles.php:594
+msgid "可设置 4–15 秒。"
+msgstr "可設定 4–15 秒。"
+
+#: inc/image-viewer.php
+msgid "图片查看器"
+msgstr "圖片檢視器"
+
+#: inc/image-viewer.php
+msgid "关闭"
+msgstr "關閉"
+
+#: inc/image-viewer.php
+msgid "上一张"
+msgstr "上一張"
+
+#: inc/image-viewer.php
+msgid "下一张"
+msgstr "下一張"
+
+#: inc/image-viewer.php
+msgid "缩小"
+msgstr "縮小"
+
+#: inc/image-viewer.php
+msgid "放大"
+msgstr "放大"
+
+#: inc/image-viewer.php
+msgid "适应窗口"
+msgstr "符合視窗"
+
+#: inc/image-viewer.php
+msgid "原图"
+msgstr "原圖"
+
+#: inc/image-viewer.php
+msgid "查看大图"
+msgstr "檢視大圖"
+
+#: inc/image-viewer.php
+msgid "图片加载失败，可尝试打开原图。"
+msgstr "圖片載入失敗，可嘗試開啟原圖。"
+
+#: inc/admin-settings.php
+msgid "概览"
+msgstr "概覽"
+
+#: inc/admin-settings.php
+msgid "站点身份"
+msgstr "網站識別"
+
+#: inc/admin-settings.php
+msgid "首页"
+msgstr "首頁"
+
+#: inc/admin-settings.php
+msgid "外观"
+msgstr "外觀"
+
+#: inc/admin-settings.php
+msgid "评论"
+msgstr "留言"
+
+#: inc/admin-settings.php
+msgid "性能"
+msgstr "效能"
+
+#: inc/admin-settings.php
+msgid "站点图标"
+msgstr "網站圖示"
+
+#: inc/admin-settings.php
+msgid "浏览器标签与设备快捷方式使用的 WordPress 原生图标。建议选择至少 512×512 的正方形图片。"
+msgstr "瀏覽器分頁與裝置捷徑使用的 WordPress 原生圖示。建議選擇至少 512×512 的正方形圖片。"
+
+#: inc/admin-settings.php
+msgid "站点标志"
+msgstr "網站標誌"
+
+#: inc/admin-settings.php
+msgid "阅读岛中的站点标志。留空时显示站点标题。"
+msgstr "閱讀島中的網站標誌。留空時顯示網站標題。"
+
+#: inc/admin-settings.php
+msgid "自定义头图"
+msgstr "自訂首頁頭圖"
+
+#: inc/admin-settings.php
+msgid "选择媒体库中的图片。留空则使用现有首页自动配图。"
+msgstr "選擇媒體庫中的圖片。留空則沿用首頁自動配圖。"
+
+#: inc/admin-settings.php
+msgid "图片"
+msgstr "圖片"
+
+#: inc/admin-settings.php
+msgid "标题"
+msgstr "標題"
+
+#: inc/admin-settings.php
+msgid "副标题"
+msgstr "副標題"
+
+#: inc/admin-settings.php
+msgid "跳转链接"
+msgstr "連結"
+
+#: inc/admin-settings.php
+msgid "站点背景壁纸"
+msgstr "網站背景桌布"
+
+#: inc/admin-settings.php
+msgid "使用媒体库中有效的本地图片。"
+msgstr "使用媒體庫中有效的本地圖片。"
+
+#: inc/admin-settings.php
+msgid "柔和"
+msgstr "柔和"
+
+#: inc/admin-settings.php
+msgid "鲜明"
+msgstr "鮮明"
+
+#: inc/admin-settings.php
+msgid "文章包含至少 4 个可用标题时显示目录。"
+msgstr "文章包含至少 4 個可用標題時顯示目錄。"
+
+#: inc/admin-settings.php
+msgid "点击普通文章图片可查看大图，支持缩放、键盘和触屏。不会接管滑块。"
+msgstr "點選普通文章圖片可檢視大圖，支援縮放、鍵盤和觸控。不會接管比較滑塊。"
+
+#: inc/admin-settings.php
+msgid "仅显示粗略类别，不展示 IP、地理位置或详细设备型号。"
+msgstr "僅顯示粗略類別，不顯示 IP、地理位置或詳細裝置型號。"
+
+#: inc/admin-settings.php
+msgid "SnowLight 设置"
+msgstr "SnowLight 設定"
+
+#: inc/admin-settings.php
+msgid "选择图片"
+msgstr "選擇圖片"
+
+#: inc/admin-settings.php
+msgid "使用此图片"
+msgstr "使用此圖片"
+
+#: inc/admin-settings.php
+msgid "未选择图片"
+msgstr "尚未選擇圖片"
+
+#: inc/admin-settings.php
+msgid "选择%s"
+msgstr "選擇%s"
+
+#: inc/admin-settings.php
+msgid "移除"
+msgstr "移除"
+
+#: inc/admin-settings.php
+msgid "原生裁剪工具"
+msgstr "原生裁剪工具"
+
+#: inc/admin-settings.php
+msgid "设置已保存。"
+msgstr "設定已儲存。"
+
+#: inc/admin-settings.php
+msgid "当前分组已恢复默认值。"
+msgstr "目前分組已恢復預設值。"
+
+#: inc/admin-settings.php
+msgid "部分值无效，已保留原设置；其他有效值已保存。"
+msgstr "部分值無效，已保留原設定；其他有效值已儲存。"
+
+#: inc/admin-settings.php
+msgid "请先确认恢复当前分组。"
+msgstr "請先確認恢復目前分組。"
+
+#: inc/admin-settings.php
+msgid "主题设置"
+msgstr "佈景主題設定"
+
+#: inc/admin-settings.php
+msgid "把站点外观和阅读体验集中在这里。更改与 WordPress 原生自定义器自动同步。"
+msgstr "在這裡集中管理網站外觀及閱讀體驗。更改與 WordPress 原生自訂工具自動同步。"
+
+#: inc/admin-settings.php
+msgid "从常用选项开始，所有设置保存至 WordPress 原有数据。"
+msgstr "從常用選項開始，所有設定儲存至 WordPress 原有資料。"
+
+#: inc/admin-settings.php
+msgid "主题版本"
+msgstr "佈景主題版本"
+
+#: inc/admin-settings.php
+msgid "站点语言"
+msgstr "網站語言"
+
+#: inc/admin-settings.php
+msgid "静态资源"
+msgstr "靜態資源"
+
+#: inc/admin-settings.php
+msgid "调试模式"
+msgstr "除錯模式"
+
+#: inc/admin-settings.php
+msgid "生产模式"
+msgstr "正式模式"
+
+#: inc/admin-settings.php
+msgid "开启"
+msgstr "開啟"
+
+#: inc/admin-settings.php
+msgid "页面缓存"
+msgstr "頁面快取"
+
+#: inc/admin-settings.php
+msgid "已启用配置"
+msgstr "已啟用設定"
+
+#: inc/admin-settings.php
+msgid "未启用配置"
+msgstr "未啟用設定"
+
+#: inc/admin-settings.php
+msgid "运行环境"
+msgstr "執行環境"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。这里显示实际环境状态，不制造虚假的加速开关。"
+msgstr "佈景主題按頁面類型載入資源，圖片檢視器不預載原圖。此處顯示實際環境狀態。"
+
+#: inc/admin-settings.php
+msgid "原生导航菜单"
+msgstr "原生導覽選單"
+
+#: inc/admin-settings.php
+msgid "未分配"
+msgstr "尚未指派"
+
+#: inc/admin-settings.php
+msgid "仅恢复当前分组"
+msgstr "僅恢復目前分組"
+
+#: inc/admin-settings.php
+msgid "恢复默认"
+msgstr "恢復預設"
+
+#: inc/admin-settings.php
+msgid "常规设置"
+msgstr "一般設定"
+
+#: inc/admin-settings.php
+msgid "保存更改"
+msgstr "儲存更改"
+
+#: inc/admin-settings.php
+msgid "实时自定义"
+msgstr "即時自訂"
+
+#: inc/admin-settings.php
+msgid "查看站点"
+msgstr "檢視網站"
+
+#: inc/admin-settings.php
+msgid "讨论设置"
+msgstr "討論設定"
+
+#: inc/admin-settings.php
+msgid "站点健康"
+msgstr "網站健康狀態"
+
+#: inc/admin-settings.php
+msgid "显示头像"
+msgstr "顯示頭像"
+
+#: inc/admin-settings.php
+msgid "轮播公告配置（3–5 张）"
+msgstr "輪播公告設定（3–5 張）"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。此处显示资源加载情况和运行环境。"
+msgstr "佈景主題按頁面類型載入資源，圖片檢視器不預載原圖。此處顯示資源載入情況及執行環境。"
+
+#: inc/admin-settings.php
+msgid "站点图标需为至少 512×512 的正方形图片。"
+msgstr "網站圖示需為至少 512×512 的正方形圖片。"
+
+#: inc/admin-settings.php
+msgid "幻灯片 %1$d：%2$s"
+msgstr "投影片 %1$d：%2$s"
+
+#: inc/admin-settings.php
+msgid "选择图片：%s"
+msgstr "選擇圖片：%s"
+
+#: inc/admin-settings.php
+msgid "移除：%s"
+msgstr "移除：%s"
+
+msgid "AI 摘要"
+msgstr "AI 摘要"
+
+msgid "API 地址"
+msgstr "API 位址"
+
+msgid "API 密钥"
+msgstr "API 金鑰"
+
+msgid "API 密钥由 wp-config.php 的 SNOWLIGHT_AI_API_KEY 常量管理。"
+msgstr "API 金鑰由 wp-config.php 的 SNOWLIGHT_AI_API_KEY 常數管理。"
+
+msgid "以逗号隔开，排除的文章不会调用 API。"
+msgstr "以逗號分隔，排除的文章不會呼叫 API。"
+
+msgid "作者填写的原生摘要始终优先。"
+msgstr "作者填寫的原生摘要一律優先。"
+
+msgid "保存 AI 摘要设置"
+msgstr "儲存 AI 摘要設定"
+
+msgid "保存摘要"
+msgstr "儲存摘要"
+
+msgid "发布或更新后自动生成"
+msgstr "發佈或更新後自動產生"
+
+msgid "只在正文或标题变化时入队；保存不等待 API。默认关闭。"
+msgstr "僅在正文或標題變更時加入佇列；儲存不等待 API。預設關閉。"
+
+msgid "后台 API 超时秒数"
+msgstr "背景 API 逾時秒數"
+
+msgid "后台生成 / 重新生成"
+msgstr "背景產生／重新產生"
+
+msgid "填写 HTTPS 的 OpenAI 兼容 Chat Completions 完整地址。"
+msgstr "填寫完整 HTTPS OpenAI 相容 Chat Completions 位址。"
+
+msgid "失败，可重新生成"
+msgstr "失敗，可重新產生"
+
+msgid "尚未生成"
+msgstr "尚未產生"
+
+msgid "尚未设置。密钥只存于服务器端，不返回浏览器。"
+msgstr "尚未設定。金鑰只儲存在伺服器端，不會傳回瀏覽器。"
+
+msgid "已保存；留空保留现有密钥。"
+msgstr "已儲存；留空以保留現有金鑰。"
+
+msgid "已加入后台生成队列。无需等待 API，稍后刷新查看结果。"
+msgstr "已加入背景產生佇列。無需等待 API，稍後重新整理檢視結果。"
+
+msgid "已有摘要（兼容 Iro）"
+msgstr "已有摘要（相容 Iro）"
+
+msgid "已清除"
+msgstr "已清除"
+
+msgid "已生成"
+msgstr "已產生"
+
+msgid "手动生成也会进入后台队列；启用 WordPress 定时任务，低流量站点可使用系统 Cron 定期唤醒。"
+msgstr "手動產生也會加入背景佇列；啟用 WordPress 排程，低流量網站可使用系統 Cron 定期喚醒。"
+
+msgid "排队中"
+msgstr "佇列中"
+
+msgid "排除文章 ID"
+msgstr "排除文章 ID"
+
+msgid "摘要在后台异步生成，只会发送已发布、未加密的文章标题及正文到所配置的服务。已有 Iro 摘要可直接读取，无需重新生成。"
+msgstr "摘要在背景非同步產生，只會將已發佈、未設密碼保護的文章標題及正文傳送至所設定的服務。已有 Iro 摘要可直接讀取，無需重新產生。"
+
+msgid "摘要指令"
+msgstr "摘要指令"
+
+msgid "摘要正文"
+msgstr "摘要正文"
+
+msgid "摘要状态"
+msgstr "摘要狀態"
+
+msgid "操作"
+msgstr "操作"
+
+msgid "文章 ID"
+msgstr "文章 ID"
+
+msgid "文章摘要管理"
+msgstr "文章摘要管理"
+
+msgid "无法加入队列，请查看配置、文章状态及排除列表。"
+msgstr "無法加入佇列，請檢查設定、文章狀態及排除清單。"
+
+msgid "显示文章 AI 摘要"
+msgstr "顯示文章 AI 摘要"
+
+msgid "最多发送正文字符数"
+msgstr "傳送正文的字元數上限"
+
+msgid "有现成摘要时显示在正文前。"
+msgstr "已有摘要時顯示於正文前。"
+
+msgid "模型名称"
+msgstr "模型名稱"
+
+msgid "清除"
+msgstr "清除"
+
+msgid "生成"
+msgstr "產生"
+
+msgid "生成中"
+msgstr "產生中"
+
+msgid "用文章本身的语言，以简洁客观的文字概括原文核心内容。不编造事实，不添加标题或 Markdown，输出一段约 100–150 字的摘要。"
+msgstr "使用文章本身的語言，以簡潔客觀的文字概括原文核心內容。不捏造事實，不加入標題或 Markdown，輸出一段約 100–150 字的摘要。"
+
+msgid "确认清除"
+msgstr "確認清除"
+
+msgid "移除已保存的密钥"
+msgstr "移除已儲存的金鑰"
+
+msgid "编辑摘要"
+msgstr "編輯摘要"
+
+msgid "设置无效，已保留原值。"
+msgstr "設定無效，已保留原值。"
+
+msgid "首页使用 AI 摘要"
+msgstr "首頁使用 AI 摘要"
+
+msgid "作者主页"
+msgstr "作者主頁"
+
+msgid "个人简介"
+msgstr "個人簡介"
+
+msgid "个人网站（新窗口）"
+msgstr "個人網站（新視窗）"
+
+msgid "AI 摘要管理"
+msgstr "AI 摘要管理"
+
+msgid "AI 设置"
+msgstr "AI 設定"
+
+msgid "API 密钥尚未就绪；仍可编辑或清除现有内容。"
+msgstr "API 金鑰尚未就緒；仍可編輯或清除現有內容。"
+
+msgid "仅在文章内容变化后后台生成，可与摘要独立启用。"
+msgstr "僅在文章內容變更後背景產生，可與摘要獨立啟用。"
+
+msgid "全部文章"
+msgstr "全部文章"
+
+msgid "内容 / 状态"
+msgstr "內容／狀態"
+
+msgid "加密尚未就绪：请设置至少 32 字节的 SNOWLIGHT_AI_ENCRYPTION_KEY，或使用安全的 WordPress wp-config.php 密钥与盐值。不会明文保存新密钥。"
+msgstr "加密尚未就緒：請設定至少 32 位元組的 SNOWLIGHT_AI_ENCRYPTION_KEY，或使用安全的 WordPress wp-config.php 金鑰與鹽值。不會明文儲存新金鑰。"
+
+msgid "只解释文章中真实出现、普通读者不容易理解且有助于理解文章的术语，避免常见词、重复项和剧透。最多 10 个，以文章语言返回 JSON 对象，键为原文术语，值为简洁解释，不添加 Markdown。"
+msgstr "只解釋文章中真實出現、一般讀者不易理解且有助於理解文章的術語，避免常見詞、重複項及劇透。最多 10 個，以文章語言傳回 JSON 物件，鍵為原文術語，值為簡潔解釋，不加入 Markdown。"
+
+msgid "失败"
+msgstr "失敗"
+
+msgid "已加密保存；留空保留现有密钥。"
+msgstr "已加密儲存；留空以保留現有金鑰。"
+
+msgid "已接受 %1$d 项（含已在队列中），跳过 %2$d 项。稍后刷新查看状态。"
+msgstr "已接受 %1$d 項（含已在佇列中），略過 %2$d 項。稍後重新整理檢視狀態。"
+
+msgid "已有内容（兼容 Iro）"
+msgstr "已有內容（相容 Iro）"
+
+msgid "已有术语注解将以轻量点线及解释卡片呈现。"
+msgstr "已有術語注解將以輕量點線及解釋卡片呈現。"
+
+msgid "应用"
+msgstr "套用"
+
+msgid "批量操作"
+msgstr "批次操作"
+
+msgid "排队或生成中"
+msgstr "佇列或產生中"
+
+msgid "排除或不符合生成条件"
+msgstr "排除或不符合產生條件"
+
+msgid "摘要与注解在后台异步生成。仅发送已发布、未加密文章的可见正文；兼容原有 Iro 元数据。"
+msgstr "摘要與注解在背景非同步產生。僅傳送已發佈、未設密碼保護文章的可見正文；相容原有 Iro 中繼資料。"
+
+msgid "文章排序"
+msgstr "文章排序"
+
+msgid "无法安全加密密钥，原设置未更改。请配置 wp-config.php 中的加密常量。"
+msgstr "無法安全加密金鑰，原設定未變。請設定 wp-config.php 中的加密常數。"
+
+msgid "旧内容（文章已更新）"
+msgstr "舊內容（文章已更新）"
+
+msgid "显示更多细节"
+msgstr "顯示更多細節"
+
+msgid "显示术语注解"
+msgstr "顯示術語注解"
+
+msgid "最新优先"
+msgstr "最新優先"
+
+msgid "最早优先"
+msgstr "最早優先"
+
+msgid "有已存内容"
+msgstr "有已儲存內容"
+
+msgid "服务配置"
+msgstr "服務設定"
+
+msgid "未生成"
+msgstr "未產生"
+
+msgid "术语"
+msgstr "術語"
+
+msgid "术语 %d"
+msgstr "術語 %d"
+
+msgid "术语必须出现在文章可见正文。清空词条可移除，最多 20 个。"
+msgstr "術語須出現在文章可見正文。清空詞條可移除，最多 20 個。"
+
+msgid "术语注解"
+msgstr "術語注解"
+
+msgid "术语注解管理"
+msgstr "術語注解管理"
+
+msgid "术语解释"
+msgstr "術語解釋"
+
+msgid "检测到旧版未加密密钥。请配置加密密钥以自动迁移，或手动移除后重新输入；旧密钥不会调用 API。"
+msgstr "偵測到舊版未加密金鑰。請設定加密金鑰以自動遷移，或手動移除後重新輸入；舊金鑰不會呼叫 API。"
+
+msgid "没有匹配的文章。"
+msgstr "沒有相符的文章。"
+
+msgid "注解指令"
+msgstr "注解指令"
+
+msgid "现有密钥无法解密，请重新输入。"
+msgstr "現有金鑰無法解密，請重新輸入。"
+
+msgid "生成状态"
+msgstr "產生狀態"
+
+msgid "生成缺失或过期内容"
+msgstr "產生缺少或過期內容"
+
+msgid "编辑"
+msgstr "編輯"
+
+msgid "自动生成注解"
+msgstr "自動產生注解"
+
+msgid "解释"
+msgstr "解釋"
+
+msgid "解释 %d"
+msgstr "解釋 %d"
+
+msgid "认证加密的密钥材料只来自 wp-config.php。更换密钥或盐值后可能需要重新录入 API 密钥。"
+msgstr "認證加密的金鑰材料只來自 wp-config.php。變更金鑰或鹽值後可能需要重新輸入 API 金鑰。"
+
+msgid "返回列表"
+msgstr "返回清單"
+
+msgid "选择已发布的文章，批量生成或重新生成。任务在后台分批执行，不阻塞管理页面。"
+msgstr "選擇已發佈的文章，批次產生或重新產生。任務在背景分批執行，不阻塞管理頁面。"
+
+msgid "选择本页所有文章"
+msgstr "選擇本頁所有文章"
+
+msgid "重新生成所选文章"
+msgstr "重新產生所選文章"
+
+#: inc/admin-settings.php:135
+msgid "SnowLight"
+msgstr "SnowLight"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "AI 摘要和术语注解共用 API 地址、模型及加密密钥。两项功能可分别启用、编辑提示词和生成内容。"
+msgstr "AI 摘要與術語註解共用 API 網址、模型及加密密鑰。兩項功能可分別啟用、編輯提示詞及生成內容。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 密钥格式无效：不能包含空白或控制字符，且不超过 1000 字符。原设置未更改。"
+msgstr "API 密鑰格式無效：不能包含空白或控制字元，且不得超過 1000 字元。原設定未更改。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 服务繁忙或限流，重试后仍失败。"
+msgstr "API 服務繁忙或受限流，重試後仍失敗。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "API 返回 HTTP %s。"
+msgstr "API 返回 HTTP %s。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 返回的内容无法使用。"
+msgstr "API 返回的內容無法使用。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 配置不完整，请检查地址、模型和密钥。"
+msgstr "API 設定不完整，請檢查網址、模型及密鑰。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "一次最多处理 30 篇文章。"
+msgstr "一次最多處理 30 篇文章。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "共用 API 服务配置"
+msgstr "共用 API 服務設定"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "内容已清除。"
+msgstr "內容已清除。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "内置提示词适用于一般文章，可按站点风格修改。恢复默认或清空后保存，只影响摘要；仍需输出纯文本。"
+msgstr "內置提示詞適用於一般文章，可按網站風格修改。恢復預設或清空後儲存只影響摘要；仍須輸出純文字。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "分页"
+msgstr "分頁"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "可自定义术语筛选、解释难度与语言。恢复默认或清空后保存，只影响注解；系统保留 JSON 格式要求。"
+msgstr "可自訂術語篩選、解釋難度及語言。恢復預設或清空後儲存只影響註解；系統會保留 JSON 格式要求。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "恢复默认提示词"
+msgstr "恢復預設提示詞"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "摘要不能为空，已保留原内容。如需移除请使用“清除”。"
+msgstr "摘要不能為空，已保留原內容。如需移除請使用「清除」。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "摘要提示词"
+msgstr "摘要提示詞"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "操作无效，已保留原内容。"
+msgstr "操作無效，已保留原內容。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "文章没有可发送的可见正文。"
+msgstr "文章沒有可發送的可見正文。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "无法连接 API 服务。"
+msgstr "無法連接 API 服務。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "正在提交…"
+msgstr "正在提交…"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "注解提示词"
+msgstr "註解提示詞"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "生成失败。"
+msgstr "生成失敗。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "生成：%s"
+msgstr "生成：%s"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "编辑：%s"
+msgstr "編輯：%s"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先勾选“确认清除”。"
+msgstr "請先剔選「確認清除」。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先选择批量操作。"
+msgstr "請先選擇批量操作。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先选择文章和批量操作。"
+msgstr "請先選擇文章及批量操作。"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请至少选择一篇文章。"
+msgstr "請至少選擇一篇文章。"
+
+#: page-links.php inc/friend-links.php
+msgid "友情链接"
+msgstr "友情連結"

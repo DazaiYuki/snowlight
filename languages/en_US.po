@@ -1,0 +1,1563 @@
+# Snowlight theme UI catalog.
+msgid ""
+msgstr ""
+"Project-Id-Version: Snowlight 1.0.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0800\n"
+"PO-Revision-Date: 2026-12-22 00:00+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: index.php:224
+#, php-format
+msgid "%1$s：%2$s"
+msgstr "%1$s: %2$s"
+
+#: functions.php:469
+#, php-format
+msgid "%s 子菜单"
+msgstr "%s submenu"
+
+#: index.php:224
+#, php-format
+msgid "%s 条评论"
+msgid_plural "%s 条评论"
+msgstr[0] "%s comment"
+msgstr[1] "%s comments"
+
+#: comments.php:21
+#, php-format
+msgctxt "comments title"
+msgid "%s 条评论"
+msgid_plural "%s 条评论"
+msgstr[0] "%s Comment"
+msgstr[1] "%s Comments"
+
+#: index.php:65
+#, php-format
+msgid "%s 篇"
+msgstr "Posts: %s"
+
+#: inc/author-profile.php:143
+#, php-format
+msgid "%s 篇公开文章"
+msgstr "Public posts: %s"
+
+#: inc/comment-device.php:127
+msgid "Android"
+msgstr "Android"
+
+#: inc/comment-device.php:111
+msgid "Chrome"
+msgstr "Chrome"
+
+#: inc/comment-device.php:136
+msgid "ChromeOS"
+msgstr "ChromeOS"
+
+#: inc/comment-device.php:103
+msgid "Edge"
+msgstr "Edge"
+
+#: inc/comment-device.php:109
+msgid "Firefox"
+msgstr "Firefox"
+
+#: inc/comment-device.php:147
+msgid "Linux"
+msgstr "Linux"
+
+#: inc/comment-device.php:105
+msgid "Opera"
+msgstr "Opera"
+
+#: inc/comment-device.php:113
+msgid "Safari"
+msgstr "Safari"
+
+#: inc/comment-device.php:107
+msgid "Samsung Internet"
+msgstr "Samsung Internet"
+
+#: inc/comment-device.php:138
+msgid "Windows"
+msgstr "Windows"
+
+#: inc/comment-device.php:118
+msgid "Windows Phone"
+msgstr "Windows Phone"
+
+#: functions.php:384
+msgctxt "yearly archive date format"
+msgid "Y 年"
+msgstr "Y"
+
+#: functions.php:386
+msgctxt "monthly archive date format"
+msgid "Y 年 n 月"
+msgstr "F Y"
+
+#: inc/legacy-archive-page.php:164
+msgctxt "archive year-month heading format"
+msgid "Y年n月"
+msgstr "F Y"
+
+#: inc/comment-device.php:124
+msgid "iOS"
+msgstr "iOS"
+
+#: inc/comment-device.php:121
+msgid "iPadOS / iOS"
+msgstr "iPadOS / iOS"
+
+#: inc/legacy-archive-page.php:165
+msgctxt "archive item date format"
+msgid "m-d"
+msgstr "M j"
+
+#: inc/comment-device.php:141
+msgid "macOS"
+msgstr "macOS"
+
+#: footer.php:20
+#, php-format
+msgid "© %1$s %2$s"
+msgstr "© %1$s %2$s"
+
+#: functions.php:672
+msgid "“更早的文章”按钮（无刷新追加）"
+msgstr "“Older posts” button (append without reload)"
+
+#: single.php:67 single.php:68
+msgid "、"
+msgstr ", "
+
+#: single.php:154
+msgid "上一篇"
+msgstr "Previous post"
+
+#: inc/legacy-archive-page.php:268 index.php:287 index.php:312
+msgid "上一页"
+msgstr "Previous page"
+
+#: single.php:163
+msgid "下一篇"
+msgstr "Next post"
+
+#: inc/legacy-archive-page.php:288 index.php:313
+msgid "下一页"
+msgstr "Next page"
+
+#: functions.php:59 header.php:83
+msgid "主导航"
+msgstr "Primary Navigation"
+
+#: functions.php:1102
+msgid "仅支持本地上传的 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "Only locally uploaded JPEG, PNG, WebP, or AVIF images are supported (SVG and GIF are not supported)."
+
+#: inc/comment-device.php:32
+msgid "从 WordPress 已保存的浏览器标识推断大致类别，可能不准确。不显示版本、具体型号、IP 或位置，也不会额外收集信息。"
+msgstr "Inferred approximately from the browser user agent saved by WordPress and may not be accurate. Does not display versions, specific models, IP addresses, or locations, and collects no additional data."
+
+#: comments.php:94 functions.php:379 inc/author-profile.php:28 inc/author-profile.php:174
+msgid "作者"
+msgstr "Author"
+
+#: single.php:114
+msgid "作者简介"
+msgstr "Author bio"
+
+#: index.php:203 index.php:218
+#, php-format
+msgid "作者：%s"
+msgstr "Author: %s"
+
+#: functions.php:1251
+#, php-format
+msgid "共%d条回复，点击查看"
+msgstr "Show replies (%d)"
+
+#: index.php:52
+#, php-format
+msgid "共找到 %s 篇内容。"
+msgstr "Results found: %s."
+
+#: functions.php:478
+msgid "关闭搜索"
+msgstr "Close search"
+
+#: functions.php:479
+msgid "关闭目录"
+msgstr "Close table of contents"
+
+#: functions.php:366
+msgid "分类"
+msgstr "Category"
+
+#: index.php:237 single.php:77
+#, php-format
+msgid "分类：%s"
+msgstr "Category: %s"
+
+#: functions.php:645
+msgid "分页设置"
+msgstr "Pagination Settings"
+
+#: header.php:73
+msgid "切换导航菜单"
+msgstr "Toggle navigation menu"
+
+#: index.php:280
+msgid "加载失败，再次点击将直接打开下一页"
+msgstr "Failed to load. Click again to open the next page directly."
+
+#: index.php:233
+msgid "历史"
+msgstr "Historical"
+
+#: index.php:233
+msgid "历史浏览（非实时）"
+msgstr "Historical views (not real-time)"
+
+#: index.php:232
+#, php-format
+msgid "历史浏览：%s 次"
+msgstr "Historical views: %s"
+
+#: inc/author-profile.php:188
+msgid "发布的文章"
+msgstr "Published Posts"
+
+#: index.php:323
+msgid "可以尝试更简短或不同的关键词，或返回首页浏览最新内容。"
+msgstr "Try shorter or different keywords, or return to the home page to browse the latest posts."
+
+#: functions.php:1080
+msgid "可选的前端背景壁纸。仅允许当前站点媒体库中的本地 JPEG、PNG、WebP 或 AVIF 图片，未设置时保持默认纯色背景。"
+msgstr "Optional front-end background wallpaper. Only local JPEG, PNG, WebP, or AVIF images from this site's Media Library are allowed. Uses the default solid background color when unset."
+
+#: functions.php:574
+msgid "可选纯文本备注，如备案号、许可证或版权补充说明。支持换行，不支持 HTML；留空则不显示。"
+msgstr "Optional plain-text note, such as a registration number, license, or additional copyright notice. Supports line breaks, not HTML; leave blank to hide."
+
+#: header.php:163
+msgid "后台"
+msgstr "Dashboard"
+
+#: comments.php:163
+msgid "回复"
+msgstr "Reply"
+
+#: comments.php:165
+#, php-format
+msgid "回复 %s"
+msgstr "Reply to %s"
+
+#: comments.php:103
+#, php-format
+msgid "回复 @%s："
+msgstr "Replying to @%s:"
+
+#: functions.php:1125
+msgid "壁纸显色强度"
+msgstr "Wallpaper Intensity"
+
+#: functions.php:210
+msgid "头图媒体"
+msgstr "Header Media"
+
+#: functions.php:245
+msgid "头图展示模式"
+msgstr "Header Display Mode"
+
+#: functions.php:227
+msgid "头图短标题"
+msgstr "Header Short Title"
+
+#: functions.php:470
+msgid "子菜单"
+msgstr "Submenu"
+
+#: functions.php:475
+#, php-format
+msgid "展开导航菜单：%s"
+msgstr "Expand navigation menu: %s"
+
+#: index.php:278
+#, php-format
+msgid "已加载 %d 篇更早的文章"
+msgstr "Loaded older posts: %d"
+
+#: functions.php:1253
+msgid "已展开全部回复"
+msgstr "All replies expanded"
+
+#: functions.php:1254
+msgid "已收起部分回复"
+msgstr "Some replies collapsed"
+
+#: header.php:155
+msgid "已登录"
+msgstr "Logged in"
+
+#: index.php:279 index.php:304
+msgid "已经到底了，没有更多文章了"
+msgstr "You've reached the end. No more posts."
+
+#: inc/comment-device.php:122 inc/comment-device.php:130
+msgid "平板"
+msgstr "Tablet"
+
+#: functions.php:362 functions.php:373
+msgid "归档"
+msgstr "Archives"
+
+#: inc/legacy-archive-page.php:265
+msgid "归档分页"
+msgstr "Archive pagination"
+
+#: inc/legacy-archive-page.php:299
+msgid "当前归档页超出范围，暂无可显示的文章。"
+msgstr "This archive page is out of range. No posts to display."
+
+#: functions.php:1255
+msgid "当前正在回复此条评论，已保持展开"
+msgstr "Kept expanded while replying to this comment"
+
+#: header.php:154
+msgid "当前账户"
+msgstr "Current account"
+
+#: index.php:281
+msgid "当前页暂无新文章，可继续点击加载更早的文章"
+msgstr "No new posts on this page. Click again to load older posts."
+
+#: inc/comment-device.php:119 inc/comment-device.php:125 inc/comment-device.php:132
+msgid "手机"
+msgstr "Mobile"
+
+#: 404.php:14
+msgid "抱歉，访问的页面不存在或已被移除，可以尝试搜索站内内容。"
+msgstr "Sorry, the page you are looking for does not exist or has been removed. Try searching the site instead."
+
+#: functions.php:1126
+msgid "控制背景壁纸在浅色与深色模式下的柔和程度，各档位均保持正文高可读性。"
+msgstr "Controls how subtle the background wallpaper appears in light and dark modes. All levels keep body text highly readable."
+
+#: functions.php:415 functions.php:476 searchform.php:15
+msgid "搜索"
+msgstr "Search"
+
+#: functions.php:477 searchform.php:12
+msgid "搜索文章"
+msgstr "Search posts"
+
+#: searchform.php:13
+msgid "搜索文章…"
+msgstr "Search posts…"
+
+#: index.php:334
+msgid "搜索站内文章"
+msgstr "Search site posts"
+
+#: index.php:47
+#, php-format
+msgid "搜索结果：%s"
+msgstr "Search results: %s"
+
+#: index.php:247
+msgid "摘要"
+msgstr "Excerpt"
+
+#: functions.php:1252
+msgid "收起回复"
+msgstr "Hide replies"
+
+#: functions.php:671
+msgid "数字分页（默认）"
+msgstr "Numbered pagination (Default)"
+
+#: functions.php:422 index.php:43
+msgid "文章"
+msgstr "Posts"
+
+#: single.php:59
+msgid "文章分页"
+msgstr "Post pagination"
+
+#: index.php:271
+msgid "文章分页导航"
+msgstr "Posts pagination"
+
+#: inc/legacy-archive-page.php:223
+msgid "文章归档"
+msgstr "Post archive"
+
+#: functions.php:473
+msgid "文章目录"
+msgstr "Table of contents"
+
+#: single.php:177
+msgid "无标题文章"
+msgstr "Untitled post"
+
+#: functions.php:382
+msgid "日期归档"
+msgstr "Date archive"
+
+#: inc/legacy-archive-page.php:222
+msgid "时间轴归档"
+msgstr "Timeline archive"
+
+#: inc/comment-device.php:39
+msgid "显示操作系统类别"
+msgstr "Show OS category"
+
+#: inc/comment-device.php:38
+msgid "显示浏览器类别"
+msgstr "Show browser category"
+
+#: inc/comment-device.php:40
+msgid "显示设备类别"
+msgstr "Show device category"
+
+#: inc/legacy-archive-page.php:300
+msgid "暂无可显示的公开文章。"
+msgstr "No public posts available to display."
+
+#: index.php:275 index.php:292
+msgid "更早的文章"
+msgstr "Older posts"
+
+#: index.php:56
+msgid "最新手记"
+msgstr "Latest notes"
+
+#: header.php:157
+msgid "未登录"
+msgstr "Not logged in"
+
+#: functions.php:1130
+msgid "柔和（默认）"
+msgstr "Subtle (Default)"
+
+#: single.php:132
+#, php-format
+msgid "查看作者 %s 的文章归档"
+msgstr "View post archive by %s"
+
+#: functions.php:369
+msgid "标签"
+msgstr "Tags"
+
+#: single.php:88
+#, php-format
+msgid "标签：%s"
+msgstr "Tag: %s"
+
+#: functions.php:471 index.php:276
+msgid "正在加载…"
+msgstr "Loading…"
+
+#: index.php:277
+msgid "正在加载更早的文章…"
+msgstr "Loading older posts…"
+
+#: functions.php:524
+msgid "浅色"
+msgstr "Light"
+
+#: functions.php:525
+msgid "深色"
+msgstr "Dark"
+
+#: inc/comment-device.php:139 inc/comment-device.php:144 inc/comment-device.php:148
+msgid "电脑"
+msgstr "Desktop"
+
+#: header.php:167
+msgid "登录"
+msgstr "Log in"
+
+#: comments.php:164
+msgid "登录后回复"
+msgstr "Log in to reply"
+
+#: functions.php:472
+msgid "目录"
+msgstr "Contents"
+
+#: functions.php:1079
+msgid "站点壁纸"
+msgstr "Site wallpaper"
+
+#: functions.php:251
+msgid "站点封面"
+msgstr "Site cover"
+
+#: header.php:214
+msgid "精选"
+msgstr "Featured"
+
+#: header.php:191
+#, php-format
+msgid "精选：%s"
+msgstr "Featured: %s"
+
+#: single.php:171
+msgid "继续阅读"
+msgstr "Continue reading"
+
+#: functions.php:1101
+msgid "背景壁纸图片"
+msgstr "Background wallpaper image"
+
+#: functions.php:250
+msgid "自动精选文章"
+msgstr "Auto-featured post"
+
+#: functions.php:246
+msgid "自定义上传头图仍独立生效；选择“站点封面”时沿用首页已有查询中的文章配图，且不会将该文章从列表中隐藏。"
+msgstr "A custom uploaded header image still takes effect independently. When \"Site cover\" is selected, the featured image from an existing post on the home query is reused without hiding that post from the list."
+
+#: header.php:80
+msgid "菜单"
+msgstr "Menu"
+
+#: functions.php:646
+msgid "设置首页文章列表的翻页交互方式，归档与搜索页保持数字分页。"
+msgstr "Set how pagination works for the home post list. Archive and search pages always use numbered pagination."
+
+#: comments.php:188
+msgid "评论已关闭。"
+msgstr "Comments are closed."
+
+#: inc/comment-device.php:31
+msgid "评论设备信息"
+msgstr "Comment device info"
+
+#: header.php:126
+msgid "账户与外观"
+msgstr "Account and appearance"
+
+#: header.php:141
+msgid "账户面板"
+msgstr "Account panel"
+
+#: header.php:123
+#, php-format
+msgid "账户：%s"
+msgstr "Account: %s"
+
+#: functions.php:523
+msgid "跟随系统"
+msgstr "Follow system"
+
+#: header.php:53
+msgid "跳至正文"
+msgstr "Skip to content"
+
+#: functions.php:1132
+msgid "较强（仍保持高可读）"
+msgstr "Stronger (still highly readable)"
+
+#: comments.php:181
+msgid "较新评论"
+msgstr "Newer comments"
+
+#: comments.php:180
+msgid "较早评论"
+msgstr "Older comments"
+
+#: 404.php:18
+msgid "输入关键词查找文章，或返回首页继续阅读。"
+msgstr "Enter keywords to search posts, or return to the homepage to keep reading."
+
+#: inc/legacy-archive-page.php:306
+msgid "返回第一页"
+msgstr "Back to first page"
+
+#: 404.php:23 index.php:341
+msgid "返回首页"
+msgstr "Back to home"
+
+#: index.php:325
+msgid "这里暂时还没有发布内容，可以先返回首页或搜索站内文章。"
+msgstr "Nothing has been published here yet. Return to the homepage or search site posts."
+
+#: header.php:165
+msgid "退出登录"
+msgstr "Log out"
+
+#: functions.php:1131
+msgid "适中"
+msgstr "Moderate"
+
+#: functions.php:516 functions.php:522
+msgid "阅读外观"
+msgstr "Reading appearance"
+
+#: inc/legacy-archive-page.php:126 page.php:37 single.php:59
+msgid "页码："
+msgstr "Pages:"
+
+#: functions.php:573
+msgid "页脚备注"
+msgstr "Footer note"
+
+#: footer.php:44 functions.php:60
+msgid "页脚导航"
+msgstr "Footer navigation"
+
+#: functions.php:555
+msgid "页脚设置"
+msgstr "Footer settings"
+
+#: inc/legacy-archive-page.php:126 page.php:37
+msgid "页面分页"
+msgstr "Page pagination"
+
+#: 404.php:13
+msgid "页面未找到"
+msgstr "Page not found"
+
+#: functions.php:666
+msgid "首页分页样式"
+msgstr "Home pagination style"
+
+#: functions.php:193
+msgid "首页头图"
+msgstr "Home header image"
+
+#: functions.php:667
+msgid "默认保持数字分页；选择“更早的文章”后，仅首页支持无刷新追加旧文章。"
+msgstr "Numbered pagination is used by default. When \"Older posts\" is selected, only the homepage loads older posts inline without reloading."
+
+#: functions.php:141 header.php:183 inc/legacy-archive-page.php:199
+msgid "（无标题）"
+msgstr "(Untitled)"
+
+#: user/page-archive.php:3
+msgid "归档页（兼容）"
+msgstr "Archive Page (Legacy)"
+
+#: user/page-timeline.php:3
+msgid "时间轴归档（兼容）"
+msgstr "Timeline Archive (Legacy)"
+
+#: inc/legacy-archive-page.php:357
+msgid "年份筛选"
+msgstr "Year filter"
+
+#: inc/legacy-archive-page.php:368 inc/legacy-archive-page.php:381
+msgid "全部年份"
+msgstr "All years"
+
+#: inc/legacy-archive-page.php:377
+msgid "筛选"
+msgstr "Filter"
+
+#: inc/legacy-archive-page.php:387
+msgid "更早年份可在“全部年份”中查看。"
+msgstr "Older years are available under \"All years\"."
+
+#: functions.php:449
+msgid "阅读"
+msgstr "Reading"
+
+#: functions.php:470
+msgid "自动生成文章目录"
+msgstr "Automatic article table of contents"
+
+#: functions.php:471
+msgid "默认开启，单篇内容包含至少 4 个可用的 H2/H3 标题时生成目录。关闭后仅停用主题自动目录，不影响手动目录或标题锚点链接。"
+msgstr "Enabled by default for posts and pages with at least 4 eligible H2/H3 headings. Turning this off only disables the theme's automatic table of contents, not manually authored tables of contents or heading anchor links."
+
+#: inc/hero-styles.php
+msgid "经典默认（保持现有头图）"
+msgstr "Classic default (keep existing hero)"
+
+#: inc/hero-styles.php
+msgid "电影感全幅图"
+msgstr "Cinematic full-bleed image"
+
+#: inc/hero-styles.php
+msgid "编辑分栏式"
+msgstr "Editorial split"
+
+#: inc/hero-styles.php
+msgid "公告 / 活动轮播"
+msgstr "Announcement / Event slideshow"
+
+#: inc/hero-styles.php
+msgid "头图样式"
+msgstr "Hero style"
+
+#: inc/hero-styles.php
+msgid "默认为经典样式，保持现有头图与设置不变；可切换为电影感全幅图、编辑分栏式或公告 / 活动轮播。"
+msgstr "Defaults to Classic, keeping the existing hero and settings unchanged; optionally switch to Cinematic full-bleed image, Editorial split, or Announcement / Event slideshow."
+
+#: inc/hero-styles.php
+msgid "头图副标题 / 导语（可选）"
+msgstr "Hero subtitle / lead (optional)"
+
+#: inc/hero-styles.php
+msgid "用于电影感全幅图或编辑分栏式的自定义封面；自动精选文章时默认提取文章摘要。"
+msgstr "Used for custom covers in Cinematic full-bleed or Editorial split layouts; auto-featured posts use the post excerpt by default."
+
+#: inc/hero-styles.php
+msgid "头图链接 URL（可选）"
+msgstr "Hero link URL (optional)"
+
+#: inc/hero-styles.php
+msgid "仅在非自动精选文章模式下生效，支持 http(s) 链接或站内相对路径（如 /about/）。"
+msgstr "Applies only when not in auto-featured post mode; supports http(s) URLs or site-relative paths (e.g., /about/)."
+
+#: inc/hero-styles.php
+msgid "头图按钮文案（可选）"
+msgstr "Hero button label (optional)"
+
+#: inc/hero-styles.php
+msgid "留空时链接直接作用于标题；填写后显示独立行动按钮。"
+msgstr "Leave blank to link the title directly; enter text to display a separate call-to-action button."
+
+#: inc/hero-styles.php
+#, php-format
+msgid "%d 张"
+msgstr "%d slides"
+
+#: inc/hero-styles.php
+msgid "轮播张数（3–5 张）"
+msgstr "Number of slides (3–5)"
+
+#: inc/hero-styles.php
+msgid "限制为 3 至 5 张幻灯片；未配置图片与标题的空槽位不会渲染。"
+msgstr "Limited to 3–5 slides; empty slots without an image or title will not be rendered."
+
+#: inc/hero-styles.php
+msgid "启用自动轮播"
+msgstr "Enable autoplay"
+
+#: inc/hero-styles.php
+msgid "系统开启“减少动态效果”、悬停、聚焦、标签页隐藏或用户主动操作时将自动暂停。"
+msgstr "Automatically pauses when \"Reduce Motion\" is enabled, on hover or focus, when the tab is hidden, or after manual user interaction."
+
+#: inc/hero-styles.php
+msgid "自动切换间隔（秒）"
+msgstr "Autoplay interval (seconds)"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：媒体库图片"
+msgstr "Slide %d: Media Library image"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：标签（可选，如公告 / 活动）"
+msgstr "Slide %d: Badge (optional, e.g., Notice / Event)"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：标题"
+msgstr "Slide %d: Title"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：副标题"
+msgstr "Slide %d: Subtitle"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d：跳转链接（可选）"
+msgstr "Slide %d: Link URL (optional)"
+
+#: inc/hero-styles.php
+msgctxt "carousel role description"
+msgid "轮播"
+msgstr "carousel"
+
+#: inc/hero-styles.php
+msgctxt "slide role description"
+msgid "幻灯片"
+msgstr "slide"
+
+#: inc/hero-styles.php
+msgid "暂停自动轮播"
+msgstr "Pause autoplay"
+
+#: inc/hero-styles.php
+msgid "开始自动轮播"
+msgstr "Start autoplay"
+
+#: inc/hero-styles.php
+msgid "已暂停自动轮播"
+msgstr "Autoplay paused"
+
+#: inc/hero-styles.php
+msgid "已开启自动轮播"
+msgstr "Autoplay started"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "第 %1$d 张，共 %2$d 张：%3$s"
+msgstr "Slide %1$d of %2$d: %3$s"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "第 %1$d 张，共 %2$d 张"
+msgstr "Slide %1$d of %2$d"
+
+#: inc/hero-styles.php
+msgid "查看详情"
+msgstr "View details"
+
+#: inc/hero-styles.php
+msgid "站点公告与活动轮播"
+msgstr "Site announcements and events slideshow"
+
+#: inc/hero-styles.php
+msgid "上一张幻灯片"
+msgstr "Previous slide"
+
+#: inc/hero-styles.php
+msgid "下一张幻灯片"
+msgstr "Next slide"
+
+#: inc/hero-styles.php
+msgid "选择幻灯片"
+msgstr "Choose a slide"
+
+#: inc/hero-styles.php
+msgid "幻灯片快速跳转"
+msgstr "Slide quick navigation"
+
+#: inc/hero-styles.php
+#, php-format
+msgid "幻灯片 %d"
+msgstr "Slide %d"
+
+#: inc/comment-device.php:57
+msgid "还需在 WordPress 的“设置 → 讨论”中启用头像。"
+msgstr "Avatars must also be enabled in WordPress Settings → Discussion."
+
+#: functions.php:415
+msgid "已设置轮播幻灯片时，此项不生效。"
+msgstr "This setting is not used when slideshow slides are configured."
+
+#: inc/hero-styles.php:594
+msgid "可设置 4–15 秒。"
+msgstr "Choose an interval from 4 to 15 seconds."
+
+#: inc/image-viewer.php
+msgid "图片查看器"
+msgstr "Image viewer"
+
+#: inc/image-viewer.php
+msgid "关闭"
+msgstr "Close"
+
+#: inc/image-viewer.php
+msgid "上一张"
+msgstr "Previous image"
+
+#: inc/image-viewer.php
+msgid "下一张"
+msgstr "Next image"
+
+#: inc/image-viewer.php
+msgid "缩小"
+msgstr "Zoom out"
+
+#: inc/image-viewer.php
+msgid "放大"
+msgstr "Zoom in"
+
+#: inc/image-viewer.php
+msgid "适应窗口"
+msgstr "Fit to window"
+
+#: inc/image-viewer.php
+msgid "原图"
+msgstr "Original image"
+
+#: inc/image-viewer.php
+msgid "查看大图"
+msgstr "View full image"
+
+#: inc/image-viewer.php
+msgid "图片加载失败，可尝试打开原图。"
+msgstr "Image could not load. Try opening the original."
+
+#: inc/admin-settings.php
+msgid "概览"
+msgstr "Overview"
+
+#: inc/admin-settings.php
+msgid "站点身份"
+msgstr "Site identity"
+
+#: inc/admin-settings.php
+msgid "首页"
+msgstr "Homepage"
+
+#: inc/admin-settings.php
+msgid "外观"
+msgstr "Appearance"
+
+#: inc/admin-settings.php
+msgid "评论"
+msgstr "Comments"
+
+#: inc/admin-settings.php
+msgid "性能"
+msgstr "Performance"
+
+#: inc/admin-settings.php
+msgid "站点图标"
+msgstr "Site icon"
+
+#: inc/admin-settings.php
+msgid "浏览器标签与设备快捷方式使用的 WordPress 原生图标。建议选择至少 512×512 的正方形图片。"
+msgstr "WordPress site icon for browser tabs and device shortcuts. Choose a square image of at least 512×512."
+
+#: inc/admin-settings.php
+msgid "站点标志"
+msgstr "Site logo"
+
+#: inc/admin-settings.php
+msgid "阅读岛中的站点标志。留空时显示站点标题。"
+msgstr "Logo in the reading island. When empty, the site title is shown."
+
+#: inc/admin-settings.php
+msgid "自定义头图"
+msgstr "Custom hero image"
+
+#: inc/admin-settings.php
+msgid "选择媒体库中的图片。留空则使用现有首页自动配图。"
+msgstr "Choose an image from the media library, or leave empty to use the automatic homepage image."
+
+#: inc/admin-settings.php
+msgid "图片"
+msgstr "Image"
+
+#: inc/admin-settings.php
+msgid "标题"
+msgstr "Title"
+
+#: inc/admin-settings.php
+msgid "副标题"
+msgstr "Subtitle"
+
+#: inc/admin-settings.php
+msgid "跳转链接"
+msgstr "Destination link"
+
+#: inc/admin-settings.php
+msgid "站点背景壁纸"
+msgstr "Site wallpaper"
+
+#: inc/admin-settings.php
+msgid "使用媒体库中有效的本地图片。"
+msgstr "Use a valid local image from the media library."
+
+#: inc/admin-settings.php
+msgid "柔和"
+msgstr "Soft"
+
+#: inc/admin-settings.php
+msgid "鲜明"
+msgstr "Vivid"
+
+#: inc/admin-settings.php
+msgid "文章包含至少 4 个可用标题时显示目录。"
+msgstr "Show a table of contents when an article has at least four eligible headings."
+
+#: inc/admin-settings.php
+msgid "点击普通文章图片可查看大图，支持缩放、键盘和触屏。不会接管滑块。"
+msgstr "Open article images with zoom, keyboard and touch controls. Comparison sliders are excluded."
+
+#: inc/admin-settings.php
+msgid "仅显示粗略类别，不展示 IP、地理位置或详细设备型号。"
+msgstr "Only general categories are shown, with no IP, location or detailed device model."
+
+#: inc/admin-settings.php
+msgid "SnowLight 设置"
+msgstr "SnowLight settings"
+
+#: inc/admin-settings.php
+msgid "选择图片"
+msgstr "Choose image"
+
+#: inc/admin-settings.php
+msgid "使用此图片"
+msgstr "Use this image"
+
+#: inc/admin-settings.php
+msgid "未选择图片"
+msgstr "No image selected"
+
+#: inc/admin-settings.php
+msgid "选择%s"
+msgstr "Choose %s"
+
+#: inc/admin-settings.php
+msgid "移除"
+msgstr "Remove"
+
+#: inc/admin-settings.php
+msgid "原生裁剪工具"
+msgstr "Native crop tool"
+
+#: inc/admin-settings.php
+msgid "设置已保存。"
+msgstr "Settings saved."
+
+#: inc/admin-settings.php
+msgid "当前分组已恢复默认值。"
+msgstr "This section has been reset to defaults."
+
+#: inc/admin-settings.php
+msgid "部分值无效，已保留原设置；其他有效值已保存。"
+msgstr "Invalid values were left unchanged. Other valid settings were saved."
+
+#: inc/admin-settings.php
+msgid "请先确认恢复当前分组。"
+msgstr "Confirm the reset for this section first."
+
+#: inc/admin-settings.php
+msgid "主题设置"
+msgstr "Theme settings"
+
+#: inc/admin-settings.php
+msgid "把站点外观和阅读体验集中在这里。更改与 WordPress 原生自定义器自动同步。"
+msgstr "Manage appearance and reading experience here. Changes stay in sync with the WordPress Customizer."
+
+#: inc/admin-settings.php
+msgid "从常用选项开始，所有设置保存至 WordPress 原有数据。"
+msgstr "Start with common options. Settings are saved in existing WordPress storage."
+
+#: inc/admin-settings.php
+msgid "主题版本"
+msgstr "Theme version"
+
+#: inc/admin-settings.php
+msgid "站点语言"
+msgstr "Site language"
+
+#: inc/admin-settings.php
+msgid "静态资源"
+msgstr "Static assets"
+
+#: inc/admin-settings.php
+msgid "调试模式"
+msgstr "Debug mode"
+
+#: inc/admin-settings.php
+msgid "生产模式"
+msgstr "Production mode"
+
+#: inc/admin-settings.php
+msgid "开启"
+msgstr "Enabled"
+
+#: inc/admin-settings.php
+msgid "页面缓存"
+msgstr "Page cache"
+
+#: inc/admin-settings.php
+msgid "已启用配置"
+msgstr "Configured on"
+
+#: inc/admin-settings.php
+msgid "未启用配置"
+msgstr "Configured off"
+
+#: inc/admin-settings.php
+msgid "运行环境"
+msgstr "Runtime"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。这里显示实际环境状态，不制造虚假的加速开关。"
+msgstr "Assets load by page type; the image viewer does not preload originals. This screen reports the actual runtime status."
+
+#: inc/admin-settings.php
+msgid "原生导航菜单"
+msgstr "WordPress navigation menus"
+
+#: inc/admin-settings.php
+msgid "未分配"
+msgstr "Not assigned"
+
+#: inc/admin-settings.php
+msgid "仅恢复当前分组"
+msgstr "Reset this section only"
+
+#: inc/admin-settings.php
+msgid "恢复默认"
+msgstr "Reset defaults"
+
+#: inc/admin-settings.php
+msgid "常规设置"
+msgstr "General settings"
+
+#: inc/admin-settings.php
+msgid "保存更改"
+msgstr "Save changes"
+
+#: inc/admin-settings.php
+msgid "实时自定义"
+msgstr "Live customization"
+
+#: inc/admin-settings.php
+msgid "查看站点"
+msgstr "Visit site"
+
+#: inc/admin-settings.php
+msgid "讨论设置"
+msgstr "Discussion settings"
+
+#: inc/admin-settings.php
+msgid "站点健康"
+msgstr "Site health"
+
+#: inc/admin-settings.php
+msgid "显示头像"
+msgstr "Show avatars"
+
+#: inc/admin-settings.php
+msgid "轮播公告配置（3–5 张）"
+msgstr "Slideshow announcements (3–5 slides)"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。此处显示资源加载情况和运行环境。"
+msgstr "The theme loads assets by page type and the viewer does not preload original images. Here you can see resource and runtime status."
+
+#: inc/admin-settings.php
+msgid "站点图标需为至少 512×512 的正方形图片。"
+msgstr "Choose a square site icon at least 512×512."
+
+#: inc/admin-settings.php
+msgid "幻灯片 %1$d：%2$s"
+msgstr "Slide %1$d: %2$s"
+
+#: inc/admin-settings.php
+msgid "选择图片：%s"
+msgstr "Choose image: %s"
+
+#: inc/admin-settings.php
+msgid "移除：%s"
+msgstr "Remove: %s"
+
+msgid "AI 摘要"
+msgstr "AI summary"
+
+msgid "API 地址"
+msgstr "API endpoint"
+
+msgid "API 密钥"
+msgstr "API key"
+
+msgid "API 密钥由 wp-config.php 的 SNOWLIGHT_AI_API_KEY 常量管理。"
+msgstr "The key is managed by SNOWLIGHT_AI_API_KEY in wp-config.php."
+
+msgid "以逗号隔开，排除的文章不会调用 API。"
+msgstr "Separate IDs with commas; excluded posts never call the API."
+
+msgid "作者填写的原生摘要始终优先。"
+msgstr "Author-written excerpts take precedence."
+
+msgid "保存 AI 摘要设置"
+msgstr "Save AI summary settings"
+
+msgid "保存摘要"
+msgstr "Save summary"
+
+msgid "发布或更新后自动生成"
+msgstr "Generate automatically after publishing or updating"
+
+msgid "只在正文或标题变化时入队；保存不等待 API。默认关闭。"
+msgstr "Queue only when title or content changes. Saving never waits for the API. Off by default."
+
+msgid "后台 API 超时秒数"
+msgstr "Background API timeout (seconds)"
+
+msgid "后台生成 / 重新生成"
+msgstr "Generate / regenerate in background"
+
+msgid "填写 HTTPS 的 OpenAI 兼容 Chat Completions 完整地址。"
+msgstr "Enter the complete HTTPS OpenAI-compatible Chat Completions endpoint."
+
+msgid "失败，可重新生成"
+msgstr "Failed; retry available"
+
+msgid "尚未生成"
+msgstr "Not generated"
+
+msgid "尚未设置。密钥只存于服务器端，不返回浏览器。"
+msgstr "Not configured. The key stays on the server and is never returned to the browser."
+
+msgid "已保存；留空保留现有密钥。"
+msgstr "Saved. Leave blank to keep the existing key."
+
+msgid "已加入后台生成队列。无需等待 API，稍后刷新查看结果。"
+msgstr "Queued. Refresh later to see the result."
+
+msgid "已有摘要（兼容 Iro）"
+msgstr "Existing summary (Iro compatible)"
+
+msgid "已清除"
+msgstr "Cleared"
+
+msgid "已生成"
+msgstr "Generated"
+
+msgid "手动生成也会进入后台队列；启用 WordPress 定时任务，低流量站点可使用系统 Cron 定期唤醒。"
+msgstr "Manual generation uses the background queue too. Enable WordPress scheduled tasks; low-traffic sites may invoke WP-Cron from system cron."
+
+msgid "排队中"
+msgstr "Queued"
+
+msgid "排除文章 ID"
+msgstr "Excluded post IDs"
+
+msgid "摘要在后台异步生成，只会发送已发布、未加密的文章标题及正文到所配置的服务。已有 Iro 摘要可直接读取，无需重新生成。"
+msgstr "Summaries are generated asynchronously. Only published, non-password-protected post titles and text are sent to the configured service. Existing Iro summaries are reused."
+
+msgid "摘要指令"
+msgstr "Summary instructions"
+
+msgid "摘要正文"
+msgstr "Summary text"
+
+msgid "摘要状态"
+msgstr "Summary status"
+
+msgid "操作"
+msgstr "Actions"
+
+msgid "文章 ID"
+msgstr "Post ID"
+
+msgid "文章摘要管理"
+msgstr "Manage article summaries"
+
+msgid "无法加入队列，请查看配置、文章状态及排除列表。"
+msgstr "Could not queue. Check settings, post status and exclusions."
+
+msgid "显示文章 AI 摘要"
+msgstr "Show AI summaries on posts"
+
+msgid "最多发送正文字符数"
+msgstr "Maximum content characters sent"
+
+msgid "有现成摘要时显示在正文前。"
+msgstr "Show the summary above the article when available."
+
+msgid "模型名称"
+msgstr "Model name"
+
+msgid "清除"
+msgstr "Clear"
+
+msgid "生成"
+msgstr "Generate"
+
+msgid "生成中"
+msgstr "Generating"
+
+msgid "用文章本身的语言，以简洁客观的文字概括原文核心内容。不编造事实，不添加标题或 Markdown，输出一段约 100–150 字的摘要。"
+msgstr "Summarize the article concisely and objectively in its own language. Do not invent facts, titles or Markdown. Return a short paragraph."
+
+msgid "确认清除"
+msgstr "Confirm removal"
+
+msgid "移除已保存的密钥"
+msgstr "Remove saved key"
+
+msgid "编辑摘要"
+msgstr "Edit summary"
+
+msgid "设置无效，已保留原值。"
+msgstr "Invalid settings; previous values retained."
+
+msgid "首页使用 AI 摘要"
+msgstr "Use AI summaries on the homepage"
+
+msgid "作者主页"
+msgstr "Author profile"
+
+msgid "个人简介"
+msgstr "About"
+
+msgid "个人网站（新窗口）"
+msgstr "Personal website (new window)"
+
+msgid "AI 摘要管理"
+msgstr "AI summary management"
+
+msgid "AI 设置"
+msgstr "AI settings"
+
+msgid "API 密钥尚未就绪；仍可编辑或清除现有内容。"
+msgstr "API key not ready; existing content can still be edited or cleared."
+
+msgid "仅在文章内容变化后后台生成，可与摘要独立启用。"
+msgstr "Generate in the background after content changes, independently of summaries."
+
+msgid "全部文章"
+msgstr "All posts"
+
+msgid "内容 / 状态"
+msgstr "Content / status"
+
+msgid "加密尚未就绪：请设置至少 32 字节的 SNOWLIGHT_AI_ENCRYPTION_KEY，或使用安全的 WordPress wp-config.php 密钥与盐值。不会明文保存新密钥。"
+msgstr "Encryption not ready. Set SNOWLIGHT_AI_ENCRYPTION_KEY (at least 32 bytes), or secure WordPress keys and salts in wp-config.php. New keys are never stored in plaintext."
+
+msgid "只解释文章中真实出现、普通读者不容易理解且有助于理解文章的术语，避免常见词、重复项和剧透。最多 10 个，以文章语言返回 JSON 对象，键为原文术语，值为简洁解释，不添加 Markdown。"
+msgstr "Explain only actual, unfamiliar terms that help readers understand the article. Avoid common words, repetition and spoilers. Return at most 10 entries as a JSON object in the article's language, using the original term as key and a concise explanation as value. No Markdown."
+
+msgid "失败"
+msgstr "Failed"
+
+msgid "已加密保存；留空保留现有密钥。"
+msgstr "Encrypted and saved. Leave blank to retain the key."
+
+msgid "已接受 %1$d 项（含已在队列中），跳过 %2$d 项。稍后刷新查看状态。"
+msgstr "Accepted %1$d (including already queued), skipped %2$d. Refresh later for status."
+
+msgid "已有内容（兼容 Iro）"
+msgstr "Existing content (Iro compatible)"
+
+msgid "已有术语注解将以轻量点线及解释卡片呈现。"
+msgstr "Existing annotations appear as dotted terms and explanation cards."
+
+msgid "应用"
+msgstr "Apply"
+
+msgid "批量操作"
+msgstr "Bulk actions"
+
+msgid "排队或生成中"
+msgstr "Queued or generating"
+
+msgid "排除或不符合生成条件"
+msgstr "Excluded or ineligible"
+
+msgid "摘要与注解在后台异步生成。仅发送已发布、未加密文章的可见正文；兼容原有 Iro 元数据。"
+msgstr "Summaries and annotations run asynchronously. Only visible text of public, non-password-protected posts is sent. Existing Iro metadata is supported."
+
+msgid "文章排序"
+msgstr "Post order"
+
+msgid "无法安全加密密钥，原设置未更改。请配置 wp-config.php 中的加密常量。"
+msgstr "Unable to encrypt the key securely. Previous settings retained; configure the encryption constant in wp-config.php."
+
+msgid "旧内容（文章已更新）"
+msgstr "Stale content (post updated)"
+
+msgid "显示更多细节"
+msgstr "Show more details"
+
+msgid "显示术语注解"
+msgstr "Show term annotations"
+
+msgid "最新优先"
+msgstr "Newest first"
+
+msgid "最早优先"
+msgstr "Oldest first"
+
+msgid "有已存内容"
+msgstr "Has saved content"
+
+msgid "服务配置"
+msgstr "Provider configuration"
+
+msgid "未生成"
+msgstr "Not generated"
+
+msgid "术语"
+msgstr "Term"
+
+msgid "术语 %d"
+msgstr "Term %d"
+
+msgid "术语必须出现在文章可见正文。清空词条可移除，最多 20 个。"
+msgstr "Terms must occur in the visible article. Clear a row to remove it; maximum 20."
+
+msgid "术语注解"
+msgstr "Term annotations"
+
+msgid "术语注解管理"
+msgstr "Term annotation management"
+
+msgid "术语解释"
+msgstr "Explanation"
+
+msgid "检测到旧版未加密密钥。请配置加密密钥以自动迁移，或手动移除后重新输入；旧密钥不会调用 API。"
+msgstr "Legacy unencrypted key detected. Set an encryption key for migration or remove and re-enter it; the old key is not used for API calls."
+
+msgid "没有匹配的文章。"
+msgstr "No matching posts."
+
+msgid "注解指令"
+msgstr "Annotation instructions"
+
+msgid "现有密钥无法解密，请重新输入。"
+msgstr "Existing key cannot be decrypted. Re-enter it."
+
+msgid "生成状态"
+msgstr "Generation status"
+
+msgid "生成缺失或过期内容"
+msgstr "Generate missing or stale content"
+
+msgid "编辑"
+msgstr "Edit"
+
+msgid "自动生成注解"
+msgstr "Generate annotations automatically"
+
+msgid "解释"
+msgstr "Explanation"
+
+msgid "解释 %d"
+msgstr "Explanation %d"
+
+msgid "认证加密的密钥材料只来自 wp-config.php。更换密钥或盐值后可能需要重新录入 API 密钥。"
+msgstr "Authenticated encryption uses secrets from wp-config.php only. Changing keys or salts may require re-entering the API key."
+
+msgid "返回列表"
+msgstr "Back to list"
+
+msgid "选择已发布的文章，批量生成或重新生成。任务在后台分批执行，不阻塞管理页面。"
+msgstr "Select published posts to generate or regenerate in bulk. Jobs run in the background without blocking admin pages."
+
+msgid "选择本页所有文章"
+msgstr "Select all posts on this page"
+
+msgid "重新生成所选文章"
+msgstr "Regenerate selected posts"
+
+#: inc/admin-settings.php:135
+msgid "SnowLight"
+msgstr "SnowLight"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "AI 摘要和术语注解共用 API 地址、模型及加密密钥。两项功能可分别启用、编辑提示词和生成内容。"
+msgstr "AI Summary and Term Annotations share the same API URL, model, and encrypted key. Each feature can be enabled, have its prompt edited, and generate content independently."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 密钥格式无效：不能包含空白或控制字符，且不超过 1000 字符。原设置未更改。"
+msgstr "Invalid API key format: must not contain whitespace or control characters and must be 1,000 characters or fewer. Existing settings were not changed."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 服务繁忙或限流，重试后仍失败。"
+msgstr "The API service is busy or rate-limited, and retrying still failed."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "API 返回 HTTP %s。"
+msgstr "API returned HTTP %s."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 返回的内容无法使用。"
+msgstr "The content returned by the API cannot be used."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "API 配置不完整，请检查地址、模型和密钥。"
+msgstr "Incomplete API configuration. Please check the URL, model, and key."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "一次最多处理 30 篇文章。"
+msgstr "Up to 30 posts can be processed at a time."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "共用 API 服务配置"
+msgstr "Shared API Service Settings"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "内容已清除。"
+msgstr "Content cleared."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "内置提示词适用于一般文章，可按站点风格修改。恢复默认或清空后保存，只影响摘要；仍需输出纯文本。"
+msgstr "The built-in prompt works for general posts and can be tailored to your site's style. Restoring defaults or saving when empty only affects summaries; output must still be plain text."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "分页"
+msgstr "Pagination"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "可自定义术语筛选、解释难度与语言。恢复默认或清空后保存，只影响注解；系统保留 JSON 格式要求。"
+msgstr "Customize term selection, explanation level, and language. Restoring defaults or saving when empty only affects annotations; the JSON format requirement is always enforced."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "恢复默认提示词"
+msgstr "Restore Default Prompt"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "摘要不能为空，已保留原内容。如需移除请使用“清除”。"
+msgstr "Summary cannot be empty; existing content was kept. Use \"Clear\" to remove it."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "摘要提示词"
+msgstr "Summary Prompt"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "操作无效，已保留原内容。"
+msgstr "Invalid action; existing content was kept."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "文章没有可发送的可见正文。"
+msgstr "This post has no visible body text to send."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "无法连接 API 服务。"
+msgstr "Unable to connect to the API service."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "正在提交…"
+msgstr "Submitting…"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "注解提示词"
+msgstr "Annotation Prompt"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "生成失败。"
+msgstr "Generation failed."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "生成：%s"
+msgstr "Generate: %s"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+#, php-format
+msgid "编辑：%s"
+msgstr "Edit: %s"
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先勾选“确认清除”。"
+msgstr "Please check \"Confirm Clear\" first."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先选择批量操作。"
+msgstr "Please select a bulk action first."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请先选择文章和批量操作。"
+msgstr "Please select posts and a bulk action first."
+
+#: inc/ai-manage.php inc/ai-summary-admin.php
+msgid "请至少选择一篇文章。"
+msgstr "Please select at least one post."
+
+#: page-links.php inc/friend-links.php
+msgid "友情链接"
+msgstr "Friend links"

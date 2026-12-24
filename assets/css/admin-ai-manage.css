@@ -1,0 +1,80 @@
+/* Snowlight AI management screens: scoped to Posts > AI summaries / term annotations (WordPress native admin look). */
+.sl-ai-manage .sl-ai-intro{max-width:70ch;color:#3c434a;line-height:1.6}
+.sl-ai-manage .notice{animation:sl-ai-in .22s ease-out}
+.sl-ai-manage .card.sl-ai-edit{max-width:900px;width:auto;box-sizing:border-box;margin-top:16px;padding:8px 20px 20px;animation:sl-ai-in .22s ease-out}
+.sl-ai-manage .sl-ai-edit h2{margin-top:12px;overflow-wrap:anywhere}
+.sl-ai-manage .sl-ai-edit textarea.large-text{box-sizing:border-box;width:100%;max-width:100%}
+.sl-ai-manage .sl-ai-table-wrap{overflow-x:auto;margin:12px 0}
+.sl-ai-manage .sl-ai-annotation-table td{vertical-align:top}
+.sl-ai-manage .sl-ai-annotation-table input[type=text],
+.sl-ai-manage .sl-ai-annotation-table textarea{box-sizing:border-box;width:100%;max-width:100%}
+.sl-ai-manage .sl-ai-annotation-table td:first-child{width:30%}
+.sl-ai-manage .sl-ai-clear{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #dcdcde}
+.sl-ai-manage .button-link-delete,
+.sl-ai-manage .button.button-link-delete{color:#b32d2e;border-color:#b32d2e;background:#fff}
+.sl-ai-manage .button.button-link-delete:hover{color:#8a2424;border-color:#8a2424;background:#fcf0f1}
+.sl-ai-manage .sl-ai-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.sl-ai-manage .sl-ai-filters input[type=search]{min-width:200px}
+.sl-ai-manage .sl-ai-form-error{margin:8px 0;padding:8px 12px;border-left:4px solid #b32d2e;background:#fff;color:#8a2424;font-weight:600}
+.sl-ai-manage .sl-ai-form-error[hidden]{display:none}
+.sl-ai-manage .sl-ai-list .column-cb,
+.sl-ai-manage .sl-ai-list .check-column{width:2.2em}
+.sl-ai-manage .sl-ai-list .column-status{width:40%}
+.sl-ai-manage .sl-ai-list .column-actions{width:190px}
+.sl-ai-manage .sl-ai-list td{vertical-align:top}
+.sl-ai-manage .sl-ai-list .column-title a{overflow-wrap:anywhere}
+.sl-ai-manage .sl-ai-meta{margin-top:4px;color:#50575e;font-size:12px}
+.sl-ai-manage .sl-ai-status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid #c3c4c7;border-radius:999px;background:#f0f0f1;color:#2c3338;font-weight:600;font-size:12px;line-height:1.7}
+.sl-ai-manage .sl-ai-status:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.sl-ai-manage .sl-ai-status--ready{background:#edf8f0;border-color:#9fd2ae;color:#0f5a2a}
+.sl-ai-manage .sl-ai-status--failed{background:#fcf0f1;border-color:#e2a4a6;color:#8a2424}
+.sl-ai-manage .sl-ai-status--queued,
+.sl-ai-manage .sl-ai-status--running{background:#eaf3fb;border-color:#9cc3e3;color:#17507c}
+.sl-ai-manage .sl-ai-status--running:before{animation:sl-ai-pulse 1.2s ease-in-out 4}
+.sl-ai-manage .sl-ai-status--stale{background:#fff6e5;border-color:#e5c37f;color:#6e4600}
+.sl-ai-manage .sl-ai-status--has{background:#f0f4f8;border-color:#b4c4d3;color:#2b4256}
+.sl-ai-manage .sl-ai-note{display:block;margin-top:5px;color:#50575e;line-height:1.5}
+.sl-ai-manage .sl-ai-note--error{color:#8a2424}
+.sl-ai-manage .sl-ai-note code{font-size:11px;background:#f6f7f7;overflow-wrap:anywhere}
+.sl-ai-manage .sl-ai-preview{margin:6px 0 0;color:#3c434a;line-height:1.5;overflow-wrap:anywhere}
+.sl-ai-manage .column-actions .button{margin:0 4px 4px 0}
+.sl-ai-manage .button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.sl-ai-manage .sl-ai-pagination .page-numbers{display:inline-block;min-width:30px;min-height:30px;box-sizing:border-box;padding:0 8px;margin:0 2px;border:1px solid #c3c4c7;border-radius:3px;background:#fff;color:#2271b1;line-height:28px;text-align:center;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.sl-ai-manage .sl-ai-pagination a.page-numbers:hover{background:#f0f6fc;border-color:#2271b1}
+.sl-ai-manage .sl-ai-pagination .page-numbers.current{background:#2271b1;border-color:#2271b1;color:#fff;font-weight:600}
+.sl-ai-manage .sl-ai-pagination .page-numbers.dots{border-color:transparent;background:transparent;color:#50575e}
+.sl-ai-manage :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #135e96;outline-offset:2px}
+@keyframes sl-ai-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes sl-ai-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media screen and (max-width:782px){
+ .sl-ai-manage .sl-ai-filters select,
+ .sl-ai-manage .sl-ai-filters input[type=search]{flex:1 1 160px;min-width:0;font-size:16px}
+ .sl-ai-manage .tablenav .bulkactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .sl-ai-manage .tablenav .bulkactions select{margin:0}
+ .sl-ai-manage .tablenav .tablenav-pages{display:block;float:none;margin:8px 0;text-align:left}
+ /* Show state and actions without needing the native row toggle. */
+ .sl-ai-manage .wp-list-table.sl-ai-list tr:not(.inline-edit-row):not(.no-items) td.column-status,
+ .sl-ai-manage .wp-list-table.sl-ai-list tr:not(.inline-edit-row):not(.no-items) td.column-actions{display:block;width:auto;padding:4px 10px 8px}
+ .sl-ai-manage .wp-list-table.sl-ai-list tr:not(.inline-edit-row):not(.no-items) td.column-status:before,
+ .sl-ai-manage .wp-list-table.sl-ai-list tr:not(.inline-edit-row):not(.no-items) td.column-actions:before{content:none;display:none}
+ .sl-ai-manage .sl-ai-list .toggle-row{display:none}
+ .sl-ai-manage .sl-ai-list td.column-primary{padding-right:10px}
+ .sl-ai-manage .sl-ai-list .column-actions .button{min-height:36px;line-height:34px}
+}
+@media screen and (max-width:600px){
+ .sl-ai-manage .card.sl-ai-edit{padding:4px 12px 16px}
+ .sl-ai-manage .sl-ai-annotation-table thead{display:none}
+ .sl-ai-manage .sl-ai-annotation-table tr,
+ .sl-ai-manage .sl-ai-annotation-table td{display:block;width:auto}
+ .sl-ai-manage .sl-ai-annotation-table td:first-child{width:auto;padding-bottom:0}
+ .sl-ai-manage .sl-ai-annotation-table input[type=text],
+ .sl-ai-manage .sl-ai-annotation-table textarea,
+ .sl-ai-manage .sl-ai-edit textarea.large-text{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .sl-ai-manage *,.sl-ai-manage *:before{animation:none!important;transition:none!important}
+}
+@media (forced-colors:active){
+ .sl-ai-manage .sl-ai-status{border-color:ButtonText}
+ .sl-ai-manage .sl-ai-pagination .page-numbers.current{outline:2px solid Highlight}
+}

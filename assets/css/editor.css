@@ -1,0 +1,188 @@
+/* Snowlight: editor-only native article canvas defaults. */
+body {
+	--sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+	background-color: #ffffff;
+	color: #1c2733;
+	color-scheme: light;
+	font-family: var(--sl-font-sans);
+	font-size: 16px;
+	line-height: 1.875;
+}
+
+body:lang(zh-Hans),
+body:lang(zh-CN),
+body:lang(zh-SG),
+[lang]:lang(zh-Hans),
+[lang]:lang(zh-CN),
+[lang]:lang(zh-SG) {
+	--sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+}
+
+body:lang(zh-Hant),
+body:lang(zh-TW),
+[lang]:lang(zh-Hant),
+[lang]:lang(zh-TW) {
+	--sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", system-ui, sans-serif;
+}
+
+body:lang(zh-HK),
+body:lang(zh-MO),
+body:lang(zh-Hant-HK),
+body:lang(zh-Hant-MO),
+[lang]:lang(zh-HK),
+[lang]:lang(zh-MO),
+[lang]:lang(zh-Hant-HK),
+[lang]:lang(zh-Hant-MO) {
+	--sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans CJK TC", "Source Han Sans HK", system-ui, sans-serif;
+}
+
+body:lang(ja),
+[lang]:lang(ja) {
+	--sl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Source Han Sans JP", system-ui, sans-serif;
+}
+
+:where(button, input, select, textarea) {
+	font-family: inherit;
+}
+
+:where([lang]:not(html):not(body):not(code):not(pre):not(kbd):not(samp):is(:lang(zh), :lang(ja))) {
+	font-family: var(--sl-font-sans);
+}
+
+@media (min-width: 48rem) {
+	body {
+		font-size: 17.5px;
+		line-height: 1.88;
+	}
+}
+
+/* Measure & alignment (low specificity to avoid overriding inline styles or nested blocks) */
+.wp-block {
+	max-width: 43.75rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wp-block .wp-block {
+	max-width: none;
+}
+
+.wp-block[data-align="wide"],
+.wp-block.alignwide {
+	max-width: 58.75rem;
+}
+
+.wp-block[data-align="full"],
+.wp-block.alignfull {
+	max-width: none;
+}
+
+/* Post title */
+:where(.editor-post-title__input) {
+	font-family: var(--sl-font-sans);
+	color: #1c2733;
+	line-height: 1.35;
+}
+
+/* Headings */
+:where(h1, h2, h3, h4, h5, h6) {
+	margin-top: 1.8em;
+	margin-bottom: 0.7em;
+}
+
+:where(h2) {
+	font-size: 1.45rem;
+	line-height: 1.38;
+}
+
+:where(h3) {
+	font-size: 1.2rem;
+	line-height: 1.42;
+}
+
+:where(h4) {
+	font-size: 1.0625rem;
+	line-height: 1.45;
+}
+
+/* Prose rhythm */
+:where(p) {
+	margin-top: 0;
+	margin-bottom: 1.25em;
+}
+
+/* Links */
+:where(a) {
+	color: #356386;
+	text-decoration: underline;
+	text-underline-offset: 0.16em;
+}
+
+/* Match the published article's light palette and content rhythm. */
+:where(blockquote) {
+	margin-block: 1.75rem;
+	margin-inline: 0;
+	padding: .9rem 1.2rem;
+	border-inline-start: 3px solid #2d6c96;
+	background-color: rgba(45,108,150,.09);
+	color: #1c2733;
+	font-size: 1.02rem;
+	line-height: 1.85;
+}
+:where(blockquote p:last-of-type) { margin-bottom: 0; }
+:where(blockquote cite, .wp-block-quote__citation, .wp-block-pullquote__citation) {
+	display: block;
+	margin-top: .65rem;
+	font-style: normal;
+	font-size: .875rem;
+	color: #4c5d70;
+}
+:where(.wp-block-pullquote blockquote) {
+	margin: 0;
+	padding-inline-start: 0;
+	border-inline-start: 0;
+	background: transparent;
+}
+:where(img, figure, .wp-caption) { max-width: 100%; height: auto; }
+:where(figure, .wp-caption) { margin-block: 1.75rem; }
+:where(.wp-block-image img) { width: auto; border-radius: 3px; border: 1px solid rgba(28,39,51,.13); }
+:where(figcaption,.wp-element-caption,.wp-caption-text,.wp-caption-dd) {
+	margin: .5rem 0 0;
+	font-size: .875rem;
+	line-height: 1.55;
+	color: #4c5d70;
+}
+:where(code,kbd,samp,pre) { font-family: ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace; }
+:where(code,kbd,samp) {
+	font-size: .88em;
+	padding: .12em .36em;
+	background-color: #eaf1f7;
+	border-radius: 2px;
+}
+:where(pre,.wp-block-code,.wp-block-preformatted) {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin-block: 1.85rem;
+	padding: 1rem 1.15rem;
+	overflow-x: auto;
+	background-color: #eaf1f7;
+	border: 1px solid rgba(28,39,51,.13);
+	border-inline-start: 3px solid #356386;
+	border-radius: 3px;
+	font-size: .875rem;
+	line-height: 1.6;
+	color: #1c2733;
+}
+:where(pre code,.wp-block-code code) { padding: 0; background: transparent; font-size: inherit; }
+:where(.wp-block-table) {
+	max-width: 100%;
+	margin-block: 1.85rem;
+	overflow-x: auto;
+	border: 1px solid rgba(28,39,51,.13);
+	border-radius: 3px;
+	background-color: #ffffff;
+}
+:where(table) { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.55; }
+:where(th,td) { padding: .65rem .85rem; border-bottom: 1px solid rgba(28,39,51,.13); text-align: start; vertical-align: top; }
+:where(th) { background-color: rgba(53,99,134,.1); color: #1c2733; font-weight: 600; white-space: nowrap; }
+:where(tr:last-child td) { border-bottom: 0; }

@@ -1,0 +1,64 @@
+# SnowLight（YukiRa / ユキラ）使用与升级说明
+
+SnowLight 是一个面向中文个人站点的独立经典 WordPress 主题，当前发布包用于私有压缩包安装，不代表已通过 WordPress.org 官方主题目录审核。已在 WordPress 7.2 + PHP 8.4.29 上对 RC40 实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。本版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本 README.md。
+
+## 运行环境与已测边界
+- 主题声明：`Requires at least: 6.0`，`Tested up to: 7.2`，`Requires PHP: 7.4`。
+- 实际已验证环境：WordPress 7.2 + PHP 8.4.29（原生激活、核心钩子、编辑器样式与自定义器），不依赖任何第三方插件。
+- 未测试范围：尚未在 WP 6.0–7.1 或 PHP 7.4–8.3 下实测，亦不保证兼容所有第三方插件。
+
+## 安装与升级
+1. 首次安装：进入后台「外观 -> 主题 -> 添加主题 -> 上传主题」，上传主题 ZIP 并启用。
+2. 覆盖升级：升级前请先备份数据库与旧版主题包，再进入「外观 -> 主题 -> 添加主题 -> 上传主题」，上传新版 ZIP 并确认替换当前主题。
+
+## 切换主题后的手动检查（无自动迁移）
+WordPress 保留原有文章、评论、页面、用户及菜单数据；主题不会自动改写 Iro 专属设置。切换前备份数据库并在测试站核对。启用后请检查：
+1. 导航菜单：进入「外观 -> 菜单 -> 管理位置」，手动为「主导航」（primary）和「页脚导航」（footer）指定菜单；主导航未指定时会回退到已发布页面。
+2. 归档与按年筛选页：进入「页面 -> 所有页面」打开原归档页，在编辑页右侧「页面 -> 模板」中重新确认或选择模板。可选「归档页（兼容）」（`user/page-archive.php`）和「时间轴归档（兼容）」（`user/page-timeline.php`）。旧版的根目录路径 `page-archive.php` 也兼容，但不重复列在模板选项中。
+
+3. 外观：主题设置各自独立，重新核对站点标识、首页头图、壁纸、分页、目录、评论显示和页脚备注。头图与壁纸使用媒体库图片，页脚备注支持纯文本。
+4. 文章和作者：自动精选使用原生特色图片，核对旧文章未迁移的自定义缩略图、作者信息和本地头像。
+
+## 常用外观与功能设置
+以下可选项均在「外观 -> 自定义」中按需配置：
+- 「站点身份」：检查原生站点标题、标识和图标。
+- 「首页头图」：默认「自动精选文章」，可选「站点封面」，也可自选头图媒体和短标题。
+- 「站点壁纸」：可选本地 JPEG/PNG/WebP/AVIF 图片，调节显色强度；默认无壁纸。
+- 「页脚设置」：可填写纯文本页脚备注。
+- 「分页设置」：默认为数字分页，可切换为「更早的文章」。
+- 「阅读」：自动生成文章目录（TOC）默认开启；关闭后不再显示目录界面，但前端脚本仍会保留自动生成的标题锚点。
+- 「评论」：头像、浏览器类别、系统类别默认显示，可分别关闭；设备信息仅基于现有评论 User-Agent 做粗粒度识别，不显示版本号；主题不额外收集信息，也不展示 IP 或地理位置。评论框使用 WordPress 原生扩展接口，兼容独立评论插件。
+- 历史阅读量：仅当文章已存在有效的旧 Iro 数值型阅读量元数据时做只读展示，主题本身不进行计数或写入。
+- 隐私与外部依赖：仅使用本地头像，不包含外部翻译接口。
+
+## 多语言说明
+- 主题界面源码为简体中文，内置 `en_US`、`zh_TW`、`zh_HK`、`ja` 翻译文件。
+- 在后台「设置 -> 常规 -> 站点语言」切换站点语言；WordPress 核心语言包需在 WordPress 后台单独安装。
+- 实测边界：官方 WP 7.2 的 `zh_CN`、`zh_TW`、`ja` 核心语言包已验证；当前精确 WP 7.2 版本无可用官方 `zh_HK` 核心语言包，选择 `zh_HK` 时仅主题界面生效，WordPress 核心文本可能回退为其他语言。
+
+## 性能与兼容性
+CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开发时启用 SCRIPT_DEBUG 或移除压缩文件即可回退。修改 CSS 后在具备 PostCSS 8.4.49 的开发环境运行 node tools/build-css.cjs 更新产物，并运行 node tools/build-css.cjs --check 检查源文件与构建产物精确一致。文章列表使用去除原生评论区及明确只用于单篇文章或页面的规则的版本；需要在文章列表显示原生评论区的插件可通过 snowlight_use_listing_styles 过滤器返回 false。
+主题自带的前端脚本（`assets/reading.js`、`assets/load-more.js`、`assets/comment-threads.js`、`assets/js/hero-carousel.js`）同样保留可维护源文件并提供离线压缩版本，启用 SCRIPT_DEBUG 或产物缺失/过期时自动回退源文件；修改脚本后在具备 Terser 5.38.0 的开发环境运行 node tools/build-js.cjs 更新产物，并运行 node tools/build-js.cjs --check 校验一致性。
+主题不依赖静态页面缓存插件才能正常运行；已有无页面缓存的独立样例测试。实际速度仍取决于服务器、图片、网络和插件，不承诺 PageSpeed 固定分数。
+原生 Gutenberg 组件与评论流程已经测试，但旧主题及第三方插件的特殊短代码、滑块等不属于本主题的兼容性保证。正式站切换前建议在测试站核对典型页面。
+
+## 许可说明
+`style.css` 当前声明 GNU General Public License v2 or later，附带未修改的 GPL v2 许可正文（`LICENSE`）。原有主题元数据与归属声明保持不变。
+
+
+## 后台主题设置
+在「外观 → SnowLight」集中管理站点图标和标志、原生菜单入口、首页头图/轮播/分页、壁纸与页脚、阅读目录与大图查看器、评论展示。原生 WordPress 选项和 theme_mod 与自定义器共享同一份数据；性能页只显示实际环境状态。设置保存需要主题编辑权限与 nonce，不提交的字段保持不变。大图查看器不预载原图，也不接管对比滑块或普通导航链接。
+
+### AI article summaries (RC71)
+SnowLight reads Iro's existing ai_summon_excerpt metadata; manually written excerpts take precedence in listings. Appearance → SnowLight → AI Summary lets a site administrator set an OpenAI-compatible HTTPS Chat Completions endpoint, model, prompt and exclusions, enable auto-generation, and manage existing summaries. The optional SNOWLIGHT_AI_API_KEY wp-config.php constant takes precedence over the server-side stored key. Auto-generation is opt-in, only public non-password-protected posts are sent, and saving merely queues WP-Cron. Run WordPress cron regularly (via system cron if page caching or low traffic prevents automatic triggering). Frontend rendering reads only stored text, never requests or polls the API. Superseded results are not shown for changed content. Requests are bounded to 5–60 seconds with at most two delayed retries for transport errors, 429 and 5xx. Configure the real provider before using generation.
+
+RC72: author archive uses the queried WordPress profile's public display name, native description and website. Empty biographies are omitted. Avatar display respects WordPress's setting and the local-avatar resolver. Summary extraction omits recognized spoiler blocks and legacy spoiler shortcodes before contacting the configured provider.
+
+### RC73: AI content management
+Settings use authenticated encryption (XChaCha20-Poly1305 when available; AES-256-GCM otherwise). The encryption secret is derived only from explicit non-placeholder wp-config.php WordPress keys/salts or a separate SNOWLIGHT_AI_ENCRYPTION_KEY constant (at least 32 bytes). No database-stored salt fallback is allowed. Legacy plaintext is migrated on an administrator request when possible; if encryption is unavailable, generation cannot use the old plaintext and the admin can remove/re-enter it. A SNOWLIGHT_AI_API_KEY constant can provide the key directly without storing it in the database. Back up the encryption material securely; changing it may require re-entering the API key. The separate Posts → AI Summary Management and Posts → Term Annotation Management pages provide search, filters, date sorting, 30 posts per page, bulk generation/regeneration, status, edit and clear. Bulk work is staggered into WordPress Cron; the reader never calls the API. Annotation data reuses iro_chatgpt_annotations, includes only actual visible terms and is rendered as a native glossary with optional, keyboard-accessible inline explanation popovers. No external assets or provider calls on frontend. Spoiler and explicit hidden containers are removed from provider input.
+
+### RC74: Shared AI provider and independent prompts
+Both jobs use one endpoint, model and encrypted API key. Each has its own editable, localized default prompt. Restore either prompt without changing the other, then save; a blank prompt resolves to the built-in default. Plain-text summaries and JSON annotations retain their output contracts even when the prompt is customized. Saved articles and cached outputs are unchanged until an independent background regeneration is requested.
+
+## 友情链接
+保留 Iro 的 page-links.php 页面模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。
