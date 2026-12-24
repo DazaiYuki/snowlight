@@ -74,6 +74,8 @@ function snowlight_admin_fields( $tab ) {
             );
         case 'reading':
             return array(
+                'snowlight_reader_display' => $f( __( '显示阅读量', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '显示文章卡片及正文的浏览计数；历史计数明确标注。', 'snowlight' ) ),
+                'snowlight_reader_tracking' => $f( __( '启用去重阅读统计', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。', 'snowlight' ) ),
                 'snowlight_article_auto_toc' => $f( __( '自动生成文章目录', 'snowlight' ), 'check', true, 'snowlight_sanitize_article_auto_toc', __( '文章包含至少 4 个可用标题时显示目录。', 'snowlight' ) ),
                 'snowlight_image_viewer_enabled' => $f( __( '图片查看器', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '点击普通文章图片可查看大图，支持缩放、键盘和触屏。不会接管滑块。', 'snowlight' ) ),
             );

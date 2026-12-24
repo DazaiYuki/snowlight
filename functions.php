@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_template_directory() . '/inc/comment-device.php';
+require_once get_template_directory() . '/inc/reader-count.php';
 require_once get_template_directory() . '/inc/image-viewer.php';
 require_once get_template_directory() . '/inc/ai-secret.php';
 require_once get_template_directory() . '/inc/ai-summary.php';

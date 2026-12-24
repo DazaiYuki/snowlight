@@ -39,6 +39,7 @@ const paths = [
 	'assets/js/hero-carousel.js',
 	'assets/js/image-viewer.js',
 	'assets/js/annotations.js',
+	'assets/js/reader-count.js',
 	'assets/load-more.js',
 	'assets/reading.js',
 ];

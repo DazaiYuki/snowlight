@@ -31,6 +31,13 @@ return array(
 			'min_sha256' => 'c9b577a514d02fbd25a6c6b8cbe6ab6f72e88738c7727c0e0a035b3300bb14ae',
 			'ver'        => 'c9b577a514d0',
 		),
+		'assets/js/reader-count.js' => array(
+			'src_size'   => 2831,
+			'src_sha256' => '92278acdf1bf3d6ab73f00a2e6376e3d813737830ee1a39edfecd935568877f1',
+			'min_size'   => 1783,
+			'min_sha256' => '6daf8a3927df4e23b160299ba5c1bb0b2a28d76a229401414cdff2a793c83356',
+			'ver'        => '6daf8a3927df',
+		),
 		'assets/load-more.js' => array(
 			'src_size'   => 39193,
 			'src_sha256' => '65744d983551ea39acc8ce48fb91e1d7d641dc3b5e776f71b4c33ee5211da6ff',

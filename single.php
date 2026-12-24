@@ -72,6 +72,7 @@ while ( have_posts() ) :
 						<?php endif; ?>
 					<?php endif; ?>
 					<time class="entry-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+					<?php snowlight_reader_render( snowlight_reader_meta( (int) get_the_ID(), snowlight_reader_counts( array( (int) get_the_ID() ) ) ), 'entry-views' ); ?>
 				</div>
 			</div>
 		</header>

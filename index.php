@@ -129,27 +129,7 @@ if ( $snowlight_compact_heading ) {
 <?php if ( $snowlight_has_query_posts ) : ?>
 	<?php if ( $snowlight_has_list_posts ) : ?>
 		<?php
-		$snowlight_get_legacy_views = static function ( int $post_id ): ?int {
-			if ( $post_id <= 0 || post_password_required( $post_id ) ) {
-				return null;
-			}
-			$raw_values = get_post_meta( $post_id, 'views', false );
-			if ( ! is_array( $raw_values ) || 1 !== count( $raw_values ) ) {
-				return null;
-			}
-			$raw = $raw_values[0];
-			if ( is_int( $raw ) ) {
-				return $raw >= 0 && $raw <= 9007199254740991 ? $raw : null;
-			}
-			if ( ! is_string( $raw ) || 1 !== preg_match( '/^(?:0|[1-9][0-9]*)\z/', $raw ) ) {
-				return null;
-			}
-			$int_val = filter_var( $raw, FILTER_VALIDATE_INT );
-			if ( false === $int_val || $int_val < 0 || $int_val > 9007199254740991 || (string) $int_val !== $raw ) {
-				return null;
-			}
-			return $int_val;
-		};
+		$snowlight_reader_counts = snowlight_reader_counts( wp_list_pluck( $GLOBALS['wp_query']->posts, 'ID' ) );
 
 		require get_template_directory() . '/inc/author-avatar.php';
 		?>
@@ -204,10 +184,9 @@ if ( $snowlight_compact_heading ) {
 						$snowlight_show_cmts         = ! $snowlight_is_protected && ( comments_open() || $snowlight_comment_num > 0 );
 						$snowlight_comment_text      = number_format_i18n( $snowlight_comment_num );
 						$snowlight_comment_url       = $snowlight_show_cmts ? get_comments_link() : '';
-						$snowlight_legacy_views      = $snowlight_is_protected ? null : $snowlight_get_legacy_views( (int) get_the_ID() );
-						$snowlight_legacy_views_text = ( null !== $snowlight_legacy_views ) ? number_format_i18n( $snowlight_legacy_views ) : '';
+						$snowlight_reader_meta = $snowlight_is_protected ? null : snowlight_reader_meta( (int) get_the_ID(), $snowlight_reader_counts );
 						?>
-						<time class="post-card__date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+						<time class="post-card__date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><svg class="post-card__date-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2 1.5" stroke-linecap="round"/></svg><span class="post-card__date-text"><?php echo esc_html( get_the_date() ); ?></span><span class="post-card__date-compact"><?php echo esc_html( get_the_date( "Y-m-d" ) ); ?></span></time>
 						<div class="post-card__meta-group">
 							<?php if ( '' !== $snowlight_author_name ) : ?>
 								<?php if ( $snowlight_author_url ) : ?>
@@ -237,16 +216,10 @@ if ( $snowlight_compact_heading ) {
 									<span class="post-card__comment-count"><?php echo esc_html( $snowlight_comment_text ); ?></span>
 								</a>
 							<?php endif; ?>
-							<?php if ( null !== $snowlight_legacy_views ) : ?>
-								<span class="post-card__views">
-									<svg class="post-card__meta-icon post-card__views-icon" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3.25c-3.19 0-5.85 2.02-6.95 4.75 1.1 2.73 3.76 4.75 6.95 4.75s5.85-2.02 6.95-4.75C13.85 5.27 11.19 3.25 8 3.25Zm0 7.75a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.6a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg>
-									<span class="screen-reader-text"><?php echo esc_html( sprintf( __( '历史浏览：%s 次', 'snowlight' ), $snowlight_legacy_views_text ) ); ?></span>
-									<span class="post-card__views-count" aria-hidden="true" title="<?php echo esc_attr( __( '历史浏览（非实时）', 'snowlight' ) ); ?>"><?php esc_html_e( '历史', 'snowlight' ); ?> <?php echo esc_html( $snowlight_legacy_views_text ); ?></span>
-								</span>
-							<?php endif; ?>
+							<?php snowlight_reader_render( $snowlight_reader_meta, 'post-card__views' ); ?>
 							<?php if ( ! empty( $snowlight_card_cats ) ) : ?>
 								<a class="post-card__category" href="<?php echo esc_url( get_category_link( $snowlight_card_cats[0]->term_id ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( '分类：%s', 'snowlight' ), $snowlight_card_cats[0]->name ) ); ?>">
-									<span class="post-card__category-name"><?php echo esc_html( $snowlight_card_cats[0]->name ); ?></span>
+									<svg class="post-card__category-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><path d="M2 4h4l1.5 1.5H14v7H2z" stroke-linejoin="round"/></svg><span class="post-card__category-name"><?php echo esc_html( $snowlight_card_cats[0]->name ); ?></span>
 								</a>
 							<?php endif; ?>
 						</div>

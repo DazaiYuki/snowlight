@@ -1561,3 +1561,27 @@ msgstr "Please select at least one post."
 #: page-links.php inc/friend-links.php
 msgid "友情链接"
 msgstr "Friend links"
+
+
+msgid "去重阅读：%s 次"
+msgstr "Qualified reads: %s"
+
+
+msgid "旧主题历史浏览：%s 次（未计入）"
+msgstr "Previous theme views: %s (not included)"
+
+
+msgid "显示阅读量"
+msgstr "Show reading counts"
+
+
+msgid "显示文章卡片及正文的浏览计数；历史计数明确标注。"
+msgstr "Display counts on article cards and posts; historical counts are labeled separately."
+
+
+msgid "启用去重阅读统计"
+msgstr "Enable deduplicated reading counts"
+
+
+msgid "单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。"
+msgstr "Counts a visible article after about 12 seconds, at most once per browser per day. No raw IP or permanent identifier is retained. Old theme counts stay separate."
