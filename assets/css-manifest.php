@@ -34,12 +34,12 @@ return array(
 			),
 		),
 		'assets/css/home-nav.css' => array(
-			'src_size'   => 53348,
-			'src_sha256' => '29ae14f2c5fc4a859c55768c07c3acbcdfb04f9d379e317ddcf40b83f04a91c2',
+			'src_size'   => 59128,
+			'src_sha256' => 'cbed293d033e1b509fe6ea37c24174e19337484a656f18b0cef3ab7df41a9afd',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 39495,
-					'ver'  => '36a9744240f4',
+					'size' => 44383,
+					'ver'  => 'f2276793e99c',
 				),
 			),
 		),
