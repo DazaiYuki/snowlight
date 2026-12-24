@@ -38,7 +38,7 @@ WordPress 保留原有文章、评论、页面、用户及菜单数据；主题�
 - 实测边界：官方 WP 7.2 的 `zh_CN`、`zh_TW`、`ja` 核心语言包已验证；当前精确 WP 7.2 版本无可用官方 `zh_HK` 核心语言包，选择 `zh_HK` 时仅主题界面生效，WordPress 核心文本可能回退为其他语言。
 
 ## 性能与兼容性
-CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开发时启用 SCRIPT_DEBUG 或移除压缩文件即可回退。修改 CSS 后在具备 PostCSS 8.4.49 的开发环境运行 node tools/build-css.cjs 更新产物，并运行 node tools/build-css.cjs --check 检查源文件与构建产物精确一致。文章列表使用去除原生评论区及明确只用于单篇文章或页面的规则的版本；需要在文章列表显示原生评论区的插件可通过 snowlight_use_listing_styles 过滤器返回 false。
+CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开发时启用 SCRIPT_DEBUG 或移除压缩文件即可回退。修改 CSS 后在具备 PostCSS 8.4.49 的开发环境运行 node tools/build-css.cjs 更新产物，并运行 node tools/build-css.cjs --check 检查源文件与构建产物精确一致。首页文章列表、分类、标签、日期、作者归档及搜索结果使用去除原生评论区及明确只用于单篇文章或页面的规则的轻量版本；需要在列表中显示原生评论区或单篇内容的插件可通过 snowlight_use_listing_styles 过滤器返回 false。
 主题自带的前端脚本（`assets/reading.js`、`assets/load-more.js`、`assets/comment-threads.js`、`assets/js/hero-carousel.js`）同样保留可维护源文件并提供离线压缩版本，启用 SCRIPT_DEBUG 或产物缺失/过期时自动回退源文件；修改脚本后在具备 Terser 5.38.0 的开发环境运行 node tools/build-js.cjs 更新产物，并运行 node tools/build-js.cjs --check 校验一致性。
 主题不依赖静态页面缓存插件才能正常运行；已有无页面缓存的独立样例测试。实际速度仍取决于服务器、图片、网络和插件，不承诺 PageSpeed 固定分数。
 原生 Gutenberg 组件与评论流程已经测试，但旧主题及第三方插件的特殊短代码、滑块等不属于本主题的兼容性保证。正式站切换前建议在测试站核对典型页面。

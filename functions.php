@@ -770,8 +770,10 @@ add_action( 'wp_head', static function () {
 
 function snowlight_interaction_assets() {
 	$parent_version = (string) wp_get_theme( get_template() )->get( 'Version' );
-	// Native posts listing never renders the native comment composer. Plugins can opt out.
-	$listing = is_home() && ! is_singular() && ! is_customize_preview() && apply_filters( 'snowlight_use_listing_styles', true );
+	// Core list routes render index.php, not the native comment composer.
+	// Plugins that inject singular content can opt out; custom archives remain conservative.
+	$list_route = is_home() || is_author() || is_category() || is_tag() || is_date() || is_search();
+	$listing = $list_route && ! is_singular() && ! is_customize_preview() && apply_filters( 'snowlight_use_listing_styles', true );
 	snowlight_enqueue_optimized_style( 'snowlight-reading', 'assets/reading.css', array( 'snowlight-phase1' ), $parent_version, false, $listing );
 	snowlight_enqueue_optimized_script(
 		'snowlight-reading',
