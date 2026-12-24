@@ -7,29 +7,44 @@
   try { endpoint = new URL(cfg.url, location.href); if (endpoint.origin !== location.origin) return; } catch (_) { return; }
   let timer = 0, started = 0, elapsed = 0, done = false;
   const threshold = 12000;
+  const key = 'snowlight.reader.day';
+  const readState = () => {
+    try {
+      const obj = JSON.parse(localStorage.getItem(key) || '{}');
+      return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+    } catch (_) { return {}; }
+  };
+  // Only hold the cross-tab lock for short storage operations, never a request.
+  // On older browsers the server still deduplicates the shared daily token.
+  const withStateLock = task => navigator.locks && navigator.locks.request
+    ? navigator.locks.request(key, task) : Promise.resolve(task());
   const submit = async () => {
     if (done || document.visibilityState !== 'visible') return;
     done = true;
     try {
       const day = Math.floor(Date.now() / 86400000);
-      const key = 'snowlight.reader.day';
-      let state = JSON.parse(localStorage.getItem(key) || '{}');
-      if (state.day !== day || typeof state.reader !== 'string' || !/^[a-f0-9]{32}$/.test(state.reader)) {
-        state = { day, reader: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join(''), posts: [] };
-        localStorage.setItem(key, JSON.stringify(state));
-        // Re-read after writing; other tabs may also have generated today's key.
-        state = JSON.parse(localStorage.getItem(key));
-      }
-      if (!Array.isArray(state.posts)) state.posts = [];
+      const state = await withStateLock(() => {
+        let value = readState();
+        if (value.day !== day || typeof value.reader !== 'string' || !/^[a-f0-9]{32}$/.test(value.reader)) {
+          value = { day, reader: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join(''), posts: [] };
+          localStorage.setItem(key, JSON.stringify(value));
+          value = readState();
+        }
+        if (!/^[a-f0-9]{32}$/.test(value.reader || '')) throw Error('Reader storage unavailable');
+        if (!Array.isArray(value.posts)) value.posts = [];
+        return value;
+      });
       const id = Number(cfg.post);
       if (state.posts.includes(id)) return;
       const response = await fetch(endpoint.href, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({post: id, reader: state.reader}) });
       if (!response.ok) return;
-      const latest = JSON.parse(localStorage.getItem(key) || '{}');
-      if (latest.day === day && latest.reader === state.reader) {
-        latest.posts = [...new Set([...(Array.isArray(latest.posts) ? latest.posts : []), id])].slice(-500);
-        localStorage.setItem(key, JSON.stringify(latest));
-      }
+      await withStateLock(() => {
+        const latest = readState();
+        if (latest.day === day && latest.reader === state.reader) {
+          latest.posts = [...new Set([...(Array.isArray(latest.posts) ? latest.posts : []), id])].slice(-500);
+          localStorage.setItem(key, JSON.stringify(latest));
+        }
+      });
     } catch (_) { /* Storage disabled or failed request: deliberately don't count. */ }
   };
   const resume = () => {

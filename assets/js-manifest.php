@@ -32,11 +32,11 @@ return array(
 			'ver'        => 'c9b577a514d0',
 		),
 		'assets/js/reader-count.js' => array(
-			'src_size'   => 2831,
-			'src_sha256' => '92278acdf1bf3d6ab73f00a2e6376e3d813737830ee1a39edfecd935568877f1',
-			'min_size'   => 1783,
-			'min_sha256' => '6daf8a3927df4e23b160299ba5c1bb0b2a28d76a229401414cdff2a793c83356',
-			'ver'        => '6daf8a3927df',
+			'src_size'   => 3417,
+			'src_sha256' => 'ba121c3f35fd745b66de6d12ef2744f528a9fe4437f5647d1e8a042b8a89e041',
+			'min_size'   => 2051,
+			'min_sha256' => '3f2999edd6b7045af1d4c639e51e747617a48dfe17829c957f28ae4b144d3f8b',
+			'ver'        => '3f2999edd6b7',
 		),
 		'assets/load-more.js' => array(
 			'src_size'   => 39193,

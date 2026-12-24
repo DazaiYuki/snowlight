@@ -18,8 +18,8 @@ function snowlight_reader_tables(): array {
 function snowlight_reader_ready(): bool {
     return '1' === (string) get_option( 'snowlight_reader_schema', '' );
 }
-function snowlight_reader_install(): void {
-    if ( ! snowlight_reader_tracking() || snowlight_reader_ready() || ! current_user_can( 'edit_theme_options' ) ) return;
+function snowlight_reader_install( bool $setting_changed = false ): void {
+    if ( ! snowlight_reader_tracking() || snowlight_reader_ready() || ( ! $setting_changed && ! current_user_can( 'edit_theme_options' ) ) ) return;
     global $wpdb;
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     list( $totals, $seen ) = snowlight_reader_tables();
@@ -28,21 +28,25 @@ function snowlight_reader_install(): void {
 post_id bigint(20) unsigned NOT NULL,
 total bigint(20) unsigned NOT NULL DEFAULT 0,
 PRIMARY KEY  (post_id)
-) $collate;" );
+) ENGINE=InnoDB $collate;" );
     dbDelta( "CREATE TABLE $seen (
 post_id bigint(20) unsigned NOT NULL,
 read_day int unsigned NOT NULL,
 reader_hash char(64) NOT NULL,
 PRIMARY KEY  (post_id,read_day,reader_hash),
 KEY read_day (read_day)
-) $collate;" );
-    if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $totals ) ) ) === $totals &&
-         $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $seen ) ) ) === $seen ) {
+) ENGINE=InnoDB $collate;" );
+    if ( 0 === strcasecmp( (string) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $totals ) ) ), $totals ) &&
+         0 === strcasecmp( (string) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $seen ) ) ), $seen ) ) {
         update_option( 'snowlight_reader_schema', '1', false );
         if ( ! wp_next_scheduled( 'snowlight_reader_cleanup' ) ) wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'snowlight_reader_cleanup' );
     }
 }
 add_action( 'admin_init', 'snowlight_reader_install' );
+// Theme-mod changes made by the settings form, Customizer or WP-CLI can occur
+// after admin_init. These hooks run only after WordPress persists the option.
+add_action( 'update_option_theme_mods_' . get_stylesheet(), static function () { snowlight_reader_install( true ); } );
+add_action( 'add_option_theme_mods_' . get_stylesheet(), static function () { snowlight_reader_install( true ); } );
 add_action( 'snowlight_reader_cleanup', static function () {
     if ( ! snowlight_reader_ready() ) return;
     global $wpdb;
@@ -50,12 +54,23 @@ add_action( 'snowlight_reader_cleanup', static function () {
     // Keep only the present and preceding UTC day; the aggregate survives.
     $wpdb->query( $wpdb->prepare( "DELETE FROM $seen WHERE read_day < %d", intdiv( time(), DAY_IN_SECONDS ) - 1 ) );
 } );
-add_action( 'switch_theme', static function () { wp_clear_scheduled_hook( 'snowlight_reader_cleanup' ); } );
+add_action( 'switch_theme', static function () {
+    // Once this theme stops running, its daily cleanup cannot retain the short
+    // marker lifetime. Delete only temporary markers, not aggregate/history.
+    if ( snowlight_reader_ready() ) {
+        global $wpdb;
+        list( , $seen ) = snowlight_reader_tables();
+        $old = $wpdb->suppress_errors( true );
+        $wpdb->query( "DELETE FROM $seen" );
+        $wpdb->suppress_errors( $old );
+    }
+    wp_clear_scheduled_hook( 'snowlight_reader_cleanup' );
+} );
 add_action( 'after_switch_theme', static function () {
     if ( snowlight_reader_ready() && ! wp_next_scheduled( 'snowlight_reader_cleanup' ) ) wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'snowlight_reader_cleanup' );
 } );
 add_action( 'before_delete_post', static function ( $id ) {
-    if ( ! snowlight_reader_ready() ) return;
+    if ( ! snowlight_reader_ready() || 'post' !== get_post_type( $id ) ) return;
     global $wpdb;
     foreach ( snowlight_reader_tables() as $table ) $wpdb->delete( $table, array( 'post_id' => (int) $id ), array( '%d' ) );
 } );
@@ -82,9 +97,13 @@ function snowlight_reader_counts( array $ids ): array {
     global $wpdb;
     list( $totals ) = snowlight_reader_tables();
     $args = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+    $old = $wpdb->suppress_errors( true );
     $rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_id,total FROM $totals WHERE post_id IN ($args)", ...$ids ), ARRAY_A );
+    $failed = ! is_array( $rows ) || '' !== $wpdb->last_error;
+    $wpdb->suppress_errors( $old );
+    if ( $failed ) return array();
     $out = array_fill_keys( $ids, 0 );
-    foreach ( (array) $rows as $row ) $out[(int) $row['post_id']] = max( 0, (int) $row['total'] );
+    foreach ( $rows as $row ) $out[(int) $row['post_id']] = max( 0, (int) $row['total'] );
     return $out;
 }
 function snowlight_reader_meta( int $id, array $counts ): ?array {
