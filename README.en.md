@@ -1,0 +1,39 @@
+[简体中文](README.md) · [日本語](README.ja.md) · [English](README.en.md)
+
+# SnowLight · YukiRa (ユキラ)
+
+SnowLight is a WordPress theme for personal blogs and portfolios. Soft snow-blue accents, frosted glass, and generous reading layouts give it a quiet look. It pairs a customizable appearance with a lightweight frontend.
+
+![SnowLight theme preview](./screenshot.png)
+
+[View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
+
+> **1.0 RC** · First public release candidate
+
+## Features
+
+- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, and a custom footer icon.
+- **Reading & comments**: Native posts, categories, archives, author pages, and links; numeric pagination and async load-more; auto TOC, image lightbox, and threaded comments with avatar and device-info toggles.
+- **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
+- **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, legacy count support), Google Analytics 4, or both (external analytics require visitor consent).
+- **Optional AI**: Cached async summaries and term annotations using one shared API and separate prompts, with batch management and manual editing. Saves stay non-blocking, visitors never hit the model directly, and API keys live encrypted on the server or in `wp-config.php`.
+- **Lightweight**: System sans-serif fonts, prebuilt minified CSS/JS, no external fonts or frontend frameworks, native responsive images, lazy loading, `prefers-reduced-motion`, and no page-cache plugin required.
+- **UI languages**: Simplified Chinese, Traditional Chinese, English, and Japanese.
+
+## Installation
+
+1. Download or clone this repo, name the folder `snowlight`, and copy it to `wp-content/themes/`.
+2. Activate SnowLight in **Appearance → Themes**.
+3. Configure layout, footer icon, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
+
+Requirements: WordPress 6.0+ and PHP 7.4+. Currently tested on WordPress 7.2 and PHP 8.4. Back up an existing site before changing themes.
+
+Optional dev commands: `npm install`, `npm run build`, `npm run check` (Node.js is not needed to deploy).
+
+Full guide and compatibility notes: [docs/usage.md](docs/usage.md).
+
+## License & Acknowledgments
+
+GNU General Public License v2 or later ([GPL-2.0-or-later](LICENSE)).
+
+Thanks to the Sakurairo contributors and community.

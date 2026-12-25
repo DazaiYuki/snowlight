@@ -193,11 +193,10 @@ body.snowlight--has-hero .listing-title {
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .snowlight--has-hero .post-card { transition: box-shadow .28s ease; }
-  .snowlight--has-hero .post-card__image { transition: transform .4s ease; }
-  .snowlight--has-hero .post-card:hover .post-card__image {
-    transform: scale(1.065) translateY(-3px);
-  }
+  .post-grid > .post-card { transition: box-shadow 260ms cubic-bezier(.22,.61,.36,1), border-color 260ms ease; }
+  .post-grid .post-card__image { transition: transform 420ms cubic-bezier(.22,.61,.36,1); }
+  .post-grid .post-card:hover .post-card__image { transform: scale(1.025); }
+  .post-grid .post-card__title a { transition: color 180ms ease; }
 }
 
 /* Animate only the clipped image layer. The text, category and hit area stay still. */
@@ -5308,9 +5307,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
   background-color: var(--sl-footer-chip-hover);
   border-color: var(--sl-footer-chip-border-hover);
   box-shadow: inset 0 1px 0 var(--sl-glass-highlight);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-decoration: none;
 }
 
 .site-footer .site-footer__menu a[aria-current="page"],
@@ -5329,8 +5326,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 .site-footer .site-footer__menu li.current-menu-item > a:focus-visible {
   background-color: var(--sl-footer-chip-hover);
   border-color: var(--sl-footer-chip-border-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  text-decoration: none;
 }
 
 .site-footer .site-footer__menu a:focus-visible {
@@ -5687,7 +5683,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 }
 @media (hover: hover) and (pointer: fine) {
   .post-card.post-card--no-media .post-card__meta-group > a:hover {
-    color: var(--sl-accent); text-decoration: underline; text-underline-offset: .2em;
+    color: var(--sl-accent); text-decoration: none;
   }
   .post-card.post-card--no-media .post-card__category:hover::before {
     background: color-mix(in srgb, var(--sl-accent) 14%, transparent);
@@ -5843,7 +5839,12 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 .post-card.post-card--with-media .post-card__meta-group :is(svg, .post-card__author-avatar) { flex: none; width: 14px; height: 14px; }
 .post-card.post-card--with-media :is(.post-card__views-count, .post-card__comment-count) { overflow: hidden; text-overflow: ellipsis; }
 .post-card.post-card--with-media .post-card__meta-group > :is(.post-card__author, a)::before { content: none; }
-.post-card.post-card--with-media .post-card__meta-group > a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.post-card.post-card--with-media .post-card__meta-group > a:hover {
+  color: var(--sl-plum-strong, var(--sl-accent));
+  text-decoration: none;
+  background: color-mix(in srgb, var(--sl-accent) 9%, transparent);
+  border-radius: 4px;
+}
 .post-card.post-card--with-media .post-card__meta-group > a:focus-visible,
 .post-grid .post-card.post-card--with-media .post-card__title a:focus-visible { outline: 2px solid currentColor; outline-offset: -1px; }
 
@@ -5885,6 +5886,20 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
   text-wrap: pretty;
 }
 .post-card.post-card--with-media .post-card__title a::after { content: ""; position: absolute; inset: 0; }
+/* Stable optical elevation: the card rectangle never moves under the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .post-grid > .post-card.post-card--with-media:hover,
+  .post-grid > .post-card.post-card--no-media:hover {
+    box-shadow: var(--sl-card-hover-shadow), 0 0 0 1px color-mix(in srgb, var(--sl-accent) 32%, var(--sl-border));
+  }
+}
+/* Card titles are recognizable links without typographic underlines.
+   Do not change links embedded inside an article's actual prose. */
+.post-grid .post-card .post-card__title a:hover,
+.post-grid .post-card .post-card__title a:focus-visible {
+  color: var(--sl-plum-strong, var(--sl-accent));
+  text-decoration: none;
+}
 /* Give the deck a distinct reading rhythm. The image is capped above and
    the text deck grows naturally rather than enforcing an exact fixed ratio. */
 .post-grid .post-card.post-card--with-media .post-card__excerpt {
