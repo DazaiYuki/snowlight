@@ -315,12 +315,14 @@ function snowlight_hero_get_slides() {
 		$subtitle = snowlight_hero_sanitize_subtitle_text( get_theme_mod( "snowlight_hero_slide_{$i}_subtitle", '' ) );
 		$link     = snowlight_hero_sanitize_url( get_theme_mod( "snowlight_hero_slide_{$i}_link", '' ) );
 
-		if ( $image_id <= 0 && '' === $title ) {
+		$media = snowlight_gallery_media( "hero_slide_{$i}" );
+		if ( $image_id <= 0 && ! $media && '' === $title ) {
 			continue;
 		}
 
 		$slides[] = array(
 			'image_id' => $image_id,
+			'media' => $media,
 			'badge'    => $badge,
 			'title'    => $title,
 			'subtitle' => $subtitle,
@@ -861,7 +863,7 @@ function snowlight_hero_resolve_single_model( $context ) {
 	$hero_id = ! empty( $hero_data['image_id'] )
 		? snowlight_hero_sanitize_attachment_id( $hero_data['image_id'] )
 		: 0;
-	if ( $hero_id <= 0 ) {
+	if ( $hero_id <= 0 && empty( $hero_data['media'] ) ) {
 		$hero_id = snowlight_hero_sanitize_attachment_id( snowlight_get_hero_image_id( $hero_data ) );
 	}
 
@@ -880,6 +882,7 @@ function snowlight_hero_resolve_single_model( $context ) {
 
 		return array(
 			'image_id'         => $hero_id,
+		'media' => $hero_data['media'] ?? null,
 			'image_alt'        => snowlight_hero_get_attachment_alt( $hero_id ),
 			'is_featured'      => true,
 			'is_sole_featured' => $is_sole_featured,
@@ -904,6 +907,7 @@ function snowlight_hero_resolve_single_model( $context ) {
 
 	return array(
 		'image_id'         => $hero_id,
+		'media' => $hero_data['media'] ?? null,
 		'image_alt'        => snowlight_hero_get_attachment_alt( $hero_id ),
 		'is_featured'      => false,
 		'is_sole_featured' => false,
@@ -998,9 +1002,9 @@ function snowlight_hero_render_cinematic( $model ) {
 	}
 	?>
 	<section class="<?php echo esc_attr( $section_classes ); ?>" aria-label="<?php echo esc_attr( $model['aria_label'] ); ?>">
-		<?php if ( ! empty( $model['image_id'] ) ) : ?>
+		<?php if ( (! empty( $model['image_id'] ) || ! empty( $model['media'] )) ) : ?>
 			<?php
-			echo wp_get_attachment_image(
+			echo snowlight_gallery_image( $model['media'] ?? null,
 				$model['image_id'],
 				'full',
 				false,
@@ -1031,7 +1035,7 @@ function snowlight_hero_render_cinematic( $model ) {
  * @param array<string, mixed> $model Resolved hero model.
  */
 function snowlight_hero_render_editorial( $model ) {
-	$has_media       = ! empty( $model['image_id'] );
+	$has_media       = (! empty( $model['image_id'] ) || ! empty( $model['media'] ));
 	$section_classes = 'site-hero site-hero--editorial';
 	if ( ! empty( $model['is_featured'] ) ) {
 		$section_classes .= ' site-hero--featured';
@@ -1049,7 +1053,7 @@ function snowlight_hero_render_editorial( $model ) {
 				<div class="sl-hero-editorial__media">
 					<div class="sl-hero-editorial__frame">
 						<?php
-						echo wp_get_attachment_image(
+						echo snowlight_gallery_image( $model['media'] ?? null,
 							$model['image_id'],
 							'full',
 							false,
@@ -1211,7 +1215,7 @@ function snowlight_hero_render_slideshow( $slides ) {
 					data-slide-tab="<?php echo esc_attr( 'sl-hero-tab-' . $num ); ?>"
 					<?php echo $is_first ? 'data-slide-state="active"' : ''; ?>
 				>
-					<?php if ( ! empty( $slide['image_id'] ) ) : ?>
+					<?php if ( (! empty( $slide['image_id'] ) || ! empty( $slide['media'] )) ) : ?>
 						<?php
 						$image_attrs = array(
 							'class'    => 'sl-hero-carousel__image',
@@ -1221,7 +1225,7 @@ function snowlight_hero_render_slideshow( $slides ) {
 							'decoding' => 'async',
 						);
 						$image_attrs['fetchpriority'] = $is_first ? 'high' : 'low';
-						echo wp_get_attachment_image( $slide['image_id'], 'full', false, $image_attrs );
+						echo snowlight_gallery_image( $slide['media'] ?? null, $slide['image_id'], 'full', false, $image_attrs );
 						?>
 					<?php endif; ?>
 					<div class="sl-hero-carousel__scrim" aria-hidden="true"></div>

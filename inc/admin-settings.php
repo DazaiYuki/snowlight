@@ -29,6 +29,18 @@ function snowlight_admin_field( $label, $type, $default, $sanitize, $description
     return compact( 'label', 'type', 'default', 'sanitize', 'description', 'choices' );
 }
 
+function snowlight_admin_gallery_fields( $scope, $allow_gallery = true ) {
+    $choices = array('media'=>__('单张媒体库图片','snowlight'),'external'=>__('外链图片 / 随机图 API','snowlight'));
+    if ( $allow_gallery ) $choices = array('media'=>$choices['media'],'gallery'=>__('媒体库随机图库','snowlight'),'external'=>$choices['external']);
+    $prefix = 'snowlight_' . $scope . '_';
+    $out = array(
+        $prefix.'source'=>snowlight_admin_field(__('图片来源','snowlight'),'select','media','snowlight_gallery_source','',$choices),
+    );
+    if ($allow_gallery) $out[$prefix.'gallery_ids']=snowlight_admin_field(__('随机图库','snowlight'),'gallery','','snowlight_gallery_csv',__('从媒体库多选，最多60张。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。','snowlight'));
+    $out[$prefix.'external_url']=snowlight_admin_field(__('桌面端 HTTPS 图片 / API 地址','snowlight'),'image_url','','snowlight_gallery_external_url',__('由访客浏览器加载，会向外部服务发起请求。','snowlight'));
+    $out[$prefix.'external_mobile_url']=snowlight_admin_field(__('移动端 HTTPS 地址（可选）','snowlight'),'image_url','','snowlight_gallery_external_url',__('留空沿用桌面端地址。','snowlight'));
+    return $out;
+}
 function snowlight_admin_fields( $tab ) {
     $f = 'snowlight_admin_field';
     switch ( $tab ) {
@@ -53,7 +65,9 @@ function snowlight_admin_fields( $tab ) {
                 'snowlight_hero_slideshow_autoplay' => $f( __( '启用自动轮播', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox' ),
                 'snowlight_hero_slideshow_interval' => $f( __( '自动切换间隔（秒）', 'snowlight' ), 'number', SNOWLIGHT_HERO_INTERVAL_DEFAULT, 'snowlight_hero_sanitize_interval', __( '可设置 4–15 秒。', 'snowlight' ), array(4,15) ),
             );
+            $out = array_slice($out,0,2,true) + snowlight_admin_gallery_fields('hero') + array_slice($out,2,null,true);
             for ( $i=1; $i<=5; ++$i ) {
+                foreach(snowlight_admin_gallery_fields('hero_slide_'.$i,false) as $key=>$spec) { $spec['slide']=$i; $out[$key]=$spec; }
                 foreach ( array(
                     'image'=>array( __( '图片', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id' ),
                     'badge'=>array( __( '标签', 'snowlight' ), 'text', '', 'snowlight_hero_sanitize_short_text' ),
@@ -67,11 +81,12 @@ function snowlight_admin_fields( $tab ) {
             }
             return $out;
         case 'appearance':
-            return array(
+            return snowlight_admin_gallery_fields('wallpaper') + array(
                 'snowlight_wallpaper_id' => $f( __( '站点背景壁纸', 'snowlight' ), 'media', 0, 'snowlight_sanitize_wallpaper_id', __( '使用媒体库中有效的本地图片。', 'snowlight' ) ),
                 'snowlight_wallpaper_intensity' => $f( __( '壁纸显色强度', 'snowlight' ), 'select', 'subtle', 'snowlight_sanitize_wallpaper_intensity', '', array( 'subtle'=>__( '柔和', 'snowlight' ), 'medium'=>__( '适中', 'snowlight' ), 'strong'=>__( '鲜明', 'snowlight' ) ) ),
                 'snowlight_footer_logo_id' => $f( __( '页脚图标', 'snowlight' ), 'media', 0, 'snowlight_sanitize_footer_logo_id', __( '从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。', 'snowlight' ) ),
-                'snowlight_footer_note' => $f( __( '页脚备注', 'snowlight' ), 'textarea', '', 'snowlight_sanitize_footer_note', __( '可选纯文本备注，如备案号、许可证或版权补充说明。支持换行，不支持 HTML；留空则不显示。', 'snowlight' ) ),
+                'snowlight_footer_content' => $f( __( '页脚自定义内容', 'snowlight' ), 'richtext', '', 'snowlight_sanitize_footer_content', __( '适合版权、站点声明、合作伙伴、链接或图标。可自由留空；支持基本排版和媒体库图片，不支持脚本或嵌入。', 'snowlight' ) ),
+                'snowlight_footer_note' => $f( __( '页脚备注', 'snowlight' ), 'textarea', '', 'snowlight_sanitize_footer_note', __( '可选纯文本备注。支持换行，不支持 HTML；留空则不显示。', 'snowlight' ) ),
             );
         case 'reading':
             return array(
@@ -128,11 +143,16 @@ function snowlight_admin_save() {
         if ('media'===$spec['type'] && !preg_match('/^\d+$/D',$raw)) { ++$errors; continue; }
         if (!is_callable($spec['sanitize'])) { ++$errors; continue; }
         $value=call_user_func($spec['sanitize'],$raw);
+        if ('gallery'===$spec['type'] && null===$value) { ++$errors; continue; }
+        if ('richtext'===$spec['type'] && strlen($raw)>12000) { ++$errors; continue; }
+        if ('image_url'===$spec['type'] && ''!==trim($raw) && ''===$value) { ++$errors; continue; }
         if ('media'===$spec['type'] && (int)$raw>0 && !(int)$value) { ++$errors; continue; }
         if ('snowlight_ga4_id'===$key && ''!==trim($raw) && ''===$value) { ++$errors; continue; }
         if ('site_icon'===$key) update_option('site_icon',(int)$value);
         else set_theme_mod($key,$value);
     }
+    if ('home'===$tab) snowlight_gallery_reindex('hero');
+    if ('appearance'===$tab) snowlight_gallery_reindex('wallpaper');
     wp_safe_redirect(add_query_arg('sl_notice',$errors?'partial':($reset?'reset':'saved'),snowlight_admin_page_url($tab)));
     exit;
 }
@@ -148,16 +168,16 @@ add_action('admin_enqueue_scripts',static function($hook) {
     wp_enqueue_style('snowlight-settings-admin',get_template_directory_uri().'/'.$css,array(),snowlight_asset_version(get_template_directory().'/'.$css,'1.0'));
     if (in_array($tab,array('identity','home','appearance'),true) && current_user_can('upload_files')) wp_enqueue_media();
     wp_enqueue_script('snowlight-settings-admin',get_template_directory_uri().'/'.$js,array(),snowlight_asset_version(get_template_directory().'/'.$js,'1.0'),true);
-    wp_localize_script('snowlight-settings-admin','snowlightAdminI18n',array('choose'=>__('选择图片','snowlight'),'select'=>__('使用此图片','snowlight'),'empty'=>__('未选择图片','snowlight'),'iconInvalid'=>__('站点图标需为至少 512×512 的正方形图片。','snowlight')));
+    wp_localize_script('snowlight-settings-admin','snowlightAdminI18n',array('choose'=>__('选择图片','snowlight'),'select'=>__('使用此图片','snowlight'),'empty'=>__('未选择图片','snowlight'),'galleryChoose'=>__('多选媒体库图片','snowlight'),'galleryCount'=>__('已选择 %d 张','snowlight'),'galleryLimit'=>__('最多选择 60 张图片。','snowlight'),'iconInvalid'=>__('站点图标需为至少 512×512 的正方形图片。','snowlight')));
 });
 
 function snowlight_admin_render_field( $key, $spec ) {
     $v=snowlight_admin_get_value($key,$spec);
     $id='sl-setting-'.$key;$name='sl_settings['.$key.']';
     $context = isset($spec['slide']) ? sprintf(__('幻灯片 %1$d：%2$s','snowlight'),$spec['slide'],$spec['label']) : $spec['label'];
-    echo '<div class="sl-admin-field"><div class="sl-admin-field-copy">';
-    if ('media'===$spec['type']) echo '<span class="sl-admin-label" id="'.esc_attr($id.'-label').'">'.esc_html($spec['label']).'</span>';
-    else echo '<label for="'.esc_attr($id).'">'.esc_html($spec['label']).'</label>';
+    echo '<div class="sl-admin-field" data-sl-setting="'.esc_attr($key).'"><div class="sl-admin-field-copy">';
+    if (in_array($spec['type'],array('media','gallery'),true)) echo '<span class="sl-admin-label" id="'.esc_attr($id.'-label').'">'.esc_html($spec['label']).'</span>';
+    else echo '<label for="'.esc_attr('richtext'===$spec['type']?'sl_footer_content':$id).'">'.esc_html($spec['label']).'</label>';
     if ($spec['description']) echo '<p id="'.esc_attr($id.'-help').'">'.esc_html($spec['description']).'</p>';
     echo '</div><div class="sl-admin-field-input">';
     $described = $spec['description'] ? ' aria-describedby="'.esc_attr($id.'-help').'"' : '';
@@ -168,6 +188,14 @@ function snowlight_admin_render_field( $key, $spec ) {
         echo '<select id="'.esc_attr($id).'" name="'.esc_attr($name).'"'.$described.'>';
         foreach($spec['choices'] as $k=>$label) echo '<option value="'.esc_attr($k).'"'.selected((string)$v,(string)$k,false).'>'.esc_html($label).'</option>';
         echo '</select>';
+    } elseif ('gallery'===$spec['type']) {
+        $ids=array_filter(array_map('absint',explode(',',is_string($v)?$v:'')));
+        echo '<div class="sl-admin-gallery" data-sl-gallery role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr(implode(',',$ids)).'">';
+        echo '<div class="sl-admin-gallery-preview" data-sl-gallery-preview>';
+        foreach(array_slice($ids,0,8) as $image_id) { if ($preview=wp_get_attachment_image_url($image_id,'thumbnail')) echo '<img src="'.esc_url($preview).'" alt="">'; }
+        echo '</div><p data-sl-gallery-count aria-live="polite">'.esc_html(sprintf(__('已选择 %d 张','snowlight'),count($ids))).'</p>';
+        if(current_user_can('upload_files')) echo '<button type="button" class="button" data-sl-gallery-choose>'.esc_html__('多选媒体库图片','snowlight').'</button> ';
+        echo '<button type="button" class="button" data-sl-gallery-clear>'.esc_html__('清空','snowlight').'</button></div>';
     } elseif ('media'===$spec['type']) {
         $attachment=absint($v);$preview=$attachment?wp_get_attachment_image_url($attachment,'thumbnail'):'';
         echo '<div class="sl-admin-media" data-sl-media role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.('site_icon'===$key?' data-sl-square="512"':'').$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr($attachment).'">';
@@ -178,6 +206,8 @@ function snowlight_admin_render_field( $key, $spec ) {
         echo '<button type="button" class="button" data-sl-remove aria-label="'.esc_attr(sprintf(__('移除：%s','snowlight'),$context)).'">'.esc_html__('移除','snowlight').'</button>';
         if('site_icon'===$key) echo '<a href="'.esc_url(add_query_arg('autofocus[section]','title_tagline',admin_url('customize.php'))).'">'.esc_html__('原生裁剪工具','snowlight').'</a>';
         echo '</div><p class="sl-admin-media-error" data-sl-media-error role="alert" hidden></p></div>';
+    } elseif ('richtext'===$spec['type']) {
+        wp_editor(is_string($v)?$v:'','sl_footer_content',array('textarea_name'=>$name,'textarea_rows'=>6,'media_buttons'=>current_user_can('upload_files'),'teeny'=>true,'quicktags'=>true,'tinymce'=>array('toolbar1'=>'bold italic link unlink bullist numlist undo redo','toolbar2'=>'')));
     } elseif ('textarea'===$spec['type']) {
         echo '<textarea rows="3" id="'.esc_attr($id).'" name="'.esc_attr($name).'"'.$described.'>'.esc_textarea(is_scalar($v)?$v:'').'</textarea>';
     } else {

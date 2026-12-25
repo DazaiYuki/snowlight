@@ -4,6 +4,8 @@
 
 SnowLight is a WordPress theme for personal blogs and portfolios. Soft snow-blue accents, frosted glass, and generous reading layouts give it a quiet look. It pairs a customizable appearance with a lightweight frontend.
 
+Neon and Astra 6.3 assisted development; the author is responsible for design, testing, and maintenance.
+
 ![SnowLight theme preview](./screenshot.png)
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
@@ -22,6 +24,9 @@ SnowLight is a WordPress theme for personal blogs and portfolios. Soft snow-blue
 - **UI languages**: Simplified Chinese, Traditional Chinese, English, and Japanese.
 
 ## Installation
+
+Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight Updates; WordPress manages installation and optional automatic updates.
+
 
 1. Download or clone this repo, name the folder `snowlight`, and copy it to `wp-content/themes/`.
 2. Activate SnowLight in **Appearance → Themes**.

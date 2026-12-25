@@ -196,7 +196,7 @@ if ( $snowlight_is_front_hero ) :
 		)
 	);
 	if ( ! $snowlight_rendered_custom_hero ) :
-	$snowlight_hero_id = $snowlight_hero_data['image_id'] > 0 ? $snowlight_hero_data['image_id'] : snowlight_get_hero_image_id( $snowlight_hero_data );
+	$snowlight_hero_id = $snowlight_hero_data['image_id'] > 0 || ! empty($snowlight_hero_data['media']) ? $snowlight_hero_data['image_id'] : snowlight_get_hero_image_id( $snowlight_hero_data );
 	if ( $snowlight_hero_featured_id > 0 && $snowlight_hero_id > 0 ) :
 		$snowlight_featured_permalink = get_permalink( $snowlight_hero_featured_id );
 		$snowlight_featured_title_raw = trim( wp_strip_all_tags( (string) get_the_title( $snowlight_hero_featured_id ) ) );
@@ -250,9 +250,9 @@ if ( $snowlight_is_front_hero ) :
 		</section>
 	<?php else : ?>
 		<section class="site-hero"<?php echo '' !== $snowlight_hero_title ? ' aria-label="' . esc_attr( $snowlight_hero_title ) . '"' : ''; ?>>
-			<?php if ( $snowlight_hero_id > 0 ) : ?>
+			<?php if ( $snowlight_hero_id > 0 || ! empty($snowlight_hero_data['media']) ) : ?>
 				<?php
-				echo wp_get_attachment_image(
+				echo snowlight_gallery_image( $snowlight_hero_data['media'] ?? null,
 					$snowlight_hero_id,
 					'full',
 					false,

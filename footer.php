@@ -5,6 +5,7 @@
  * @package Snowlight
  */
 
+$snowlight_footer_content = snowlight_sanitize_footer_content( get_theme_mod('snowlight_footer_content','') );
 $snowlight_footer_note = get_theme_mod( 'snowlight_footer_note', '' );
 $snowlight_footer_note = is_string( $snowlight_footer_note ) ? trim( $snowlight_footer_note ) : '';
 $snowlight_footer_logo_id = snowlight_sanitize_footer_logo_id( get_theme_mod( 'snowlight_footer_logo_id', 0 ) );
@@ -35,7 +36,7 @@ if ( has_nav_menu( 'footer' ) ) {
 $snowlight_has_brand   = '' !== $snowlight_site_name || '' !== $snowlight_site_desc;
 $snowlight_has_tagline = '' !== $snowlight_site_desc;
 $snowlight_has_nav     = '' !== $snowlight_footer_nav;
-$snowlight_has_note    = '' !== $snowlight_footer_note;
+$snowlight_has_note    = '' !== $snowlight_footer_note || '' !== $snowlight_footer_content;
 $snowlight_is_compact  = ! $snowlight_has_nav && ! $snowlight_has_tagline && ! $snowlight_has_note;
 
 $snowlight_footer_classes = array( 'site-footer' );
@@ -102,10 +103,13 @@ if ( $snowlight_is_compact ) {
 					?>
 				</p>
 				<?php snowlight_ga4_consent_control(); ?>
-				<?php if ( $snowlight_has_note ) : ?>
+				<?php if ( '' !== $snowlight_footer_note ) : ?>
 					<p class="site-footer__note"><?php echo esc_html( $snowlight_footer_note ); ?></p>
 				<?php endif; ?>
 			</div>
+			<?php if ( '' !== $snowlight_footer_content ) : ?>
+				<div class="site-footer__custom"><?php echo snowlight_sanitize_footer_content( wpautop($snowlight_footer_content) ); // Sanitized allowlist. ?></div>
+			<?php endif; ?>
 		</div>
 	</div>
 </footer>

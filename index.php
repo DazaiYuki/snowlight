@@ -21,7 +21,7 @@ if ( $snowlight_compact_heading ) {
 	if ( ! is_array( $snowlight_hero_data ) ) {
 		$snowlight_hero_data = snowlight_get_hero_data();
 	}
-	$snowlight_has_hero_image = ! empty( $snowlight_hero_data['image_id'] );
+	$snowlight_has_hero_image = ! empty( $snowlight_hero_data['image_id'] ) || ! empty( $snowlight_hero_data['media'] );
 	if ( $snowlight_has_hero_image && empty( $snowlight_hero_data['is_custom'] ) && ! empty( $snowlight_hero_data['post_id'] ) ) {
 		$snowlight_featured_post_id = absint( $snowlight_hero_data['post_id'] );
 	}

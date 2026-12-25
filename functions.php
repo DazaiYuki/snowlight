@@ -21,6 +21,8 @@ if ( is_admin() ) {
     require_once get_template_directory() . '/inc/ai-manage.php';
 }
 require_once get_template_directory() . '/inc/hero-styles.php';
+require_once get_template_directory() . '/inc/gallery.php';
+require_once get_template_directory() . '/inc/theme-updates.php';
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
@@ -509,6 +511,8 @@ function snowlight_get_hero_data( &$is_slideshow = null ) {
 		$is_slideshow = true;
 		return $slideshow_override;
 	}
+	$gallery_media = snowlight_gallery_media( 'hero' );
+	if ( $gallery_media ) return array('image_id'=>$gallery_media['id'],'post_id'=>0,'is_custom'=>true,'media'=>$gallery_media);
 	$custom_hero_id = snowlight_hero_sanitize_attachment_id( apply_filters( 'snowlight_hero_image_id', get_theme_mod( 'snowlight_hero_image', 0 ) ) );
 	if ( $custom_hero_id > 0 ) {
 		return array(
@@ -870,6 +874,16 @@ add_action( 'wp_footer', 'snowlight_reading_controls', 5 );
  * @param string $value Raw Customizer setting value.
  * @return string Sanitized plain-text note with line breaks preserved.
  */
+/** A small, portable footer editor: no scripts, embed, style or shortcode execution. */
+function snowlight_sanitize_footer_content( $value ) {
+    if ( ! is_string( $value ) || strlen( $value ) > 12000 ) return '';
+    return trim( wp_kses( $value, array(
+        'p'=>array(), 'br'=>array(), 'strong'=>array(), 'b'=>array(), 'em'=>array(), 'i'=>array(),
+        'small'=>array(), 'span'=>array(), 'ul'=>array(), 'ol'=>array(), 'li'=>array(),
+        'a'=>array('href'=>true,'title'=>true,'rel'=>true),
+        'img'=>array('src'=>true,'alt'=>true,'width'=>true,'height'=>true,'loading'=>true,'decoding'=>true),
+    ), array('http','https','mailto') ) );
+}
 function snowlight_sanitize_footer_note( $value ) {
 	if ( ! is_string( $value ) ) {
 		return '';
@@ -1374,7 +1388,9 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
         static $cached = false;
         if ( false !== $cached ) { return $cached; }
         $cached = null;
-        $attachment_id = snowlight_sanitize_wallpaper_id( get_theme_mod( 'snowlight_wallpaper_id', 0 ) );
+        $media = snowlight_gallery_media( 'wallpaper' );
+        if ( $media && ! empty( $media['desktop'] ) ) return $cached = array('id'=>0,'small'=>$media['mobile'],'medium'=>$media['desktop'],'large'=>$media['desktop'],'ratio'=>0.5625,'intensity'=>snowlight_sanitize_wallpaper_intensity(get_theme_mod('snowlight_wallpaper_intensity','subtle')));
+        $attachment_id = snowlight_sanitize_wallpaper_id( $media['id'] ?? get_theme_mod( 'snowlight_wallpaper_id', 0 ) );
         if ( $attachment_id <= 0 ) {
             return null;
         }
@@ -1384,7 +1400,7 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
             return null;
         }
 
-        $small_src  = wp_get_attachment_image_src( $attachment_id, 'medium_large' );
+        $small_src  = wp_get_attachment_image_src( $media['mobile_id'] ?? $attachment_id, 'medium_large' );
         $medium_src = wp_get_attachment_image_src( $attachment_id, '1536x1536' );
 
         $small_url  = ( is_array( $small_src ) && ! empty( $small_src[0] ) )

@@ -30,4 +30,25 @@
     });
     if(remove)remove.addEventListener('click',function(){update(box,0,'');});
   });
+  document.querySelectorAll('[data-sl-gallery]').forEach(function(box){
+    var input=box.querySelector('input'),preview=box.querySelector('[data-sl-gallery-preview]'),count=box.querySelector('[data-sl-gallery-count]'),choose=box.querySelector('[data-sl-gallery-choose]'),clear=box.querySelector('[data-sl-gallery-clear]'),frame;
+    function show(items){input.value=items.map(function(a){return a.id;}).join(','); count.textContent=(i18n.galleryCount||'%d selected').replace('%d',items.length); preview.replaceChildren();items.slice(0,8).forEach(function(a){var url=a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url;if(url){var img=document.createElement('img');img.alt='';img.src=url;preview.append(img);}});}
+    if(choose)choose.addEventListener('click',function(){
+      if(!window.wp||!wp.media)return;
+      if(!frame){frame=wp.media({title:i18n.galleryChoose||'Choose images',button:{text:i18n.select||'Use images'},library:{type:'image'},multiple:true});
+        frame.on('open',function(){var selection=frame.state().get('selection');selection.reset();input.value.split(',').filter(Boolean).forEach(function(id){var a=wp.media.attachment(Number(id));a.fetch();selection.add(a);});});
+        frame.on('select',function(){var items=frame.state().get('selection').toJSON();if(items.length>60){count.textContent=i18n.galleryLimit||'Choose up to 60 images';return;}show(items);});
+      } frame.open();
+    });
+    if(clear)clear.addEventListener('click',function(){show([]);});
+  });
+  document.querySelectorAll('select[id$="_source"]').forEach(function(select){
+    var base=select.id.slice('sl-setting-'.length,-'_source'.length);
+    var fieldNames=['gallery_ids','external_url','external_mobile_url'];
+    function sync(){
+      fieldNames.forEach(function(suffix){var field=document.querySelector('[data-sl-setting="'+base+'_'+suffix+'"]');if(field)field.hidden= suffix==='gallery_ids' ? select.value!=='gallery' : select.value!=='external';});
+      var media=document.querySelector('[data-sl-setting="'+base+(base==='snowlight_wallpaper'?'_id':'_image')+'"]');if(media)media.hidden=select.value!=='media';
+    }
+    select.addEventListener('change',sync);sync();
+  });
 })();

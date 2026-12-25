@@ -391,4 +391,4 @@ body.single .entry-content > nav.page-links > .post-page-numbers{border-radius:v
 .comments-area .comment-respond #commentform input:is([type="text"],[type="email"],[type="url"]),
 .comments-area .comment-respond #commentform textarea,
 .comments-area #commentform :is(input,button)[type="submit"],
-.comments-area .comment-respond #commentform .form-submit .submit{border-radius:var(--sl-radius-sm);}
+.comments-area .comment-respond #commentform .form-submit .submit{border-radius:var(--sl-radius-sm);}picture.sl-hero-picture{display:contents}.site-footer__custom{color:var(--sl-text-muted,inherit);font-size:.875rem;line-height:1.7;overflow-wrap:anywhere;padding-top:.8rem;border-top:1px solid var(--sl-border,rgba(127,127,127,.15));margin-top:.7rem}.site-footer__custom p{margin:.35rem 0}.site-footer__custom img{max-width:min(100%,12rem);max-height:3rem;width:auto;height:auto;vertical-align:middle;object-fit:contain}.site-footer__custom a{color:var(--sl-accent,inherit);font-weight:600;text-decoration:none}.site-footer__custom a:hover{opacity:.78}

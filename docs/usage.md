@@ -89,3 +89,15 @@ Both jobs use one endpoint, model and encrypted API key. Each has its own editab
 
 ## 友情链接
 兼容 Iro 的根目录 `page-links.php` 与 3.x 的 `user/page-links.php` 两种已保存模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。
+
+## 版本发布和更新检查
+
+WordPress 安装目录须为  snowlight/；主题启用后（包括以 SnowLight 为父主题的子主题），「外观 → SnowLight Updates」可开关 GitHub 稳定版检查并手动刷新。升级操作位于 WordPress 自带的更新页面；是否自动安装由用户在 WordPress 中选择。未启用主题时，主题自身代码无法运行，需手动更新或启用后检查。无需填写 GitHub Token。正常检查缓存 6 小时，错误缓存 30 分钟，不从访客页面访问 GitHub。网络受限或校验失败时，保留现有安装。
+
+维护者发布正式版前，把 style.css 的 Version 设为 X.Y.Z（不含 v），同步 package.json 版本、执行 npm run build 和 npm run check 并提交生成文件，再推送与版本严格一致的 vX.Y.Z 标签。GitHub Actions 将进行构建、PHP lint、白名单打包、ZIP 完整性与 SHA-256 检查，生成 snowlight-vX.Y.Z.zip 及对应的 .zip.sha256，最后附加到正式 GitHub Release。theme ZIP 解压根目录为 snowlight/。普通 main 提交和 Actions 手动运行不会发布新版本；手动运行只生成供检查的 artifact，允许 RC 版本。更新检查忽略草稿、预发布、源码快照，下载时验证发布附件 SHA-256；此验证用于传输完整性，不能代替对发布者身份、仓库和发布流程的保护。
+
+### 封面、背景与页脚自定义
+
+- 在「外观 → SnowLight → 首页 / 外观」选择单张媒体库图片、媒体库随机图库（最多 60 张）或 HTTPS 外链图片/API。图库按宽高比适配横屏与竖屏，不需要另外上传目录。外链可分别配置电脑和手机，留空回退到已有图源；外部请求由访客浏览器发出，默认不启用。请使用可信的图片服务。
+- 随机图库可通过 `/wp-json/snowlight/v1/gallery?pool=hero&orientation=wide&format=json` 获取一张已配置的本地图片；`pool=wallpaper` 对应背景，`orientation=long` 对应竖图，`format=redirect` 直接返回图片重定向。仅在对应池启用媒体库随机图库时可用，不接受任意 URL 或路径。页面缓存可能固定该页所选图片；接口响应不缓存。
+- 「外观」中的页脚自定义内容使用 WordPress 编辑器，可以填写版权、合作方、站点声明等内容，添加链接和图标。默认留空；不执行脚本、嵌入或短代码。原纯文本备注和页脚图标仍可使用。

@@ -5,3 +5,20 @@ node_modules/
 *.zip
 .DS_Store
 Thumbs.db
+
+dist/
+# Local site data, secrets and private extensions
+*.sql
+*.sql.gz
+*.sqlite*
+*.db
+*.bak
+*.pem
+*.key
+*.p12
+*.pfx
+wp-config.php
+/plugins/
+/private/
+/wp-content/
+/*-private/

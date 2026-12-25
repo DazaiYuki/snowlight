@@ -4,6 +4,8 @@
 
 SnowLight は、個人ブログやポートフォリオ向けの WordPress テーマです。雪を思わせる淡いブルー、すりガラスのような表現、ゆとりのある読みやすいレイアウトを組み合わせました。配色や閲覧機能を好みに合わせて設定できます。
 
+開発には Neon と Astra 6.3 による AI 支援を活用し、設計・テスト・保守は作者が担当しています。
+
 ![SnowLight テーマプレビュー](./screenshot.png)
 
 [プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
@@ -22,6 +24,8 @@ SnowLight は、個人ブログやポートフォリオ向けの WordPress テ�
 - **多言語 UI**：簡体字中国語、繁体字中国語、英語、日本語のインターフェースを収録しています。
 
 ## 導入手順
+
+正式版は WordPress の更新画面に表示されます。「外観 → SnowLight Updates」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
 1. リポジトリをダウンロードまたはクローンし、フォルダ名を `snowlight` にして `wp-content/themes/` に配置します。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。

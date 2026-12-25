@@ -193,4 +193,4 @@ dialog.sl-search-dialog .search-form :is(.search-submit,input[type="submit"]),
 .site-footer .site-footer__analytics,
 .post-grid .post-card.post-card--with-media :is(.post-card__date,.post-card__meta-group),
 .post-grid .post-card.post-card--with-media .post-card__title::before{border-radius:var(--sl-radius-sm);}.post-card.post-card--no-media .post-card__meta-group > a:focus-visible,
-.post-card.post-card--with-media .post-card__meta-group > a:hover{border-radius:var(--sl-radius-xs);}
+.post-card.post-card--with-media .post-card__meta-group > a:hover{border-radius:var(--sl-radius-xs);}picture.sl-hero-picture{display:contents}.site-footer__custom{color:var(--sl-text-muted,inherit);font-size:.875rem;line-height:1.7;overflow-wrap:anywhere;padding-top:.8rem;border-top:1px solid var(--sl-border,rgba(127,127,127,.15));margin-top:.7rem}.site-footer__custom p{margin:.35rem 0}.site-footer__custom img{max-width:min(100%,12rem);max-height:3rem;width:auto;height:auto;vertical-align:middle;object-fit:contain}.site-footer__custom a{color:var(--sl-accent,inherit);font-weight:600;text-decoration:none}.site-footer__custom a:hover{opacity:.78}
