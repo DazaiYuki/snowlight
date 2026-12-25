@@ -1639,3 +1639,11 @@ msgstr ""
 
 msgid "停用 Google Analytics"
 msgstr ""
+
+
+msgid "页脚图标"
+msgstr ""
+
+
+msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
+msgstr ""

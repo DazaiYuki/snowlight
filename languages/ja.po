@@ -1637,3 +1637,11 @@ msgstr "Google Analytics を許可（任意）"
 
 msgid "停用 Google Analytics"
 msgstr "Google Analytics を無効化"
+
+
+msgid "页脚图标"
+msgstr "フッターアイコン"
+
+
+msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
+msgstr "メディアライブラリから画像（PNG、JPG、WebP、GIF、AVIF）を選択またはアップロード。未設定で雪の結晶を表示します。"

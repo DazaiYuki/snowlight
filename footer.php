@@ -7,6 +7,13 @@
 
 $snowlight_footer_note = get_theme_mod( 'snowlight_footer_note', '' );
 $snowlight_footer_note = is_string( $snowlight_footer_note ) ? trim( $snowlight_footer_note ) : '';
+$snowlight_footer_logo_id = snowlight_sanitize_footer_logo_id( get_theme_mod( 'snowlight_footer_logo_id', 0 ) );
+$snowlight_footer_logo_html = $snowlight_footer_logo_id ? wp_get_attachment_image(
+	$snowlight_footer_logo_id,
+	array( 64, 64 ),
+	false,
+	array( 'class' => 'site-footer__brand-logo', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '40px' )
+) : '';
 $snowlight_site_name   = trim( (string) get_bloginfo( 'name', 'display' ) );
 $snowlight_site_desc   = trim( (string) get_bloginfo( 'description', 'display' ) );
 $snowlight_footer_nav  = '';
@@ -56,7 +63,18 @@ if ( $snowlight_is_compact ) {
 						<div class="site-footer__brand">
 							<?php if ( '' !== $snowlight_site_name ) : ?>
 								<a class="site-footer__brand-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-									<span class="site-footer__brand-mark" aria-hidden="true"></span>
+									<?php if ( $snowlight_footer_logo_html ) : ?>
+										<span class="site-footer__brand-mark site-footer__brand-mark--custom" aria-hidden="true"><?php echo wp_kses_post( $snowlight_footer_logo_html ); ?></span>
+									<?php else : ?>
+										<span class="site-footer__brand-mark site-footer__brand-mark--default" aria-hidden="true">
+											<svg class="site-footer__brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+												<path d="M12 9.4L14.25 10.7V13.3L12 14.6L9.75 13.3V10.7Z" fill="currentColor" fill-opacity=".14" stroke-width="1.35"/>
+												<path d="M12 2.5V9.4M12 14.6V21.5M9.75 5.1L12 6.4L14.25 5.1M9.75 18.9L12 17.6L14.25 18.9"/>
+												<path d="M12 2.5V9.4M12 14.6V21.5M9.75 5.1L12 6.4L14.25 5.1M9.75 18.9L12 17.6L14.25 18.9" transform="rotate(60 12 12)"/>
+												<path d="M12 2.5V9.4M12 14.6V21.5M9.75 5.1L12 6.4L14.25 5.1M9.75 18.9L12 17.6L14.25 18.9" transform="rotate(120 12 12)"/>
+											</svg>
+										</span>
+									<?php endif; ?>
 									<span class="site-footer__brand-name"><?php echo esc_html( $snowlight_site_name ); ?></span>
 								</a>
 							<?php endif; ?>

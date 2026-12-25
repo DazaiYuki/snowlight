@@ -78,8 +78,8 @@ if ( $snowlight_compact_heading ) {
 		number_format_i18n( $snowlight_found_posts )
 	);
 	$snowlight_listing_description = wp_kses_post( get_the_archive_description() );
-	$snowlight_desc_plain          = trim( html_entity_decode( wp_strip_all_tags( $snowlight_listing_description ), ENT_QUOTES, 'UTF-8' ) );
-	$snowlight_title_plain         = trim( html_entity_decode( wp_strip_all_tags( $snowlight_listing_title ), ENT_QUOTES, 'UTF-8' ) );
+	$snowlight_desc_plain          = trim( preg_replace( '/[\s\x{00A0}\x{200B}\x{FEFF}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $snowlight_listing_description ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ?? '' );
+	$snowlight_title_plain         = trim( preg_replace( '/[\s\x{00A0}\x{200B}\x{FEFF}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $snowlight_listing_title ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ?? '' );
 	if ( '' === $snowlight_desc_plain || 0 === strcasecmp( $snowlight_desc_plain, $snowlight_title_plain ) ) {
 		$snowlight_listing_description = '';
 	}

@@ -1637,3 +1637,11 @@ msgstr "允許 Google Analytics（選用）"
 
 msgid "停用 Google Analytics"
 msgstr "停用 Google Analytics"
+
+
+msgid "页脚图标"
+msgstr "頁尾圖示"
+
+
+msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
+msgstr "從媒體庫選擇或上傳圖片（PNG、JPG、WebP、GIF、AVIF）；留空使用預設雪花。"

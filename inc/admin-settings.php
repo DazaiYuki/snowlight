@@ -70,6 +70,7 @@ function snowlight_admin_fields( $tab ) {
             return array(
                 'snowlight_wallpaper_id' => $f( __( '站点背景壁纸', 'snowlight' ), 'media', 0, 'snowlight_sanitize_wallpaper_id', __( '使用媒体库中有效的本地图片。', 'snowlight' ) ),
                 'snowlight_wallpaper_intensity' => $f( __( '壁纸显色强度', 'snowlight' ), 'select', 'subtle', 'snowlight_sanitize_wallpaper_intensity', '', array( 'subtle'=>__( '柔和', 'snowlight' ), 'medium'=>__( '适中', 'snowlight' ), 'strong'=>__( '鲜明', 'snowlight' ) ) ),
+                'snowlight_footer_logo_id' => $f( __( '页脚图标', 'snowlight' ), 'media', 0, 'snowlight_sanitize_footer_logo_id', __( '从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。', 'snowlight' ) ),
                 'snowlight_footer_note' => $f( __( '页脚备注', 'snowlight' ), 'textarea', '', 'snowlight_sanitize_footer_note', __( '可选纯文本备注，如备案号、许可证或版权补充说明。支持换行，不支持 HTML；留空则不显示。', 'snowlight' ) ),
             );
         case 'reading':

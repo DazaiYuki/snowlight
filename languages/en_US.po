@@ -1639,3 +1639,11 @@ msgstr "Allow Google Analytics (optional)"
 
 msgid "停用 Google Analytics"
 msgstr "Disable Google Analytics"
+
+
+msgid "页脚图标"
+msgstr "Footer icon"
+
+
+msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
+msgstr "Select or upload an image from the Media Library (PNG, JPG, WebP, GIF, AVIF). Leave empty for the default snowflake."

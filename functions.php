@@ -865,12 +865,38 @@ function snowlight_sanitize_footer_note( $value ) {
  *
  * @param WP_Customize_Manager $wp_customize Customizer manager instance.
  */
+function snowlight_sanitize_footer_logo_id( $value ) {
+	return snowlight_hero_sanitize_attachment_id( $value );
+}
+
 function snowlight_customize_register_footer( $wp_customize ) {
 	$wp_customize->add_section(
 		'snowlight_footer',
 		array(
 			'title'    => __( '页脚设置', 'snowlight' ),
 			'priority' => 160,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'snowlight_footer_logo_id',
+		array(
+			'type' => 'theme_mod',
+			'default' => 0,
+			'transport' => 'refresh',
+			'sanitize_callback' => 'snowlight_sanitize_footer_logo_id',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'snowlight_footer_logo_id',
+			array(
+				'label' => __( '页脚图标', 'snowlight' ),
+				'description' => __( '从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。', 'snowlight' ),
+				'section' => 'snowlight_footer',
+				'mime_type' => 'image',
+			)
 		)
 	);
 
