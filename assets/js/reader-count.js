@@ -1,4 +1,4 @@
-/* One approximate reading per browser and article per UTC day, after visible dwell. */
+/* One approximate reading per browser and article per UTC day, with optional visible dwell. */
 (() => {
   'use strict';
   const cfg = window.snowlightReader;
@@ -6,7 +6,7 @@
   let endpoint;
   try { endpoint = new URL(cfg.url, location.href); if (endpoint.origin !== location.origin) return; } catch (_) { return; }
   let timer = 0, started = 0, elapsed = 0, done = false;
-  const threshold = 12000;
+  const threshold = Number(cfg.dwell) === 12000 ? 12000 : 0;
   const key = 'snowlight.reader.day';
   const readState = () => {
     try {
@@ -49,6 +49,7 @@
   };
   const resume = () => {
     if (done || started || document.visibilityState !== 'visible') return;
+    if (threshold === 0) { submit(); return; }
     started = performance.now();
     timer = window.setTimeout(() => { elapsed += performance.now() - started; started = 0; if (elapsed >= threshold - 50) submit(); else resume(); }, Math.max(0, threshold - elapsed));
   };

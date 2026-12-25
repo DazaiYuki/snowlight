@@ -17,6 +17,13 @@ return array(
 			'min_sha256' => '6051b76b9e3722cc878b7d7b8a2027bb3069a71e99baa0afa0269adc9935f1ce',
 			'ver'        => '6051b76b9e37',
 		),
+		'assets/js/ga4.js' => array(
+			'src_size'   => 2577,
+			'src_sha256' => 'ea1019fdcec61d505099f0a631f51b991f0e9190ac6c38abadeca31921684f8f',
+			'min_size'   => 1720,
+			'min_sha256' => 'c0d3274d90a0efc1e955c38456d76431f24fca9374891219246950477ec66a60',
+			'ver'        => 'c0d3274d90a0',
+		),
 		'assets/js/hero-carousel.js' => array(
 			'src_size'   => 13743,
 			'src_sha256' => 'f24a8bfed2469668ee4de44a5379a820846eed2d56e9f68e7fcb72c557b8fcb7',
@@ -32,11 +39,11 @@ return array(
 			'ver'        => 'c9b577a514d0',
 		),
 		'assets/js/reader-count.js' => array(
-			'src_size'   => 3417,
-			'src_sha256' => 'ba121c3f35fd745b66de6d12ef2744f528a9fe4437f5647d1e8a042b8a89e041',
-			'min_size'   => 2051,
-			'min_sha256' => '3f2999edd6b7045af1d4c639e51e747617a48dfe17829c957f28ae4b144d3f8b',
-			'ver'        => '3f2999edd6b7',
+			'src_size'   => 3506,
+			'src_sha256' => '539d713f10d137da463908e0c5935527b26e9362d1acd4f3fee0b6edcbf84b6e',
+			'min_size'   => 2097,
+			'min_sha256' => '6bafbd2fe3065e1218eb2d809545da53d056d4d2d7d12f5a87ba2f087afe3ea7',
+			'ver'        => '6bafbd2fe306',
 		),
 		'assets/load-more.js' => array(
 			'src_size'   => 39193,

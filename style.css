@@ -4172,3 +4172,16 @@ body.error404 .error-404__panel .sl-home-link:hover {
 		flex: 1 1 8rem;
 	}
 }
+
+/* Optional analytics preference, visible only when the external provider is configured. */
+.site-footer .site-footer__analytics {
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.site-footer .site-footer__analytics[hidden] { display: none; }
+.site-footer .site-footer__analytics:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -83,6 +83,7 @@ if ( $snowlight_is_compact ) {
 					);
 					?>
 				</p>
+				<?php snowlight_ga4_consent_control(); ?>
 				<?php if ( $snowlight_has_note ) : ?>
 					<p class="site-footer__note"><?php echo esc_html( $snowlight_footer_note ); ?></p>
 				<?php endif; ?>

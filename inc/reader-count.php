@@ -5,8 +5,32 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+function snowlight_sanitize_reader_provider( $value ): string {
+    return is_string( $value ) && in_array( $value, array( 'local', 'ga4', 'both' ), true ) ? $value : 'local';
+}
+function snowlight_reader_provider(): string {
+    return snowlight_sanitize_reader_provider( get_theme_mod( 'snowlight_reader_provider', 'local' ) );
+}
 function snowlight_reader_tracking(): bool {
-    return (bool) get_theme_mod( 'snowlight_reader_tracking', false );
+    return (bool) get_theme_mod( 'snowlight_reader_tracking', false ) && 'ga4' !== snowlight_reader_provider();
+}
+function snowlight_sanitize_ga4_id( $value ): string {
+    if ( ! is_string( $value ) ) return '';
+    $value = strtoupper( trim( $value ) );
+    return preg_match( '/^G-[A-Z0-9]{4,20}$/D', $value ) ? $value : '';
+}
+function snowlight_ga4_available(): bool {
+    if ( ! get_theme_mod( 'snowlight_reader_tracking', false ) || 'local' === snowlight_reader_provider() ||
+        ! snowlight_sanitize_ga4_id( get_theme_mod( 'snowlight_ga4_id', '' ) ) ||
+        is_admin() || is_preview() || is_customize_preview() || is_search() || is_404() || current_user_can( 'edit_posts' ) ) return false;
+    if ( is_singular() ) {
+        $post = get_queried_object();
+        if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status || '' !== $post->post_password || ! is_post_publicly_viewable( $post ) ) return false;
+    }
+    return (bool) apply_filters( 'snowlight_ga4_available', true );
+}
+function snowlight_reader_dwell(): bool {
+    return (bool) get_theme_mod( 'snowlight_reader_dwell', false );
 }
 function snowlight_reader_display(): bool {
     return (bool) get_theme_mod( 'snowlight_reader_display', true );
@@ -175,5 +199,19 @@ add_action( 'rest_api_init', static function () {
 add_action( 'wp_enqueue_scripts', static function () {
     if ( ! snowlight_reader_tracking() || ! snowlight_reader_ready() || ! is_singular( 'post' ) || is_preview() || is_customize_preview() || current_user_can( 'edit_posts' ) || ! snowlight_reader_public_post( (int) get_queried_object_id() ) ) return;
     snowlight_enqueue_optimized_script( 'snowlight-reader-count', 'assets/js/reader-count.js', array(), (string) wp_get_theme( get_template() )->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-    wp_localize_script( 'snowlight-reader-count', 'snowlightReader', array( 'post' => (int) get_queried_object_id(), 'url' => rest_url( 'snowlight/v1/read' ) ) );
+    wp_localize_script( 'snowlight-reader-count', 'snowlightReader', array( 'post' => (int) get_queried_object_id(), 'url' => rest_url( 'snowlight/v1/read' ), 'dwell' => snowlight_reader_dwell() ? 12000 : 0 ) );
 }, 30 );
+
+add_action( 'wp_enqueue_scripts', static function () {
+    if ( ! snowlight_ga4_available() ) return;
+    snowlight_enqueue_optimized_script( 'snowlight-ga4', 'assets/js/ga4.js', array(), (string) wp_get_theme( get_template() )->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+    wp_localize_script( 'snowlight-ga4', 'snowlightGA4', array(
+        'id' => snowlight_sanitize_ga4_id( get_theme_mod( 'snowlight_ga4_id', '' ) ),
+        'allow' => __( '允许 Google Analytics（可选）', 'snowlight' ),
+        'revoke' => __( '停用 Google Analytics', 'snowlight' ),
+    ) );
+}, 31 );
+function snowlight_ga4_consent_control(): void {
+    if ( ! snowlight_ga4_available() ) return;
+    echo '<p class="site-footer__note"><button class="site-footer__analytics" type="button" hidden aria-pressed="false" data-snowlight-ga4-consent>' . esc_html__( '允许 Google Analytics（可选）', 'snowlight' ) . '</button></p>';
+}

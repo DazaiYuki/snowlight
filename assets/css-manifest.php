@@ -78,12 +78,12 @@ return array(
 			),
 		),
 		'style.css' => array(
-			'src_size'   => 90068,
-			'src_sha256' => 'eb7edc1518780665f4ccbe6de919ca4995cfbec8bf701c894b76982efca957f7',
+			'src_size'   => 90540,
+			'src_sha256' => 'd6fe4336f8d45e06dfe7719e8b0cfa7750ba5f930885bb9646d68191703fdd9a',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 75673,
-					'ver'  => 'daf0db781ead',
+					'size' => 76009,
+					'ver'  => 'f9715dd8ce23',
 				),
 			),
 		),

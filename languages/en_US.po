@@ -1579,12 +1579,12 @@ msgid "显示文章卡片及正文的浏览计数；历史计数明确标注。"
 msgstr "Display counts on article cards and posts; historical counts are labeled separately."
 
 
-msgid "启用去重阅读统计"
-msgstr "Enable deduplicated reading counts"
+msgid "启用访问统计"
+msgstr "Enable visitor analytics"
 
 
-msgid "单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。"
-msgstr "Counts a visible article after about 12 seconds, at most once per browser per day. No raw IP or permanent identifier is retained. Old theme counts stay separate."
+msgid "站内统计每篇文章每个浏览器每日最多一次；不记录原始 IP 或永久标识。旧主题计数单独保留。"
+msgstr "Local counts are limited to one per article per browser per day. No raw IP or permanent identifier is retained. Old theme counts stay separate."
 
 
 #: inc/admin-settings.php
@@ -1600,3 +1600,42 @@ msgstr "These published pages use templates unavailable in the current theme. Ex
 #: inc/admin-settings.php
 msgid "仅显示前 20 条，请在页面列表中继续检查。"
 msgstr "Only the first 20 are shown. Continue checking in the Pages list."
+
+
+msgid "阅读停留时间限制"
+msgstr "Reading time requirement"
+
+msgid "仅作用于站内去重。开启后需累计可见约12秒；默认关闭，打开可见文章即计数。两种方式均每日去重。"
+msgstr "Applies only to local counts. Enable to count after about 12 seconds of visible reading; off by default, count on opening a visible article. Both modes deduplicate daily."
+
+
+msgid "统计来源"
+msgstr "Analytics source"
+
+
+msgid "站内去重阅读量与 Google 报表口径不同，不会将两者相加。"
+msgstr "Local deduplicated reads and Google reports use different metrics and are not added together."
+
+
+msgid "站内去重"
+msgstr "Local deduplicated reads"
+
+
+msgid "站内去重 + Google Analytics 4"
+msgstr "Local reads + Google Analytics 4"
+
+
+msgid "Google Analytics 4 衡量 ID"
+msgstr "Google Analytics 4 measurement ID"
+
+
+msgid "填写 G- 开头的衡量 ID。仅访客在页脚同意后加载 Google 统计；不读取 Google 报表到公开阅读量。"
+msgstr "Enter a measurement ID starting with G-. Google Analytics loads only after visitors opt in in the footer; Google reports do not populate public read counts."
+
+
+msgid "允许 Google Analytics（可选）"
+msgstr "Allow Google Analytics (optional)"
+
+
+msgid "停用 Google Analytics"
+msgstr "Disable Google Analytics"

@@ -75,7 +75,10 @@ function snowlight_admin_fields( $tab ) {
         case 'reading':
             return array(
                 'snowlight_reader_display' => $f( __( '显示阅读量', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '显示文章卡片及正文的浏览计数；历史计数明确标注。', 'snowlight' ) ),
-                'snowlight_reader_tracking' => $f( __( '启用去重阅读统计', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。', 'snowlight' ) ),
+                'snowlight_reader_tracking' => $f( __( '启用访问统计', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '站内统计每篇文章每个浏览器每日最多一次；不记录原始 IP 或永久标识。旧主题计数单独保留。', 'snowlight' ) ),
+                'snowlight_reader_provider' => $f( __( '统计来源', 'snowlight' ), 'select', 'local', 'snowlight_sanitize_reader_provider', __( '站内去重阅读量与 Google 报表口径不同，不会将两者相加。', 'snowlight' ), array( 'local'=>__( '站内去重', 'snowlight' ), 'ga4'=>'Google Analytics 4', 'both'=>__( '站内去重 + Google Analytics 4', 'snowlight' ) ) ),
+                'snowlight_ga4_id' => $f( __( 'Google Analytics 4 衡量 ID', 'snowlight' ), 'text', '', 'snowlight_sanitize_ga4_id', __( '填写 G- 开头的衡量 ID。仅访客在页脚同意后加载 Google 统计；不读取 Google 报表到公开阅读量。', 'snowlight' ) ),
+                'snowlight_reader_dwell' => $f( __( '阅读停留时间限制', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '仅作用于站内去重。开启后需累计可见约12秒；默认关闭，打开可见文章即计数。两种方式均每日去重。', 'snowlight' ) ),
                 'snowlight_article_auto_toc' => $f( __( '自动生成文章目录', 'snowlight' ), 'check', true, 'snowlight_sanitize_article_auto_toc', __( '文章包含至少 4 个可用标题时显示目录。', 'snowlight' ) ),
                 'snowlight_image_viewer_enabled' => $f( __( '图片查看器', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '点击普通文章图片可查看大图，支持缩放、键盘和触屏。不会接管滑块。', 'snowlight' ) ),
             );
@@ -125,6 +128,7 @@ function snowlight_admin_save() {
         if (!is_callable($spec['sanitize'])) { ++$errors; continue; }
         $value=call_user_func($spec['sanitize'],$raw);
         if ('media'===$spec['type'] && (int)$raw>0 && !(int)$value) { ++$errors; continue; }
+        if ('snowlight_ga4_id'===$key && ''!==trim($raw) && ''===$value) { ++$errors; continue; }
         if ('site_icon'===$key) update_option('site_icon',(int)$value);
         else set_theme_mod($key,$value);
     }

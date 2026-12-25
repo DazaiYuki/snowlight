@@ -1579,11 +1579,11 @@ msgid "显示文章卡片及正文的浏览计数；历史计数明确标注。"
 msgstr ""
 
 
-msgid "启用去重阅读统计"
+msgid "启用访问统计"
 msgstr ""
 
 
-msgid "单篇文章可见约12秒后计数，每个浏览器每日最多一次。不记录原始 IP 或永久标识。旧主题计数单独保留。"
+msgid "站内统计每篇文章每个浏览器每日最多一次；不记录原始 IP 或永久标识。旧主题计数单独保留。"
 msgstr ""
 
 
@@ -1599,4 +1599,43 @@ msgstr ""
 
 #: inc/admin-settings.php
 msgid "仅显示前 20 条，请在页面列表中继续检查。"
+msgstr ""
+
+
+msgid "阅读停留时间限制"
+msgstr ""
+
+msgid "仅作用于站内去重。开启后需累计可见约12秒；默认关闭，打开可见文章即计数。两种方式均每日去重。"
+msgstr ""
+
+
+msgid "统计来源"
+msgstr ""
+
+
+msgid "站内去重阅读量与 Google 报表口径不同，不会将两者相加。"
+msgstr ""
+
+
+msgid "站内去重"
+msgstr ""
+
+
+msgid "站内去重 + Google Analytics 4"
+msgstr ""
+
+
+msgid "Google Analytics 4 衡量 ID"
+msgstr ""
+
+
+msgid "填写 G- 开头的衡量 ID。仅访客在页脚同意后加载 Google 统计；不读取 Google 报表到公开阅读量。"
+msgstr ""
+
+
+msgid "允许 Google Analytics（可选）"
+msgstr ""
+
+
+msgid "停用 Google Analytics"
 msgstr ""

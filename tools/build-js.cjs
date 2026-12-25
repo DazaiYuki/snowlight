@@ -40,6 +40,7 @@ const paths = [
 	'assets/js/image-viewer.js',
 	'assets/js/annotations.js',
 	'assets/js/reader-count.js',
+	'assets/js/ga4.js',
 	'assets/load-more.js',
 	'assets/reading.js',
 ];
