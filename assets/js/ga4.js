@@ -32,6 +32,29 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.id);
     document.head.appendChild(script);
   };
+  const revoke = () => {
+    window[disabled] = true;
+    active = false;
+    if (loaded) {
+      try { window.gtag('consent', 'update', {analytics_storage: 'denied'}); } catch (_) {}
+    }
+    reflect();
+  };
+  // A consent withdrawal must reach already-open same-origin tabs. Recheck
+  // after a frozen/BFCache page returns, in case its storage event was delayed.
+  // Do not start analytics in a background tab merely because another grants.
+  const checkWithdrawal = () => {
+    if (!active) return;
+    try { if (localStorage.getItem(storageKey) === 'yes') return; } catch (_) {}
+    revoke();
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === storageKey || event.key === null) checkWithdrawal();
+  });
+  window.addEventListener('pageshow', checkWithdrawal);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkWithdrawal();
+  });
   control.hidden = false;
   reflect();
   if (active) load();
@@ -40,14 +63,13 @@
       if (active) {
         window[disabled] = true;
         localStorage.removeItem(storageKey);
-        if (loaded) window.gtag('consent', 'update', {analytics_storage: 'denied'});
-        active = false;
+        revoke();
       } else {
         localStorage.setItem(storageKey, 'yes');
         active = true;
         load();
+        reflect();
       }
-      reflect();
-    } catch (_) { window[disabled] = true; active = false; reflect(); }
+    } catch (_) { revoke(); }
   });
 })();

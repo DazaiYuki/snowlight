@@ -18,11 +18,11 @@ return array(
 			'ver'        => '6051b76b9e37',
 		),
 		'assets/js/ga4.js' => array(
-			'src_size'   => 2577,
-			'src_sha256' => 'ea1019fdcec61d505099f0a631f51b991f0e9190ac6c38abadeca31921684f8f',
-			'min_size'   => 1720,
-			'min_sha256' => 'c0d3274d90a0efc1e955c38456d76431f24fca9374891219246950477ec66a60',
-			'ver'        => 'c0d3274d90a0',
+			'src_size'   => 3365,
+			'src_sha256' => '9418258064160f2392baa9ebfecf57a88b49df7062dc8fa3715c69997dc57f21',
+			'min_size'   => 2047,
+			'min_sha256' => 'cbd4784fcc9ea876f46e85f4d43dc45d889902bd162a7f2f1b4de1d00fecb7d1',
+			'ver'        => 'cbd4784fcc9e',
 		),
 		'assets/js/hero-carousel.js' => array(
 			'src_size'   => 13743,
