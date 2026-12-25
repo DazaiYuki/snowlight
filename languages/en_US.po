@@ -1764,3 +1764,39 @@ msgstr "Check for stable releases"
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 更新"
 msgstr "WordPress Updates"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "阅读岛中的站点标志。留空时默认继承站点图标。"
+msgstr "Site branding in the floating navigation. Leave blank to inherit the site icon."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "自动继承站点图标"
+msgstr "Inherit site icon automatically"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "未单独设置站点标志时使用 WordPress 原生站点图标；关闭后留空显示站点名称。"
+msgstr "Use the native WordPress site icon when no custom logo is set. Disable to use the site name instead."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "显示前台管理工具栏"
+msgstr "Show front-end admin toolbar"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户原生权限不受影响。"
+msgstr "Hide the WordPress toolbar on the public-facing site by default. Dashboard access and user permissions are unaffected."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "注册用户头像来源"
+msgstr "Registered-user avatar source"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
+msgstr "The native source follows WordPress avatar settings and may contact an external avatar service from the browser. Local-only mode disables external portraits. Guest comments still use only local avatars."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 原生头像"
+msgstr "Native WordPress avatars"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅本站头像"
+msgstr "Local site avatars only"

@@ -1,6 +1,6 @@
 {
   "name": "snowlight-wordpress-theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "GPL-2.0-or-later",
   "scripts": {
@@ -8,7 +8,7 @@
     "check": "node tools/build-css.cjs --check && node tools/build-js.cjs --check"
   },
   "devDependencies": {
-    "postcss": "8.4.49",
-    "terser": "5.38.0"
+    "postcss": "8.5.35",
+    "terser": "5.51.4"
   }
 }

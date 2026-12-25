@@ -10,7 +10,7 @@ SnowLight は、個人ブログやポートフォリオ向けの WordPress テ�
 
 [プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0.0** · 初の正式リリース
+> **1.0.1** · 正式リリース
 
 ## 主な機能
 
@@ -27,13 +27,13 @@ SnowLight は、個人ブログやポートフォリオ向けの WordPress テ�
 
 正式版は WordPress の更新画面に表示されます。「外観 → SnowLight の更新」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
-1. [Releases](https://github.com/DazaiYuki/snowlight/releases) から `snowlight-v1.0.0.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
+1. [Releases](https://github.com/DazaiYuki/snowlight/releases) から `snowlight-v1.0.1.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。
 3. 「外観 → SnowLight」からトップ表示、フッターの内容、各種オプション機能を設定し、メニューやサイト基本情報、メディアは WordPress 標準画面で管理します。
 
 動作要件：WordPress 6.0+ / PHP 7.4+。現在の検証環境は WordPress 7.2 / PHP 8.4 です。既存サイトへの導入前にはバックアップを取ってください。
 
-開発時は `npm install`、`npm run build`、`npm run check` を利用できます。WordPress への通常デプロイに Node.js は不要です。
+開発時は `npm ci`、`npm run build`、`npm run check` を利用できます。WordPress への通常デプロイに Node.js は不要です。
 
 詳しい設定やビルド手順、互換性の目安は [ドキュメント](docs/usage.md) をご覧ください。
 

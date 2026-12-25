@@ -1,5 +1,5 @@
 <?php
-/** Shared local-only native author and guest comment avatar resolver. @package Snowlight */
+/** Registered author avatars with optional local-only mode; guest comment avatars stay local-only. @package Snowlight */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -119,14 +119,17 @@ $snowlight_validate_local_avatar_url = static function ( $url ) use (
 	return $url;
 };
 
+$snowlight_native_registered_avatars = 'native' === get_theme_mod( 'snowlight_registered_avatar_source', 'native' );
+
 $snowlight_get_author_avatar_url = static function ( int $author_id, int $size = 28 ) use (
 	&$snowlight_avatar_cache,
 	$snowlight_avatar_origin,
 	$snowlight_uploads_path,
 	$snowlight_has_avatar_url_filter,
-	$snowlight_validate_local_avatar_url
+	$snowlight_validate_local_avatar_url,
+    $snowlight_native_registered_avatars
 ): string {
-	if ( $author_id <= 0 || ! get_option( 'show_avatars' ) || null === $snowlight_avatar_origin || '' === $snowlight_uploads_path ) {
+	if ( $author_id <= 0 || ! get_option( 'show_avatars' ) || ( ! $snowlight_native_registered_avatars && ( null === $snowlight_avatar_origin || '' === $snowlight_uploads_path ) ) ) {
 		return '';
 	}
 	$size      = $size > 0 ? min( 128, $size ) : 28;
@@ -134,7 +137,7 @@ $snowlight_get_author_avatar_url = static function ( int $author_id, int $size =
 	if ( array_key_exists( $cache_key, $snowlight_avatar_cache ) ) {
 		return $snowlight_avatar_cache[ $cache_key ];
 	}
-	if ( ! $snowlight_has_avatar_url_filter() ) {
+	if ( ! $snowlight_native_registered_avatars && ! $snowlight_has_avatar_url_filter() ) {
 		return '';
 	}
 
@@ -143,10 +146,14 @@ $snowlight_get_author_avatar_url = static function ( int $author_id, int $size =
 		$author_id,
 		array(
 			'size'    => $size,
-			'default' => 'blank',
+			'default' => $snowlight_native_registered_avatars ? get_option( 'avatar_default', 'mystery' ) : 'blank',
 		)
 	);
-	$validated                            = $snowlight_validate_local_avatar_url( $url );
+	$validated = $snowlight_validate_local_avatar_url( $url );
+    if ( '' === $validated && $snowlight_native_registered_avatars ) {
+        // Only browser-loaded HTTPS URLs from the existing WordPress avatar provider. No server fetch.
+        $validated = snowlight_gallery_external_url( $url );
+    }
 	$snowlight_avatar_cache[ $cache_key ] = $validated;
 	return $validated;
 };

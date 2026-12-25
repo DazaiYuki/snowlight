@@ -4,12 +4,12 @@ return array(
 	'schema' => 1,
 	'files'  => array(
 		'assets/archives.css' => array(
-			'src_size'   => 14509,
-			'src_sha256' => '0cdc864707b9fc19779828c5917e5365d721e4b123c18dd6de534781478ff559',
+			'src_size'   => 14639,
+			'src_sha256' => 'fb5920ad4a9d4d78ea4c0217fd7e6bd17e02d8173097fc11cb9af37e43777c34',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 12764,
-					'ver'  => 'd9412e71e7f1',
+					'size' => 12891,
+					'ver'  => 'd94d5ebc33e9',
 				),
 			),
 		),
@@ -34,12 +34,12 @@ return array(
 			),
 		),
 		'assets/css/home-nav.css' => array(
-			'src_size'   => 71108,
-			'src_sha256' => 'dc9b1cb5b6908f18f6c73faeef1622c1508710f4a5ae08dc823c4dd023eac828',
+			'src_size'   => 71623,
+			'src_sha256' => '87ad3f5832b8a5737c0e5854cf47b382828b21bc03feff7afb47ef92abe2ddbb',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 55141,
-					'ver'  => '58436f25772b',
+					'size' => 55559,
+					'ver'  => 'b95f97e559e1',
 				),
 			),
 		),
@@ -64,30 +64,30 @@ return array(
 			),
 		),
 		'assets/reading.css' => array(
-			'src_size'   => 175141,
-			'src_sha256' => 'e9f4cf930cf80a173fa773cb1f55b2f3408247e7114075249af6ddcdbda13097',
+			'src_size'   => 175477,
+			'src_sha256' => 'c539014c05eb42719cd2e44206d5c97ce751e76195a249b026d2be00389f77ec',
 			'variants'   => array(
 				'.listing.min.css' => array(
-					'size' => 92273,
-					'ver'  => '98e962f15b2d',
+					'size' => 92605,
+					'ver'  => '889684227aaa',
 				),
 				'.min.css' => array(
-					'size' => 148756,
-					'ver'  => '30b9d19ce5db',
+					'size' => 149088,
+					'ver'  => 'e244d35f1bfc',
 				),
 				'.singular.min.css' => array(
-					'size' => 131348,
-					'ver'  => '377050270bb4',
+					'size' => 131680,
+					'ver'  => '60b214c1dfd0',
 				),
 			),
 		),
 		'style.css' => array(
 			'src_size'   => 91732,
-			'src_sha256' => 'b2866d8ef4addcd94caa8840660224885fcc67c11b7716210e51bfd99a69e771',
+			'src_sha256' => '1a931a87e259e3447eeb42e55e5228c612454cc705bd6dce1a9274951982ad5e',
 			'variants'   => array(
 				'.min.css' => array(
 					'size' => 76980,
-					'ver'  => '977e733097ed',
+					'ver'  => 'e967ceaa39a1',
 				),
 			),
 		),

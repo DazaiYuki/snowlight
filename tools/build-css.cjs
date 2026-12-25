@@ -1,7 +1,7 @@
-// Optional offline CSS build. Requires PostCSS 8.4.49 (audited build version).
+// Optional offline CSS build. Requires PostCSS 8.5.35 (audited build version).
 // No install or Node runtime is needed on the WordPress server.
 const crypto=require('node:crypto'), fs=require('node:fs'), path=require('node:path'), postcss=require('postcss');
-const EXPECTED_POSTCSS='8.4.49', postcssVersion=require('postcss/package.json').version;
+const EXPECTED_POSTCSS="8.5.35", postcssVersion=require('postcss/package.json').version;
 if(postcssVersion!==EXPECTED_POSTCSS)throw Error(`Expected PostCSS ${EXPECTED_POSTCSS}, found ${postcssVersion}`);
 const args=process.argv.slice(2);
 let checkOnly=false;
@@ -31,7 +31,7 @@ function minify(ast, from) {
  });
  r.raws.after='';
  const out=r.toString();
- if(JSON.stringify(normalized(postcss.parse(out,{from})))!==JSON.stringify(normalized(ast)))throw Error(`CSS AST changed: ${from}`);
+ if(JSON.stringify(normalized(postcss.parse(out,{from,map:false})))!==JSON.stringify(normalized(ast)))throw Error(`CSS AST changed: ${from}`);
  return out;
 }
 // Only selectors whose every comma-separated branch is explicitly rooted in
@@ -94,7 +94,7 @@ function renderManifest(entries) {
 }
 const outputs=[], manifestEntries=Object.create(null);
 for(const rel of paths){
- const f=path.join(root,rel),sourceBuf=fs.readFileSync(f),source=sourceBuf.toString('utf8'),ast=postcss.parse(source,{from:rel});
+ const f=path.join(root,rel),sourceBuf=fs.readFileSync(f),source=sourceBuf.toString('utf8'),ast=postcss.parse(source,{from:rel,map:false});
  const outBuf=Buffer.from(minify(ast,rel),'utf8');
  outputs.push({rel:rel.replace(/\.css$/,'.min.css'),buf:outBuf,log:[rel,sourceBuf.length,outBuf.length]});
  const variants=Object.create(null);

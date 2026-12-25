@@ -22,6 +22,24 @@ if ( is_admin() ) {
 }
 require_once get_template_directory() . '/inc/hero-styles.php';
 require_once get_template_directory() . '/inc/gallery.php';
+
+/** The front-end account menu already offers dashboard and logout. Preserve the toolbar in wp-admin. */
+add_filter( 'show_admin_bar', static function ( $show ) {
+    if ( is_admin() || is_customize_preview() ) return $show;
+    return get_theme_mod( 'snowlight_show_front_admin_bar', false ) ? $show : false;
+}, 20 );
+
+/** Use the native site icon as a display-only fallback; never write a custom logo setting. */
+function snowlight_sanitize_registered_avatar_source( $value ) {
+    return 'local' === $value ? 'local' : 'native';
+}
+
+function snowlight_inherited_site_icon_id() {
+    if ( ! get_theme_mod( 'snowlight_use_site_icon_as_logo', true ) ) return 0;
+    $id = absint( get_option( 'site_icon', 0 ) );
+    return $id && wp_attachment_is_image( $id ) ? $id : 0;
+}
+
 require_once get_template_directory() . '/inc/theme-updates.php';
 
 /**

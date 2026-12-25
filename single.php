@@ -56,7 +56,7 @@ while ( have_posts() ) :
 						<?php if ( '' !== $snowlight_author_url ) : ?>
 							<?php if ( '' !== $snowlight_author_avatar ) : ?>
 								<a class="entry-author entry-author__link entry-author--has-avatar" href="<?php echo esc_url( $snowlight_author_url ); ?>" rel="author">
-									<img class="entry-author__avatar" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="20" height="20" decoding="async" fetchpriority="low" aria-hidden="true">
+									<img class="entry-author__avatar" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="20" height="20" decoding="async" fetchpriority="low" aria-hidden="true" referrerpolicy="no-referrer">
 									<span class="entry-author__name"><?php echo esc_html( $snowlight_author_name ); ?></span>
 								</a>
 							<?php else : ?>
@@ -64,7 +64,7 @@ while ( have_posts() ) :
 							<?php endif; ?>
 						<?php elseif ( '' !== $snowlight_author_avatar ) : ?>
 							<span class="entry-author entry-author--has-avatar">
-								<img class="entry-author__avatar" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="20" height="20" decoding="async" fetchpriority="low" aria-hidden="true">
+								<img class="entry-author__avatar" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="20" height="20" decoding="async" fetchpriority="low" aria-hidden="true" referrerpolicy="no-referrer">
 								<span class="entry-author__name"><?php echo esc_html( $snowlight_author_name ); ?></span>
 							</span>
 						<?php else : ?>
@@ -149,16 +149,14 @@ while ( have_posts() ) :
 				?>
 				<aside class="entry-author-panel" aria-label="<?php esc_attr_e( '作者简介', 'snowlight' ); ?>">
 					<div class="entry-author-panel__header">
-						<?php if ( '' !== $snowlight_author_avatar ) : ?>
-							<img class="entry-author-panel__avatar" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="36" height="36" loading="lazy" decoding="async">
-						<?php else : ?>
-							<span class="entry-author-panel__avatar entry-author-panel__avatar--fallback" aria-hidden="true">
-								<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+						<span class="entry-author-panel__avatar entry-author-panel__avatar--fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 									<circle cx="12" cy="8" r="4"></circle>
 									<path d="M4 20c1.8-3.4 4.8-5 8-5s6.2 1.6 8 5"></path>
 								</svg>
-							</span>
-						<?php endif; ?>
+                            <?php if ( '' !== $snowlight_author_avatar ) : ?>
+                                <img class="entry-author-panel__photo" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                            <?php endif; ?>
+                        </span>
 
 						<?php if ( '' !== $snowlight_author_panel_url ) : ?>
 							<a

@@ -174,10 +174,9 @@ if (
 		<div class="author-profile__identity">
 			<?php if ( $snowlight_author_profile_show_avatar ) : ?>
 				<div class="author-profile__avatar<?php echo '' !== $snowlight_author_profile_avatar_url ? ' author-profile__avatar--image' : ' author-profile__avatar--placeholder'; ?>" aria-hidden="true">
+					<span class="author-profile__initial"><?php echo esc_html( $snowlight_author_profile_initial ); ?></span>
 					<?php if ( '' !== $snowlight_author_profile_avatar_url ) : ?>
-						<img class="author-profile__avatar-img" src="<?php echo esc_url( $snowlight_author_profile_avatar_url ); ?>" alt="" width="104" height="104" decoding="async" fetchpriority="low">
-					<?php else : ?>
-						<span class="author-profile__initial"><?php echo esc_html( $snowlight_author_profile_initial ); ?></span>
+						<img class="author-profile__avatar-img" src="<?php echo esc_url( $snowlight_author_profile_avatar_url ); ?>" alt="" width="104" height="104" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

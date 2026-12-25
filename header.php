@@ -19,6 +19,17 @@ $snowlight_is_front_hero      = is_front_page() && ! is_paged();
 $snowlight_section_label      = snowlight_get_section_label();
 $snowlight_site_name          = trim( (string) get_bloginfo( 'name', 'display' ) );
 $snowlight_description        = trim( (string) get_bloginfo( 'description', 'display' ) );
+$snowlight_logo_html = '';
+if ( has_custom_logo() ) {
+    $snowlight_logo_html = get_custom_logo();
+} elseif ( $snowlight_icon_id = snowlight_inherited_site_icon_id() ) {
+    $snowlight_icon_html = wp_get_attachment_image( $snowlight_icon_id, 'thumbnail', false, array(
+        'class' => 'custom-logo', 'alt' => '', 'sizes' => '48px', 'decoding' => 'async',
+    ) );
+    if ( $snowlight_icon_html ) {
+        $snowlight_logo_html = '<a class="custom-logo-link" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( $snowlight_site_name ) . '">' . $snowlight_icon_html . '</a>';
+    }
+}
 $snowlight_hero_data          = array(
 	'image_id'  => 0,
 	'post_id'   => 0,
@@ -56,9 +67,9 @@ if ( $snowlight_is_front_hero ) {
 <a class="skip-link screen-reader-text" href="<?php echo $snowlight_is_sole_featured ? '#snowlight-featured-hero' : '#content'; ?>"><?php esc_html_e( '跳至正文', 'snowlight' ); ?></a>
 <header class="site-header site-header--reference-home<?php echo $snowlight_is_front_hero ? '' : ' site-header--reference-inner'; ?>">
 	<div class="site-container site-header__inner">
-		<div class="site-brand<?php echo has_custom_logo() ? ' site-brand--has-logo' : ''; ?>">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
+		<div class="site-brand<?php echo $snowlight_logo_html ? ' site-brand--has-logo' : ''; ?>">
+			<?php if ( $snowlight_logo_html ) : ?>
+				<?php echo wp_kses_post( $snowlight_logo_html ); ?>
 			<?php endif; ?>
 			<p class="site-title<?php echo $snowlight_hero_repeats_brand ? ' site-title--hero-duplicate' : ''; ?>">
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name', 'display' ) ); ?></a>
@@ -110,9 +121,20 @@ if ( $snowlight_is_front_hero ) {
 			$snowlight_logged_in    = is_user_logged_in();
 			$snowlight_user_label   = '';
 			$snowlight_user_mark    = '';
+			$snowlight_user_avatar  = '';
 			$snowlight_redirect_url = home_url( '/' );
 			if ( $snowlight_logged_in ) {
 				$snowlight_user       = wp_get_current_user();
+                $avatar_html = get_avatar( $snowlight_user->ID, 96, '404', '', array(
+                    'class' => 'sl-ref-account__photo', 'loading' => 'eager',
+                    'extra_attr' => 'referrerpolicy="no-referrer" decoding="async"',
+                ) );
+                if ( is_string( $avatar_html ) ) {
+                    $snowlight_user_avatar = wp_kses( $avatar_html, array( 'img' => array(
+                        'src'=>true, 'srcset'=>true, 'sizes'=>true, 'alt'=>true, 'class'=>true,
+                        'width'=>true, 'height'=>true, 'loading'=>true, 'decoding'=>true, 'referrerpolicy'=>true,
+                    ) ), array( 'https', 'http' ) );
+                }
 				$snowlight_user_label = '' !== trim( (string) $snowlight_user->display_name )
 					? trim( (string) $snowlight_user->display_name )
 					: trim( (string) $snowlight_user->user_login );
@@ -144,6 +166,7 @@ if ( $snowlight_is_front_hero ) {
 								<path d="M5 19.25a7 7 0 0 1 14 0"></path>
 							</svg>
 						<?php endif; ?>
+						<?php echo $snowlight_user_avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized above. ?>
 					</span>
 				</summary>
 				<div class="sl-ref-account__panel" role="group" aria-label="<?php esc_attr_e( '账户面板', 'snowlight' ); ?>">
@@ -157,6 +180,7 @@ if ( $snowlight_is_front_hero ) {
 									<path d="M5 19.25a7 7 0 0 1 14 0"></path>
 								</svg>
 							<?php endif; ?>
+							<?php echo $snowlight_user_avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized above. ?>
 						</span>
 						<?php if ( $snowlight_logged_in ) : ?>
 							<p class="sl-ref-account__name"><?php echo esc_html( '' !== $snowlight_user_label ? $snowlight_user_label : __( '当前账户', 'snowlight' ) ); ?></p>

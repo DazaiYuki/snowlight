@@ -1762,3 +1762,39 @@ msgstr "檢查穩定版本更新"
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 更新"
 msgstr "WordPress 更新"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "阅读岛中的站点标志。留空时默认继承站点图标。"
+msgstr "閱讀島中的網站標誌。留空時預設繼承網站圖示。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "自动继承站点图标"
+msgstr "自動繼承網站圖示"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "未单独设置站点标志时使用 WordPress 原生站点图标；关闭后留空显示站点名称。"
+msgstr "未單獨設定網站標誌時使用 WordPress 原生網站圖示；關閉後留空顯示網站名稱。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "显示前台管理工具栏"
+msgstr "顯示前台管理工具列"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户原生权限不受影响。"
+msgstr "預設隱藏網站頂端的 WordPress 管理工具列；後台及使用者原生權限不受影響。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "注册用户头像来源"
+msgstr "註冊使用者頭像來源"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
+msgstr "原生來源遵循 WordPress 頭像設定，可能由訪客瀏覽器請求外部頭像服務；僅本站模式停用外部頭像。匿名留言仍只顯示本站頭像。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 原生头像"
+msgstr "WordPress 原生頭像"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅本站头像"
+msgstr "僅本站頭像"

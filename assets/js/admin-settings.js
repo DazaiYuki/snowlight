@@ -15,6 +15,7 @@
     var error=box.querySelector('[data-sl-media-error]');if(error){error.hidden=true;error.textContent='';}
     box.querySelector('input').value=String(id||0);
     var preview=box.querySelector('[data-sl-preview]'); preview.replaceChildren();
+    if(!src && !id)src=box.getAttribute('data-sl-fallback')||'';
     if(src){var img=document.createElement('img');img.src=src;img.alt='';preview.append(img);}
     else { var span=document.createElement('span');span.textContent=i18n.empty||'No image selected';preview.append(span); }
   }

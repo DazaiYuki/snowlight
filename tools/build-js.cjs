@@ -1,4 +1,4 @@
-// Optional offline JS build. Requires Terser 5.38.0 (audited build version).
+// Optional offline JS build. Requires Terser 5.51.4 (audited build version).
 // No install or Node runtime is needed on the WordPress server.
 'use strict';
 
@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const terser = require('terser');
 
-const EXPECTED_TERSER = '5.38.0';
+const EXPECTED_TERSER = '5.51.4';
 const terserVersion = require('terser/package.json').version;
 if (terserVersion !== EXPECTED_TERSER) {
 	throw new Error(`Expected Terser ${EXPECTED_TERSER}, found ${terserVersion}`);

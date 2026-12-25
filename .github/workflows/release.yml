@@ -1,6 +1,7 @@
 name: Theme release
 on:
   push:
+    branches: ['main']
     tags: ['v*.*.*']
   workflow_dispatch:
 
@@ -18,12 +19,15 @@ jobs:
         with:
           node-version: '22'
       - name: Install build dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify locked build dependencies
+        run: npm audit --audit-level=moderate --ignore-scripts
       - name: Build and verify assets
         run: |
           npm run build
           npm run check
-          git diff --exit-code -- assets style.min.css
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
       - name: Lint PHP
         run: |
           php --version

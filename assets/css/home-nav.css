@@ -2070,3 +2070,8 @@
     border-radius:var(--sl-radius-sm);
   }
 }
+
+/* Native account portraits cover the existing initials; failed images fall back to them. */
+.site-header .sl-ref-account__avatar,.site-header .sl-ref-account__badge{position:relative;overflow:hidden;border-radius:50%}
+.site-header .sl-ref-account__avatar img,.site-header .sl-ref-account__badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;color:transparent}
+.site-header .sl-ref-account__avatar img[hidden],.site-header .sl-ref-account__badge img[hidden]{display:none}

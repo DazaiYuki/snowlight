@@ -10,7 +10,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0.0** · First stable release
+> **1.0.1** · Stable release
 
 ## Features
 
@@ -27,13 +27,13 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight Updates; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-v1.0.0.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-v1.0.1.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 
 Requirements: WordPress 6.0+ and PHP 7.4+. Currently tested on WordPress 7.2 and PHP 8.4. Back up an existing site before changing themes.
 
-Optional dev commands: `npm install`, `npm run build`, `npm run check` (Node.js is not needed to deploy).
+Optional dev commands: `npm ci`, `npm run build`, `npm run check` (Node.js is not needed to deploy).
 
 Full guide and compatibility notes: [docs/usage.md](docs/usage.md).
 

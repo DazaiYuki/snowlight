@@ -118,6 +118,17 @@
   const siteNav = header.querySelector('.site-nav');
   const isRefHome = header.classList.contains('site-header--reference-home');
   const accountDetails = isRefHome ? header.querySelector('.sl-ref-account') : null;
+  if (accountDetails) accountDetails.querySelectorAll('.sl-ref-account__avatar img,.sl-ref-account__badge img').forEach((photo) => {
+    const onError = () => { photo.hidden = true; };
+    photo.addEventListener('error', onError, { once: true });
+    if (photo.complete && !photo.naturalWidth) onError();
+  });
+  // Keep native avatar failures decorative and let their local fallback or name remain.
+  const authorAvatarSelector = 'img.entry-author__avatar,img.entry-author-panel__photo,img.post-card__author-avatar,img.author-profile__avatar-img,img.sl-comment-avatar';
+  const hideFailedAuthorAvatar = (photo) => { if (photo && photo.matches && photo.matches(authorAvatarSelector)) photo.hidden = true; };
+  document.addEventListener('error', (event) => hideFailedAuthorAvatar(event.target), true);
+  document.querySelectorAll(authorAvatarSelector).forEach((photo) => { if (photo.complete && !photo.naturalWidth) hideFailedAuthorAvatar(photo); });
+
   const accountSummary = accountDetails ? accountDetails.querySelector(':scope > summary') : null;
   const desktopMenu = matchMedia('(min-width: 960px)');
   const coarseDesktop = matchMedia('(min-width: 960px) and (pointer: coarse)');

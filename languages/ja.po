@@ -1762,3 +1762,39 @@ msgstr "安定版の更新を確認する"
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 更新"
 msgstr "WordPress の更新"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "阅读岛中的站点标志。留空时默认继承站点图标。"
+msgstr "ナビゲーションのサイトロゴ。空欄の場合はサイトアイコンを継承します。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "自动继承站点图标"
+msgstr "サイトアイコンを自動継承"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "未单独设置站点标志时使用 WordPress 原生站点图标；关闭后留空显示站点名称。"
+msgstr "ロゴが未設定の場合は WordPress 標準のサイトアイコンを使用します。無効にするとサイト名を表示します。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "显示前台管理工具栏"
+msgstr "フロントエンドの管理バーを表示"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户原生权限不受影响。"
+msgstr "既定でサイト表示中の WordPress 管理バーを非表示にします。管理画面とユーザー権限には影響しません。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "注册用户头像来源"
+msgstr "登録ユーザーのアバター取得元"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
+msgstr "WordPress 標準のアバター設定に従い、ブラウザーから外部アバターサービスに接続する場合があります。サイト内のみの設定では外部画像を使用しません。ゲストコメントは引き続きローカル画像のみです。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 原生头像"
+msgstr "WordPress 標準アバター"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅本站头像"
+msgstr "サイト内のアバターのみ"

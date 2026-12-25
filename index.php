@@ -192,7 +192,7 @@ if ( $snowlight_compact_heading ) {
 								<?php if ( $snowlight_author_url ) : ?>
 									<a class="post-card__author" href="<?php echo esc_url( $snowlight_author_url ); ?>" aria-label="<?php echo esc_attr( sprintf( __( '作者：%s', 'snowlight' ), $snowlight_author_name ) ); ?>">
 										<?php if ( '' !== $snowlight_author_avatar_url ) : ?>
-											<img class="post-card__author-avatar" src="<?php echo esc_url( $snowlight_author_avatar_url ); ?>" width="14" height="14" alt="" loading="lazy" decoding="async" />
+											<img class="post-card__author-avatar" src="<?php echo esc_url( $snowlight_author_avatar_url ); ?>" width="14" height="14" alt="" loading="lazy" decoding="async"  referrerpolicy="no-referrer"/>
 										<?php else : ?>
 											<svg class="post-card__meta-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 8a3.25 3.25 0 1 0 0-6.5A3.25 3.25 0 0 0 8 8Zm0 1.5c-3.04 0-5.5 1.72-5.5 3.85 0 .36.29.65.65.65h9.7c.36 0 .65-.29.65-.65 0-2.13-2.46-3.85-5.5-3.85Z"/></svg>
 										<?php endif; ?>
@@ -201,7 +201,7 @@ if ( $snowlight_compact_heading ) {
 								<?php else : ?>
 									<span class="post-card__author">
 										<?php if ( '' !== $snowlight_author_avatar_url ) : ?>
-											<img class="post-card__author-avatar" src="<?php echo esc_url( $snowlight_author_avatar_url ); ?>" width="14" height="14" alt="" loading="lazy" decoding="async" />
+											<img class="post-card__author-avatar" src="<?php echo esc_url( $snowlight_author_avatar_url ); ?>" width="14" height="14" alt="" loading="lazy" decoding="async"  referrerpolicy="no-referrer"/>
 										<?php else : ?>
 											<svg class="post-card__meta-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 8a3.25 3.25 0 1 0 0-6.5A3.25 3.25 0 0 0 8 8Zm0 1.5c-3.04 0-5.5 1.72-5.5 3.85 0 .36.29.65.65.65h9.7c.36 0 .65-.29.65-.65 0-2.13-2.46-3.85-5.5-3.85Z"/></svg>
 										<?php endif; ?>

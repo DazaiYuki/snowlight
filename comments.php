@@ -164,7 +164,7 @@ if ( post_password_required() ) {
 				}
 				if ( is_string( $local_url ) && '' !== $local_url ) {
 					return sprintf(
-						'<img src="%1$s" alt="" width="%2$d" height="%2$d" class="avatar avatar-%2$d photo sl-comment-avatar" loading="lazy" decoding="async" />',
+						'<img src="%1$s" alt="" width="%2$d" height="%2$d" class="avatar avatar-%2$d photo sl-comment-avatar" loading="lazy" decoding="async" referrerpolicy="no-referrer" />',
 						esc_url( $local_url ),
 						$avatar_size
 					);

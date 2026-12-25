@@ -495,3 +495,6 @@ body.author .author-posts-heading__title {
 	body.author .author-profile__website:focus-visible { outline-color: Highlight; }
 	body.author .author-posts-heading::after { border-color: CanvasText; }
 }
+
+body.author .author-profile__avatar-img{position:absolute;inset:0}
+body.author .author-profile__avatar-img[hidden]{display:none}

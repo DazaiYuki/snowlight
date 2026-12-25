@@ -31,4 +31,4 @@ body.author .author-profile__drift::after{position:absolute;display:block;border
 	body.author .author-profile__bio,
 	body.author .author-profile__about-title,
 	body.author .author-posts-heading,
-	body.author .author-posts-heading__title{color:CanvasText;}body.author .author-profile__website{color:LinkText;}body.author .author-profile__website:focus-visible{outline-color:Highlight;}body.author .author-posts-heading::after{border-color:CanvasText;}}
+	body.author .author-posts-heading__title{color:CanvasText;}body.author .author-profile__website{color:LinkText;}body.author .author-profile__website:focus-visible{outline-color:Highlight;}body.author .author-posts-heading::after{border-color:CanvasText;}}body.author .author-profile__avatar-img{position:absolute;inset:0}body.author .author-profile__avatar-img[hidden]{display:none}

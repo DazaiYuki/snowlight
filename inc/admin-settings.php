@@ -47,7 +47,8 @@ function snowlight_admin_fields( $tab ) {
         case 'identity':
             $out = array(
                 'site_icon' => $f( __( '站点图标', 'snowlight' ), 'media', 0, 'snowlight_admin_sanitize_site_icon', __( '浏览器标签与设备快捷方式使用的 WordPress 原生图标。建议选择至少 512×512 的正方形图片。', 'snowlight' ) ),
-                'custom_logo' => $f( __( '站点标志', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id', __( '阅读岛中的站点标志。留空时显示站点标题。', 'snowlight' ) ),
+                'snowlight_use_site_icon_as_logo' => $f( __( '自动继承站点图标', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '未单独设置站点标志时使用 WordPress 原生站点图标；关闭后留空显示站点名称。', 'snowlight' ) ),
+                'custom_logo' => $f( __( '站点标志', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id', __( '阅读岛中的站点标志。留空时默认继承站点图标。', 'snowlight' ) ),
             );
             if ( ! current_user_can( 'manage_options' ) ) unset( $out['site_icon'] );
             return $out;
@@ -82,6 +83,8 @@ function snowlight_admin_fields( $tab ) {
             return $out;
         case 'appearance':
             return snowlight_admin_gallery_fields('wallpaper') + array(
+                'snowlight_registered_avatar_source' => $f( __( '注册用户头像来源', 'snowlight' ), 'select', 'native', 'snowlight_sanitize_registered_avatar_source', __( '原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。', 'snowlight' ), array( 'native'=>__('WordPress 原生头像','snowlight'), 'local'=>__('仅本站头像','snowlight') ) ),
+                'snowlight_show_front_admin_bar' => $f( __( '显示前台管理工具栏', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户原生权限不受影响。', 'snowlight' ) ),
                 'snowlight_wallpaper_id' => $f( __( '站点背景壁纸', 'snowlight' ), 'media', 0, 'snowlight_sanitize_wallpaper_id', __( '使用媒体库中有效的本地图片。', 'snowlight' ) ),
                 'snowlight_wallpaper_intensity' => $f( __( '壁纸显色强度', 'snowlight' ), 'select', 'subtle', 'snowlight_sanitize_wallpaper_intensity', '', array( 'subtle'=>__( '柔和', 'snowlight' ), 'medium'=>__( '适中', 'snowlight' ), 'strong'=>__( '鲜明', 'snowlight' ) ) ),
                 'snowlight_footer_logo_id' => $f( __( '页脚图标', 'snowlight' ), 'media', 0, 'snowlight_sanitize_footer_logo_id', __( '从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。', 'snowlight' ) ),
@@ -198,7 +201,9 @@ function snowlight_admin_render_field( $key, $spec ) {
         echo '<button type="button" class="button" data-sl-gallery-clear>'.esc_html__('清空','snowlight').'</button></div>';
     } elseif ('media'===$spec['type']) {
         $attachment=absint($v);$preview=$attachment?wp_get_attachment_image_url($attachment,'thumbnail'):'';
-        echo '<div class="sl-admin-media" data-sl-media role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.('site_icon'===$key?' data-sl-square="512"':'').$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr($attachment).'">';
+        $fallback = 'custom_logo' === $key ? wp_get_attachment_image_url(snowlight_inherited_site_icon_id(),'thumbnail') : '';
+        if (!$preview && $fallback) $preview = $fallback;
+        echo '<div class="sl-admin-media" data-sl-media role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.('site_icon'===$key?' data-sl-square="512"':'').($fallback?' data-sl-fallback="'.esc_url($fallback).'"':'').$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr($attachment).'">';
         echo '<div class="sl-admin-media-preview" data-sl-preview aria-live="polite">';
         if ($preview) echo '<img src="'.esc_url($preview).'" alt="">'; else echo '<span>'.esc_html__('未选择图片','snowlight').'</span>';
         echo '</div><div class="sl-admin-media-actions">';
