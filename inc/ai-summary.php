@@ -78,9 +78,19 @@ function snowlight_ai_render_summary() {
     echo '<aside class="sl-ai-summary" aria-labelledby="sl-ai-summary-heading"><div class="sl-ai-summary__label" id="sl-ai-summary-heading"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg><span>'.esc_html__('AI 摘要','snowlight').'</span></div><p>'.esc_html($summary).'</p></aside>';
 }
 add_filter('get_the_excerpt', static function( $excerpt, $post ) {
-    if ( ! $post instanceof WP_Post || ''!==trim($post->post_excerpt) || !get_theme_mod('snowlight_ai_summary_listing',true) ) return $excerpt;
-    $summary=snowlight_ai_current_summary($post);
-    return ''!==$summary ? esc_html($summary) : $excerpt;
+    if ( ! $post instanceof WP_Post || 'post'!==$post->post_type || 'publish'!==$post->post_status || $post->post_password || ''!==trim($post->post_excerpt) ) return $excerpt;
+    if (get_theme_mod('snowlight_ai_summary_listing',true)) {
+        $summary=snowlight_ai_current_summary($post);
+        if (''!==$summary) return esc_html($summary);
+    }
+    // WordPress strips HTML tags for classic excerpts, which can expose a
+    // closed disclosure's body. Only rebuild fallback excerpts for suspicious
+    // content; keep manual excerpts, typical core excerpts and cached AI intact.
+    if (preg_match('/spoiler|<details\\b|<[^>]*(?:\\bhidden\\b|\\binert\\b|aria-hidden|display\\s*:\\s*none|visibility\\s*:\\s*(?:hidden|collapse))/i',$post->post_content)) {
+        $visible=snowlight_ai_plain(snowlight_ai_visible_source($post->post_content),60000);
+        return esc_html(wp_trim_words($visible,max(1,(int)apply_filters('excerpt_length',55)),'…'));
+    }
+    return $excerpt;
 }, 20, 2);
 
 function snowlight_ai_status( $post_id, $hash, $state, $error='', $attempt=0 ) {
