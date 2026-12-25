@@ -1,0 +1,88 @@
+/* Optional palette layer. No output at all for unchanged SnowLight defaults. */
+html:root[data-sl-palette] {
+  background: var(--sl-bg);
+  color: var(--sl-ink);
+}
+/* Reading island carries its own local tokens; preserve shape and opacity. */
+html:root[data-sl-palette] .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home {
+  --sl-ref-ink: var(--sl-ink);
+  --sl-ref-muted: var(--sl-muted);
+  --sl-ref-accent: var(--sl-accent);
+  --sl-ref-accent-strong: var(--sl-plum-strong);
+  --sl-ref-accent-ink: var(--sl-palette-button-ink);
+  --sl-ref-pill-rgb: var(--sl-palette-surface-rgb);
+  --sl-ref-pill-border: var(--sl-pill-border);
+  --sl-ref-pill-border-raised: var(--sl-palette-control-border);
+  --sl-ref-frost-bg: var(--sl-palette-panel-bg);
+  --sl-ref-frost-bg-glass: var(--sl-palette-glass-bg);
+  --sl-ref-panel-bg: var(--sl-palette-panel-bg);
+  --sl-ref-panel-bg-glass: var(--sl-palette-glass-bg);
+  --sl-ref-panel-border: var(--sl-pill-border);
+  --sl-ref-hover-bg: var(--sl-palette-hover);
+  --sl-ref-divider: var(--sl-rule);
+  --sl-ref-input-bg: var(--sl-palette-faint);
+  --sl-ref-input-border: var(--sl-palette-control-border);
+  --sl-ref-avatar-bg: var(--sl-palette-hover);
+}
+html:root[data-sl-palette] .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-nav {
+  --sl-island-edge: inset 0 0 0 1px var(--sl-pill-border);
+}
+/* Non-hero navigation, cards, footer, display sections and text remain driven by shared core tokens. */
+html:root[data-sl-palette] .site-header:not(.site-header--reference-home) .site-header__inner {
+  --sl-island-bg: var(--sl-pill-bg);
+  --sl-island-border: var(--sl-pill-border);
+}
+html:root[data-sl-palette] body.single .entry-content > .sl-ai-summary {
+  border-color: var(--sl-palette-control-border);
+  background: var(--sl-surface-alt);
+  color: var(--sl-ink);
+}
+html:root[data-sl-palette] .sl-toc {
+  background-color: var(--sl-surface-alt);
+  border-color: var(--sl-rule);
+  color: var(--sl-ink);
+}
+html:root[data-sl-palette] .sl-toc__link:hover,
+html:root[data-sl-palette] .sl-toc__link:focus-visible {
+  color: var(--sl-plum-strong);
+  background-color: var(--sl-palette-hover);
+}
+html:root[data-sl-palette] .comments-area {
+  --sl-comment-accent: var(--sl-accent);
+  --sl-c-submit-bg: var(--sl-accent);
+}
+html:root[data-sl-palette] .comments-area #submit,
+html:root[data-sl-palette] .comments-area #commentform input[type=submit],
+html:root[data-sl-palette] .comments-area #commentform button[type=submit],
+html:root[data-sl-palette] .comments-area .comment-respond #commentform .form-submit .submit {
+  color: var(--sl-palette-button-ink);
+}
+html:root[data-sl-palette] :is(.site-hero.site-hero--editorial,.sl-hero-carousel__slide) {
+  background: var(--sl-hero-bg);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--sl-hero-bg) 72%, #101418) 0%, var(--sl-hero-bg) 58%, color-mix(in srgb, var(--sl-hero-bg) 82%, #101418) 100%);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:root[data-sl-palette] .sl-showcase-card__link:hover {
+    box-shadow: 0 6px 22px var(--sl-palette-hover), 0 0 0 1px var(--sl-palette-control-border);
+  }
+}
+html:root[data-sl-palette] .site-footer__surface {
+  border-color: var(--sl-glass-rim);
+}
+/* Existing semantic status/error styles and photographic image overlays deliberately untouched. */
+/* Two-tone keyboard focus ring remains visible even on photos and colored filled buttons. */
+html:root[data-sl-palette] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline-color: var(--sl-accent);
+  outline-offset: 3px;
+}
+html:root[data-sl-palette] :is(.site-nav a,.site-menu a,.sl-toc__link,.sl-showcase-card__link,.comments-area button,.comments-area input[type=submit]):focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--sl-surface);
+}
+@media (forced-colors: active) {
+  html:root[data-sl-palette] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}

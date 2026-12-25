@@ -76,6 +76,48 @@
     }
     select.addEventListener('change',sync);sync();
   });
+  // Site palette preview and native color picker; the text field remains usable without JS.
+  var palette=document.getElementById('sl-setting-snowlight_palette');
+  var accent=document.querySelector('[data-sl-palette-accent]');
+  var hex=accent&&accent.querySelector('[data-sl-palette-hex]');
+  var picker=accent&&accent.querySelector('[data-sl-palette-picker]');
+  var clear=accent&&accent.querySelector('[data-sl-palette-clear]');
+  function palettePreview(){
+    if(!palette)return;
+    var option=palette.options[palette.selectedIndex];
+    if(!option)return;
+    document.querySelectorAll('[data-sl-palette-swatch]').forEach(function(swatch){
+      var mode=swatch.getAttribute('data-sl-palette-swatch');
+      var bg=option.getAttribute('data-sl-'+mode+'-bg'),ink=option.getAttribute('data-sl-'+mode+'-text'),color=option.getAttribute('data-sl-'+mode+'-accent');
+      if(!bg||!ink||!color)return;
+      swatch.style.backgroundColor=bg;swatch.style.color=ink;swatch.style.borderColor=color;
+      var dot=swatch.querySelector('[data-sl-palette-dot]');if(dot)dot.style.backgroundColor=color;
+    });
+    if(picker&&hex&&!hex.value.trim())picker.value=option.getAttribute('data-sl-light-accent')||'#2d6c96';
+  }
+  if(palette){palette.addEventListener('change',palettePreview);palettePreview();}
+  if(picker&&hex){
+    picker.addEventListener('input',function(){hex.value=picker.value;hex.dispatchEvent(new Event('input',{bubbles:true}));});
+    hex.addEventListener('input',function(){if(/^#[0-9a-f]{6}$/i.test(hex.value))picker.value=hex.value;else if(!hex.value.trim())palettePreview();});
+  }
+  if(clear&&hex)clear.addEventListener('click',function(){hex.value='';palettePreview();hex.focus();});
+  var editorialRow=document.querySelector('[data-sl-setting="snowlight_hero_editorial_background"]');
+  var editorial=editorialRow&&editorialRow.querySelector('[data-sl-editorial-color]');
+  var editorialHex=editorial&&editorial.querySelector('[data-sl-editorial-hex]');
+  var editorialPicker=editorial&&editorial.querySelector('[data-sl-editorial-picker]');
+  var editorialClear=editorial&&editorial.querySelector('[data-sl-editorial-clear]');
+  function syncEditorial(){
+    if(!editorialRow||!hero)return;
+    var active=hero.value==='editorial';
+    editorialRow.hidden=!active;
+    [editorialHex,editorialPicker,editorialClear].forEach(function(control){if(control)control.disabled=!active;});
+  }
+  if(hero&&editorialRow){hero.addEventListener('change',syncEditorial);syncEditorial();}
+  if(editorialPicker&&editorialHex){
+    editorialPicker.addEventListener('input',function(){editorialHex.value=editorialPicker.value;});
+    editorialHex.addEventListener('input',function(){if(/^#[0-9a-f]{6}$/i.test(editorialHex.value))editorialPicker.value=editorialHex.value;else if(!editorialHex.value.trim())editorialPicker.value='#26394a';});
+  }
+  if(editorialClear&&editorialHex)editorialClear.addEventListener('click',function(){editorialHex.value='';if(editorialPicker)editorialPicker.value='#26394a';editorialHex.focus();});
   var cdnMode=document.getElementById('sl-setting-snowlight_cdn_mode');
   var cdnCustomRow=document.querySelector('[data-sl-setting="snowlight_cdn_custom_base"]');
   function syncCdnFields(){

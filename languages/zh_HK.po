@@ -2814,3 +2814,83 @@ msgstr "已選內容已失效或不再公開（ID #%d）"
 #: inc/ai-summary.php
 msgid "已缓存的文章 AI 纯文本摘要。"
 msgstr "已快取的文章 AI 純文字摘要。"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "雪光蓝（默认）"
+msgstr "雪光藍（預設）"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "森林绿"
+msgstr "森林綠"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "雾樱粉"
+msgstr "霧櫻粉"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "暮紫"
+msgstr "暮紫"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "暖杏"
+msgstr "暖杏"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "中性灰"
+msgstr "中性灰"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "站点配色"
+msgstr "站點配色"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "预设同时适配浅色和深色显示；不会改变访客的明暗模式选择。"
+msgstr "預設同時適配淺色和深色顯示；不會改變訪客的明暗模式選擇。"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "自定义强调色（可选）"
+msgstr "自訂強調色（選填）"
+
+#: inc/palettes.php inc/admin-settings.php
+msgid "输入 #RRGGBB，留空沿用配色预设。颜色将自动调整饱和度与明暗对比，以保持阅读清晰。"
+msgstr "輸入 #RRGGBB，留空沿用配色預設。顏色將自動調整飽和度與明暗對比，以保持閱讀清晰。"
+
+#: inc/admin-settings.php
+msgid "选择强调色"
+msgstr "選擇強調色"
+
+#: inc/admin-settings.php
+msgid "浅色预览"
+msgstr "淺色預覽"
+
+#: inc/admin-settings.php
+msgid "深色预览"
+msgstr "深色預覽"
+
+#: inc/admin-settings.php
+msgid "预设配色预览"
+msgstr "預設配色預覽"
+
+#: inc/admin-settings.php
+msgid "自定义强调色将在保存后生效，并自动调整对比度；上方仅预览预设颜色。"
+msgstr "自訂強調色將在儲存後生效，並自動調整對比度；上方僅預覽預設顏色。"
+
+#: inc/admin-settings.php inc/hero-styles.php
+msgid "编辑式背景底色（可选）"
+msgstr "編輯式背景底色（選填）"
+
+#: inc/admin-settings.php inc/hero-styles.php
+msgid "仅在编辑式左右分栏头图生效。留空沿用站点配色；输入 #RRGGBB，文字、按钮与阅读岛会自动调整对比度。"
+msgstr "僅在編輯式左右分欄頭圖生效。留空沿用站點配色；輸入 #RRGGBB，文字、按鈕與閱讀島會自動調整對比度。"
+
+#: inc/admin-settings.php inc/hero-styles.php
+msgid "选择背景底色"
+msgstr "選擇背景底色"
+
+#: inc/admin-settings.php inc/hero-styles.php
+msgid "选择全屏时，首屏高度自动跟随当前视口；内容过长时自然向下延伸。"
+msgstr "選擇全屏時，首屏高度自動跟隨目前視口；內容過長時自然向下延伸。"
+
+#: inc/admin-settings.php inc/hero-styles.php
+msgid "向下阅读"
+msgstr "向下閱讀"

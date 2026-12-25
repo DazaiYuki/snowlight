@@ -1,0 +1,137 @@
+/* Editorial-only optional exact background, with independently contrast-safe local colors. */
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial {
+  background: var(--sl-editorial-bg);
+  color: var(--sl-editorial-ink);
+  border-bottom-color: var(--sl-editorial-border);
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial::before {
+  /* No fixed dark scrim on a light custom cover. Its exact background stays readable. */
+  background: transparent;
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__title,.sl-hero__link,.sl-hero__arrow) {
+  color: var(--sl-editorial-ink);
+  text-shadow: none;
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__subtitle,.sl-hero__kicker) {
+  color: var(--sl-editorial-soft);
+  text-shadow: none;
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial .sl-hero-editorial__copy {
+  border-top-color: var(--sl-editorial-border);
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__badge,.sl-hero__cta) {
+  color: var(--sl-editorial-ink);
+  background-color: var(--sl-editorial-chip);
+  border-color: var(--sl-editorial-border);
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial .sl-hero__cta:hover {
+  color: var(--sl-editorial-ink);
+  background-color: var(--sl-editorial-hover);
+  border-color: var(--sl-editorial-border);
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__link,.sl-hero__cta):focus-visible {
+  outline: 2px solid var(--sl-editorial-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--sl-editorial-bg);
+}
+html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial .sl-hero-editorial__frame {
+  background-color: var(--sl-editorial-chip);
+  border-color: var(--sl-editorial-border);
+}
+/* The glass header reads against the actual cover, not a mode-specific guess.
+ * Once raised after scrolling, its regular independent site palette returns. */
+html:root body.snowlight--hero-style-editorial .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home:not(.sl-raised):not(.site-header--reference-inner) {
+  --sl-ref-ink: var(--sl-editorial-nav-ink);
+  --sl-ref-muted: var(--sl-editorial-nav-muted);
+  --sl-ref-accent: var(--sl-editorial-nav-accent);
+  --sl-ref-accent-strong: var(--sl-editorial-nav-accent);
+  --sl-ref-accent-ink: var(--sl-editorial-nav-accent-ink);
+  --sl-ref-pill-rgb: var(--sl-editorial-nav-rgb);
+  --sl-ref-pill-border: var(--sl-editorial-nav-border);
+  --sl-ref-pill-border-raised: var(--sl-editorial-nav-border);
+  --sl-ref-hero-btn-bg: var(--sl-editorial-nav-glass);
+  --sl-ref-hero-btn-border: var(--sl-editorial-nav-border);
+  --sl-ref-hero-btn-ink: var(--sl-editorial-nav-ink);
+  --sl-ref-frost-bg: var(--sl-editorial-nav-panel);
+  --sl-ref-frost-bg-glass: var(--sl-editorial-nav-glass);
+  --sl-ref-panel-bg: var(--sl-editorial-nav-panel);
+  --sl-ref-panel-bg-glass: var(--sl-editorial-nav-panel);
+  --sl-ref-panel-border: var(--sl-editorial-nav-border);
+  --sl-ref-hover-bg: var(--sl-editorial-nav-hover);
+  --sl-ref-divider: var(--sl-editorial-nav-border);
+  --sl-ref-input-bg: var(--sl-editorial-nav-faint);
+  --sl-ref-input-border: var(--sl-editorial-nav-border);
+  --sl-ref-avatar-bg: var(--sl-editorial-nav-hover);
+}
+
+/* Only the explicit existing synchronized fullscreen cover, and only when its
+ * actual image resolved. A minimum rather than fixed height allows long copy,
+ * text zoom, short landscape screens and large accessibility fonts to grow.
+ */
+html:root body.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+html:root body.admin-bar.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop {
+  --sl-fullscreen-admin-offset: var(--wp-admin--admin-bar--height, 32px);
+  min-height: calc(100vh - var(--sl-fullscreen-admin-offset));
+  min-height: calc(100svh - var(--sl-fullscreen-admin-offset));
+  min-height: calc(100dvh - var(--sl-fullscreen-admin-offset));
+}
+@media (max-width: 782px) {
+  html:root body.admin-bar.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop {
+    --sl-fullscreen-admin-offset: var(--wp-admin--admin-bar--height, 46px);
+  }
+}
+html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__scrim {
+  background: linear-gradient(180deg, rgba(8,12,18,.30) 0%, rgba(8,12,18,.42) 28%, rgba(8,12,18,.70) 62%, rgba(8,12,18,.88) 100%);
+}
+html:root body.sl-wallpaper-hero-sync #content { scroll-margin-top: 5rem; }
+html:root body.admin-bar.sl-wallpaper-hero-sync #content { scroll-margin-top: calc(5rem + var(--wp-admin--admin-bar--height,32px)); }
+/* Enhanced reading already reserves its responsive header height on html. */
+html:root.sl-enhanced body.sl-wallpaper-hero-sync #content { scroll-margin-top: 0; }
+html:root.sl-enhanced body.admin-bar.sl-wallpaper-hero-sync #content { scroll-margin-top: var(--wp-admin--admin-bar--height,32px); }
+@media (max-width: 782px) {
+  html:root.sl-enhanced body.admin-bar.sl-wallpaper-hero-sync #content { scroll-margin-top: var(--wp-admin--admin-bar--height,46px); }
+}
+html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__inner {
+  padding-top: max(5.5rem, calc(env(safe-area-inset-top, 0px) + 4.5rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+}
+.sl-fullscreen-cover-next {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: clamp(1.1rem, 3vh, 2.4rem);
+  min-height: 44px;
+  padding: .25rem .75rem;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(10,15,19,.78);
+  font-size: .85rem;
+  line-height: 1.3;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.sl-fullscreen-cover-next:hover { color: #fff; background: #101820; text-decoration: underline; }
+.sl-fullscreen-cover-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow:0 0 0 2px #101820; }
+@media (max-height: 500px) and (orientation: landscape) {
+  html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__inner {
+    padding-top: max(4.5rem, calc(env(safe-area-inset-top, 0px) + 4rem));
+  }
+  html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__scrim { background: rgba(8,12,18,.68); }
+  .sl-fullscreen-cover-next { margin-top: .65rem; }
+}
+@media (forced-colors: active) {
+  .sl-fullscreen-cover-next { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+  .sl-fullscreen-cover-next:focus-visible,
+  html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__link,.sl-hero__cta):focus-visible { outline-color: Highlight; box-shadow: none; }
+}
+@media print {
+  html:root body.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop { min-height: 0; }
+  .sl-fullscreen-cover-next { display: none; }
+}

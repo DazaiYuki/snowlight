@@ -168,3 +168,12 @@
 @media(forced-colors:active){
  .sl-sc-section,.sl-sc-card,.sl-sc-confirm{border:1px solid CanvasText}
 }
+
+
+/* Optional palette preview: actual preset light/dark backgrounds and accents. */
+.sl-admin-palette-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-width:500px}
+.sl-admin-palette-swatch{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid;border-radius:10px;font-weight:600;font-size:12px;min-height:32px}
+.sl-admin-palette-swatch [data-sl-palette-dot]{display:block;width:14px;height:14px;border-radius:50%;flex:none}
+.sl-admin-palette-accent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:500px}
+.sl-admin-palette-accent input[type=text]{flex:1;min-width:100px;width:auto}
+.sl-admin-palette-accent input[type=color]{width:42px;height:38px;border:1px solid var(--sl-a-border);border-radius:8px;background:var(--sl-a-card);padding:3px;cursor:pointer}

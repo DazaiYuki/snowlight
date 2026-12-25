@@ -55,6 +55,7 @@ function snowlight_admin_gallery_fields( $scope, $allow_gallery = true ) {
         $source_label     = __( '全站背景图源', 'snowlight' );
         $source_desc      = __( '控制页面正文后方的全站背景图；选择“跟随首页封面（全屏）”时与电影感全幅图首页封面连贯使用同一张图片。', 'snowlight' );
         $choices['follow_hero'] = __( '跟随首页封面（全屏）', 'snowlight' );
+        $source_desc .= ' ' . __( '选择全屏时，首屏高度自动跟随当前视口；内容过长时自然向下延伸。', 'snowlight' );
         $source_sanitize  = 'snowlight_wallpaper_sanitize_source';
         $gallery_sanitize = 'snowlight_gallery_csv_wallpaper';
         $gallery_desc     = __( '从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。', 'snowlight' );
@@ -85,6 +86,7 @@ function snowlight_admin_fields( $tab ) {
             $out = array(
                 'snowlight_hero_display' => $f( __( '头图展示模式', 'snowlight' ), 'select', 'auto', 'snowlight_sanitize_hero_display', '', array( 'auto'=>__( '自动精选文章', 'snowlight' ), 'branding'=>__( '站点封面', 'snowlight' ) ) ),
                 'snowlight_hero_style' => $f( __( '头图样式', 'snowlight' ), 'select', 'classic', 'snowlight_hero_sanitize_style', '', snowlight_hero_get_style_choices() ),
+                'snowlight_hero_editorial_background' => $f( __( '编辑式背景底色（可选）', 'snowlight' ), 'text', '', 'snowlight_sanitize_editorial_background', __( '仅在编辑式左右分栏头图生效。留空沿用站点配色；输入 #RRGGBB，文字、按钮与阅读岛会自动调整对比度。', 'snowlight' ) ),
                 'snowlight_hero_image' => $f( __( '自定义头图', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id', __( '选择媒体库中的图片。留空则使用现有首页自动配图。', 'snowlight' ) ),
                 'snowlight_hero_title' => $f( __( '头图短标题', 'snowlight' ), 'text', '', 'sanitize_text_field' ),
                 'snowlight_hero_subtitle' => $f( __( '头图副标题 / 导语（可选）', 'snowlight' ), 'text', '', 'snowlight_hero_sanitize_subtitle_text' ),
@@ -111,7 +113,10 @@ function snowlight_admin_fields( $tab ) {
             }
             return $out;
         case 'appearance':
-            return snowlight_admin_gallery_fields('wallpaper') + array(
+            return array(
+                'snowlight_palette' => $f( __( '站点配色', 'snowlight' ), 'select', 'snow', 'snowlight_sanitize_palette', __( '预设同时适配浅色和深色显示；不会改变访客的明暗模式选择。', 'snowlight' ), snowlight_palette_choices() ),
+                'snowlight_palette_accent' => $f( __( '自定义强调色（可选）', 'snowlight' ), 'text', '', 'snowlight_sanitize_palette_accent', __( '输入 #RRGGBB，留空沿用配色预设。颜色将自动调整饱和度与明暗对比，以保持阅读清晰。', 'snowlight' ) ),
+            ) + snowlight_admin_gallery_fields('wallpaper') + array(
                 'snowlight_registered_avatar_source' => $f( __( '头像来源', 'snowlight' ), 'select', 'prefer_local', 'snowlight_sanitize_registered_avatar_source', __( '默认优先本站头像，未设置时使用 WordPress 原生头像（通常为 Gravatar，遵循已有插件）。仅原生模式不使用主题内置本站头像；仅本站模式不发送外部头像请求。评论也遵循该设置。', 'snowlight' ), array( 'prefer_local'=>__('本站头像优先（默认）','snowlight'), 'gravatar'=>__('仅 WordPress 原生头像','snowlight'), 'local'=>__('仅本站头像','snowlight') ) ),
                 'snowlight_show_front_admin_bar' => $f( __( '显示前台管理工具栏', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户原生权限不受影响。', 'snowlight' ) ),
                 'snowlight_wallpaper_id' => $f( __( '站点背景壁纸', 'snowlight' ), 'media', 0, 'snowlight_sanitize_wallpaper_id', __( '从媒体库选择 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。', 'snowlight' ) ),
@@ -201,6 +206,8 @@ function snowlight_admin_save() {
         if ('richtext'===$spec['type'] && strlen($raw)>12000) { $invalid_fields[] = $key; continue; }
         if ('image_url'===$spec['type'] && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
         if ('snowlight_hero_sanitize_url'===$spec['sanitize'] && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
+        if ('snowlight_sanitize_palette_accent'===$spec['sanitize'] && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
+        if ('snowlight_sanitize_editorial_background'===$spec['sanitize'] && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
         if ('media'===$spec['type'] && (int)$raw>0 && !(int)$value) { $invalid_fields[] = $key; continue; }
         if ('snowlight_ga4_id'===$key && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
         if ('snowlight_cdn_custom_base'===$key && ''!==trim($raw) && ''===$value) { $invalid_fields[] = $key; continue; }
@@ -268,10 +275,43 @@ function snowlight_admin_render_field( $key, $spec, $is_invalid = false ) {
     if (isset($spec['slide']) && 'media'!==$spec['type']) $described .= ' aria-label="'.esc_attr($context).'"';
     if ('check'===$spec['type']) {
         echo '<input type="hidden" name="'.esc_attr($name).'" value="0"><input class="sl-admin-toggle" type="checkbox" role="switch" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="1"'.checked((bool)$v,true,false).$described.'>';
+    } elseif ('snowlight_hero_editorial_background'===$key) {
+        $color=snowlight_sanitize_editorial_background($v);
+        echo '<div class="sl-admin-palette-accent" data-sl-editorial-color><input type="text" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr($color).'" placeholder="#26394A" maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-sl-editorial-hex'.$described.'>';
+        echo '<input type="color" value="'.esc_attr($color ?: '#26394a').'" data-sl-editorial-picker aria-label="'.esc_attr__('选择背景底色','snowlight').'">';
+        echo '<button type="button" class="button" data-sl-editorial-clear>'.esc_html__('清除','snowlight').'</button></div>';
+    } elseif ('snowlight_palette_accent'===$key) {
+        $accent = snowlight_sanitize_palette_accent($v);
+        $presets = snowlight_palette_presets();
+        $default_accent = $presets[snowlight_sanitize_palette(get_theme_mod('snowlight_palette','snow'))]['light'][6];
+        echo '<div class="sl-admin-palette-accent" data-sl-palette-accent><input type="text" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr($accent).'" placeholder="#2D6C96" maxlength="7" pattern="#[0-9A-Fa-f]{6}" data-sl-palette-hex'.$described.'>';
+        echo '<input type="color" value="'.esc_attr($accent ?: $default_accent).'" data-sl-palette-picker aria-label="'.esc_attr__('选择强调色','snowlight').'">';
+        echo '<button type="button" class="button" data-sl-palette-clear>'.esc_html__('清除','snowlight').'</button></div>';
     } elseif ('select'===$spec['type']) {
+        $is_palette = 'snowlight_palette'===$key;
+        $presets = $is_palette ? snowlight_palette_presets() : array();
         echo '<select id="'.esc_attr($id).'" name="'.esc_attr($name).'"'.$described.'>';
-        foreach($spec['choices'] as $k=>$label) echo '<option value="'.esc_attr($k).'"'.selected((string)$v,(string)$k,false).'>'.esc_html($label).'</option>';
+        foreach($spec['choices'] as $k=>$label) {
+            $attrs = '';
+            if($is_palette && isset($presets[$k])) {
+                foreach(array('light','dark') as $scheme) {
+                    $colors=$presets[$k][$scheme];
+                    $attrs .= ' data-sl-'.$scheme.'-bg="'.esc_attr($colors[0]).'" data-sl-'.$scheme.'-text="'.esc_attr($colors[3]).'" data-sl-'.$scheme.'-accent="'.esc_attr($colors[6]).'"';
+                }
+            }
+            echo '<option value="'.esc_attr($k).'"'.selected((string)$v,(string)$k,false).$attrs.'>'.esc_html($label).'</option>';
+        }
         echo '</select>';
+        if($is_palette) {
+            $chosen=$presets[snowlight_sanitize_palette($v)];
+            echo '<p class="description sl-admin-palette-preview-title">'.esc_html__('预设配色预览','snowlight').'</p>';
+            echo '<div class="sl-admin-palette-preview" data-sl-palette-preview role="group" aria-label="'.esc_attr__('预设配色预览','snowlight').'">';
+            foreach(array('light'=>__('浅色预览','snowlight'),'dark'=>__('深色预览','snowlight')) as $scheme=>$preview_label) {
+                $colors=$chosen[$scheme];
+                echo '<div class="sl-admin-palette-swatch" data-sl-palette-swatch="'.esc_attr($scheme).'" style="background:'.esc_attr($colors[0]).';color:'.esc_attr($colors[3]).';border-color:'.esc_attr($colors[6]).'"><span data-sl-palette-dot style="background:'.esc_attr($colors[6]).'"></span><span>'.esc_html($preview_label).'</span></div>';
+            }
+            echo '</div><p class="description">'.esc_html__('自定义强调色将在保存后生效，并自动调整对比度；上方仅预览预设颜色。','snowlight').'</p>';
+        }
     } elseif ('gallery'===$spec['type']) {
         $ids=array_filter(array_map('absint',explode(',',is_string($v)?$v:'')));
         echo '<div class="sl-admin-gallery" data-sl-gallery role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr(implode(',',$ids)).'">';

@@ -10,14 +10,16 @@ SnowLight は、個人ブログやポートフォリオ向けの WordPress テ�
 
 開発には Neon と Astra 6.3 による AI 支援を活用し、設計・テスト・保守は作者が担当しています。
 
-![SnowLight テーマプレビュー](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.png)
+![SnowLight テーマプレビュー](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.ja.png)
 
-[プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.png) · [プロモーション画像](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png)
+[プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.ja.png) · [プロモーション画像](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全画面カバープレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.ja.png) · [モバイル版全画面プレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
 
-> **1.1.0** · 正式リリース
+> **1.2.0** · 正式リリース
 
 ## 主な機能
 
+- **ヘッダーの柔軟な設定**：全画面カバーはサイト背景と同期できます。エディトリアルの左右分割レイアウトでは背景色を個別指定でき、文字やボタンのコントラストが自動調整されます。
+- **落ち着いた配色**：雪光ブルー、森林グリーン、霞桜ピンク、夕暮れバイオレット、暖杏色、ニュートラルグレーの6種類と、カスタムアクセントカラー。すべてライト／ダークに対応し、初期設定は従来の雪光ブルーです。
 - **レイアウトと外観**：画面幅に合わせて変化するカプセル型ナビゲーション、4種類のトップヘッダー（クラシック・シネマティック・エディトリアル・カルーセル）、任意で追加できるトップショーケース（作品集やサービス案内向けの複数カードセクション、初期状態は無効で追加 CSS/JS なし）、ライト／ダーク配色、壁紙、メディアライブラリのランダムギャラリー、PC・モバイル別の外部画像、全画面ヘッダーとサイト背景の同期、フッターのアイコンと内容のカスタマイズに対応。
 - **閲覧とコメント**：投稿・カテゴリー・アーカイブ・作成者ページ・リンク集の標準機能に対応し、番号ページ送りと非同期読み込みを備えています。自動目次、画像ライトボックス、入れ子コメント（アバター・端末情報の個別切替）も利用できます。
 - **アバターと静的 CDN（オプション）**：既存のアバタープラグインを優先し、未導入の場合はプロフィール画面でメディアライブラリから画像を選んで正方形に切り抜けます（元画像は変更しません）。WordPress 標準アバターは既存のプラグイン設定に従います。静的アセット CDN（正式版タグ固定の jsDelivr またはカスタム HTTPS プレフィックス）も初期状態で無効で、SHA-256 検証済みの非クリティカルな拡張ファイルのみを SRI と自サイトフォールバック付きで配信します。初期描画の主要ファイルは常に自サイトに留まります。
@@ -32,7 +34,7 @@ SnowLight は、個人ブログやポートフォリオ向けの WordPress テ�
 
 正式版は WordPress の更新画面に表示されます。「外観 → SnowLight → 更新設定」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
-1. [Releases](https://github.com/DazaiYuki/snowlight/releases) から `snowlight-v1.1.0.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
+1. [Releases](https://github.com/DazaiYuki/snowlight/releases) から `snowlight-v1.2.0.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。
 3. 「外観 → SnowLight」からトップ表示、フッターの内容、各種オプション機能を設定し、メニューやサイト基本情報、メディアは WordPress 標準画面で管理します。
 

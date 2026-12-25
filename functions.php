@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once get_template_directory() . '/inc/palettes.php';
 require_once get_template_directory() . '/inc/comment-device.php';
 require_once get_template_directory() . '/inc/reader-count.php';
 require_once get_template_directory() . '/inc/image-viewer.php';
@@ -22,6 +23,7 @@ if ( is_admin() ) {
     require_once get_template_directory() . '/inc/user-avatar-admin.php';
 }
 require_once get_template_directory() . '/inc/hero-styles.php';
+require_once get_template_directory() . '/inc/hero-options.php';
 require_once get_template_directory() . '/inc/gallery.php';
 require_once get_template_directory() . '/inc/showcase.php';
 require_once get_template_directory() . '/inc/static-cdn.php';

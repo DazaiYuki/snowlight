@@ -1031,6 +1031,12 @@ function snowlight_hero_render_cinematic( $model ) {
 			<div class="sl-hero-cinematic__copy">
 				<?php snowlight_hero_render_copy_block( $model ); ?>
 			</div>
+			<?php if ( $synced_backdrop ) : ?>
+				<a class="sl-fullscreen-cover-next" href="#content">
+					<span><?php esc_html_e( '向下阅读', 'snowlight' ); ?></span>
+					<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg>
+				</a>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php
