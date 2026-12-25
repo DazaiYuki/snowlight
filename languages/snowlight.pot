@@ -1647,3 +1647,120 @@ msgstr ""
 
 msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
 msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "从媒体库多选，最多60张。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "单张媒体库图片"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "可选纯文本备注。支持换行，不支持 HTML；留空则不显示。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "图片来源"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "外链图片 / 随机图 API"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "多选媒体库图片"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "媒体库随机图库"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+#, php-format
+msgid "已选择 %d 张"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "最多选择 60 张图片。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "桌面端 HTTPS 图片 / API 地址"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "清空"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "由访客浏览器加载，会向外部服务发起请求。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "留空沿用桌面端地址。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "移动端 HTTPS 地址（可选）"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "适合版权、站点声明、合作伙伴、链接或图标。可自由留空；支持基本排版和媒体库图片，不支持脚本或嵌入。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "随机图库"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "页脚自定义内容"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "无法下载 SnowLight 发布文件。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布校验值缺失或格式无效。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布文件未通过 SHA-256 校验。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布版本已变化或暂不可用，请重新检查更新。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新已关闭，或安装包地址无效。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新返回了非预期的下载地址。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 无法创建临时文件。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "您没有更新主题的权限。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅检查官方 GitHub 稳定版本。安装与可选的自动更新由 WordPress 管理。"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "检查稳定版本更新"
+msgstr ""
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 更新"
+msgstr ""

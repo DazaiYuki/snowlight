@@ -1645,3 +1645,120 @@ msgstr "フッターアイコン"
 
 msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
 msgstr "メディアライブラリから画像（PNG、JPG、WebP、GIF、AVIF）を選択またはアップロード。未設定で雪の結晶を表示します。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "从媒体库多选，最多60张。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "メディアライブラリから最大60枚を選択。端末に合わせて縦横の画像を選びます。キャッシュにより画像が固定される場合があります。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "单张媒体库图片"
+msgstr "メディアライブラリの画像1枚"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "可选纯文本备注。支持换行，不支持 HTML；留空则不显示。"
+msgstr "任意のテキスト備考。改行は可能、HTMLは不可。空欄で非表示。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "图片来源"
+msgstr "画像の取得元"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "外链图片 / 随机图 API"
+msgstr "外部画像 / ランダム画像API"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "多选媒体库图片"
+msgstr "メディア画像を複数選択"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "媒体库随机图库"
+msgstr "メディアライブラリのランダムギャラリー"
+
+#: inc/admin-settings.php inc/theme-updates.php
+#, php-format
+msgid "已选择 %d 张"
+msgstr "%d 枚選択済み"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "最多选择 60 张图片。"
+msgstr "画像は最大60枚まで選択できます。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "桌面端 HTTPS 图片 / API 地址"
+msgstr "デスクトップ用 HTTPS 画像 / API URL"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "清空"
+msgstr "クリア"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "由访客浏览器加载，会向外部服务发起请求。"
+msgstr "訪問者のブラウザーから外部サービスにリクエストします。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "留空沿用桌面端地址。"
+msgstr "空欄の場合はデスクトップ用URLを使用します。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "移动端 HTTPS 地址（可选）"
+msgstr "モバイル用 HTTPS URL（任意）"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "适合版权、站点声明、合作伙伴、链接或图标。可自由留空；支持基本排版和媒体库图片，不支持脚本或嵌入。"
+msgstr "著作権、サイトのお知らせ、協力先、リンクやアイコンに使用できます。任意入力。基本的な書式とメディア画像に対応し、スクリプトと埋め込みは非対応です。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "随机图库"
+msgstr "ランダムギャラリー"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "页脚自定义内容"
+msgstr "フッターのカスタムコンテンツ"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新"
+msgstr "SnowLight の更新"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "无法下载 SnowLight 发布文件。"
+msgstr "SnowLight のリリースファイルをダウンロードできませんでした。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布校验值缺失或格式无效。"
+msgstr "SnowLight のリリースチェックサムがないか、形式が無効です。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布文件未通过 SHA-256 校验。"
+msgstr "SnowLight のリリースファイルの SHA-256 検証に失敗しました。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布版本已变化或暂不可用，请重新检查更新。"
+msgstr "SnowLight のリリースが変更されたか、一時的に利用できません。更新を再確認してください。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新已关闭，或安装包地址无效。"
+msgstr "SnowLight の更新が無効、またはパッケージのURLが無効です。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新返回了非预期的下载地址。"
+msgstr "SnowLight の更新で想定外のダウンロードURLが返されました。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 无法创建临时文件。"
+msgstr "WordPress は一時ファイルを作成できませんでした。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "您没有更新主题的权限。"
+msgstr "テーマを更新する権限がありません。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅检查官方 GitHub 稳定版本。安装与可选的自动更新由 WordPress 管理。"
+msgstr "公式 GitHub の安定版のみを確認します。インストールと任意の自動更新は WordPress が管理します。"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "检查稳定版本更新"
+msgstr "安定版の更新を確認する"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 更新"
+msgstr "WordPress の更新"

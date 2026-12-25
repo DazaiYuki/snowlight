@@ -84,7 +84,7 @@ function snowlight_fetch_release_file( $url, $limit, $file = '' ) {
 		$parts = wp_parse_url( $url );
 		if ( ! is_array( $parts ) || ( $parts['scheme'] ?? '' ) !== 'https' || ! in_array( $parts['host'] ?? '', array( 'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com' ), true )
 			|| isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) ) {
-			return new WP_Error( 'snowlight_update_redirect', __( 'SnowLight update returned an unexpected download address.', 'snowlight' ) );
+			return new WP_Error( 'snowlight_update_redirect', __( 'SnowLight 更新返回了非预期的下载地址。', 'snowlight' ) );
 		}
 		$args = array( 'timeout' => $file ? 60 : 10, 'redirection' => 0, 'limit_response_size' => $limit + 1, 'headers' => array( 'User-Agent' => 'SnowLight-WordPress-Update' ) );
 		if ( $file ) {
@@ -107,7 +107,7 @@ function snowlight_fetch_release_file( $url, $limit, $file = '' ) {
 			break;
 		}
 	}
-	return new WP_Error( 'snowlight_update_download', __( 'SnowLight could not download the release file.', 'snowlight' ) );
+	return new WP_Error( 'snowlight_update_download', __( '无法下载 SnowLight 发布文件。', 'snowlight' ) );
 }
 
 function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) {
@@ -118,40 +118,40 @@ function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) 
 		return $reply;
 	}
 	if ( ! snowlight_updates_enabled() || ! is_string( $package ) || ! preg_match( '#^https://github\.com/DazaiYuki/snowlight/releases/download/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))/snowlight-v\1\.zip$#D', $package, $matches ) ) {
-		return new WP_Error( 'snowlight_update_package', __( 'SnowLight update is disabled or the package address is invalid.', 'snowlight' ) );
+		return new WP_Error( 'snowlight_update_package', __( 'SnowLight 更新已关闭，或安装包地址无效。', 'snowlight' ) );
 	}
 	$release = snowlight_latest_release();
 	if ( ! $release || $release['version'] !== $matches[1] || ! version_compare( $release['version'], wp_get_theme( 'snowlight' )->get( 'Version' ), '>' ) ) {
-		return new WP_Error( 'snowlight_update_release', __( 'SnowLight release has changed or is temporarily unavailable. Check for updates again.', 'snowlight' ) );
+		return new WP_Error( 'snowlight_update_release', __( 'SnowLight 发布版本已变化或暂不可用，请重新检查更新。', 'snowlight' ) );
 	}
 	$checksum = snowlight_fetch_release_file( $package . '.sha256', 1024 );
 	$body = is_wp_error( $checksum ) ? '' : wp_remote_retrieve_body( $checksum );
 	if ( ! preg_match( '/^([a-f0-9]{64})  snowlight-v' . preg_quote( $release['version'], '/' ) . '\.zip\r?\n?$/D', $body, $hash ) ) {
-		return new WP_Error( 'snowlight_update_checksum', __( 'SnowLight release checksum is missing or malformed.', 'snowlight' ) );
+		return new WP_Error( 'snowlight_update_checksum', __( 'SnowLight 发布校验值缺失或格式无效。', 'snowlight' ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$tmp = wp_tempnam( 'snowlight-update.zip' );
 	if ( ! $tmp ) {
-		return new WP_Error( 'snowlight_update_temp', __( 'WordPress could not create a temporary file.', 'snowlight' ) );
+		return new WP_Error( 'snowlight_update_temp', __( 'WordPress 无法创建临时文件。', 'snowlight' ) );
 	}
 	$result = snowlight_fetch_release_file( $package, $release['size'], $tmp );
 	clearstatcache( true, $tmp );
 	if ( is_wp_error( $result ) || filesize( $tmp ) !== $release['size'] || ! hash_equals( $hash[1], (string) hash_file( 'sha256', $tmp ) ) ) {
 		@unlink( $tmp );
-		return new WP_Error( 'snowlight_update_integrity', __( 'SnowLight release failed its SHA-256 verification.', 'snowlight' ) );
+		return new WP_Error( 'snowlight_update_integrity', __( 'SnowLight 发布文件未通过 SHA-256 校验。', 'snowlight' ) );
 	}
 	return $tmp;
 }
 add_filter( 'upgrader_pre_download', 'snowlight_verify_theme_download', 10, 4 );
 
 function snowlight_updates_admin_menu() {
-	add_theme_page( __( 'SnowLight Updates', 'snowlight' ), __( 'SnowLight Updates', 'snowlight' ), 'update_themes', 'snowlight-updates', 'snowlight_updates_admin_page' );
+	add_theme_page( __( 'SnowLight 更新', 'snowlight' ), __( 'SnowLight 更新', 'snowlight' ), 'update_themes', 'snowlight-updates', 'snowlight_updates_admin_page' );
 }
 add_action( 'admin_menu', 'snowlight_updates_admin_menu' );
 
 function snowlight_updates_admin_page() {
 	if ( ! current_user_can( 'update_themes' ) ) {
-		wp_die( esc_html__( 'You do not have permission to update themes.', 'snowlight' ) );
+		wp_die( esc_html__( '您没有更新主题的权限。', 'snowlight' ) );
 	}
 	if ( isset( $_POST['snowlight_updates_action'] ) ) {
 		check_admin_referer( 'snowlight_updates_configure' );
@@ -167,14 +167,14 @@ function snowlight_updates_admin_page() {
 	}
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'SnowLight Updates', 'snowlight' ); ?></h1>
-		<p><?php esc_html_e( 'Only official stable GitHub releases are checked. WordPress manages installation and optional automatic updates.', 'snowlight' ); ?></p>
+		<h1><?php esc_html_e( 'SnowLight 更新', 'snowlight' ); ?></h1>
+		<p><?php esc_html_e( '仅检查官方 GitHub 稳定版本。安装与可选的自动更新由 WordPress 管理。', 'snowlight' ); ?></p>
 		<form method="post">
 			<?php wp_nonce_field( 'snowlight_updates_configure' ); ?>
-			<p><label><input type="checkbox" name="snowlight_github_updates" value="1" <?php checked( snowlight_updates_enabled() ); ?>> <?php esc_html_e( 'Check for stable releases', 'snowlight' ); ?></label></p>
+			<p><label><input type="checkbox" name="snowlight_github_updates" value="1" <?php checked( snowlight_updates_enabled() ); ?>> <?php esc_html_e( '检查稳定版本更新', 'snowlight' ); ?></label></p>
 			<p><button type="submit" class="button button-primary" name="snowlight_updates_action" value="save"><?php esc_html_e( 'Save Changes' ); ?></button>
 			<button type="submit" class="button" name="snowlight_updates_action" value="check"><?php esc_html_e( 'Check Again' ); ?></button>
-			<a class="button" href="<?php echo esc_url( self_admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( 'WordPress Updates', 'snowlight' ); ?></a></p>
+			<a class="button" href="<?php echo esc_url( self_admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( 'WordPress 更新', 'snowlight' ); ?></a></p>
 		</form>
 	</div>
 	<?php

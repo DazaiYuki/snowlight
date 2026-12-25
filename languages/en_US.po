@@ -1647,3 +1647,120 @@ msgstr "Footer icon"
 
 msgid "从媒体库选择或上传图片（PNG、JPG、WebP、GIF、AVIF）；留空使用默认雪花。"
 msgstr "Select or upload an image from the Media Library (PNG, JPG, WebP, GIF, AVIF). Leave empty for the default snowflake."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "从媒体库多选，最多60张。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "Select up to 60 Media Library images. Orientations match the device; page caching may retain the selection."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "单张媒体库图片"
+msgstr "Single Media Library image"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "可选纯文本备注。支持换行，不支持 HTML；留空则不显示。"
+msgstr "Optional plain-text note. Line breaks are supported, but HTML is not. Leave blank to hide."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "图片来源"
+msgstr "Image source"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "外链图片 / 随机图 API"
+msgstr "External image / random image API"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "多选媒体库图片"
+msgstr "Select multiple media images"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "媒体库随机图库"
+msgstr "Random Media Library gallery"
+
+#: inc/admin-settings.php inc/theme-updates.php
+#, php-format
+msgid "已选择 %d 张"
+msgstr "%d images selected"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "最多选择 60 张图片。"
+msgstr "Select up to 60 images."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "桌面端 HTTPS 图片 / API 地址"
+msgstr "Desktop HTTPS image / API URL"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "清空"
+msgstr "Clear"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "由访客浏览器加载，会向外部服务发起请求。"
+msgstr "Loaded by the visitor’s browser; requests are sent to the external service."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "留空沿用桌面端地址。"
+msgstr "Leave blank to use the desktop URL."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "移动端 HTTPS 地址（可选）"
+msgstr "Mobile HTTPS URL (optional)"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "适合版权、站点声明、合作伙伴、链接或图标。可自由留空；支持基本排版和媒体库图片，不支持脚本或嵌入。"
+msgstr "For copyright, notices, partners, links or icons. Optional; supports basic formatting and media images, not scripts or embeds."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "随机图库"
+msgstr "Random gallery"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "页脚自定义内容"
+msgstr "Custom footer content"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新"
+msgstr "SnowLight Updates"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "无法下载 SnowLight 发布文件。"
+msgstr "SnowLight could not download the release file."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布校验值缺失或格式无效。"
+msgstr "SnowLight release checksum is missing or malformed."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布文件未通过 SHA-256 校验。"
+msgstr "SnowLight release failed its SHA-256 verification."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 发布版本已变化或暂不可用，请重新检查更新。"
+msgstr "SnowLight release has changed or is temporarily unavailable. Check for updates again."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新已关闭，或安装包地址无效。"
+msgstr "SnowLight update is disabled or the package address is invalid."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "SnowLight 更新返回了非预期的下载地址。"
+msgstr "SnowLight update returned an unexpected download address."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 无法创建临时文件。"
+msgstr "WordPress could not create a temporary file."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "您没有更新主题的权限。"
+msgstr "You do not have permission to update themes."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "仅检查官方 GitHub 稳定版本。安装与可选的自动更新由 WordPress 管理。"
+msgstr "Only official stable GitHub releases are checked. WordPress manages installation and optional automatic updates."
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "检查稳定版本更新"
+msgstr "Check for stable releases"
+
+#: inc/admin-settings.php inc/theme-updates.php
+msgid "WordPress 更新"
+msgstr "WordPress Updates"
