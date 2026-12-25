@@ -605,8 +605,6 @@ a:hover {
 
 .entry-content h2 {
   font-size: 1.42rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--sl-rule);
 }
 
 .entry-content h3 {
@@ -664,8 +662,8 @@ a:hover {
   margin-block: 1.75rem;
 }
 
+/* Preserve WordPress width/height hints before the image is decoded. */
 .entry-content .wp-block-image img {
-  width: auto;
   max-width: 100%;
   height: auto;
   border-radius: var(--sl-radius);

@@ -961,7 +961,8 @@ sl_assert( 1 === preg_match( '/<input[^>]*type="url"[^>]*data-sl-sc-field="image
 ob_start();
 snowlight_showcase_admin_render();
 $admin_form_html = ob_get_clean();
-sl_assert( false !== strpos( $admin_form_html, 'name="sl_reset" value="1" type="submit" formnovalidate' ), 'reset button includes formnovalidate so invalid inputs never block confirmed reset' );
+sl_assert( false === strpos( $admin_form_html, '<form' ) && false === strpos( $admin_form_html, 'type="submit"' ), 'embedded showcase has no nested form or separate submit' );
+sl_assert( false !== strpos( file_get_contents( dirname( __DIR__ ) . '/inc/admin-settings.php' ), 'name="sl_reset" value="1" type="submit" formnovalidate' ), 'reset button includes formnovalidate so invalid inputs never block confirmed reset' );
 sl_assert( false !== strpos( $admin_form_html, 'name="sl_showcase_form_complete" value="1"' ), 'admin form includes end-of-form truncation sentinel' );
 
 // Verify admin-showcase.js source invariants for inactive control disabling and reset handling

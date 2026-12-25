@@ -49,7 +49,7 @@ src=(root/'inc/hero-options.php').read_text(encoding='utf8')
 css=(root/'assets/css/hero-options.css').read_text(encoding='utf8')
 admin=(root/'inc/admin-settings.php').read_text(encoding='utf8')
 render=(root/'inc/hero-styles.php').read_text(encoding='utf8')
-assert "if ( '' === $editorial && ! $fullscreen ) return;" in src
+assert "if ( '' === $editorial && ! $synced ) return;" in src
 assert "'editorial' !== snowlight_hero_get_style()" in src
 assert "'cinematic' === snowlight_hero_get_style()" in src and 'snowlight_is_front_hero_wallpaper_synced()' in src
 assert '/^#[0-9a-f]{6}$/iD' in src

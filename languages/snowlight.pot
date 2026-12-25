@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.0.2\n"
+"Project-Id-Version: Snowlight 1.2.7\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -2912,4 +2912,334 @@ msgstr ""
 
 #: inc/theme-updates.php:195
 msgid "WordPress 无法读取临时文件，请检查服务器磁盘和权限。"
+msgstr ""
+
+#: inc/admin-settings.php:53
+msgid "选好图片后，两种模式都会优先使用这张图和站点文字。"
+msgstr ""
+
+#: inc/admin-settings.php:88
+msgid "封面内容"
+msgstr ""
+
+#: inc/admin-settings.php:92
+msgid "首页显示最新文章时，自动精选会展示首篇有特色图片的公开文章。选「站点封面」可改用站点名称和副标题。"
+msgstr ""
+
+#: inc/admin-settings.php:99
+msgid "图文排列"
+msgstr ""
+
+#: inc/admin-settings.php:103
+msgid "经典版在图片上显示标题，电影感全幅图将文字居中，编辑分栏式把图文分开。要展示多张图片，请选轮播。"
+msgstr ""
+
+#: inc/admin-settings.php:107
+msgid "分栏背景色"
+msgstr ""
+
+#: inc/admin-settings.php:111
+msgid "留空沿用站点配色，也可输入十六进制色值，如 #26394A。"
+msgstr ""
+
+#: inc/admin-settings.php:117
+msgid "封面图"
+msgstr ""
+
+#: inc/admin-settings.php:121
+msgid "留空时，主题会尝试使用文章的特色图片。"
+msgstr ""
+
+#: inc/admin-settings.php:133
+msgid "每张图片可单独设置文字和链接。没有可用的幻灯片时，改用单图封面。"
+msgstr ""
+
+#: inc/admin-settings.php:137
+msgid "自动轮播"
+msgstr ""
+
+#: inc/admin-settings.php:141
+msgid "鼠标悬停、键盘聚焦或系统要求减少动态效果时暂停。"
+msgstr ""
+
+#: inc/admin-settings.php:170
+msgid "标签（可选）"
+msgstr ""
+
+#: inc/admin-settings.php:172
+msgid "副标题（可选）"
+msgstr ""
+
+#: inc/admin-settings.php:181
+msgid "显示封面文字"
+msgstr ""
+
+#: inc/admin-settings.php:185
+msgid "关闭后只显示图片，文字和按钮设置会保留。轮播仍可切换。"
+msgstr ""
+
+#: inc/admin-settings.php:188
+msgid "封面标题"
+msgstr ""
+
+#: inc/admin-settings.php:192
+msgid "留空使用站点名称。自动精选文章时，这行文字会显示在文章标题上方。"
+msgstr ""
+
+#: inc/admin-settings.php:195
+msgid "封面副标题"
+msgstr ""
+
+#: inc/admin-settings.php:199
+msgid "留空使用站点副标题。精选文章使用文章摘要。"
+msgstr ""
+
+#: inc/admin-settings.php:206
+msgid "可填网页地址或站内路径。精选文章会直接链接到文章。"
+msgstr ""
+
+#: inc/admin-settings.php:209
+msgid "按钮文字"
+msgstr ""
+
+#: inc/admin-settings.php:213
+msgid "留空时，点击封面标题即可打开链接。"
+msgstr ""
+
+#: inc/admin-settings.php:216
+msgid "翻页方式"
+msgstr ""
+
+#: inc/admin-settings.php:243
+msgid "站内统计每篇文章每天每个浏览器只计一次。关闭统计会保留原有阅读量。"
+msgstr ""
+
+#: inc/admin-settings.php:625
+msgid "封面模式"
+msgstr ""
+
+#: inc/admin-settings.php:629
+msgid "封面布局"
+msgstr ""
+
+#: inc/admin-settings.php:631
+msgid "封面与全站背景共用一张图片。"
+msgstr ""
+
+#: inc/admin-settings.php:632 inc/admin-settings.php:633 inc/admin-settings.php:823 inc/admin-settings.php:824
+msgid "跟随封面只适用于电影感全幅图。当前布局使用纯色背景，已选的图片会保留。"
+msgstr ""
+
+#: inc/admin-settings.php:653
+msgid "轮播设置（3–5 张）"
+msgstr ""
+
+#: inc/admin-settings.php:682
+msgid "封面文字和按钮"
+msgstr ""
+
+#: inc/admin-settings.php:684
+msgid "自动精选文章使用文章摘要和原文链接。想自己填写副标题和按钮，请选择「站点封面」或指定图片。"
+msgstr ""
+
+#: inc/admin-settings.php:686
+msgid "在「封面图片」中展开每张幻灯片，即可编辑文字和链接。"
+msgstr ""
+
+#: inc/admin-settings.php:694
+msgid "文章列表"
+msgstr ""
+
+#: inc/admin-settings.php:752
+msgid "自定义 HTTPS 前缀"
+msgstr ""
+
+#: inc/admin-settings.php:768
+msgid "WordPress 已关闭头像显示。"
+msgstr ""
+
+#: inc/admin-settings.php:802
+#, php-format
+msgid "你选择了静态首页，但还没有指定页面。请到%s选择主页，或改为显示最新文章。"
+msgstr ""
+
+#: inc/admin-settings.php:803
+msgid "阅读设置"
+msgstr ""
+
+#: inc/admin-settings.php:806
+msgid "静态首页尚未指定页面。请联系管理员检查 WordPress 阅读设置。"
+msgstr ""
+
+#: inc/admin-settings.php:822
+msgid "首页封面铺满首屏。内页沿用指定的封面图，未指定时使用纯色背景。"
+msgstr ""
+
+#: inc/ai-summary-admin.php:112
+msgid "编辑提示词"
+msgstr ""
+
+#: inc/ai-summary-admin.php:113
+msgid "手动生成也会使用这些提示词。"
+msgstr ""
+
+#: inc/admin-settings.php:56
+msgid "选择独立背景图，或在「电影感全幅图」布局下沿用首页封面。"
+msgstr ""
+
+#: inc/admin-settings.php:58
+msgid "跟随首页封面（非全屏）"
+msgstr ""
+
+#: inc/admin-settings.php:234
+msgid "背景图片滤镜"
+msgstr ""
+
+#: inc/admin-settings.php:235
+msgid "只改变背景图片。跟随封面时也用于封面图，不影响文字和按钮。"
+msgstr ""
+
+#: inc/admin-settings.php:237
+msgid "无滤镜"
+msgstr ""
+
+#: inc/admin-settings.php:238
+msgid "柔光（12%）"
+msgstr ""
+
+#: inc/admin-settings.php:239
+msgid "压暗（18%）"
+msgstr ""
+
+#: inc/admin-settings.php:240
+msgid "细点"
+msgstr ""
+
+#: inc/admin-settings.php:866
+msgid "全屏铺满首屏，非全屏约占六成高度。内页沿用指定的封面图，未指定时使用纯色背景。"
+msgstr ""
+
+#: inc/admin-settings.php:13
+msgid "首页与外观"
+msgstr ""
+
+#: inc/admin-settings.php:80
+msgid "自定义标志优先。未选图片时，默认使用站点图标；没有图标时显示站点名称。"
+msgstr ""
+
+#: inc/admin-settings.php:240
+msgid "水平扫描线"
+msgstr ""
+
+#: inc/admin-settings.php:241
+msgid "方格"
+msgstr ""
+
+#: inc/admin-settings.php:242
+msgid "斜纹"
+msgstr ""
+
+#: inc/admin-settings.php:243
+msgid "暗角"
+msgstr ""
+
+#: inc/admin-settings.php:261
+msgid "宽屏目录位置"
+msgstr ""
+
+#: inc/admin-settings.php:261
+msgid "仅在正文两侧有足够空间时生效。"
+msgstr ""
+
+#: inc/admin-settings.php:261
+msgid "正文右侧"
+msgstr ""
+
+#: inc/admin-settings.php:261
+msgid "正文左侧"
+msgstr ""
+
+#: inc/admin-settings.php:718
+msgid "未选择标志时"
+msgstr ""
+
+#: inc/admin-settings.php:720
+msgid "优先使用站点图标"
+msgstr ""
+
+#: inc/admin-settings.php:721
+msgid "仅显示站点名称"
+msgstr ""
+
+#: inc/admin-settings.php:848 inc/admin-settings.php:867
+msgid "全站背景"
+msgstr ""
+
+#: inc/admin-settings.php:866
+msgid "首页封面"
+msgstr ""
+
+#: inc/admin-settings.php:869
+msgid "全站外观"
+msgstr ""
+
+#: inc/admin-settings.php:872
+msgid "页内导航"
+msgstr ""
+
+#: inc/admin-settings.php:912
+msgid "恢复范围"
+msgstr ""
+
+#: inc/admin-settings.php:913
+msgid "选择要恢复的分组"
+msgstr ""
+
+#: inc/admin-settings.php:914
+msgid "首页封面和文章列表"
+msgstr ""
+
+#: inc/admin-settings.php:916
+msgid "全站背景和外观"
+msgstr ""
+
+#: inc/admin-settings.php:918
+msgid "仅恢复所选分组"
+msgstr ""
+
+#: inc/admin-settings.php:932
+msgid "设置已在其他页面更改。请核对最新内容后再保存。"
+msgstr ""
+
+#: inc/admin-settings.php:933
+msgid "设置没有变化。"
+msgstr ""
+
+#: inc/admin-settings.php:934
+msgid "部分设置未能写入，请核对当前值后重试。"
+msgstr ""
+
+#: inc/showcase.php:2349
+msgid "将卡片放在封面下方或文章列表之后，仅在首页第一页显示。"
+msgstr ""
+
+msgid "账户"
+msgstr ""
+
+msgid "回到顶部"
+msgstr ""
+
+msgid "对未登录访客隐藏登录入口"
+msgstr ""
+
+msgid "隐藏顶部导航中的账户按钮。已登录用户仍可使用账户菜单，登录地址不变。"
+msgstr ""
+
+msgid "标准阅读"
+msgstr ""
+
+msgid "宽幅展示"
+msgstr ""
+
+msgid "编辑分栏"
 msgstr ""

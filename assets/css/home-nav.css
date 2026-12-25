@@ -552,10 +552,10 @@
 
     & .site-header__inner {
       display: grid;
-      grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
+      grid-template-columns: minmax(104px, 1fr) minmax(0, auto) minmax(104px, 1fr);
       align-items: center;
-      column-gap: .75rem;
-      max-width: 82rem;
+      column-gap: clamp(16px, 1.5vw, 24px);
+      max-width: 70rem;
       padding: 0;
     }
 
@@ -566,7 +566,7 @@
 
     & .site-brand {
       grid-column: 1;
-      justify-self: start;
+      justify-self: end;
     }
 
     & .custom-logo-link,
@@ -578,6 +578,8 @@
     }
 
     & .site-brand:not(.site-brand--has-logo) .site-title a {
+      display: block;
+      line-height: 42px;
       padding: 0 .95rem;
       font-size: .95rem;
       color: var(--sl-ref-ink);
@@ -864,8 +866,15 @@
 
     & .sl-ref-account {
       grid-column: 3;
-      justify-self: end;
+      justify-self: start;
       position: relative;
+    }
+
+    & .sl-ref-account[open]::before {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 11px;
     }
 
     & .sl-ref-account__trigger {
@@ -1384,6 +1393,8 @@
       .site-nav-toggle,
       .sl-ref-account__trigger,
       .sl-ref-account__btn,
+      .sl-search-native-label,
+      .sl-search-open,
       .sl-island-title,
       .site-menu a,
       .sl-submenu-toggle,
@@ -1397,9 +1408,39 @@
       transition: opacity 160ms ease, transform 180ms cubic-bezier(.22,1,.36,1), visibility 0s linear 180ms;
     }
 
-    & .sl-ref-account[open] > .sl-ref-account__panel {
+    & .sl-ref-account__trigger:active { transform: scale(.96); }
+
+    & .sl-ref-account__panel {
       transform-origin: top right;
-      animation: sl-panel-enter 170ms cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* Keep the native disclosure and its focus semantics. Only its rendering
+       survives the brief exit. The browser reverses in-flight transitions. */
+    @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+      & .sl-ref-account.sl-account-motion::details-content {
+        transition: content-visibility 150ms allow-discrete;
+      }
+      & .sl-ref-account > .sl-ref-account__panel {
+        opacity: 0;
+        transform: translateY(-5px) scale(.976);
+        pointer-events: none;
+        transition: opacity 135ms ease-in, transform 150ms cubic-bezier(.4,0,1,1);
+      }
+      & .sl-ref-account[open] > .sl-ref-account__panel {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        transition: opacity 150ms ease-out, transform 190ms cubic-bezier(.22,1,.36,1);
+        @starting-style {
+          opacity: 0;
+          transform: translateY(-5px) scale(.976);
+        }
+      }
+    }
+    @supports not (selector(details::details-content) and (transition-behavior: allow-discrete)) {
+      & .sl-ref-account[open] > .sl-ref-account__panel {
+        animation: sl-panel-enter 170ms cubic-bezier(.22,1,.36,1) both;
+      }
     }
   }
 
@@ -1451,9 +1492,9 @@
 
   @media (min-width: 960px) {
     &.sl-island-compact .site-header__inner {
-      max-width: 82rem;
+      max-width: 70rem;
       padding: 0;
-      gap: .75rem;
+      gap: clamp(16px, 1.5vw, 24px);
       border-radius: 0;
     }
     &.sl-island-compact .site-nav {
@@ -1880,7 +1921,8 @@
         -webkit-backdrop-filter: blur(8px) saturate(1.2);
       }
       /* Keep the open article drawer as the only large blurred surface. */
-      &.site-header--reference-inner:has(.site-nav-checkbox:checked) {
+      &.site-header--reference-inner:has(.site-nav-checkbox:checked),
+      &.site-header--reference-inner.sl-ref-nav-closing {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
@@ -2075,3 +2117,15 @@
 .site-header .sl-ref-account__avatar,.site-header .sl-ref-account__badge{position:relative;overflow:hidden;border-radius:50%}
 .site-header .sl-ref-account__avatar img,.site-header .sl-ref-account__badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;color:transparent}
 .site-header .sl-ref-account__avatar img[hidden],.site-header .sl-ref-account__badge img[hidden]{display:none}
+
+/* Without a guest account button, center the brand and navigation together.
+   Keep the mobile wordmark on its existing axis beside the menu and contents. */
+@media (min-width: 960px) {
+  .site-header--reference-home.sl-no-account .site-header__inner {
+    grid-template-columns: minmax(44px, max-content) minmax(0, max-content);
+    justify-content: center;
+  }
+  .site-header--reference-home.sl-no-account .site-brand {
+    max-width: min(14rem, 24vw);
+  }
+}

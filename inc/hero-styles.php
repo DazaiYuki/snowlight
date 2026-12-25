@@ -113,6 +113,23 @@ function snowlight_hero_sanitize_checkbox( $value ) {
 	return false;
 }
 
+/** Older installations have no saved value and keep their existing captions. */
+function snowlight_hero_show_text(): bool {
+	return snowlight_hero_sanitize_checkbox( get_theme_mod( 'snowlight_hero_show_text', true ) );
+}
+
+/** Without an image or copy, use the normal header instead of an empty cover. */
+function snowlight_has_front_hero(): bool {
+	if ( ! is_front_page() || is_paged() ) {
+		return false;
+	}
+	if ( snowlight_hero_show_text() ) {
+		return true;
+	}
+	$data = snowlight_get_hero_data( $slideshow );
+	return $slideshow || ! empty( $data['media'] ) || snowlight_get_hero_image_id( $data ) > 0;
+}
+
 /**
  * Internal bounded single-line text sanitizer.
  *
@@ -310,7 +327,8 @@ function snowlight_hero_get_slides() {
 		_prime_post_caches( array_values( array_unique( $raw_ids ) ), false, true );
 	}
 
-	$slides = array();
+	$slides    = array();
+	$show_text = snowlight_hero_show_text();
 	for ( $i = 1; $i <= $slot_count; $i++ ) {
 		$image_id = snowlight_hero_sanitize_attachment_id( get_theme_mod( "snowlight_hero_slide_{$i}_image", 0 ) );
 		$badge    = snowlight_hero_sanitize_short_text( get_theme_mod( "snowlight_hero_slide_{$i}_badge", '' ) );
@@ -319,6 +337,9 @@ function snowlight_hero_get_slides() {
 		$link     = snowlight_hero_sanitize_url( get_theme_mod( "snowlight_hero_slide_{$i}_link", '' ) );
 
 		$media = snowlight_gallery_media( "hero_slide_{$i}" );
+		if ( ! $show_text ) {
+			$badge = $title = $subtitle = $link = '';
+		}
 		if ( $image_id <= 0 && ! $media && '' === $title ) {
 			continue;
 		}
@@ -747,7 +768,7 @@ add_action( 'customize_register', 'snowlight_hero_styles_customize_register', 20
  * @return string[]
  */
 function snowlight_hero_styles_body_class( $classes ) {
-	if ( ! is_front_page() || is_paged() ) {
+	if ( ! in_array( 'snowlight--has-hero', $classes, true ) ) {
 		return $classes;
 	}
 	$style = snowlight_hero_get_style();
@@ -859,7 +880,6 @@ function snowlight_hero_resolve_single_model( $context ) {
 	$is_sole_featured = ! empty( $context['is_sole_featured'] );
 	$custom_title     = isset( $context['hero_custom_title'] ) ? (string) $context['hero_custom_title'] : '';
 	$hero_title       = isset( $context['hero_title'] ) ? (string) $context['hero_title'] : '';
-	$repeats_brand    = ! empty( $context['hero_repeats_brand'] );
 	$site_name        = isset( $context['site_name'] ) ? (string) $context['site_name'] : '';
 	$description      = isset( $context['description'] ) ? (string) $context['description'] : '';
 
@@ -901,7 +921,7 @@ function snowlight_hero_resolve_single_model( $context ) {
 
 	$title    = '' !== $hero_title ? $hero_title : $site_name;
 	$subtitle = snowlight_hero_sanitize_subtitle_text( get_theme_mod( 'snowlight_hero_subtitle', '' ) );
-	if ( '' === $subtitle && $repeats_brand && '' !== $description ) {
+	if ( '' === $subtitle && '' !== $description ) {
 		$subtitle = $description;
 	}
 	$cta_url   = snowlight_hero_sanitize_url( get_theme_mod( 'snowlight_hero_cta_url', '' ) );
@@ -920,7 +940,7 @@ function snowlight_hero_resolve_single_model( $context ) {
 		'subtitle'         => $subtitle,
 		'link_url'         => $cta_url,
 		'cta_label'        => $cta_label,
-		'aria_label'       => '' !== $title ? $title : __( '首页头图', 'snowlight' ),
+		'aria_label'       => snowlight_hero_show_text() && '' !== $title ? $title : __( '首页头图', 'snowlight' ),
 	);
 }
 
@@ -1026,18 +1046,21 @@ function snowlight_hero_render_cinematic( $model ) {
 			);
 			?>
 		<?php endif; ?>
+		<?php if ( snowlight_hero_show_text() ) : ?>
 		<div class="sl-hero-cinematic__scrim" aria-hidden="true"></div>
 		<div class="site-container sl-hero-cinematic__inner">
 			<div class="sl-hero-cinematic__copy">
 				<?php snowlight_hero_render_copy_block( $model ); ?>
 			</div>
-			<?php if ( $synced_backdrop ) : ?>
-				<a class="sl-fullscreen-cover-next" href="#content">
-					<span><?php esc_html_e( '向下阅读', 'snowlight' ); ?></span>
-					<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6l5 5 5-5"/></svg>
-				</a>
-			<?php endif; ?>
 		</div>
+		<?php endif; ?>
+		<?php if ( $synced_backdrop ) : ?>
+			<?php $icon_only = 'follow_hero_compact' === snowlight_wallpaper_get_source() || ! snowlight_hero_show_text(); ?>
+			<a class="sl-fullscreen-cover-next<?php echo $icon_only ? ' sl-cover-next-icon' : ''; ?>" href="#content" aria-label="<?php esc_attr_e( '向下阅读', 'snowlight' ); ?>">
+				<?php if ( ! $icon_only ) : ?><span><?php esc_html_e( '向下阅读', 'snowlight' ); ?></span><?php endif; ?>
+				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+			</a>
+		<?php endif; ?>
 	</section>
 	<?php
 }
@@ -1049,7 +1072,11 @@ function snowlight_hero_render_cinematic( $model ) {
  */
 function snowlight_hero_render_editorial( $model ) {
 	$has_media       = (! empty( $model['image_id'] ) || ! empty( $model['media'] ));
+	$show_text       = snowlight_hero_show_text();
 	$section_classes = 'site-hero site-hero--editorial';
+	if ( ! $show_text ) {
+		$section_classes .= ' site-hero--image-only';
+	}
 	if ( ! empty( $model['is_featured'] ) ) {
 		$section_classes .= ' site-hero--featured';
 	}
@@ -1059,9 +1086,11 @@ function snowlight_hero_render_editorial( $model ) {
 	?>
 	<section class="<?php echo esc_attr( $section_classes ); ?>" aria-label="<?php echo esc_attr( $model['aria_label'] ); ?>">
 		<div class="site-container sl-hero-editorial__inner">
+			<?php if ( $show_text ) : ?>
 			<div class="sl-hero-editorial__copy">
 				<?php snowlight_hero_render_copy_block( $model ); ?>
 			</div>
+			<?php endif; ?>
 			<?php if ( $has_media ) : ?>
 				<div class="sl-hero-editorial__media">
 					<div class="sl-hero-editorial__frame">
@@ -1073,7 +1102,7 @@ function snowlight_hero_render_editorial( $model ) {
 							array(
 								'class'         => 'sl-hero-editorial__image',
 								'alt'           => (string) $model['image_alt'],
-								'sizes'         => '(min-width: 1120px) 520px, (min-width: 820px) 46vw, calc(100vw - 3rem)',
+								'sizes'         => ! $show_text ? '100vw' : '(min-width: 1120px) 520px, (min-width: 820px) 46vw, calc(100vw - 3rem)',
 								'loading'       => 'eager',
 								'fetchpriority' => 'high',
 								'decoding'      => 'async',
@@ -1241,6 +1270,7 @@ function snowlight_hero_render_slideshow( $slides ) {
 						echo snowlight_gallery_image( $slide['media'] ?? null, $slide['image_id'], 'full', false, $image_attrs );
 						?>
 					<?php endif; ?>
+					<?php if ( snowlight_hero_show_text() ) : ?>
 					<div class="sl-hero-carousel__scrim" aria-hidden="true"></div>
 					<div class="site-container sl-hero-carousel__inner">
 						<div class="sl-hero-carousel__copy">
@@ -1283,6 +1313,7 @@ function snowlight_hero_render_slideshow( $slides ) {
 							<?php endif; ?>
 						</div>
 					</div>
+					<?php endif; ?>
 				</article>
 			<?php endforeach; ?>
 		</div>

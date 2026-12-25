@@ -8,6 +8,18 @@ function snowlight_ai_admin_save() {
     $config=snowlight_ai_config();$msg='saved';
     $input=isset($_POST['sl_ai'])&&is_array($_POST['sl_ai'])?wp_unslash($_POST['sl_ai']):array();
     $v=static function($k,$d='')use($input){return isset($input[$k])&&is_string($input[$k])?trim($input[$k]):$d;};
+    // The form always sends a 0/1 pair for each switch. Reject incomplete
+    // submissions before changing generation preferences or credentials.
+    foreach ( array( 'show', 'listing', 'annotation_show', 'auto', 'annotation_auto' ) as $key ) {
+        if ( ! in_array( $input[$key] ?? null, array( '0', '1' ), true ) ) $msg = 'invalid';
+    }
+    foreach ( $input as $val ) if ( ! is_string( $val ) ) $msg = 'invalid';
+    if ( isset( $input['remove_key'] ) && ( ! in_array( $input['remove_key'], array( '0', '1' ), true ) ||
+        ( '1' === $input['remove_key'] && '' !== $v('key') ) ) ) $msg = 'invalid';
+    if ( 'invalid' === $msg ) {
+        wp_safe_redirect( add_query_arg( 'sl_ai_notice', $msg, snowlight_admin_page_url('ai') ) );
+        exit;
+    }
     $url=$v('endpoint');
     // Shape check only; DNS/public-address validation happens in the worker.
     $valid_url=snowlight_ai_endpoint_shape($url);
@@ -94,10 +106,13 @@ function snowlight_ai_admin_render() {
     snowlight_ai_admin_field(__('显示文章 AI 摘要','snowlight'),'show',get_theme_mod('snowlight_ai_summary_show',true),'check',__('有现成摘要时显示在正文前。','snowlight'));
     snowlight_ai_admin_field(__('首页使用 AI 摘要','snowlight'),'listing',get_theme_mod('snowlight_ai_summary_listing',true),'check',__('作者填写的原生摘要始终优先。','snowlight'));
     snowlight_ai_admin_field(__('发布或更新后自动生成','snowlight'),'auto',$config['auto'],'check',__('只在正文或标题变化时入队；保存不等待 API。默认关闭。','snowlight'));
-    snowlight_ai_admin_field(__('摘要提示词','snowlight'),'prompt',$config['prompt'],'textarea',__('内置提示词适用于一般文章，可按站点风格修改。恢复默认或清空后保存，只影响摘要；仍需输出纯文本。','snowlight'));
     echo '<h3>'.esc_html__('术语注解','snowlight').'</h3>';
     snowlight_ai_admin_field(__('显示术语注解','snowlight'),'annotation_show',get_theme_mod('snowlight_ai_annotation_show',true),'check',__('已有术语注解将以轻量点线及解释卡片呈现。','snowlight'));
     snowlight_ai_admin_field(__('自动生成注解','snowlight'),'annotation_auto',$config['annotation_auto'],'check',__('仅在文章内容变化后后台生成，可与摘要独立启用。','snowlight'));
+    echo '<details class="sl-admin-carousel" data-sl-prompts><summary>'.esc_html__('编辑提示词','snowlight').'</summary>';
+    echo '<p class="description">'.esc_html__('手动生成也会使用这些提示词。','snowlight').'</p>';
+    snowlight_ai_admin_field(__('摘要提示词','snowlight'),'prompt',$config['prompt'],'textarea',__('内置提示词适用于一般文章，可按站点风格修改。恢复默认或清空后保存，只影响摘要；仍需输出纯文本。','snowlight'));
     snowlight_ai_admin_field(__('注解提示词','snowlight'),'annotation_prompt',$config['annotation_prompt'],'textarea',__('可自定义术语筛选、解释难度与语言。恢复默认或清空后保存，只影响注解；系统保留 JSON 格式要求。','snowlight'));
+    echo '</details>';
     submit_button(__('保存更改','snowlight'));echo '</form>';
 }

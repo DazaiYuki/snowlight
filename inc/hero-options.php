@@ -1,6 +1,6 @@
 <?php
 /**
- * Optional editorial background and the explicit synchronized fullscreen cover.
+ * Optional editorial background and the explicit synchronized cover.
  * Ordinary cinematic, editorial defaults and other hero styles are untouched.
  *
  * @package Snowlight
@@ -18,10 +18,14 @@ function snowlight_hero_editorial_background(): string {
 	return snowlight_sanitize_editorial_background( get_theme_mod( 'snowlight_hero_editorial_background', '' ) );
 }
 
-/** Full viewport is only for the existing explicit Follow homepage cover (fullscreen)
- * source and a successfully resolved synchronized image on the cinematic homepage.
+/**
+ * A synchronized background needs a resolved image on the cinematic homepage.
  */
 function snowlight_hero_fullscreen_active(): bool {
+    return snowlight_hero_sync_active() && 'follow_hero' === get_theme_mod( 'snowlight_wallpaper_source', 'follow_hero' );
+}
+
+function snowlight_hero_sync_active(): bool {
 	return is_front_page() && ! is_paged()
 		&& 'cinematic' === snowlight_hero_get_style()
 		&& function_exists( 'snowlight_is_front_hero_wallpaper_synced' )
@@ -86,8 +90,8 @@ function snowlight_editorial_color_tokens( string $color ): array {
 /** Critical, fixed local CSS only when an explicitly enabled feature is active. */
 function snowlight_print_hero_options(): void {
 	$editorial = snowlight_hero_editorial_background();
-	$fullscreen = snowlight_hero_fullscreen_active();
-	if ( '' === $editorial && ! $fullscreen ) return;
+	$synced = snowlight_hero_sync_active();
+	if ( '' === $editorial && ! $synced ) return;
 	echo '<style id="sl-hero-options">';
 	if ( '' !== $editorial ) {
 		echo 'html:root body.snowlight--hero-style-editorial{' . snowlight_palette_css_tokens( snowlight_editorial_color_tokens( $editorial ) ) . '}';

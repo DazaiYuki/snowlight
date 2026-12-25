@@ -86,8 +86,9 @@ html:root body.admin-bar.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.
     --sl-fullscreen-admin-offset: var(--wp-admin--admin-bar--height, 46px);
   }
 }
-html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__scrim {
-  background: linear-gradient(180deg, rgba(8,12,18,.30) 0%, rgba(8,12,18,.42) 28%, rgba(8,12,18,.70) 62%, rgba(8,12,18,.88) 100%);
+html:root body.sl-wallpaper-hero-sync.sl-wallpaper-compact .site-hero.site-hero--cinematic.site-hero--synced-backdrop {
+  min-height: clamp(18rem, 60vh, 40rem);
+  min-height: clamp(18rem, 60svh, 40rem);
 }
 html:root body.sl-wallpaper-hero-sync #content { scroll-margin-top: 5rem; }
 html:root body.admin-bar.sl-wallpaper-hero-sync #content { scroll-margin-top: calc(5rem + var(--wp-admin--admin-bar--height,32px)); }
@@ -98,14 +99,18 @@ html:root.sl-enhanced body.admin-bar.sl-wallpaper-hero-sync #content { scroll-ma
   html:root.sl-enhanced body.admin-bar.sl-wallpaper-hero-sync #content { scroll-margin-top: var(--wp-admin--admin-bar--height,46px); }
 }
 html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__inner {
-  padding-top: max(5.5rem, calc(env(safe-area-inset-top, 0px) + 4.5rem));
-  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+  /* Equal clearance puts the copy at the viewport midpoint. Reserve room
+     for navigation and the independent scroll link even on short screens. */
+  padding-block: max(5.5rem, calc(env(safe-area-inset-top, 0px) + 4.5rem), calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
 }
 .sl-fullscreen-cover-next {
+  position: absolute;
+  z-index: 3;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  margin-top: clamp(1.1rem, 3vh, 2.4rem);
   min-height: 44px;
   padding: .25rem .75rem;
   border: 1px solid rgba(255,255,255,.65);
@@ -119,12 +124,53 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
 }
 .sl-fullscreen-cover-next:hover { color: #fff; background: #101820; text-decoration: underline; }
 .sl-fullscreen-cover-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow:0 0 0 2px #101820; }
+.sl-cover-next-icon {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+  bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
+  background: rgba(10,24,39,.65);
+  border-color: rgba(255,255,255,.56);
+}
+.sl-cover-next-icon svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sl-cover-next-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .sl-fullscreen-cover-next {
+    animation: sl-cover-next-enter 240ms cubic-bezier(.22,1,.36,1);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1), opacity 180ms ease;
+  }
+  .sl-fullscreen-cover-next svg {
+    transition: transform 180ms cubic-bezier(.22,1,.36,1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sl-fullscreen-cover-next:hover svg { transform: translateY(2px); }
+  }
+  .sl-fullscreen-cover-next:active { transform: scale(.96); }
+  html.sl-cover-jump { scroll-behavior: smooth; }
+  .sl-cover-jump .sl-fullscreen-cover-next {
+    animation: none;
+    opacity: 0;
+    transform: translateY(4px) scale(.96);
+    transition-duration: 140ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-fullscreen-cover-next,
+  .sl-fullscreen-cover-next svg {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__inner {
-    padding-top: max(4.5rem, calc(env(safe-area-inset-top, 0px) + 4rem));
+    padding-block: max(4.5rem, calc(env(safe-area-inset-top, 0px) + 4rem), calc(env(safe-area-inset-bottom, 0px) + 4rem));
   }
   html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinematic__scrim { background: rgba(8,12,18,.68); }
-  .sl-fullscreen-cover-next { margin-top: .65rem; }
+  .sl-fullscreen-cover-next { bottom: max(.65rem, env(safe-area-inset-bottom, 0px)); }
 }
 @media (forced-colors: active) {
   .sl-fullscreen-cover-next { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
@@ -132,6 +178,6 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
   html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__link,.sl-hero__cta):focus-visible { outline-color: Highlight; box-shadow: none; }
 }
 @media print {
-  html:root body.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop { min-height: 0; }
+  html:root body.sl-wallpaper-hero-sync .site-hero.site-hero--cinematic.site-hero--synced-backdrop { min-height: 0 !important; }
   .sl-fullscreen-cover-next { display: none; }
 }

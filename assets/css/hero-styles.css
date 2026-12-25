@@ -46,7 +46,8 @@
 	backdrop-filter: blur(8px);
 }
 
-.site-hero--cinematic .sl-hero__kicker,
+.site-hero--cinematic .sl-hero__kicker { color: #fff; font-size: .84rem; font-weight: 500; letter-spacing: .06em; }
+
 .site-hero--editorial .sl-hero__kicker,
 .site-hero--slideshow .sl-hero__kicker {
 	font-size: 0.84rem;
@@ -163,7 +164,8 @@
    ========================================================================== */
 .site-hero.site-hero--cinematic {
 	display: grid;
-	align-items: end;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: stretch;
 	height: auto;
 	min-height: clamp(27rem, 66vh, 43rem);
 	min-height: clamp(27rem, 66svh, 43rem);
@@ -194,39 +196,72 @@
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
-	background:
-		linear-gradient(
-			180deg,
-			rgba(8, 12, 18, 0.44) 0%,
-			rgba(8, 12, 18, 0.14) 30%,
-			rgba(8, 12, 18, 0.48) 68%,
-			rgba(8, 12, 18, 0.84) 100%
-		),
-		radial-gradient(ellipse 80% 72% at 14% 92%, rgba(8, 12, 18, 0.56), transparent 72%);
+	/* Keep the focal area legible over snow or sky, without shading a bare image. */
+	background: linear-gradient(180deg, rgb(8 14 22 / .35), rgb(8 14 22 / .60) 23%, rgb(8 14 22 / .60) 77%, rgb(8 14 22 / .32));
 }
 
 .sl-hero-cinematic__inner {
 	position: relative;
 	z-index: 2;
-	padding-top: clamp(6rem, 12vw, 8rem);
-	padding-bottom: clamp(2.5rem, 6vw, 4.25rem);
-	text-align: start;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	place-items: center;
+	padding-block: clamp(5.5rem, 10vw, 7.5rem);
+	text-align: center;
 }
 
 .sl-hero-cinematic__copy {
-	max-width: 44rem;
+	width: min(100%, 46rem);
+	min-width: 0;
+	overflow-wrap: anywhere;
+	text-shadow: 0 2px 14px rgb(0 0 0 / .32);
+}
+
+.site-hero--cinematic .sl-hero__eyebrow {
+	justify-content: center;
 }
 
 .site-hero--cinematic .sl-hero__title {
-	font-size: clamp(1.85rem, 4vw, 3.2rem);
-	line-height: 1.18;
-	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
+	font-size: clamp(2rem, 4vw, 3.5rem);
+	font-weight: 600;
+	letter-spacing: .04em;
+	line-height: 1.24;
+}
+
+.site-hero--cinematic .sl-hero__link,
+.site-hero--cinematic .sl-hero__cta {
+	max-width: 100%;
+}
+
+.site-hero--cinematic .sl-hero__cta,
+.site-hero--cinematic .sl-hero__badge {
+	background-color: rgb(12 27 43 / .55);
+}
+
+.site-hero--cinematic .sl-hero__cta:hover {
+	background-color: rgb(12 27 43 / .76);
+}
+
+.site-hero--cinematic .sl-hero__link span,
+.site-hero--cinematic .sl-hero__cta span {
+	min-width: 0;
+	white-space: normal;
 }
 
 .site-hero--cinematic .sl-hero__subtitle {
-	max-width: 38rem;
-	font-size: clamp(0.95rem, 1.45vw, 1.12rem);
-	text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+	max-width: 36rem;
+	margin: .75rem auto 0;
+	font-size: clamp(1rem, 1.35vw, 1.125rem);
+	letter-spacing: .025em;
+	color: #f7fbff;
+	text-wrap: balance;
+}
+
+@media (forced-colors: active) {
+	.sl-hero-cinematic__copy {
+		background: Canvas;
+		text-shadow: none;
+	}
 }
 
 /* ==========================================================================
@@ -279,6 +314,15 @@ html[data-sl-scheme="dark"] .site-hero.site-hero--editorial {
 
 .site-hero--editorial-no-media .sl-hero-editorial__inner {
 	grid-template-columns: minmax(0, 44rem);
+}
+
+.site-hero--image-only .sl-hero-editorial__inner {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.site-hero--image-only .sl-hero-editorial__frame {
+	aspect-ratio: auto;
+	height: clamp(15rem, 48vw, 32rem);
 }
 
 .sl-hero-editorial__copy {

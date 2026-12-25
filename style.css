@@ -3,7 +3,7 @@ Theme Name: SnowLight
 Author: DazaiYuki
 Description: A standalone classic WordPress theme for a Chinese personal editorial site.
 Update URI: https://github.com/DazaiYuki/snowlight
-Version: 1.2.1
+Version: 1.2.7
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -1670,18 +1670,35 @@ body.snowlight--apple .site-search > .search-form .search-submit {
 
 .sl-nav-status {
 	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
+	top: calc(12px + env(safe-area-inset-top));
+	right: max(12px, env(safe-area-inset-right));
+	left: auto;
 	z-index: 100;
-	height: 3px;
-	overflow: hidden;
-	background-color: color-mix(in srgb, var(--sl-accent) 18%, transparent);
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--sl-pill-border);
+	border-radius: 999px;
+	background-color: var(--sl-pill-bg);
+	box-shadow: var(--sl-card-shadow);
 	pointer-events: none;
+	box-sizing: border-box;
 }
 
 body.admin-bar .sl-nav-status {
-	top: var(--wp-admin--admin-bar--height, 32px);
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+}
+
+@media (max-width: 959px) {
+	body .sl-nav-status, body.admin-bar .sl-nav-status {
+		top: auto;
+		bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+		left: 50%;
+		right: auto;
+		translate: -50% 0;
+		max-width: calc(100% - 2rem);
+	}
 }
 
 .sl-nav-status__label {
@@ -1701,16 +1718,17 @@ body.admin-bar .sl-nav-status {
 	.sl-nav-status {
 		animation: sl-nav-status-in 150ms var(--sl-ease-out) both;
 	}
+
 	.sl-nav-status::before {
 		content: "";
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 36%;
-		height: 100%;
-		border-radius: 999px;
-		background: linear-gradient(90deg, var(--sl-accent), #64b8e9);
-		animation: sl-nav-wait 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		border: 2px solid rgba(45, 108, 150, 0.24);
+		border-color: color-mix(in srgb, var(--sl-accent) 24%, transparent);
+		border-top-color: var(--sl-accent);
+		box-sizing: border-box;
+		animation: sl-nav-spin 0.75s linear infinite;
 	}
 }
 
@@ -1719,14 +1737,29 @@ body.admin-bar .sl-nav-status {
 	to { opacity: 1; }
 }
 
+@keyframes sl-nav-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.sl-nav-status {
+		width: auto;
 		height: auto;
-		display: flex;
-		justify-content: center;
-		padding-top: 0.5rem;
-		background-color: transparent;
-		border-top: 2px solid var(--sl-accent);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.2rem 0.65rem;
+	}
+
+	.sl-nav-status::before {
+		content: "";
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		border: 2px dotted var(--sl-accent);
+		box-sizing: border-box;
 	}
 
 	.sl-nav-status__label {
@@ -1734,26 +1767,27 @@ body.admin-bar .sl-nav-status {
 		width: auto;
 		height: auto;
 		margin: 0;
-		padding: 0.2rem 0.65rem;
 		overflow: visible;
 		clip: auto;
 		clip-path: none;
-		border: 1px solid var(--sl-pill-border);
-		border-radius: 999px;
-		background-color: var(--sl-pill-bg);
 		color: var(--sl-pill-text);
 		font-size: 0.75rem;
 		line-height: 1.4;
-		box-shadow: var(--sl-card-shadow);
 	}
 }
 
-@keyframes sl-nav-wait {
-	from {
-		transform: translateX(-100%);
+@media (forced-colors: active) {
+	.sl-nav-status {
+		animation: none;
+		background-color: Canvas;
+		border-color: CanvasText;
+		box-shadow: none;
 	}
-	to {
-		transform: translateX(300%);
+
+	.sl-nav-status::before {
+		animation: none;
+		border-color: CanvasText;
+		border-top-color: Highlight;
 	}
 }
 
@@ -2787,11 +2821,11 @@ body.admin-bar .sl-nav-status {
 }
 
 /* Single-post reading outline: inline collapsed <details> below 1500px, bounded right gutter rail at >=1500px. */
-.entry-content :is(h2, h3)[id] {
+.entry-content :is(h1, h2, h3, h4, h5, h6)[id] {
 	scroll-margin-top: 5rem;
 }
 
-body.admin-bar .entry-content :is(h2, h3)[id] {
+body.admin-bar .entry-content :is(h1, h2, h3, h4, h5, h6)[id] {
 	scroll-margin-top: calc(5rem + var(--wp-admin--admin-bar--height, 32px));
 }
 
@@ -2865,6 +2899,10 @@ body.admin-bar .entry-content :is(h2, h3)[id] {
 	padding: 0;
 }
 
+.sl-toc__item--h1 .sl-toc__link {
+	font-weight: 700;
+}
+
 .sl-toc__item--h3 .sl-toc__link {
 	padding-left: 1rem;
 	font-size: 0.8125rem;
@@ -2901,12 +2939,15 @@ body.admin-bar .entry-content :is(h2, h3)[id] {
 @media (min-width: 1500px) {
 	.sl-toc.sl-toc--rail {
 		position: fixed;
-		top: 5.5rem;
-		right: 16px;
+		top: var(--sl-rail-top, 5.5rem);
+		--sl-rail-size: clamp(180px, calc(50% - var(--sl-rail-offset, 556px) - 12px), 240px);
+		--sl-rail-edge: max(10px, calc(50% - var(--sl-rail-offset, 556px) - var(--sl-rail-size)));
+		right: var(--sl-rail-edge);
 		z-index: 15;
-		width: clamp(180px, calc((100vw - 1072px) / 2 - 32px), 240px);
+		width: var(--sl-rail-size);
+		box-sizing: border-box;
 		max-width: none;
-		max-height: calc(100vh - 7rem);
+		max-height: calc(100vh - max(5.5rem, var(--sl-rail-top, 5.5rem)) - 1.5rem);
 		margin: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -2915,8 +2956,13 @@ body.admin-bar .entry-content :is(h2, h3)[id] {
 		box-shadow: var(--sl-card-shadow);
 	}
 
+	body.sl-toc-left .sl-toc.sl-toc--rail {
+		right: auto;
+		left: var(--sl-rail-edge);
+	}
+
 	body.admin-bar .sl-toc.sl-toc--rail {
-		max-height: calc(100vh - 7rem - var(--wp-admin--admin-bar--height, 32px));
+		max-height: calc(100vh - max(5.5rem + var(--wp-admin--admin-bar--height, 32px), var(--sl-rail-top, 5.5rem)) - 1.5rem);
 	}
 
 	.sl-toc.sl-toc--rail.sl-toc--hidden {

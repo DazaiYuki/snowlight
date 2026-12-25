@@ -6,13 +6,16 @@ function snowlight_gallery_source( $value ) {
     return in_array( $value, array( 'media', 'gallery', 'external' ), true ) ? $value : 'media';
 }
 function snowlight_wallpaper_sanitize_source( $value ) {
-    return in_array( $value, array( 'media', 'gallery', 'external', 'follow_hero' ), true ) ? $value : 'media';
+    return in_array( $value, array( 'media', 'gallery', 'external', 'follow_hero', 'follow_hero_compact' ), true ) ? $value : 'media';
+}
+function snowlight_wallpaper_filter( $value ) {
+    return in_array( $value, array( 'light', 'dim', 'dots', 'scanlines', 'grid', 'diagonal', 'vignette' ), true ) ? $value : 'none';
 }
 function snowlight_wallpaper_get_source() {
     return snowlight_wallpaper_sanitize_source( get_theme_mod( 'snowlight_wallpaper_source', 'media' ) );
 }
 function snowlight_wallpaper_is_follow_mode_selected() {
-    return 'follow_hero' === snowlight_wallpaper_get_source();
+    return in_array( snowlight_wallpaper_get_source(), array( 'follow_hero', 'follow_hero_compact' ), true );
 }
 function snowlight_wallpaper_is_follow_mode_active() {
     return snowlight_wallpaper_is_follow_mode_selected() && function_exists( 'snowlight_hero_get_style' ) && 'cinematic' === snowlight_hero_get_style();
@@ -313,11 +316,13 @@ function snowlight_gallery_reindex( $scope ) {
     set_theme_mod( "snowlight_{$scope}_gallery_index", $index );
 }
 
-function snowlight_gallery_pick( $scope, $orientation ) {
+function snowlight_gallery_pick( $scope, $orientation, $fallback = true ) {
     if ( ! in_array( $scope, array( 'hero', 'wallpaper' ), true ) || ! in_array( $orientation, array( 'wide', 'long' ), true ) || 'gallery' !== get_theme_mod( "snowlight_{$scope}_source", 'media' ) ) return 0;
     $index = get_theme_mod( "snowlight_{$scope}_gallery_index", array() );
     if ( ! is_array( $index ) || ( $index['csv'] ?? null ) !== get_theme_mod( "snowlight_{$scope}_gallery_ids", '' ) ) return 0;
-    foreach ( array( $orientation, 'wide' === $orientation ? 'long' : 'wide' ) as $key ) {
+    $buckets = array( $orientation );
+    if ( $fallback ) $buckets[] = 'wide' === $orientation ? 'long' : 'wide';
+    foreach ( $buckets as $key ) {
         $ids = isset( $index[ $key ] ) && is_array( $index[ $key ] ) ? array_slice( $index[ $key ], 0, 60 ) : array();
         shuffle( $ids );
         foreach ( array_slice( $ids, 0, 6 ) as $id ) {
@@ -345,8 +350,11 @@ function snowlight_gallery_media( $scope ) {
         if ( array_key_exists( $cache_key, $picks ) ) {
             return $picks[ $cache_key ];
         }
-        $id     = snowlight_gallery_pick( $scope, 'wide' );
-        $mobile = snowlight_gallery_pick( $scope, 'long' ) ?: $id;
+        // Sample each orientation once. A missing orientation reuses the
+        // original pick, rather than drawing a second image from that pool.
+        $id     = snowlight_gallery_pick( $scope, 'wide', false );
+        $mobile = snowlight_gallery_pick( $scope, 'long', false ) ?: $id;
+        $id     = $id ?: $mobile;
         if ( count( $picks ) > 16 ) {
             $picks = array();
         }

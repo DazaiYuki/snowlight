@@ -1711,13 +1711,7 @@ function snowlight_render_home_showcase( $position = 'before_posts' ) {
  * @return string
  */
 function snowlight_showcase_admin_url() {
-	return add_query_arg(
-		array(
-			'page' => 'snowlight-settings',
-			'tab'  => 'showcase',
-		),
-		admin_url( 'themes.php' )
-	);
+    return snowlight_admin_page_url( 'showcase' );
 }
 
 /**
@@ -1895,74 +1889,8 @@ function snowlight_showcase_admin_save() {
 		wp_die( esc_html__( 'Invalid request.' ), '', array( 'response' => 405 ) );
 	}
 	check_admin_referer( 'snowlight_showcase_save' );
-
-	$feedback_key = snowlight_showcase_feedback_transient_key();
-	delete_transient( $feedback_key );
-
-	if ( isset( $_POST['sl_reset'] ) ) {
-		$confirmed = isset( $_POST['sl_confirm_reset'] ) && '1' === (string) wp_unslash( $_POST['sl_confirm_reset'] );
-		if ( ! $confirmed ) {
-			wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'confirm', snowlight_showcase_admin_url() ) );
-			exit;
-		}
-		delete_option( SNOWLIGHT_SHOWCASE_OPTION );
-		wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'reset', snowlight_showcase_admin_url() ) );
-		exit;
-	}
-
-	$existing  = snowlight_showcase_get_stored_config();
-	$post_data = wp_unslash( $_POST );
-	$extracted = snowlight_showcase_extract_submitted_sections( $post_data, $existing );
-	if ( ! $extracted['ok'] ) {
-		set_transient(
-			$feedback_key,
-			array(
-				'errors'      => array( $extracted['error'] ),
-				'invalid_ids' => array(),
-			),
-			120
-		);
-		wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'error', snowlight_showcase_admin_url() ) );
-		exit;
-	}
-
-	$result = snowlight_showcase_validate_submission( $extracted['sections'], $existing, true );
-	if ( ! empty( $result['rejected'] ) ) {
-		set_transient(
-			$feedback_key,
-			array(
-				'errors'      => $result['errors'],
-				'invalid_ids' => array(),
-			),
-			120
-		);
-		wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'error', snowlight_showcase_admin_url() ) );
-		exit;
-	}
-
-	$next = $result['config'];
-
-	if ( empty( $next['sections'] ) ) {
-		delete_option( SNOWLIGHT_SHOWCASE_OPTION );
-	} else {
-		update_option( SNOWLIGHT_SHOWCASE_OPTION, $next, false );
-	}
-
-	if ( ! empty( $result['errors'] ) ) {
-		set_transient(
-			$feedback_key,
-			array(
-				'errors'      => $result['errors'],
-				'invalid_ids' => $result['invalid_ids'],
-			),
-			120
-		);
-		wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'partial', snowlight_showcase_admin_url() ) );
-		exit;
-	}
-
-	wp_safe_redirect( add_query_arg( 'sl_showcase_notice', 'saved', snowlight_showcase_admin_url() ) );
-	exit;
+	// A tab left open before the upgrade has no unified revision marker.
+	snowlight_admin_home_redirect( 'stale' );
 }
 add_action( 'admin_post_snowlight_showcase_save', 'snowlight_showcase_admin_save' );
 
@@ -2418,19 +2346,18 @@ function snowlight_showcase_admin_render() {
 		echo '</div>';
 	}
 	?>
-	<p class="description"><?php esc_html_e( '在首页头图之后或文章列表之后展示可重复配置的入口卡片，适合个人作品集、专栏导航、机构服务入口或常用指引。默认不添加任何展示区，且不加载额外样式或脚本；仅显示在站点首页第 1 页（支持默认文章首页与标准静态首页），不会在分页、搜索或归档页重复出现。', 'snowlight' ); ?></p>
+	<p class="description"><?php esc_html_e( '将卡片放在封面下方或文章列表之后，仅在首页第一页显示。', 'snowlight' ); ?></p>
 
-	<form class="sl-sc-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-sl-sc-root data-max-sections="<?php echo esc_attr( (string) SNOWLIGHT_SHOWCASE_MAX_SECTIONS ); ?>" data-max-cards="<?php echo esc_attr( (string) SNOWLIGHT_SHOWCASE_MAX_CARDS ); ?>">
-		<input type="hidden" name="action" value="snowlight_showcase_save">
+	<div class="sl-sc-form" data-sl-sc-root data-max-sections="<?php echo esc_attr( (string) SNOWLIGHT_SHOWCASE_MAX_SECTIONS ); ?>" data-max-cards="<?php echo esc_attr( (string) SNOWLIGHT_SHOWCASE_MAX_CARDS ); ?>">
+		<input type="hidden" name="sl_sc_unchanged" value="0" data-sl-sc-unchanged>
 		<input type="hidden" name="sl_showcase_json" value="" data-sl-sc-json>
-		<?php wp_nonce_field( 'snowlight_showcase_save' ); ?>
+
 
 		<div class="sl-sc-toolbar">
 			<div class="sl-sc-toolbar__info">
 				<button type="button" class="button" data-sl-sc-add-section<?php disabled( count( $sections ) >= SNOWLIGHT_SHOWCASE_MAX_SECTIONS ); ?>><?php esc_html_e( '添加展示区', 'snowlight' ); ?></button>
 				<span class="sl-sc-count" data-sl-sc-section-count><?php echo esc_html( sprintf( __( '已配置 %1$d / %2$d 组', 'snowlight' ), count( $sections ), SNOWLIGHT_SHOWCASE_MAX_SECTIONS ) ); ?></span>
 			</div>
-			<button type="submit" class="button button-primary"><?php esc_html_e( '保存更改', 'snowlight' ); ?></button>
 		</div>
 
 		<div class="sl-sc-empty" data-sl-sc-empty<?php echo empty( $sections ) ? '' : ' hidden'; ?>>
@@ -2446,21 +2373,13 @@ function snowlight_showcase_admin_render() {
 			?>
 		</div>
 
-		<div class="sl-admin-save">
-			<button type="submit" class="button button-primary"><?php esc_html_e( '保存更改', 'snowlight' ); ?></button>
-			<div class="sl-admin-reset">
-				<label><input type="checkbox" name="sl_confirm_reset" value="1"> <?php esc_html_e( '清空所有首页展示区', 'snowlight' ); ?></label>
-				<button name="sl_reset" value="1" type="submit" formnovalidate class="button"><?php esc_html_e( '恢复默认', 'snowlight' ); ?></button>
-			</div>
-		</div>
-
 		<?php if ( empty( $sections ) ) : ?>
 			<input type="hidden" name="sl_showcase_empty" value="1" data-sl-sc-empty-marker>
 		<?php endif; ?>
 		<input type="hidden" name="sl_showcase_form_complete" value="1">
 
 		<div class="screen-reader-text" aria-live="polite" aria-atomic="true" data-sl-sc-live></div>
-	</form>
+	</div>
 
 	<template id="sl-sc-section-tpl">
 		<?php snowlight_showcase_admin_render_section( snowlight_showcase_default_section( '__SEC_ID__' ), '__SEC_IDX__', $link_targets, array(), true ); ?>

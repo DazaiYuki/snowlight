@@ -29,7 +29,11 @@ foreach(array('#ffffff','#000000','#777777','#757575','#767676','#26394a','#1010
 $mods['snowlight_hero_editorial_background']='#ffffff';check('#ffffff'===snowlight_hero_editorial_background(),'editorial applies saved value');
 $style='cinematic';check(''===snowlight_hero_editorial_background()&&!snowlight_hero_fullscreen_active(),'ordinary cinematic unchanged');
 ob_start();snowlight_print_hero_options();$o=ob_get_clean();check($o==='','regular cinematic emits no optional CSS');
-$synced=true;check(snowlight_hero_fullscreen_active(),'actual synced cover enables fullscreen');
+$synced=true;
+$mods['snowlight_wallpaper_source']='follow_hero_compact';
+check(snowlight_hero_sync_active()&&!snowlight_hero_fullscreen_active(),'compact shares stage but not full viewport');
+$mods['snowlight_wallpaper_source']='follow_hero';
+check(snowlight_hero_fullscreen_active(),'actual synced cover enables fullscreen');
 ob_start();snowlight_print_hero_options();$o=ob_get_clean();check(strpos($o,'min-height: 100dvh')!==false,'fullscreen css emitted');
 foreach(array('classic','editorial','slideshow') as $style){check(!snowlight_hero_fullscreen_active(),'other hero modes cannot enable fullscreen');}
 $style='cinematic';$paged=true;check(!snowlight_hero_fullscreen_active(),'paged home not fullscreen');$paged=false;$front=false;check(!snowlight_hero_fullscreen_active(),'inner pages not fullscreen');

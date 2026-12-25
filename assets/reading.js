@@ -9,78 +9,114 @@
   const header = document.querySelector('.site-header');
   const narrow = matchMedia('(max-width: 959px)');
   if (tools) {
-    const button = tools.querySelector('button');
+    const button = tools.querySelector('.sl-tools__appearance') || tools.querySelector('button[aria-controls="sl-appearance"]');
+    const topBtn = tools.querySelector('.sl-tools__top');
     const panel = tools.querySelector('fieldset');
     const key = 'snowlight.scheme';
+    const reduceMotionMQ = matchMedia('(prefers-reduced-motion: reduce)');
     function apply(value) {
       const scheme = ['light', 'dark'].includes(value) ? value : 'auto';
       if (scheme === 'auto') delete root.dataset.slScheme;
       else root.dataset.slScheme = scheme;
-      panel.querySelector('[value="' + scheme + '"]').checked = true;
+      const radio = panel?.querySelector('input[type="radio"][value="' + scheme + '"]');
+      if (radio) radio.checked = true;
+      return scheme;
     }
-    const accountThemeSlot = header?.classList.contains('site-header--reference-home')
-      ? header.querySelector('.sl-ref-account__theme')
-      : null;
     function toggle(open, restore = false) {
-      if (accountThemeSlot) {
-        button.hidden = true;
-        button.removeAttribute('aria-expanded');
-        panel.hidden = false;
-        return;
-      }
-      button.setAttribute('aria-expanded', String(open));
-      panel.hidden = !open;
-      if (open) panel.querySelector(':checked').focus({preventScroll:true});
+      if (!button || !panel) return;
+      const nextOpen = Boolean(open);
+      button.setAttribute('aria-expanded', String(nextOpen));
+      panel.hidden = !nextOpen;
+      if ('inert' in panel) panel.inert = !nextOpen;
+      if (nextOpen) (panel.querySelector(':checked') || panel.querySelector('input[type="radio"]'))?.focus({preventScroll:true});
       else if (restore) button.focus({preventScroll:true});
     }
-    // Keep the control clear of body text on narrow screens.
-    const brand = header?.querySelector('.site-brand');
-    function place() {
-      if (accountThemeSlot) {
-        tools.classList.add('sl-tools--embedded');
-        if (tools.parentElement !== accountThemeSlot) accountThemeSlot.append(tools);
-        toggle(true);
-        return;
-      }
-      if (!brand) return;
-      const focused = tools.contains(document.activeElement);
-      toggle(false);
-      if (narrow.matches) brand.after(tools);
-      else document.body.append(tools);
-      if (focused) button.focus({preventScroll:true});
+    let initialScheme = root.dataset.slScheme;
+    if (!initialScheme) {
+      try { initialScheme = localStorage.getItem(key); } catch {}
     }
-    place();
-    narrow.addEventListener('change', place);
-    apply(root.dataset.slScheme);
+    apply(initialScheme);
+    if (panel && 'inert' in panel) panel.inert = panel.hidden;
     tools.hidden = false;
-    button.addEventListener('click', () => {
-      if (!accountThemeSlot) toggle(panel.hidden);
-    });
-    panel.addEventListener('change', event => {
-      const value = event.target.value;
-      apply(value);
-      try {
-        if (value === 'auto') localStorage.removeItem(key);
-        else localStorage.setItem(key, value);
-      } catch { /* The in-page choice still works without storage. */ }
-    });
+    if (button && panel) {
+      button.addEventListener('click', () => {
+        toggle(panel.hidden);
+      });
+      panel.addEventListener('change', event => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement) || target.name !== 'sl-scheme') return;
+        const scheme = apply(target.value);
+        try {
+          if (scheme === 'auto') localStorage.removeItem(key);
+          else localStorage.setItem(key, scheme);
+        } catch { /* The in-page choice still works without storage. */ }
+      });
+      for (const type of ['pointerdown', 'focusin']) {
+        document.addEventListener(type, e => {
+          if (!panel.hidden && !tools.contains(e.target)) toggle(false);
+        }, { passive: true });
+      }
+      tools.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !panel.hidden) {
+          e.preventDefault();
+          toggle(false, true);
+        }
+      });
+    }
     window.addEventListener('storage', e => {
       if (e.key === key || e.key === null) apply(e.newValue);
     });
     window.addEventListener('pageshow', () => {
       try { apply(localStorage.getItem(key)); } catch { apply(root.dataset.slScheme); }
     });
-    for (const type of ['pointerdown', 'focusin']) {
-      document.addEventListener(type, e => {
-        if (!accountThemeSlot && !panel.hidden && !tools.contains(e.target)) toggle(false);
+    if (topBtn) {
+      let topVisible = false;
+      let topRaf = 0;
+      let topThreshold = Math.max(360, Math.round(window.innerHeight * 0.55));
+      topBtn.hidden = false;
+      if ('inert' in topBtn) topBtn.inert = true;
+      function transferTopFocus() {
+        const target = document.querySelector('.skip-link, .site-title a, header a[href], main') || document.body;
+        if (!target) return;
+        const needsTabIndex = !target.matches('a[href], button, input, select, textarea, [tabindex]');
+        if (needsTabIndex) {
+          target.setAttribute('tabindex', '-1');
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
+        target.focus({ preventScroll: true });
+      }
+      function syncTopVisibility() {
+        topRaf = 0;
+        const show = window.scrollY > topThreshold;
+        if (show === topVisible) return;
+        topVisible = show;
+        if (!show && (document.activeElement === topBtn || topBtn.contains(document.activeElement))) {
+          button?.focus({ preventScroll: true });
+        }
+        topBtn.classList.toggle('is-visible', show);
+        topBtn.setAttribute('aria-hidden', String(!show));
+        topBtn.tabIndex = show ? 0 : -1;
+        if ('inert' in topBtn) topBtn.inert = !show;
+      }
+      function onTopScroll() {
+        if (!topRaf) topRaf = requestAnimationFrame(syncTopVisibility);
+      }
+      function onTopResize() {
+        topThreshold = Math.max(360, Math.round(window.innerHeight * 0.55));
+        onTopScroll();
+      }
+      syncTopVisibility();
+      window.addEventListener('scroll', onTopScroll, { passive: true });
+      window.addEventListener('resize', onTopResize, { passive: true });
+      window.addEventListener('pageshow', onTopResize);
+      topBtn.addEventListener('click', () => {
+        if (!topVisible) return;
+        if (panel && !panel.hidden) toggle(false);
+        const wasFocused = document.activeElement === topBtn || topBtn.contains(document.activeElement);
+        window.scrollTo({ top: 0, behavior: reduceMotionMQ.matches ? 'auto' : 'smooth' });
+        if (wasFocused) transferTopFocus();
       });
     }
-    tools.addEventListener('keydown', e => {
-      if (!accountThemeSlot && e.key === 'Escape' && !panel.hidden) {
-        e.preventDefault();
-        toggle(false, true);
-      }
-    });
   }
   if (!header) return;
   let anchor = window.scrollY;
@@ -373,7 +409,7 @@
   }
   header.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
-    if (tools && !tools.classList.contains('sl-tools--embedded') && !tools.querySelector('fieldset')?.hidden) return;
+    if (tools && !tools.querySelector('fieldset')?.hidden) return;
     if (accountDetails?.open) {
       e.preventDefault();
       const shouldRestore = accountDetails.contains(document.activeElement);
@@ -478,8 +514,53 @@
     syncRefNavState();
   }
   if (accountDetails) {
+    // A discrete exit keeps the closing frame painted. Remove it from the
+    // focus order as soon as the native disclosure changes, even on reversal.
+    const panel = accountDetails.querySelector('.sl-ref-account__panel');
+    if (panel && 'inert' in panel) {
+      const syncPanel = () => { panel.inert = !accountDetails.open; };
+      new MutationObserver(syncPanel).observe(accountDetails, {attributes:true, attributeFilter:['open']});
+      syncPanel();
+      accountDetails.classList.add('sl-account-motion');
+    }
+    // Only mouse previews expire. A click pins the same disclosure.
+    let preview = false;
+    let leaveTimer;
+    accountDetails.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !desktopMenu.matches) return;
+      clearTimeout(leaveTimer);
+      if (accountDetails.open) return;
+      preview = true;
+      accountDetails.open = true;
+    });
+    accountDetails.addEventListener('pointerleave', e => {
+      if (!preview || e.pointerType !== 'mouse') return;
+      leaveTimer = setTimeout(() => {
+        if (preview && !accountDetails.contains(document.activeElement)) accountDetails.open = false;
+      }, 220);
+    });
+    // Focusing an action in the popover takes over from mouse preview.
+    // Summary focus also occurs before a pointer click; keep that click to pin.
+    accountDetails.addEventListener('focusin', e => {
+      if (!accountSummary?.contains(e.target)) {
+        preview = false;
+        clearTimeout(leaveTimer);
+      }
+    });
+    accountSummary?.addEventListener('click', e => {
+      if (preview && accountDetails.open) {
+        e.preventDefault();
+        preview = false;
+      }
+    });
+    desktopMenu.addEventListener('change', () => {
+      if (preview) accountDetails.open = false;
+    });
     accountDetails.addEventListener('toggle', () => {
-      if (accountDetails.open) {
+      if (!accountDetails.open) {
+        preview = false;
+        clearTimeout(leaveTimer);
+      } else {
         if (navToggle?.checked) {
           navToggle.checked = false;
           syncRefNavState();
@@ -547,6 +628,24 @@
 
   // The server always renders visible cards. Never replay on history restoration.
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const nextCover = document.querySelector('.sl-fullscreen-cover-next[href="#content"]');
+  if (nextCover) {
+    let endJump;
+    const resetJump = () => {
+      clearTimeout(endJump);
+      root.classList.remove('sl-cover-jump');
+    };
+    // Leave focus transfer, fragment history and user interruption to the browser.
+    nextCover.addEventListener('click', e => {
+      if (!motion.matches || e.defaultPrevented || e.button !== 0 ||
+          e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      clearTimeout(endJump);
+      root.classList.add('sl-cover-jump');
+      endJump = setTimeout(resetJump, 850);
+    }, {passive:true});
+    document.addEventListener('scrollend', resetJump);
+    window.addEventListener('pagehide', resetJump);
+  }
   const grid = document.querySelector('.snowlight--has-hero .post-grid');
   if (grid && motion.matches && 'IntersectionObserver' in window &&
       performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
@@ -582,7 +681,7 @@
   }
 
   // Subtle waiting indicator for native same-origin navigation (never intercepts).
-  const navDelay = 160;
+  const navDelay = 320;
   const navTimeout = 12000;
   let navShowTimer = 0;
   let navClearTimer = 0;
@@ -660,7 +759,7 @@
     if (event.key === 'Escape') clearNavPending();
   });
 
-  // Editorial reading outline for long single posts (>=4 eligible visible H2/H3 headings).
+  // Editorial reading outline for long single posts (>=4 eligible visible H1–H3 headings).
   const entryContent = document.querySelector('article.entry > .entry-content');
   if (entryContent) {
     const excludedSelector = [
@@ -718,7 +817,7 @@
     const tocItems = [];
     let generatedIndex = 0;
 
-    for (const heading of entryContent.querySelectorAll('h2, h3')) {
+    for (const heading of entryContent.querySelectorAll('h1, h2, h3')) {
       if (heading.closest(excludedSelector)) continue;
       if (heading.getClientRects().length === 0) continue;
       const style = getComputedStyle(heading);
@@ -755,7 +854,7 @@
         id: targetId,
         needsId,
         label,
-        level: heading.tagName === 'H3' ? 3 : 2
+        level: Number(heading.tagName.slice(1))
       });
     }
 
@@ -1124,17 +1223,37 @@
       let isIntersecting = true;
       let rafId = 0;
 
+      // Measure the text column and wider blocks only on layout changes, never on scroll.
+      let railLayoutDirty = true;
+      function resizeRail() {
+        railLayoutDirty = true;
+        queueRailPosition();
+      }
+
       function syncRailPosition() {
         rafId = 0;
         if (!desktopToc.matches) {
           if (toc.classList.contains('sl-toc--rail') || toc.classList.contains('sl-toc--hidden')) {
             toc.classList.remove('sl-toc--rail', 'sl-toc--hidden');
           }
-          if (toc.style.top !== '') toc.style.top = '';
+          toc.style.removeProperty('--sl-rail-top');
           return;
         }
         if (!toc.classList.contains('sl-toc--rail')) {
           toc.classList.add('sl-toc--rail');
+        }
+        if (railLayoutDirty) {
+          railLayoutDirty = false;
+          const center = document.documentElement.clientWidth / 2;
+          let extent = 0;
+          for (const child of entryContent.children) {
+            const box = child.getBoundingClientRect();
+            if (box.width) extent = Math.max(extent, center - box.left, box.right - center);
+          }
+          const offset = Math.ceil(extent + 32) + 'px';
+          if (toc.style.getPropertyValue('--sl-rail-offset') !== offset) {
+            toc.style.setProperty('--sl-rail-offset', offset);
+          }
         }
         if (!isIntersecting) {
           if (!toc.contains(document.activeElement) && !toc.classList.contains('sl-toc--hidden')) {
@@ -1147,7 +1266,7 @@
           ? (document.getElementById('wpadminbar')?.offsetHeight || 32)
           : 0;
         const minTop = 88 + adminBar;
-        if (rect.bottom <= minTop || rect.top >= window.innerHeight) {
+        if (rect.bottom <= minTop || rect.top >= window.innerHeight - 68) {
           if (!toc.contains(document.activeElement) && !toc.classList.contains('sl-toc--hidden')) {
             toc.classList.add('sl-toc--hidden');
           }
@@ -1159,7 +1278,9 @@
         const tocHeight = toc.offsetHeight || 0;
         const clampedTop = Math.min(Math.max(rect.top, minTop), rect.bottom - tocHeight);
         const nextTop = Math.round(clampedTop) + 'px';
-        if (toc.style.top !== nextTop) toc.style.top = nextTop;
+        if (toc.style.getPropertyValue('--sl-rail-top') !== nextTop) {
+          toc.style.setProperty('--sl-rail-top', nextTop);
+        }
       }
 
       function queueRailPosition() {
@@ -1192,7 +1313,8 @@
       toc.addEventListener('toggle', queueRailPosition);
       toc.addEventListener('focusin', queueRailPosition);
       window.addEventListener('scroll', onRailScroll, { passive: true });
-      window.addEventListener('resize', queueRailPosition);
+      window.addEventListener('resize', resizeRail);
+      if ('ResizeObserver' in window) new ResizeObserver(resizeRail).observe(entryContent);
       desktopToc.addEventListener('change', syncTocMode);
       syncTocMode();
     }
@@ -1271,7 +1393,7 @@
     if (document.querySelector('dialog.sl-search-dialog[open]')) return true;
     if (header.querySelector('.sl-ref-account[open]')) return true;
     const panel = tools ? tools.querySelector('fieldset') : null;
-    return Boolean(panel && !panel.hidden && !tools.classList.contains('sl-tools--embedded'));
+    return Boolean(panel && !panel.hidden);
   }
 
   function hasFocusOnTitle() {
@@ -2028,5 +2150,146 @@
     });
   } else {
     window.addEventListener('resize', syncOverflow, { passive: true });
+  }
+}());
+
+(function () {
+  'use strict';
+
+  if (!('IntersectionObserver' in window)) return;
+
+  const pending = 'sl-img-pending';
+  const reveal = 'sl-img-reveal';
+  const selector = [
+    '.site-hero img', '.entry-page-reading__image', '.entry-page-editorial__image', '.sl-wallpaper-stage__image', '.entry-hero__image',
+    '.post-card__image', '.sl-showcase-card__image', '.entry-content img',
+    '.comment-content img', '.comment-body img', '.sl-comment-body img'
+  ].join(',');
+  const timers = new Map();
+  const frames = new WeakMap();
+  const deferred = new WeakSet();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+
+  function stop(img) {
+    clearTimeout(timers.get(img));
+    timers.delete(img);
+    if (!img.classList.contains(pending)) return;
+    img.classList.remove(pending);
+    const frame = frames.get(img);
+    if (frame) {
+      frames.delete(img);
+      if (!frame.querySelector('img.' + pending)) frame.classList.remove('sl-frame-wait');
+    }
+  }
+
+  function eligible(img) {
+    return !img.complete && img.isConnected && !document.hidden && !img.hidden &&
+      !img.closest('[inert], [data-sl-slide][aria-hidden="true"], .sl-iv, .avatar, .emoji, .wp-smiley') &&
+      (img.currentSrc || img.src || img.srcset);
+  }
+
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const img = entry.target;
+      if (!eligible(img)) {
+        stop(img);
+        io.unobserve(img);
+      } else if (!entry.isIntersecting || !entry.intersectionRatio) {
+        if (entry.boundingClientRect.top >= innerHeight) deferred.add(img);
+        stop(img);
+      } else if (!timers.has(img) && !img.classList.contains(pending)) {
+        timers.set(img, setTimeout(() => {
+          timers.delete(img);
+          if (eligible(img) && img.clientWidth >= 32 && img.clientHeight >= 32) {
+            img.classList.add(pending);
+            const frame = img.closest('.post-card__media,.entry-hero__media,.entry-page-reading__media,.entry-page-editorial__media,.sl-showcase-card__media,figure.wp-block-image,.sl-wallpaper-stage,.site-hero--cinematic,.sl-hero-carousel__slide');
+            if (frame) {
+              frames.set(img, frame);
+              frame.classList.add('sl-frame-wait');
+            }
+          }
+        }, 350));
+      }
+    }
+  }, {threshold: [0, 0.001]});
+
+  function track(img) {
+    if (eligible(img)) io.observe(img);
+  }
+
+  function settle(event) {
+    const img = event.target;
+    if (img.tagName !== 'IMG' || !img.complete) return;
+    const delayed = img.classList.contains(pending);
+    io.unobserve(img);
+    if (!delayed && !timers.has(img)) return;
+    stop(img);
+    // Never fade the first viewport, a cover, or a high-priority image.
+    if (event.type === 'load' && delayed && deferred.has(img) && !reduced.matches &&
+        img.fetchPriority !== 'high' && !img.closest('.site-hero,.entry-header,.sl-wallpaper-stage')) {
+      img.classList.add(reveal);
+      setTimeout(() => img.classList.remove(reveal), 260);
+    }
+  }
+
+  function refresh(img) {
+    io.unobserve(img);
+    stop(img);
+    img.classList.remove(reveal);
+    if (img.matches(selector)) track(img);
+  }
+
+  function visit(node) {
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'IMG') refresh(node);
+    else node.querySelectorAll('img').forEach(refresh);
+  }
+
+  // Only watch content regions. Recheck changed nodes, not the full document.
+  const changes = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        const target = record.target;
+        if (target.tagName === 'IMG') refresh(target);
+        else if (target.tagName === 'SOURCE' && target.parentElement?.tagName === 'PICTURE') visit(target.parentElement);
+        else if (target.hasAttribute('data-sl-slide')) visit(target);
+      } else {
+        record.removedNodes.forEach(visit);
+        record.addedNodes.forEach(visit);
+      }
+    }
+  });
+
+  function pause() {
+    changes.disconnect();
+    io.disconnect();
+    timers.forEach(id => clearTimeout(id));
+    timers.clear();
+    document.querySelectorAll('img.' + pending).forEach(stop);
+  }
+
+  function resume() {
+    if (document.hidden) return;
+    for (const img of document.images) {
+      if (!img.complete && img.matches(selector)) track(img);
+    }
+    document.querySelectorAll('main, .site-hero, .sl-wallpaper-stage, #comments, .post-grid, .entry-content, .entry-header').forEach(region => {
+      changes.observe(region, {
+        childList: true, subtree: true, attributes: true,
+        attributeFilter: ['src', 'srcset', 'data-slide-state', 'inert', 'aria-hidden']
+      });
+    });
+  }
+
+  document.addEventListener('load', settle, true);
+  document.addEventListener('error', settle, true);
+  window.addEventListener('pagehide', pause);
+  window.addEventListener('pageshow', e => { if (e.persisted) resume(); });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+  // Leave initial parsing and fast image paints alone.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(resume, 100), {once:true});
+  } else {
+    setTimeout(resume, 100);
   }
 }());

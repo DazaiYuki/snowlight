@@ -598,7 +598,8 @@ function snowlight_get_hero_data( &$is_slideshow = null ) {
 					if ( $thumb_id > 0 && wp_attachment_is_image( $thumb_id ) && get_permalink( $candidate_post ) ) {
 						return array(
 							'image_id'  => $thumb_id,
-							'post_id'   => 'branding' === $hero_display ? 0 : absint( $candidate_post->ID ),
+							// Only remove an article from the list when its link appears in the cover.
+							'post_id'   => 'branding' === $hero_display || ! snowlight_hero_show_text() ? 0 : absint( $candidate_post->ID ),
 							'is_custom' => false,
 						);
 					}
@@ -813,11 +814,13 @@ function snowlight_appearance_class( $classes ) {
 	if ( apply_filters( 'snowlight_use_apple_appearance', true ) ) {
 		$classes[] = 'snowlight--apple';
 	}
-	if ( is_front_page() && ! is_paged() ) {
+	if ( snowlight_has_front_hero() ) {
 		$classes[] = 'snowlight--has-hero';
 	}
 	if ( is_singular() && ! snowlight_article_auto_toc_enabled() ) {
 		$classes[] = 'sl-auto-toc-disabled';
+	} elseif ( is_singular() && 'left' === get_theme_mod( 'snowlight_toc_side', 'right' ) ) {
+		$classes[] = 'sl-toc-left';
 	}
 	return $classes;
 }
@@ -912,12 +915,20 @@ add_action( 'wp_enqueue_scripts', 'snowlight_route_assets', 25 );
 function snowlight_reading_controls() {
 	?>
 	<div class="sl-tools" hidden>
-		<button type="button" aria-controls="sl-appearance" aria-expanded="false" aria-label="<?php esc_attr_e( '阅读外观', 'snowlight' ); ?>">
-			<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-				<circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>
+		<button type="button" class="sl-tools__btn sl-tools__top" hidden aria-hidden="true" tabindex="-1" aria-label="<?php esc_attr_e( '回到顶部', 'snowlight' ); ?>">
+			<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M8.5 6.25h7"/>
+				<path d="m6.5 14.75 5.5-5 5.5 5"/>
+				<path d="M12 9.75v8.75"/>
 			</svg>
 		</button>
-		<fieldset id="sl-appearance" hidden>
+		<button type="button" class="sl-tools__btn sl-tools__appearance" aria-controls="sl-appearance" aria-expanded="false" aria-label="<?php esc_attr_e( '阅读外观', 'snowlight' ); ?>">
+			<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="7.25"/>
+				<path fill="currentColor" stroke="none" d="M15.182 8.818a4.5 4.5 0 0 1-6.364 6.364Z"/>
+			</svg>
+		</button>
+		<fieldset id="sl-appearance" class="sl-tools__panel" hidden>
 			<legend><?php esc_html_e( '阅读外观', 'snowlight' ); ?></legend>
 			<label><input type="radio" name="sl-scheme" value="auto" checked> <?php esc_html_e( '跟随系统', 'snowlight' ); ?></label>
 			<label><input type="radio" name="sl-scheme" value="light"> <?php esc_html_e( '浅色', 'snowlight' ); ?></label>
@@ -1528,7 +1539,7 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
             'is_front'   => $is_front ? 1 : 0,
             'hero_style' => $hero_style,
         );
-        if ( 'follow_hero' === $source ) {
+        if ( snowlight_wallpaper_is_follow_mode_selected() ) {
             $hero_source             = snowlight_gallery_source( get_theme_mod( 'snowlight_hero_source', 'media' ) );
             $key_parts['hero_src']   = $hero_source;
             $key_parts['hero_img']   = (int) apply_filters( 'snowlight_hero_image_id', get_theme_mod( 'snowlight_hero_image', 0 ) );
@@ -1563,7 +1574,7 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
         }
 
         $result = null;
-        if ( 'follow_hero' === $source ) {
+        if ( snowlight_wallpaper_is_follow_mode_selected() ) {
             if ( 'cinematic' === $hero_style ) {
                 if ( $is_front ) {
                     $hero_data = snowlight_get_hero_data();
@@ -1645,7 +1656,7 @@ add_action( 'wp_body_open', 'snowlight_render_synced_wallpaper_stage', 5 );
 
 /** Hide intensity until an allowed wallpaper or dynamic source is active; retain saved value. */
 function snowlight_wallpaper_customizer_has_image( $control ) {
-	if ( in_array( snowlight_wallpaper_get_source(), array( 'gallery', 'external', 'follow_hero' ), true ) ) {
+	if ( in_array( snowlight_wallpaper_get_source(), array( 'gallery', 'external', 'follow_hero', 'follow_hero_compact' ), true ) ) {
 		return true;
 	}
 	$setting = $control->manager->get_setting( 'snowlight_wallpaper_id' );
@@ -1730,8 +1741,11 @@ if ( ! function_exists( 'snowlight_wallpaper_body_class' ) ) {
 
         $classes[] = 'sl-has-wallpaper';
         $classes[] = 'sl-wallpaper-' . $wallpaper['intensity'];
+        $effect = snowlight_wallpaper_filter( get_theme_mod( 'snowlight_wallpaper_filter', 'none' ) );
+        if ( 'none' !== $effect ) $classes[] = 'sl-wallpaper-filter-' . $effect;
         if ( ! empty( $wallpaper['is_synced_front'] ) ) {
             $classes[] = 'sl-wallpaper-hero-sync';
+            if ( 'follow_hero_compact' === snowlight_wallpaper_get_source() ) $classes[] = 'sl-wallpaper-compact';
         }
 
         return $classes;

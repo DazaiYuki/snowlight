@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.0.2\n"
+"Project-Id-Version: Snowlight 1.2.7\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -2911,3 +2911,333 @@ msgstr "SnowLight 發佈檔案的大小與官方記錄不符，下載可能不�
 #: inc/theme-updates.php:195
 msgid "WordPress 无法读取临时文件，请检查服务器磁盘和权限。"
 msgstr "WordPress 無法讀取暫存檔案，請檢查伺服器磁碟及權限。"
+
+#: inc/admin-settings.php:53
+msgid "选好图片后，两种模式都会优先使用这张图和站点文字。"
+msgstr "選好圖片後，兩種模式都會優先使用這張圖片和網站文字。"
+
+#: inc/admin-settings.php:88
+msgid "封面内容"
+msgstr "封面內容"
+
+#: inc/admin-settings.php:92
+msgid "首页显示最新文章时，自动精选会展示首篇有特色图片的公开文章。选「站点封面」可改用站点名称和副标题。"
+msgstr "主頁顯示最新文章時，會自動精選首篇有精選圖片的公開文章。選擇「網站封面」即可改用網站名稱和網站副標題。"
+
+#: inc/admin-settings.php:99
+msgid "图文排列"
+msgstr "圖文排列"
+
+#: inc/admin-settings.php:103
+msgid "经典版在图片上显示标题，电影感全幅图将文字居中，编辑分栏式把图文分开。要展示多张图片，请选轮播。"
+msgstr "經典版在圖片上顯示標題，電影感全幅圖將文字居中，編輯分欄式將圖文分開。如要展示多張圖片，請選輪播。"
+
+#: inc/admin-settings.php:107
+msgid "分栏背景色"
+msgstr "分欄背景色"
+
+#: inc/admin-settings.php:111
+msgid "留空沿用站点配色，也可输入十六进制色值，如 #26394A。"
+msgstr "留空沿用網站配色，或輸入十六進位色碼，例如 #26394A。"
+
+#: inc/admin-settings.php:117
+msgid "封面图"
+msgstr "封面圖"
+
+#: inc/admin-settings.php:121
+msgid "留空时，主题会尝试使用文章的特色图片。"
+msgstr "留空時，佈景主題會嘗試使用文章的精選圖片。"
+
+#: inc/admin-settings.php:133
+msgid "每张图片可单独设置文字和链接。没有可用的幻灯片时，改用单图封面。"
+msgstr "每張圖片可單獨設定文字和連結。沒有可用的幻燈片時，改用單圖封面。"
+
+#: inc/admin-settings.php:137
+msgid "自动轮播"
+msgstr "自動輪播"
+
+#: inc/admin-settings.php:141
+msgid "鼠标悬停、键盘聚焦或系统要求减少动态效果时暂停。"
+msgstr "滑鼠懸停、鍵盤聚焦或系統要求減少動態效果時暫停。"
+
+#: inc/admin-settings.php:170
+msgid "标签（可选）"
+msgstr "標籤（可選）"
+
+#: inc/admin-settings.php:172
+msgid "副标题（可选）"
+msgstr "副標題（可選）"
+
+#: inc/admin-settings.php:181
+msgid "显示封面文字"
+msgstr "顯示封面文字"
+
+#: inc/admin-settings.php:185
+msgid "关闭后只显示图片，文字和按钮设置会保留。轮播仍可切换。"
+msgstr "關閉後只顯示圖片，文字和按鈕設定會保留。輪播仍可切換。"
+
+#: inc/admin-settings.php:188
+msgid "封面标题"
+msgstr "封面標題"
+
+#: inc/admin-settings.php:192
+msgid "留空使用站点名称。自动精选文章时，这行文字会显示在文章标题上方。"
+msgstr "留空使用網站名稱。自動精選文章時，這行文字會顯示在文章標題上方。"
+
+#: inc/admin-settings.php:195
+msgid "封面副标题"
+msgstr "封面副標題"
+
+#: inc/admin-settings.php:199
+msgid "留空使用站点副标题。精选文章使用文章摘要。"
+msgstr "留空使用網站副標題。精選文章使用文章摘要。"
+
+#: inc/admin-settings.php:206
+msgid "可填网页地址或站内路径。精选文章会直接链接到文章。"
+msgstr "可填寫網址或站內路徑。精選文章會直接連結至文章。"
+
+#: inc/admin-settings.php:209
+msgid "按钮文字"
+msgstr "按鈕文字"
+
+#: inc/admin-settings.php:213
+msgid "留空时，点击封面标题即可打开链接。"
+msgstr "留空時，點擊封面標題即可開啟連結。"
+
+#: inc/admin-settings.php:216
+msgid "翻页方式"
+msgstr "分頁方式"
+
+#: inc/admin-settings.php:243
+msgid "站内统计每篇文章每天每个浏览器只计一次。关闭统计会保留原有阅读量。"
+msgstr "站內統計每篇文章每天每個瀏覽器只計一次。關閉統計會保留原有閱讀次數。"
+
+#: inc/admin-settings.php:625
+msgid "封面模式"
+msgstr "封面模式"
+
+#: inc/admin-settings.php:629
+msgid "封面布局"
+msgstr "封面佈局"
+
+#: inc/admin-settings.php:631
+msgid "封面与全站背景共用一张图片。"
+msgstr "封面與全站背景共用一張圖片。"
+
+#: inc/admin-settings.php:632 inc/admin-settings.php:633 inc/admin-settings.php:823 inc/admin-settings.php:824
+msgid "跟随封面只适用于电影感全幅图。当前布局使用纯色背景，已选的图片会保留。"
+msgstr "跟隨封面只適用於電影感全幅圖。目前版面使用純色背景，已選的圖片會保留。"
+
+#: inc/admin-settings.php:653
+msgid "轮播设置（3–5 张）"
+msgstr "輪播設定（3–5 張）"
+
+#: inc/admin-settings.php:682
+msgid "封面文字和按钮"
+msgstr "封面文字和按鈕"
+
+#: inc/admin-settings.php:684
+msgid "自动精选文章使用文章摘要和原文链接。想自己填写副标题和按钮，请选择「站点封面」或指定图片。"
+msgstr "自動精選文章使用文章摘要和原文連結。如要自行填寫副標題和按鈕，請選擇「網站封面」或指定圖片。"
+
+#: inc/admin-settings.php:686
+msgid "在「封面图片」中展开每张幻灯片，即可编辑文字和链接。"
+msgstr "在「封面圖片」中展開每張幻燈片，即可編輯文字和連結。"
+
+#: inc/admin-settings.php:694
+msgid "文章列表"
+msgstr "文章清單"
+
+#: inc/admin-settings.php:752
+msgid "自定义 HTTPS 前缀"
+msgstr "自訂 HTTPS 前綴"
+
+#: inc/admin-settings.php:768
+msgid "WordPress 已关闭头像显示。"
+msgstr "WordPress 已關閉頭像顯示。"
+
+#: inc/admin-settings.php:802
+#, php-format
+msgid "你选择了静态首页，但还没有指定页面。请到%s选择主页，或改为显示最新文章。"
+msgstr "你選擇了靜態主頁，但尚未指定頁面。請到%s選擇主頁，或改為顯示最新文章。"
+
+#: inc/admin-settings.php:803
+msgid "阅读设置"
+msgstr "閱讀設定"
+
+#: inc/admin-settings.php:806
+msgid "静态首页尚未指定页面。请联系管理员检查 WordPress 阅读设置。"
+msgstr "靜態主頁尚未指定頁面。請聯絡管理員檢查 WordPress 閱讀設定。"
+
+#: inc/admin-settings.php:822
+msgid "首页封面铺满首屏。内页沿用指定的封面图，未指定时使用纯色背景。"
+msgstr "主頁封面填滿首個畫面。內頁沿用指定的封面圖片，未指定時使用純色背景。"
+
+#: inc/ai-summary-admin.php:112
+msgid "编辑提示词"
+msgstr "編輯提示詞"
+
+#: inc/ai-summary-admin.php:113
+msgid "手动生成也会使用这些提示词。"
+msgstr "手動產生內容也會使用這些提示詞。"
+
+#: inc/admin-settings.php:56
+msgid "选择独立背景图，或在「电影感全幅图」布局下沿用首页封面。"
+msgstr "選擇獨立背景圖，或在「電影感全幅圖」佈局下沿用主頁封面。"
+
+#: inc/admin-settings.php:58
+msgid "跟随首页封面（非全屏）"
+msgstr "跟隨主頁封面（非全屏）"
+
+#: inc/admin-settings.php:234
+msgid "背景图片滤镜"
+msgstr "背景圖片濾鏡"
+
+#: inc/admin-settings.php:235
+msgid "只改变背景图片。跟随封面时也用于封面图，不影响文字和按钮。"
+msgstr "只調整背景圖片。跟隨封面時也套用至封面圖，不影響文字和按鈕。"
+
+#: inc/admin-settings.php:237
+msgid "无滤镜"
+msgstr "無濾鏡"
+
+#: inc/admin-settings.php:238
+msgid "柔光（12%）"
+msgstr "柔光（12%）"
+
+#: inc/admin-settings.php:239
+msgid "压暗（18%）"
+msgstr "壓暗（18%）"
+
+#: inc/admin-settings.php:240
+msgid "细点"
+msgstr "細點"
+
+#: inc/admin-settings.php:866
+msgid "全屏铺满首屏，非全屏约占六成高度。内页沿用指定的封面图，未指定时使用纯色背景。"
+msgstr "全屏會填滿畫面，非全屏約佔六成高度。內頁沿用指定的封面圖，未指定時使用純色背景。"
+
+#: inc/admin-settings.php:13
+msgid "首页与外观"
+msgstr "主頁與外觀"
+
+#: inc/admin-settings.php:80
+msgid "自定义标志优先。未选图片时，默认使用站点图标；没有图标时显示站点名称。"
+msgstr "自訂標誌優先。未選圖片時，預設使用網站圖示；沒有圖示時顯示網站名稱。"
+
+#: inc/admin-settings.php:240
+msgid "水平扫描线"
+msgstr "水平掃描線"
+
+#: inc/admin-settings.php:241
+msgid "方格"
+msgstr "方格"
+
+#: inc/admin-settings.php:242
+msgid "斜纹"
+msgstr "斜紋"
+
+#: inc/admin-settings.php:243
+msgid "暗角"
+msgstr "暗角"
+
+#: inc/admin-settings.php:261
+msgid "宽屏目录位置"
+msgstr "寬螢幕目錄位置"
+
+#: inc/admin-settings.php:261
+msgid "仅在正文两侧有足够空间时生效。"
+msgstr "僅在正文兩側有足夠空間時生效。"
+
+#: inc/admin-settings.php:261
+msgid "正文右侧"
+msgstr "正文右側"
+
+#: inc/admin-settings.php:261
+msgid "正文左侧"
+msgstr "正文左側"
+
+#: inc/admin-settings.php:718
+msgid "未选择标志时"
+msgstr "未選擇標誌時"
+
+#: inc/admin-settings.php:720
+msgid "优先使用站点图标"
+msgstr "優先使用網站圖示"
+
+#: inc/admin-settings.php:721
+msgid "仅显示站点名称"
+msgstr "只顯示網站名稱"
+
+#: inc/admin-settings.php:848 inc/admin-settings.php:867
+msgid "全站背景"
+msgstr "全站背景"
+
+#: inc/admin-settings.php:866
+msgid "首页封面"
+msgstr "主頁封面"
+
+#: inc/admin-settings.php:869
+msgid "全站外观"
+msgstr "全站外觀"
+
+#: inc/admin-settings.php:872
+msgid "页内导航"
+msgstr "頁內導覽"
+
+#: inc/admin-settings.php:912
+msgid "恢复范围"
+msgstr "還原範圍"
+
+#: inc/admin-settings.php:913
+msgid "选择要恢复的分组"
+msgstr "選擇要還原的群組"
+
+#: inc/admin-settings.php:914
+msgid "首页封面和文章列表"
+msgstr "主頁封面與文章列表"
+
+#: inc/admin-settings.php:916
+msgid "全站背景和外观"
+msgstr "全站背景與外觀"
+
+#: inc/admin-settings.php:918
+msgid "仅恢复所选分组"
+msgstr "僅還原所選群組"
+
+#: inc/admin-settings.php:932
+msgid "设置已在其他页面更改。请核对最新内容后再保存。"
+msgstr "設定已在其他頁面變更。請核對最新內容後再儲存。"
+
+#: inc/admin-settings.php:933
+msgid "设置没有变化。"
+msgstr "設定沒有變更。"
+
+#: inc/admin-settings.php:934
+msgid "部分设置未能写入，请核对当前值后重试。"
+msgstr "部分設定無法儲存，請核對目前的值後再試。"
+
+#: inc/showcase.php:2349
+msgid "将卡片放在封面下方或文章列表之后，仅在首页第一页显示。"
+msgstr "卡片可放在封面下方或文章列表之後，僅在主頁第一頁顯示。"
+
+msgid "账户"
+msgstr "帳戶"
+
+msgid "回到顶部"
+msgstr "返回頁頂"
+
+msgid "对未登录访客隐藏登录入口"
+msgstr "向未登入的訪客隱藏登入按鈕"
+
+msgid "隐藏顶部导航中的账户按钮。已登录用户仍可使用账户菜单，登录地址不变。"
+msgstr "隱藏頂部導覽列的帳戶按鈕。已登入的用戶仍可使用帳戶選單，登入網址維持不變。"
+
+msgid "标准阅读"
+msgstr "標準閱讀"
+
+msgid "宽幅展示"
+msgstr "寬幅展示"
+
+msgid "编辑分栏"
+msgstr "編輯分欄"

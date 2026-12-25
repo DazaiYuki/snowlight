@@ -15,7 +15,9 @@
 <?php wp_body_open(); ?>
 
 <?php
-$snowlight_is_front_hero      = is_front_page() && ! is_paged();
+$snowlight_is_front_hero      = snowlight_has_front_hero();
+$snowlight_logged_in          = is_user_logged_in();
+$snowlight_show_account       = $snowlight_logged_in || ! snowlight_hero_sanitize_checkbox( get_theme_mod( 'snowlight_hide_guest_login', false ) );
 $snowlight_section_label      = snowlight_get_section_label();
 $snowlight_site_name          = trim( (string) get_bloginfo( 'name', 'display' ) );
 $snowlight_description        = trim( (string) get_bloginfo( 'description', 'display' ) );
@@ -60,12 +62,12 @@ if ( $snowlight_is_front_hero ) {
 		if ( '' === $snowlight_hero_title ) {
 			$snowlight_hero_title = $snowlight_site_name;
 		}
-		$snowlight_hero_repeats_brand = ( '' !== $snowlight_site_name && $snowlight_hero_title === $snowlight_site_name && ! $snowlight_is_custom_slideshow );
+		$snowlight_hero_repeats_brand = ( snowlight_hero_show_text() && '' !== $snowlight_site_name && $snowlight_hero_title === $snowlight_site_name && ! $snowlight_is_custom_slideshow );
 	}
 }
 ?>
 <a class="skip-link screen-reader-text" href="<?php echo $snowlight_is_sole_featured ? '#snowlight-featured-hero' : '#content'; ?>"><?php esc_html_e( '跳至正文', 'snowlight' ); ?></a>
-<header class="site-header site-header--reference-home<?php echo $snowlight_is_front_hero ? '' : ' site-header--reference-inner'; ?>">
+<header class="site-header site-header--reference-home<?php echo $snowlight_is_front_hero ? '' : ' site-header--reference-inner'; ?><?php echo $snowlight_show_account ? '' : ' sl-no-account'; ?>">
 	<div class="site-container site-header__inner">
 		<div class="site-brand<?php echo $snowlight_logo_html ? ' site-brand--has-logo' : ''; ?>">
 			<?php if ( $snowlight_logo_html ) : ?>
@@ -117,8 +119,8 @@ if ( $snowlight_is_front_hero ) {
 				<?php get_search_form( array( 'aria_label' => __( '搜索文章', 'snowlight' ) ) ); ?>
 			</div>
 		</nav>
+			<?php if ( $snowlight_show_account ) : ?>
 			<?php
-			$snowlight_logged_in    = is_user_logged_in();
 			$snowlight_user_label   = '';
 			$snowlight_user_mark    = '';
 			$snowlight_user_avatar  = '';
@@ -152,7 +154,7 @@ if ( $snowlight_is_front_hero ) {
 					__( '账户：%s', 'snowlight' ),
 					$snowlight_user_label
 				)
-				: __( '账户与外观', 'snowlight' );
+				: __( '账户', 'snowlight' );
 			?>
 			<details class="sl-ref-account">
 				<summary class="sl-ref-account__trigger" aria-label="<?php echo esc_attr( $snowlight_account_aria ); ?>">
@@ -198,9 +200,9 @@ if ( $snowlight_is_front_hero ) {
 							<a class="sl-ref-account__btn sl-ref-account__btn--primary" href="<?php echo esc_url( wp_login_url( $snowlight_redirect_url ) ); ?>"><?php esc_html_e( '登录', 'snowlight' ); ?></a>
 						<?php endif; ?>
 					</div>
-					<div class="sl-ref-account__theme"></div>
 				</div>
 			</details>
+			<?php endif; ?>
 	</div>
 </header>
 
@@ -272,7 +274,7 @@ if ( $snowlight_is_front_hero ) :
 			</div>
 		</section>
 	<?php else : ?>
-		<section class="site-hero"<?php echo '' !== $snowlight_hero_title ? ' aria-label="' . esc_attr( $snowlight_hero_title ) . '"' : ''; ?>>
+		<section class="site-hero" aria-label="<?php echo esc_attr( snowlight_hero_show_text() && '' !== $snowlight_hero_title ? $snowlight_hero_title : __( '首页头图', 'snowlight' ) ); ?>">
 			<?php if ( $snowlight_hero_id > 0 || ! empty($snowlight_hero_data['media']) ) : ?>
 				<?php
 				echo snowlight_gallery_image( $snowlight_hero_data['media'] ?? null,
@@ -290,6 +292,7 @@ if ( $snowlight_is_front_hero ) :
 				);
 				?>
 			<?php endif; ?>
+			<?php if ( snowlight_hero_show_text() ) : ?>
 			<div class="site-hero__scrim" aria-hidden="true"></div>
 			<div class="site-hero__content">
 				<p class="site-hero__title"><?php echo esc_html( $snowlight_hero_title ); ?></p>
@@ -297,6 +300,7 @@ if ( $snowlight_is_front_hero ) :
 					<p class="site-hero__tagline"><?php echo esc_html( $snowlight_description ); ?></p>
 				<?php endif; ?>
 			</div>
+			<?php endif; ?>
 		</section>
 	<?php endif; ?>
 	<?php endif; ?>

@@ -581,8 +581,13 @@
     }
   });
 
+  var owner = form.closest('form');
+  if (!owner) return;
+  syncAll();
+  var original = JSON.stringify(serializeState());
+  var unchanged = form.querySelector('[data-sl-sc-unchanged]');
   var resetClicked = false;
-  var resetBtn = form.querySelector('[name="sl_reset"]');
+  var resetBtn = owner.querySelector('[name="sl_reset"]');
   if (resetBtn) {
     resetBtn.formNoValidate = true;
     resetBtn.addEventListener('click', function () {
@@ -590,9 +595,9 @@
     });
   }
 
-  form.addEventListener('invalid', function (ev) {
+  owner.addEventListener('invalid', function (ev) {
     var el = ev.target;
-    while (el && el !== form) {
+    while (el && el !== owner) {
       if (el.tagName === 'DETAILS' && !el.open) {
         el.open = true;
       }
@@ -600,19 +605,16 @@
     }
   }, true);
 
-  form.addEventListener('submit', function (ev) {
+  owner.addEventListener('submit', function (ev) {
     var isReset = resetClicked || Boolean(ev.submitter && ev.submitter.name === 'sl_reset');
     resetClicked = false;
-    if (isReset) {
-      if (jsonInput) {
-        jsonInput.value = '';
-      }
-      return;
-    }
+
     if (jsonInput) {
       try {
         jsonInput.value = JSON.stringify(serializeState());
+        unchanged.value = !isReset && original === jsonInput.value ? '1' : '0';
       } catch (e) {
+        unchanged.value = '0';
         jsonInput.value = '';
       }
       if (jsonInput.value) {

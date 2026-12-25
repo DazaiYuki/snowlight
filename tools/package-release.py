@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Package only audited WordPress runtime paths; no source-tree archive."""
 import argparse
+from datetime import datetime, timedelta
 import hashlib
 import pathlib
 import re
@@ -10,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOP = {
     "404.php", "author.php", "comments.php", "footer.php", "functions.php",
     "header.php", "index.php", "page-archive.php", "page-links.php", "page.php",
+    "page-reading.php", "page-showcase.php", "page-editorial.php",
     "searchform.php", "single.php", "style.css", "style.min.css",
     "LICENSE", "README.md", "README.en.md", "README.ja.md", "README.zh-TW.md", "screenshot.png",
 }
@@ -112,6 +114,17 @@ names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf
 output = pathlib.Path(args.output).resolve()
 output.mkdir(parents=True, exist_ok=True)
 archive = output / f"snowlight-v{version}.zip"
+# ZIP preserves DOS time in two-second units. Give each stable version a
+# reproducible stamp so extractors retaining mtimes change asset cache keys.
+# This is a version counter, not the build clock or publication date.
+major, minor, patch = map(int, version.split("-", 1)[0].split("."))
+if minor >= 1000 or patch >= 1000:
+    raise SystemExit("Release number exceeds the ZIP version counter")
+counter = (major * 1000 + minor) * 1000 + patch
+stamp = datetime(2026, 12, 1) + timedelta(seconds=2 * counter)
+if stamp.year > 2107:
+    raise SystemExit("Release number exceeds the ZIP timestamp range")
+archive_time = stamp.timetuple()[:6]
 included = []
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
     for name in sorted(set(names) - {""}):
@@ -123,7 +136,7 @@ with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
             continue
         source = ROOT / name
         assert not source.is_symlink() and source.is_file(), f"Invalid runtime file: {name}"
-        zi = zipfile.ZipInfo("snowlight/" + name, (2000, 1, 1, 0, 0, 0))
+        zi = zipfile.ZipInfo("snowlight/" + name, archive_time)
         zi.external_attr = 0o100644 << 16
         z.writestr(zi, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         included.append(name)

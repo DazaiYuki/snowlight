@@ -14,11 +14,11 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 
 [檢視預覽圖](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.zh-TW.png) · [宣傳封面](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全螢幕封面預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.zh-TW.png) · [手機版全螢幕預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.zh-TW.png)
 
-> **1.2.1** · 正式版本
+> **1.2.7** · 正式版本
 
 ## 特色
 
-- **多款首頁封面**：全螢幕封面可與全站背景同步，編輯式左右分欄可單獨選擇底色，文字與按鈕會自動調整對比度。
+- **多款首頁封面**：電影感封面可全螢幕顯示，或保留約四成畫面顯示正文。封面可與背景共用圖片，並可選擇柔光、壓暗、細點、水平掃描線、方格、斜紋或暗角，編輯式左右分欄可單獨選擇底色，文字與按鈕會自動調整對比度。
 - **柔和配色**：雪光藍、森林綠、霧櫻粉、暮紫、暖杏及中性灰，也可自訂強調色；所有預設均支援明暗模式，預設為原有的雪光藍。
 - **版面與外觀**：響應式閱讀島導覽列、四款首頁封面（經典、電影感、編輯式、輪播）、選用的首頁展示區（可建立多組服務或作品入口卡片，預設關閉且不載入額外樣式）、明暗配色、自訂桌布、媒體庫隨機圖庫、獨立的桌面／行動版外部圖片來源、首頁全螢幕封面與全站背景同步，以及頁尾圖示與自訂內容。
 - **內容與閱讀**：支援 WordPress 原生文章、分類、彙整、作者頁面及友情連結，提供數字分頁與不重新整理頁面的載入方式；內建自動目錄、圖片燈箱與巢狀留言（可分別啟用或停用個人頭像及裝置資訊）。
@@ -34,7 +34,7 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 
 在「外觀 → SnowLight → 更新設定」可啟用或停用 GitHub 穩定版更新檢查，安裝及自動更新由 WordPress 原生機制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-v1.2.1.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-v1.2.7.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
 2. 在後台「外觀 → 佈景主題」啟用 SnowLight。
 3. 在「外觀 → SnowLight」設定首頁、閱讀、留言、頁尾及選用的統計與 AI 功能；選單、網站識別與媒體沿用 WordPress 原生設定。
 
