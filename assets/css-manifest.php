@@ -64,16 +64,16 @@ return array(
 			),
 		),
 		'assets/reading.css' => array(
-			'src_size'   => 169936,
-			'src_sha256' => '75169d341a46e9c3b1a75fc9c77ddffbf3a4621d6c30264303c16c2884d8836f',
+			'src_size'   => 169974,
+			'src_sha256' => '01096a1b7cb0a05d0f50fb992c9eb85977aa7b65082b9782977962d0864dca51',
 			'variants'   => array(
 				'.listing.min.css' => array(
-					'size' => 89235,
-					'ver'  => 'ba22d665d76d',
+					'size' => 89229,
+					'ver'  => '655ac2113d6e',
 				),
 				'.min.css' => array(
-					'size' => 144352,
-					'ver'  => 'd76233917710',
+					'size' => 144346,
+					'ver'  => 'a075e61dd7e3',
 				),
 			),
 		),
