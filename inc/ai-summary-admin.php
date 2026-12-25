@@ -10,7 +10,7 @@ function snowlight_ai_admin_save() {
     $v=static function($k,$d='')use($input){return isset($input[$k])&&is_string($input[$k])?trim($input[$k]):$d;};
     $url=$v('endpoint');
     // Shape check only; DNS/public-address validation happens in the worker.
-    $valid_url=strlen($url)<=500&&'https'===wp_parse_url($url,PHP_URL_SCHEME)&&wp_parse_url($url,PHP_URL_HOST)&&!wp_parse_url($url,PHP_URL_USER)&&!wp_parse_url($url,PHP_URL_PASS)&&!wp_parse_url($url,PHP_URL_QUERY)&&!wp_parse_url($url,PHP_URL_FRAGMENT);
+    $valid_url=snowlight_ai_endpoint_shape($url);
     $model=sanitize_text_field($v('model'));$prompt=snowlight_ai_prompt_value('prompt',$v('prompt',$config['prompt']));$aprompt=snowlight_ai_prompt_value('annotation_prompt',$v('annotation_prompt',$config['annotation_prompt']));
     $limit=$v('limit');$timeout=$v('timeout');
     // Count characters, not bytes, so CJK prompts match the browser maxlength hints.
@@ -18,7 +18,7 @@ function snowlight_ai_admin_save() {
     if(!$valid_url||!$model||$len($model)>150||!$prompt||$len($prompt)>6000||!$aprompt||$len($aprompt)>6000||!ctype_digit($limit)||(int)$limit<1000||(int)$limit>30000||!ctype_digit($timeout)||(int)$timeout<5||(int)$timeout>60) $msg='invalid';
     else {
         $next=array(
-            'auto'=>'1'===$v('auto'),'annotation_auto'=>'1'===$v('annotation_auto'),'endpoint'=>esc_url_raw($url,array('https')),'model'=>$model,'prompt'=>$prompt,'annotation_prompt'=>$aprompt,
+            'auto'=>'1'===$v('auto'),'annotation_auto'=>'1'===$v('annotation_auto'),'endpoint'=>$valid_url,'model'=>$model,'prompt'=>$prompt,'annotation_prompt'=>$aprompt,
             'limit'=>(int)$limit,'timeout'=>(int)$timeout,'exclude'=>implode(',',array_unique(array_filter(array_map('absint',preg_split('/[\s,，]+/u',$v('exclude'),-1,PREG_SPLIT_NO_EMPTY)?:array())))),'key_cipher'=>$config['key_cipher']??''
         );
         $legacy=!empty($config['key']);

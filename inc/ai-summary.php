@@ -35,9 +35,18 @@ function snowlight_ai_config() {
 function snowlight_ai_key( $config ) {
     return defined( 'SNOWLIGHT_AI_API_KEY' ) ? trim( (string) SNOWLIGHT_AI_API_KEY ) : snowlight_ai_decrypt_secret( $config['key_cipher'] ?? '' );
 }
-function snowlight_ai_endpoint( $url ) {
+function snowlight_ai_endpoint_shape( $url ) {
     if ( ! is_string($url) || strlen($url)>500 || 'https' !== wp_parse_url($url, PHP_URL_SCHEME) || wp_parse_url($url, PHP_URL_USER) || wp_parse_url($url, PHP_URL_PASS) || wp_parse_url($url, PHP_URL_FRAGMENT) || wp_parse_url($url, PHP_URL_QUERY) ) return '';
-    $url = esc_url_raw($url, array('https'));
+    // WordPress permits a literal same-host private address for loopback
+    // requests. Provider requests carry credentials, so keep that exception
+    // out of this public HTTPS API setting.
+    $host = strtolower(rtrim(trim((string)wp_parse_url($url, PHP_URL_HOST), '[]'), '.'));
+    if ('' === $host || 'localhost' === $host || substr($host, -10) === '.localhost') return '';
+    if (filter_var($host, FILTER_VALIDATE_IP) && !filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return '';
+    return esc_url_raw($url, array('https'));
+}
+function snowlight_ai_endpoint( $url ) {
+    $url = snowlight_ai_endpoint_shape($url);
     return $url && wp_http_validate_url($url) ? $url : '';
 }
 function snowlight_ai_fingerprint( $post ) {
@@ -158,7 +167,7 @@ function snowlight_ai_visible_source( $content ) {
     $visible=preg_replace('/'.$pattern.'/s','',$visible)??'';
     // Classic HTML can also contain explicit hidden/spoiler containers. Parse only
     // suspicious source, use no network access, and never render the resulting DOM.
-    if(preg_match('/<[^>]*(?:spoiler|\\bhidden\\b|aria-hidden|display\\s*:\\s*none|visibility\\s*:\\s*hidden)|<(?:script|style|template|noscript)\\b/i',$visible)){
+    if(preg_match('/<[^>]*(?:spoiler|\\bhidden\\b|\\binert\\b|aria-hidden|display\\s*:\\s*none|visibility\\s*:\\s*(?:hidden|collapse))|<(?:script|style|template|noscript|details)\\b/i',$visible)){
         if(!class_exists('DOMDocument'))return '';
         $dom=new DOMDocument();
         $previous=libxml_use_internal_errors(true);
@@ -167,7 +176,9 @@ function snowlight_ai_visible_source( $content ) {
             $remove=array();
             foreach($dom->getElementsByTagName('*') as $el){
                 $tag=strtolower($el->tagName);$class=$el->getAttribute('class');$id=$el->getAttribute('id');$style=$el->getAttribute('style');
-                if(in_array($tag,array('script','style','template','noscript'),true)||strpos($tag,'spoiler')!==false||preg_match('/spoiler/i',$class.' '.$id)||$el->hasAttribute('hidden')||strtolower($el->getAttribute('aria-hidden'))==='true'||preg_match('/(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden)/i',$style))$remove[]=$el;
+                // A closed details disclosure is not initially readable. Exclude it
+                // conservatively, including its summary, rather than send a spoiler.
+                if(in_array($tag,array('script','style','template','noscript'),true)||('details'===$tag&&!$el->hasAttribute('open'))||strpos($tag,'spoiler')!==false||preg_match('/spoiler/i',$class.' '.$id)||$el->hasAttribute('hidden')||$el->hasAttribute('inert')||strtolower(trim($el->getAttribute('aria-hidden')))==='true'||preg_match('/(?:display\\s*:\\s*none|visibility\\s*:\\s*(?:hidden|collapse))/i',$style))$remove[]=$el;
             }
             foreach($remove as $el)if($el->parentNode)$el->parentNode->removeChild($el);
             $body=$dom->getElementsByTagName('body')->item(0);
