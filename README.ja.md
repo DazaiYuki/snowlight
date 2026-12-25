@@ -1,14 +1,18 @@
 [简体中文](README.md) · [日本語](README.ja.md) · [English](README.en.md)
 
-# SnowLight · YukiRa（ユキラ）
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg">
+  <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg" width="100%">
+</picture>
 
 SnowLight は、個人ブログやポートフォリオ向けの WordPress テーマです。雪を思わせる淡いブルー、すりガラスのような表現、ゆとりのある読みやすいレイアウトを組み合わせました。配色や閲覧機能を好みに合わせて設定できます。
 
 開発には Neon と Astra 6.3 による AI 支援を活用し、設計・テスト・保守は作者が担当しています。
 
-![SnowLight テーマプレビュー](./screenshot.png)
+![SnowLight テーマプレビュー](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.png)
 
-[プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
+[プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.png) · [プロモーション画像](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png)
 
 > **1.1.0** · 正式リリース
 
