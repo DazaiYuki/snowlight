@@ -11,7 +11,7 @@ TOP = {
     "404.php", "author.php", "comments.php", "footer.php", "functions.php",
     "header.php", "index.php", "page-archive.php", "page-links.php", "page.php",
     "searchform.php", "single.php", "style.css", "style.min.css",
-    "LICENSE", "README.md", "README.en.md", "README.ja.md", "screenshot.png",
+    "LICENSE", "README.md", "README.en.md", "README.ja.md", "README.zh-TW.md", "screenshot.png",
 }
 RUNTIME = TOP | {
     'assets/archives.css',
