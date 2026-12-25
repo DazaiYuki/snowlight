@@ -93,6 +93,12 @@ if ( $snowlight_compact_heading ) {
 }
 ?>
 
+<?php
+if ( function_exists( 'snowlight_render_home_showcase' ) ) {
+	snowlight_render_home_showcase( 'before_posts' );
+}
+?>
+
 <?php if ( is_author() && isset( $args ) && is_array( $args ) && ! empty( $args['snowlight_author_profile'] ) && get_queried_object() instanceof WP_User && absint( get_queried_object_id() ) > 0 ) : ?>
 	<?php require get_theme_file_path( 'inc/author-profile.php' ); ?>
 <?php elseif ( $snowlight_has_list_posts || 0 === $snowlight_featured_post_id ) : ?>
@@ -353,6 +359,12 @@ if ( $snowlight_compact_heading ) {
 		</div>
 	</section>
 <?php endif; ?>
+
+<?php
+if ( function_exists( 'snowlight_render_home_showcase' ) ) {
+	snowlight_render_home_showcase( 'after_posts' );
+}
+?>
 
 <?php
 get_footer();

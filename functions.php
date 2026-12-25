@@ -23,6 +23,7 @@ if ( is_admin() ) {
 }
 require_once get_template_directory() . '/inc/hero-styles.php';
 require_once get_template_directory() . '/inc/gallery.php';
+require_once get_template_directory() . '/inc/showcase.php';
 require_once get_template_directory() . '/inc/static-cdn.php';
 
 /** The front-end account menu already offers dashboard and logout. Preserve the toolbar in wp-admin. */

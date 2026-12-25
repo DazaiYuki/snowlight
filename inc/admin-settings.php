@@ -11,6 +11,7 @@ function snowlight_admin_tabs() {
         'overview' => array( __( '概览', 'snowlight' ), 'dashicons-dashboard' ),
         'identity' => array( __( '站点身份', 'snowlight' ), 'dashicons-admin-site-alt3' ),
         'home' => array( __( '首页', 'snowlight' ), 'dashicons-admin-home' ),
+        'showcase' => array( __( '首页展示区', 'snowlight' ), 'dashicons-grid-view' ),
         'appearance' => array( __( '外观', 'snowlight' ), 'dashicons-art' ),
         'reading' => array( __( '阅读', 'snowlight' ), 'dashicons-book-alt' ),
         'comments' => array( __( '评论', 'snowlight' ), 'dashicons-admin-comments' ),
@@ -225,9 +226,33 @@ add_action('admin_enqueue_scripts',static function($hook) {
     $tab=snowlight_admin_tab(isset($_GET['tab'])?wp_unslash($_GET['tab']):'overview');
     $css='assets/css/admin-settings.css';$js='assets/js/admin-settings.js';
     wp_enqueue_style('snowlight-settings-admin',get_template_directory_uri().'/'.$css,array(),snowlight_asset_version(get_template_directory().'/'.$css,'1.0'));
-    if (in_array($tab,array('identity','home','appearance'),true) && current_user_can('upload_files')) wp_enqueue_media();
+    if (in_array($tab,array('identity','home','showcase','appearance'),true) && current_user_can('upload_files')) wp_enqueue_media();
     wp_enqueue_script('snowlight-settings-admin',get_template_directory_uri().'/'.$js,array(),snowlight_asset_version(get_template_directory().'/'.$js,'1.0'),true);
     wp_localize_script('snowlight-settings-admin','snowlightAdminI18n',array('choose'=>__('选择图片','snowlight'),'select'=>__('使用此图片','snowlight'),'empty'=>__('未选择图片','snowlight'),'galleryChoose'=>__('多选媒体库图片','snowlight'),'galleryCount'=>__('已选择 %d 张','snowlight'),'galleryLimit'=>__('最多选择 60 张图片。','snowlight'),'iconInvalid'=>__('站点图标需为至少 512×512 的正方形图片。','snowlight')));
+    if ('showcase'===$tab) {
+        $sc_js='assets/js/admin-showcase.js';
+        wp_enqueue_script('snowlight-showcase-admin',get_template_directory_uri().'/'.$sc_js,array('snowlight-settings-admin'),snowlight_asset_version(get_template_directory().'/'.$sc_js,'1.0'),true);
+        wp_localize_script('snowlight-showcase-admin','snowlightShowcaseAdminI18n',array(
+            'chooseImage'=>__('选择图片','snowlight'),
+            'useImage'=>__('使用此图片','snowlight'),
+            'emptyImage'=>__('未选择图片','snowlight'),
+            'unnamedSection'=>__('未命名展示区','snowlight'),
+            'unnamedCard'=>__('未命名卡片','snowlight'),
+            'enabled'=>__('已启用','snowlight'),
+            'disabled'=>__('已停用','snowlight'),
+            'posBefore'=>__('头图之后','snowlight'),
+            'posAfter'=>__('文章之后','snowlight'),
+            'sectionsCount'=>__('已配置 %1$d / %2$d 组','snowlight'),
+            'cardsCount'=>__('%d 张卡片','snowlight'),
+            'cardsLimit'=>__('（%1$d / %2$d）','snowlight'),
+            'sectionAdded'=>__('已添加展示区。','snowlight'),
+            'sectionDeleted'=>__('已移除展示区，保存后生效。','snowlight'),
+            'sectionMoved'=>__('已调整展示区顺序。','snowlight'),
+            'cardAdded'=>__('已添加卡片。','snowlight'),
+            'cardDeleted'=>__('已移除卡片，保存后生效。','snowlight'),
+            'cardMoved'=>__('已调整卡片顺序。','snowlight'),
+        ));
+    }
 });
 
 function snowlight_admin_render_field( $key, $spec, $is_invalid = false ) {
@@ -347,6 +372,8 @@ function snowlight_admin_render() {
         echo '<div class="sl-admin-shortcuts">';
         foreach($tabs as $k=>$details){if(in_array($k,array('overview','performance'),true))continue;echo '<a class="sl-admin-card" href="'.esc_url(snowlight_admin_page_url($k)).'"><span class="dashicons '.esc_attr($details[1]).'" aria-hidden="true"></span><strong>'.esc_html($details[0]).'</strong><span aria-hidden="true">→</span></a>';}
         echo '</div><div class="sl-admin-links"><a class="button" href="'.esc_url(admin_url('customize.php')).'">'.esc_html__('实时自定义','snowlight').'</a><a class="button" href="'.esc_url(home_url('/')).'" target="_blank" rel="noopener">'.esc_html__('查看站点','snowlight').'</a></div>';
+    } elseif('showcase'===$tab){
+        snowlight_showcase_admin_render();
     } elseif('ai'===$tab){
         snowlight_ai_admin_render();
     } elseif('updates'===$tab){

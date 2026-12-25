@@ -2258,3 +2258,561 @@ msgstr "Prefer local avatars (default)"
 #: inc/admin-settings.php
 msgid "仅 WordPress 原生头像"
 msgstr "WordPress native avatars only"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "首页展示区"
+msgstr "Homepage Showcase"
+
+#: inc/showcase.php
+msgid "无图标"
+msgstr "No icon"
+
+#: inc/showcase.php
+msgid "精选亮点"
+msgstr "Highlights"
+
+#: inc/showcase.php
+msgid "导览探索"
+msgstr "Explore"
+
+#: inc/showcase.php
+msgid "服务入口"
+msgstr "Services"
+
+#: inc/showcase.php
+msgid "指南文档"
+msgstr "Guides & Docs"
+
+#: inc/showcase.php
+msgid "作品项目"
+msgstr "Projects"
+
+#: inc/showcase.php
+msgid "日程预约"
+msgstr "Schedule"
+
+#: inc/showcase.php
+msgid "公告通知"
+msgstr "Announcements"
+
+#: inc/showcase.php
+msgid "机构部门"
+msgstr "Organization"
+
+#: inc/showcase.php
+msgid "团队人员"
+msgstr "Team"
+
+#: inc/showcase.php
+msgid "安全保障"
+msgstr "Security"
+
+#: inc/showcase.php
+msgid "关怀健康"
+msgstr "Care & Wellness"
+
+#: inc/showcase.php
+msgid "联系咨询"
+msgstr "Contact"
+
+#: inc/showcase.php
+msgid "时间安排"
+msgstr "Hours"
+
+#: inc/showcase.php
+msgid "位置交通"
+msgstr "Location"
+
+#: inc/showcase.php
+msgid "门户网站"
+msgstr "Portal"
+
+#: inc/showcase.php
+msgid "资料下载"
+msgstr "Downloads"
+
+#: inc/showcase.php
+msgid "帮助问答"
+msgstr "Help & FAQ"
+
+#: inc/showcase.php
+msgid "头图之后、文章之前（默认）"
+msgstr "After hero, before posts (default)"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "文章之后"
+msgstr "After posts"
+
+#: inc/showcase.php
+msgid "自适应（推荐）"
+msgstr "Auto responsive (recommended)"
+
+#: inc/showcase.php
+msgid "2 列"
+msgstr "2 columns"
+
+#: inc/showcase.php
+msgid "3 列"
+msgstr "3 columns"
+
+#: inc/showcase.php
+msgid "4 列"
+msgstr "4 columns"
+
+#: inc/showcase.php
+msgid "单列（默认）"
+msgstr "1 column (default)"
+
+#: inc/showcase.php
+msgid "双列（超窄屏自动回退单列）"
+msgstr "2 columns (falls back to 1 on very narrow screens)"
+
+#: inc/showcase.php
+msgid "无图（简洁卡片）"
+msgstr "No image (clean card)"
+
+#: inc/showcase.php
+msgid "媒体库图片"
+msgstr "Media Library image"
+
+#: inc/showcase.php
+msgid "HTTPS 外链图片"
+msgstr "External HTTPS image"
+
+#: inc/showcase.php
+msgid "无链接（纯展示）"
+msgstr "No link (display only)"
+
+#: inc/showcase.php
+msgid "站内页面 / 文章"
+msgstr "Site page / post"
+
+#: inc/showcase.php
+msgid "自定义链接"
+msgstr "Custom URL"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s不允许包含 HTML 标签，已保留原值。"
+msgstr "%1$s: %2$s cannot contain HTML tags; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s超过 %3$d 个字符上限，已保留原值。"
+msgstr "%1$s: %2$s exceeds the %3$d-character limit; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s格式无效，已保留原值。"
+msgstr "%1$s: %2$s is invalid; previous value kept."
+
+#: inc/showcase.php
+msgid "提交的数据结构无效，已保留原设置。"
+msgstr "Submitted data format is invalid; previous settings were kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区数量超出上限（最多 %d 组），已忽略超出部分。"
+msgstr "Too many showcase sections (max %d); extra sections were ignored."
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %d"
+msgstr "Section %d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s数据格式无效，已跳过。"
+msgstr "%s has an invalid format and was skipped."
+
+#: inc/showcase.php
+msgid "说明"
+msgstr "Description"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的显示位置无效，已保留原值。"
+msgstr "%s: invalid display position; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的桌面列数无效，已保留原值。"
+msgstr "%s: invalid desktop column setting; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的移动端列数无效，已保留原值。"
+msgstr "%s: invalid mobile column setting; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的卡片数量超出上限（最多 %2$d 张），已忽略超出部分。"
+msgstr "%1$s exceeds the limit of %2$d cards; extra cards were ignored."
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %1$d · 卡片 %2$d"
+msgstr "Section %1$d · Card %2$d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的内置图标无效，已保留原值。"
+msgstr "%s: invalid built-in icon; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的图片来源无效，已保留原值。"
+msgstr "%s: invalid image source; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效，已保留原值。"
+msgstr "%s: invalid Media Library image; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效或不支持该格式，已保留原值。"
+msgstr "%s: Media Library image is invalid or uses an unsupported format; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片地址无效，已保留原值。"
+msgstr "%s: invalid external image URL; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片必须为公开 HTTPS 位图地址，已保留原值。"
+msgstr "%s: external image must be a public HTTPS raster image URL; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的链接类型无效，已保留原值。"
+msgstr "%s: invalid link type; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章无效，已保留原值。"
+msgstr "%s: selected site page or post is invalid; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章不可公开访问，已保留原值。"
+msgstr "%s: selected site page or post is not publicly viewable; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，已保留原值。"
+msgstr "%s: invalid target URL; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，仅支持站内相对路径或 http(s) 链接，已保留原值。"
+msgstr "%s: invalid target URL (only site-relative paths or http(s) links are allowed); previous value kept."
+
+#: inc/showcase.php
+msgid "展示卡片图片"
+msgstr "Showcase card image"
+
+#: inc/showcase.php
+msgid "（新标签页打开）"
+msgstr "(opens in a new tab)"
+
+#: inc/showcase.php
+msgid "提交的配置体积超出限制，已保留原设置。"
+msgstr "Submitted configuration exceeds the size limit; previous settings were kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "页面 #%d"
+msgstr "Page #%d"
+
+#: inc/showcase.php
+#, php-format
+msgid "文章 #%d"
+msgstr "Post #%d"
+
+#: inc/showcase.php
+msgid "请选择站内页面或文章…"
+msgstr "Choose a site page or post…"
+
+#: inc/showcase.php
+msgid "页面"
+msgstr "Pages"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名卡片"
+msgstr "Untitled card"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已启用"
+msgstr "Enabled"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已停用"
+msgstr "Paused"
+
+#: inc/showcase.php
+msgid "启用此卡片"
+msgstr "Enable this card"
+
+#: inc/showcase.php
+msgid "上移卡片"
+msgstr "Move card up"
+
+#: inc/showcase.php
+msgid "上移"
+msgstr "Move up"
+
+#: inc/showcase.php
+msgid "下移卡片"
+msgstr "Move card down"
+
+#: inc/showcase.php
+msgid "下移"
+msgstr "Move down"
+
+#: inc/showcase.php
+msgid "删除卡片"
+msgstr "Delete card"
+
+#: inc/showcase.php
+msgid "确认删除卡片"
+msgstr "Confirm card deletion"
+
+#: inc/showcase.php
+msgid "确定删除这张卡片？保存后将从首页移除。"
+msgstr "Delete this card? It will be removed from the homepage once saved."
+
+#: inc/showcase.php
+msgid "确认删除"
+msgstr "Confirm delete"
+
+#: inc/showcase.php
+msgid "取消"
+msgstr "Cancel"
+
+#: inc/showcase.php
+msgid "卡片标题"
+msgstr "Card title"
+
+#: inc/showcase.php
+msgid "例如：服务指南、作品集、公告入口"
+msgstr "e.g., Service Guide, Portfolio, Notices"
+
+#: inc/showcase.php
+msgid "内置图标（可选）"
+msgstr "Built-in icon (optional)"
+
+#: inc/showcase.php
+msgid "简短说明（纯文本，可选）"
+msgstr "Short description (plain text, optional)"
+
+#: inc/showcase.php
+msgid "简洁介绍此入口或服务内容，不支持 HTML 或短代码。"
+msgstr "Briefly describe this entry or service. HTML and shortcodes are not supported."
+
+#: inc/showcase.php
+msgid "封面图片"
+msgstr "Cover image"
+
+#: inc/showcase.php
+msgid "外链 HTTPS 图片地址"
+msgstr "External HTTPS image URL"
+
+#: inc/showcase.php
+msgid "由访客浏览器加载并附带 no-referrer，不支持 SVG。"
+msgstr "Loaded by the visitor’s browser with no-referrer; SVG is not supported."
+
+#: inc/showcase.php
+msgid "目标链接"
+msgstr "Target link"
+
+#: inc/showcase.php
+msgid "选择站内页面或文章"
+msgstr "Choose site page or post"
+
+#: inc/showcase.php
+msgid "仅列出已公开且未加密的页面和文章；卡片标题留空时自动沿用目标标题。"
+msgstr "Lists published, non-password-protected pages and posts only. If the card title is blank, the linked title is used automatically."
+
+#: inc/showcase.php
+msgid "链接地址"
+msgstr "Link URL"
+
+#: inc/showcase.php
+msgid "在新标签页打开（自动附加 rel=noopener noreferrer）"
+msgstr "Open in a new tab (automatically adds rel=noopener noreferrer)"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名展示区"
+msgstr "Untitled section"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "头图之后"
+msgstr "After hero"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "%d 张卡片"
+msgstr "%d cards"
+
+#: inc/showcase.php
+msgid "启用此展示区"
+msgstr "Enable this section"
+
+#: inc/showcase.php
+msgid "上移展示区"
+msgstr "Move section up"
+
+#: inc/showcase.php
+msgid "下移展示区"
+msgstr "Move section down"
+
+#: inc/showcase.php
+msgid "删除展示区"
+msgstr "Delete section"
+
+#: inc/showcase.php
+msgid "确认删除展示区"
+msgstr "Confirm section deletion"
+
+#: inc/showcase.php
+msgid "确定删除整个展示区及其中的所有卡片？保存后生效。"
+msgstr "Delete this entire section and all of its cards? Takes effect after saving."
+
+#: inc/showcase.php
+msgid "展示区标题（可选）"
+msgstr "Section heading (optional)"
+
+#: inc/showcase.php
+msgid "例如：常用服务、精选作品、快捷入口"
+msgstr "e.g., Key Services, Featured Work, Quick Links"
+
+#: inc/showcase.php
+msgid "显示位置"
+msgstr "Display position"
+
+#: inc/showcase.php
+msgid "展示区说明（纯文本，可选）"
+msgstr "Section description (plain text, optional)"
+
+#: inc/showcase.php
+msgid "用一句话补充说明本组卡片的用途。"
+msgstr "Briefly explain the purpose of this card group."
+
+#: inc/showcase.php
+msgid "桌面端列数"
+msgstr "Desktop columns"
+
+#: inc/showcase.php
+msgid "移动端列数"
+msgstr "Mobile columns"
+
+#: inc/showcase.php
+msgid "卡片列表"
+msgstr "Cards"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "（%1$d / %2$d）"
+msgstr "(%1$d / %2$d)"
+
+#: inc/showcase.php
+msgid "添加卡片"
+msgstr "Add card"
+
+#: inc/showcase.php
+msgid "此展示区还没有卡片，点击“添加卡片”创建入口项。"
+msgstr "This section has no cards yet. Click “Add card” to create an entry."
+
+#: inc/showcase.php
+msgid "首页展示区设置已保存。"
+msgstr "Homepage showcase settings saved."
+
+#: inc/showcase.php
+msgid "已清空所有首页展示区，前台恢复默认不显示。"
+msgstr "All homepage showcase sections cleared; nothing is displayed on the front end."
+
+#: inc/showcase.php
+msgid "部分字段未通过校验，已保留原有效值；其余有效更改已保存。"
+msgstr "Some fields failed validation and kept their previous valid values; all other changes were saved."
+
+#: inc/showcase.php
+msgid "提交的数据无效，已保留原有设置。"
+msgstr "Submitted data was invalid; existing settings were kept."
+
+#: inc/showcase.php
+msgid "请先勾选确认框再清空首页展示区。"
+msgstr "Check the confirmation box before clearing all homepage showcase sections."
+
+#: inc/showcase.php
+msgid "在首页头图之后或文章列表之后展示可重复配置的入口卡片，适合个人作品集、专栏导航、机构服务入口或常用指引。默认不添加任何展示区，且不加载额外样式或脚本；仅显示在站点首页第 1 页（支持默认文章首页与标准静态首页），不会在分页、搜索或归档页重复出现。"
+msgstr "Display repeatable entry card sections after the homepage hero or after the article list—suited for portfolios, topic guides, public service portals, or quick links. Empty by default with no extra CSS or JS loaded. Shown only on page 1 of the front page (both latest posts and standard static front pages), never on paged, search, or archive views."
+
+#: inc/showcase.php
+msgid "添加展示区"
+msgstr "Add section"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "已配置 %1$d / %2$d 组"
+msgstr "%1$d / %2$d sections configured"
+
+#: inc/showcase.php
+msgid "当前尚未配置首页展示区"
+msgstr "No homepage showcase sections yet"
+
+#: inc/showcase.php
+msgid "未配置时前台保持简洁，不渲染展示模块也不加载额外前端 CSS。点击上方“添加展示区”即可开始创建（最多 6 组，每组最多 12 张卡片）。"
+msgstr "When empty, the homepage stays clean without rendering any showcase markup or loading extra CSS. Click “Add section” above to begin (up to 6 sections, 12 cards each)."
+
+#: inc/showcase.php
+msgid "清空所有首页展示区"
+msgstr "Clear all showcase sections"
+
+#: inc/admin-settings.php
+msgid "已添加展示区。"
+msgstr "Section added."
+
+#: inc/admin-settings.php
+msgid "已移除展示区，保存后生效。"
+msgstr "Section removed. Save changes to apply."
+
+#: inc/admin-settings.php
+msgid "已调整展示区顺序。"
+msgstr "Section order updated."
+
+#: inc/admin-settings.php
+msgid "已添加卡片。"
+msgstr "Card added."
+
+#: inc/admin-settings.php
+msgid "已移除卡片，保存后生效。"
+msgstr "Card removed. Save changes to apply."
+
+#: inc/admin-settings.php
+msgid "已调整卡片顺序。"
+msgstr "Card order updated."
+
+#: inc/showcase.php
+msgid "提交的数据不完整或已被截断，已保留原设置。"
+msgstr "Submitted data is incomplete or was truncated; previous settings were kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的启用状态无效，已保留原值。"
+msgstr "%s: invalid enabled state; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的新标签页打开设置无效，已保留原值。"
+msgstr "%s: invalid new-tab setting; previous value kept."
+
+#: inc/showcase.php
+#, php-format
+msgid "已选内容已失效或不再公开（ID #%d）"
+msgstr "Selected item is unavailable or no longer public (ID #%d)"
+
+#: inc/ai-summary.php
+msgid "已缓存的文章 AI 纯文本摘要。"
+msgstr "Cached plain-text AI article summary."

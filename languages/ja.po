@@ -2256,3 +2256,561 @@ msgstr "サイト内アバターを優先（既定）"
 #: inc/admin-settings.php
 msgid "仅 WordPress 原生头像"
 msgstr "WordPress 標準アバターのみ"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "首页展示区"
+msgstr "トップショーケース"
+
+#: inc/showcase.php
+msgid "无图标"
+msgstr "アイコンなし"
+
+#: inc/showcase.php
+msgid "精选亮点"
+msgstr "ハイライト"
+
+#: inc/showcase.php
+msgid "导览探索"
+msgstr "案内・探索"
+
+#: inc/showcase.php
+msgid "服务入口"
+msgstr "サービス一覧"
+
+#: inc/showcase.php
+msgid "指南文档"
+msgstr "ガイド・資料"
+
+#: inc/showcase.php
+msgid "作品项目"
+msgstr "作品・プロジェクト"
+
+#: inc/showcase.php
+msgid "日程预约"
+msgstr "日程・予約"
+
+#: inc/showcase.php
+msgid "公告通知"
+msgstr "お知らせ"
+
+#: inc/showcase.php
+msgid "机构部门"
+msgstr "組織・部門"
+
+#: inc/showcase.php
+msgid "团队人员"
+msgstr "チーム・スタッフ"
+
+#: inc/showcase.php
+msgid "安全保障"
+msgstr "安全・保護"
+
+#: inc/showcase.php
+msgid "关怀健康"
+msgstr "ケア・健康"
+
+#: inc/showcase.php
+msgid "联系咨询"
+msgstr "お問い合わせ"
+
+#: inc/showcase.php
+msgid "时间安排"
+msgstr "受付時間"
+
+#: inc/showcase.php
+msgid "位置交通"
+msgstr "アクセス"
+
+#: inc/showcase.php
+msgid "门户网站"
+msgstr "ポータル"
+
+#: inc/showcase.php
+msgid "资料下载"
+msgstr "ダウンロード"
+
+#: inc/showcase.php
+msgid "帮助问答"
+msgstr "ヘルプ・FAQ"
+
+#: inc/showcase.php
+msgid "头图之后、文章之前（默认）"
+msgstr "ヘッダー画像の後・記事一覧の前（既定）"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "文章之后"
+msgstr "記事一覧の後"
+
+#: inc/showcase.php
+msgid "自适应（推荐）"
+msgstr "自動レスポンシブ（推奨）"
+
+#: inc/showcase.php
+msgid "2 列"
+msgstr "2 列"
+
+#: inc/showcase.php
+msgid "3 列"
+msgstr "3 列"
+
+#: inc/showcase.php
+msgid "4 列"
+msgstr "4 列"
+
+#: inc/showcase.php
+msgid "单列（默认）"
+msgstr "1 列（既定）"
+
+#: inc/showcase.php
+msgid "双列（超窄屏自动回退单列）"
+msgstr "2 列（極狭画面では自動で 1 列）"
+
+#: inc/showcase.php
+msgid "无图（简洁卡片）"
+msgstr "画像なし（シンプルカード）"
+
+#: inc/showcase.php
+msgid "媒体库图片"
+msgstr "メディアライブラリ画像"
+
+#: inc/showcase.php
+msgid "HTTPS 外链图片"
+msgstr "外部 HTTPS 画像"
+
+#: inc/showcase.php
+msgid "无链接（纯展示）"
+msgstr "リンクなし（表示のみ）"
+
+#: inc/showcase.php
+msgid "站内页面 / 文章"
+msgstr "サイト内ページ / 投稿"
+
+#: inc/showcase.php
+msgid "自定义链接"
+msgstr "カスタム URL"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s不允许包含 HTML 标签，已保留原值。"
+msgstr "%1$sの%2$sには HTML タグを含められません。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s超过 %3$d 个字符上限，已保留原值。"
+msgstr "%1$sの%2$sが上限（%3$d 文字）を超えています。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s格式无效，已保留原值。"
+msgstr "%1$sの%2$sの形式が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+msgid "提交的数据结构无效，已保留原设置。"
+msgstr "送信データの形式が無効です。以前の設定を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区数量超出上限（最多 %d 组），已忽略超出部分。"
+msgstr "セクション数が上限（最大 %d 件）を超えたため、超過分は無視されました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %d"
+msgstr "セクション %d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s数据格式无效，已跳过。"
+msgstr "%sのデータ形式が無効なためスキップされました。"
+
+#: inc/showcase.php
+msgid "说明"
+msgstr "説明"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的显示位置无效，已保留原值。"
+msgstr "%sの表示位置が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的桌面列数无效，已保留原值。"
+msgstr "%sのデスクトップ列数が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的移动端列数无效，已保留原值。"
+msgstr "%sのモバイル列数が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的卡片数量超出上限（最多 %2$d 张），已忽略超出部分。"
+msgstr "%1$sのカード数が上限（最大 %2$d 枚）を超えたため、超過分は無視されました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %1$d · 卡片 %2$d"
+msgstr "セクション %1$d ・ カード %2$d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的内置图标无效，已保留原值。"
+msgstr "%sの内蔵アイコンが無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的图片来源无效，已保留原值。"
+msgstr "%sの画像ソースが無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效，已保留原值。"
+msgstr "%sのメディアライブラリ画像が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效或不支持该格式，已保留原值。"
+msgstr "%sのメディアライブラリ画像が無効か非対応の形式です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片地址无效，已保留原值。"
+msgstr "%sの外部画像 URL が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片必须为公开 HTTPS 位图地址，已保留原值。"
+msgstr "%sの外部画像は公開 HTTPS のラスター画像 URL である必要があります。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的链接类型无效，已保留原值。"
+msgstr "%sのリンク種別が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章无效，已保留原值。"
+msgstr "%sで選択されたサイト内ページまたは投稿が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章不可公开访问，已保留原值。"
+msgstr "%sで選択されたサイト内ページまたは投稿は公開アクセスできません。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，已保留原值。"
+msgstr "%sのリンク先が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，仅支持站内相对路径或 http(s) 链接，已保留原值。"
+msgstr "%sのリンク先が無効です（サイト内の相対パスまたは http(s) リンクのみ対応）。以前の値を保持しました。"
+
+#: inc/showcase.php
+msgid "展示卡片图片"
+msgstr "ショーケースカード画像"
+
+#: inc/showcase.php
+msgid "（新标签页打开）"
+msgstr "（新しいタブで開く）"
+
+#: inc/showcase.php
+msgid "提交的配置体积超出限制，已保留原设置。"
+msgstr "送信された設定サイズが上限を超えています。以前の設定を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "页面 #%d"
+msgstr "固定ページ #%d"
+
+#: inc/showcase.php
+#, php-format
+msgid "文章 #%d"
+msgstr "投稿 #%d"
+
+#: inc/showcase.php
+msgid "请选择站内页面或文章…"
+msgstr "サイト内ページまたは投稿を選択…"
+
+#: inc/showcase.php
+msgid "页面"
+msgstr "固定ページ"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名卡片"
+msgstr "無題のカード"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已启用"
+msgstr "有効"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已停用"
+msgstr "停止中"
+
+#: inc/showcase.php
+msgid "启用此卡片"
+msgstr "このカードを有効化"
+
+#: inc/showcase.php
+msgid "上移卡片"
+msgstr "カードを上に移動"
+
+#: inc/showcase.php
+msgid "上移"
+msgstr "上へ"
+
+#: inc/showcase.php
+msgid "下移卡片"
+msgstr "カードを下に移動"
+
+#: inc/showcase.php
+msgid "下移"
+msgstr "下へ"
+
+#: inc/showcase.php
+msgid "删除卡片"
+msgstr "カードを削除"
+
+#: inc/showcase.php
+msgid "确认删除卡片"
+msgstr "カード削除の確認"
+
+#: inc/showcase.php
+msgid "确定删除这张卡片？保存后将从首页移除。"
+msgstr "このカードを削除しますか？保存後にトップページから削除されます。"
+
+#: inc/showcase.php
+msgid "确认删除"
+msgstr "削除を確定"
+
+#: inc/showcase.php
+msgid "取消"
+msgstr "キャンセル"
+
+#: inc/showcase.php
+msgid "卡片标题"
+msgstr "カードタイトル"
+
+#: inc/showcase.php
+msgid "例如：服务指南、作品集、公告入口"
+msgstr "例：ご利用案内、ポートフォリオ、お知らせ"
+
+#: inc/showcase.php
+msgid "内置图标（可选）"
+msgstr "内蔵アイコン（任意）"
+
+#: inc/showcase.php
+msgid "简短说明（纯文本，可选）"
+msgstr "短い説明（プレーンテキスト・任意）"
+
+#: inc/showcase.php
+msgid "简洁介绍此入口或服务内容，不支持 HTML 或短代码。"
+msgstr "この入口やサービスの内容を簡潔に記載します。HTML やショートコードは非対応です。"
+
+#: inc/showcase.php
+msgid "封面图片"
+msgstr "カバー画像"
+
+#: inc/showcase.php
+msgid "外链 HTTPS 图片地址"
+msgstr "外部 HTTPS 画像 URL"
+
+#: inc/showcase.php
+msgid "由访客浏览器加载并附带 no-referrer，不支持 SVG。"
+msgstr "訪問者のブラウザーから no-referrer 付きで読み込みます（SVG 非対応）。"
+
+#: inc/showcase.php
+msgid "目标链接"
+msgstr "リンク先"
+
+#: inc/showcase.php
+msgid "选择站内页面或文章"
+msgstr "サイト内ページまたは投稿を選択"
+
+#: inc/showcase.php
+msgid "仅列出已公开且未加密的页面和文章；卡片标题留空时自动沿用目标标题。"
+msgstr "公開済みかつパスワード保護のないページと投稿のみ表示します。タイトルが空の場合はリンク先のタイトルを使用します。"
+
+#: inc/showcase.php
+msgid "链接地址"
+msgstr "リンク URL"
+
+#: inc/showcase.php
+msgid "在新标签页打开（自动附加 rel=noopener noreferrer）"
+msgstr "新しいタブで開く（rel=noopener noreferrer を自動付与）"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名展示区"
+msgstr "無題のセクション"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "头图之后"
+msgstr "ヘッダー後"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "%d 张卡片"
+msgstr "%d 枚のカード"
+
+#: inc/showcase.php
+msgid "启用此展示区"
+msgstr "このセクションを有効化"
+
+#: inc/showcase.php
+msgid "上移展示区"
+msgstr "セクションを上に移動"
+
+#: inc/showcase.php
+msgid "下移展示区"
+msgstr "セクションを下に移動"
+
+#: inc/showcase.php
+msgid "删除展示区"
+msgstr "セクションを削除"
+
+#: inc/showcase.php
+msgid "确认删除展示区"
+msgstr "セクション削除の確認"
+
+#: inc/showcase.php
+msgid "确定删除整个展示区及其中的所有卡片？保存后生效。"
+msgstr "このセクションと含まれるすべてのカードを削除しますか？保存後に反映されます。"
+
+#: inc/showcase.php
+msgid "展示区标题（可选）"
+msgstr "セクション見出し（任意）"
+
+#: inc/showcase.php
+msgid "例如：常用服务、精选作品、快捷入口"
+msgstr "例：主要サービス、代表作、クイックリンク"
+
+#: inc/showcase.php
+msgid "显示位置"
+msgstr "表示位置"
+
+#: inc/showcase.php
+msgid "展示区说明（纯文本，可选）"
+msgstr "セクション説明（プレーンテキスト・任意）"
+
+#: inc/showcase.php
+msgid "用一句话补充说明本组卡片的用途。"
+msgstr "このカードグループの用途を簡潔に補足します。"
+
+#: inc/showcase.php
+msgid "桌面端列数"
+msgstr "デスクトップ列数"
+
+#: inc/showcase.php
+msgid "移动端列数"
+msgstr "モバイル列数"
+
+#: inc/showcase.php
+msgid "卡片列表"
+msgstr "カード一覧"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "（%1$d / %2$d）"
+msgstr "（%1$d / %2$d）"
+
+#: inc/showcase.php
+msgid "添加卡片"
+msgstr "カードを追加"
+
+#: inc/showcase.php
+msgid "此展示区还没有卡片，点击“添加卡片”创建入口项。"
+msgstr "このセクションにはまだカードがありません。「カードを追加」から作成できます。"
+
+#: inc/showcase.php
+msgid "首页展示区设置已保存。"
+msgstr "トップショーケース設定を保存しました。"
+
+#: inc/showcase.php
+msgid "已清空所有首页展示区，前台恢复默认不显示。"
+msgstr "すべてのトップショーケースを削除しました。フロントエンドは既定の非表示に戻りました。"
+
+#: inc/showcase.php
+msgid "部分字段未通过校验，已保留原有效值；其余有效更改已保存。"
+msgstr "一部の項目が検証を通過しなかったため以前の有効値を保持し、その他の有効な変更を保存しました。"
+
+#: inc/showcase.php
+msgid "提交的数据无效，已保留原有设置。"
+msgstr "送信データが無効です。既存の設定を保持しました。"
+
+#: inc/showcase.php
+msgid "请先勾选确认框再清空首页展示区。"
+msgstr "トップショーケースをすべて削除する前に確認チェックを入れてください。"
+
+#: inc/showcase.php
+msgid "在首页头图之后或文章列表之后展示可重复配置的入口卡片，适合个人作品集、专栏导航、机构服务入口或常用指引。默认不添加任何展示区，且不加载额外样式或脚本；仅显示在站点首页第 1 页（支持默认文章首页与标准静态首页），不会在分页、搜索或归档页重复出现。"
+msgstr "トップページのヘッダー画像の後または記事一覧の後に、複数構成できる案内カードを表示します。ポートフォリオ、特集ナビ、組織のサービス窓口などに適しています。既定では未設定で追加の CSS や JS は読み込まれません。フロントページの 1 ページ目（最新の投稿および標準の固定フロントページ）のみに表示され、ページ送り・検索・アーカイブには表示されません。"
+
+#: inc/showcase.php
+msgid "添加展示区"
+msgstr "セクションを追加"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "已配置 %1$d / %2$d 组"
+msgstr "%1$d / %2$d セクション設定済み"
+
+#: inc/showcase.php
+msgid "当前尚未配置首页展示区"
+msgstr "トップショーケースは未設定です"
+
+#: inc/showcase.php
+msgid "未配置时前台保持简洁，不渲染展示模块也不加载额外前端 CSS。点击上方“添加展示区”即可开始创建（最多 6 组，每组最多 12 张卡片）。"
+msgstr "未設定の間はフロントエンドに余分な要素や CSS を出力しません。上の「セクションを追加」から作成を始められます（最大 6 セクション、各最大 12 枚）。"
+
+#: inc/showcase.php
+msgid "清空所有首页展示区"
+msgstr "すべてのショーケースを削除"
+
+#: inc/admin-settings.php
+msgid "已添加展示区。"
+msgstr "セクションを追加しました。"
+
+#: inc/admin-settings.php
+msgid "已移除展示区，保存后生效。"
+msgstr "セクションを削除しました。保存後に反映されます。"
+
+#: inc/admin-settings.php
+msgid "已调整展示区顺序。"
+msgstr "セクションの並び順を変更しました。"
+
+#: inc/admin-settings.php
+msgid "已添加卡片。"
+msgstr "カードを追加しました。"
+
+#: inc/admin-settings.php
+msgid "已移除卡片，保存后生效。"
+msgstr "カードを削除しました。保存後に反映されます。"
+
+#: inc/admin-settings.php
+msgid "已调整卡片顺序。"
+msgstr "カードの並び順を変更しました。"
+
+#: inc/showcase.php
+msgid "提交的数据不完整或已被截断，已保留原设置。"
+msgstr "送信データが不完全か途中で途切れています。以前の設定を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的启用状态无效，已保留原值。"
+msgstr "%sの有効状態が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的新标签页打开设置无效，已保留原值。"
+msgstr "%sの新しいタブで開く設定が無効です。以前の値を保持しました。"
+
+#: inc/showcase.php
+#, php-format
+msgid "已选内容已失效或不再公开（ID #%d）"
+msgstr "選択済みの項目は無効か非公開になっています（ID #%d）"
+
+#: inc/ai-summary.php
+msgid "已缓存的文章 AI 纯文本摘要。"
+msgstr "キャッシュ済みの記事 AI プレーンテキスト要約。"

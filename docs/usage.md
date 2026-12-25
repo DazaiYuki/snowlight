@@ -87,6 +87,9 @@ Settings use authenticated encryption (XChaCha20-Poly1305 when available; AES-25
 ### RC74: Shared AI provider and independent prompts
 Both jobs use one endpoint, model and encrypted API key. Each has its own editable, localized default prompt. Restore either prompt without changing the other, then save; a blank prompt resolves to the built-in default. Plain-text summaries and JSON annotations retain their output contracts even when the prompt is customized. Saved articles and cached outputs are unchanged until an independent background regeneration is requested.
 
+#### REST API read-only summary field
+`post` REST responses expose a read-only `snowlight_ai_summary` field (`type: "string"`, `readonly: true`, `context: ["view"]`). Request it explicitly via `_fields`, for example `GET /wp-json/wp/v2/posts/:id?_fields=id,date,title,content,snowlight_ai_summary`. Ordinary requests without `snowlight_ai_summary` in `_fields` return an empty string without extra lookup or hashing work. Only publicly published, non-password-protected `post` items with "显示文章 AI 摘要" enabled and a valid current summary cache return the same plain-text summary as `single.php` (including existing compatible `ai_summon_excerpt` entries without a stored hash); stale caches, disabled display, private/draft/password posts, pages, and non-`view` contexts (including `edit`) return `""`. No update callback is registered, and no raw meta, hash, API key, provider config, HTTP request, or cron job is exposed or triggered.
+
 ## 友情链接
 兼容 Iro 的根目录 `page-links.php` 与 3.x 的 `user/page-links.php` 两种已保存模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。
 
@@ -118,3 +121,10 @@ WordPress 安装目录须为  snowlight/；主题启用后（包括以 SnowLight
 ### 首页与背景图源
 
 「首页封面图源」控制顶部封面，「全站背景图源」控制页面背景。在外观中选择「跟随首页封面（全屏）」，并将首页头图样式设为「电影感全幅图」，两者使用同一次图片选择。切换到轮播等其他样式时会回退为纯色背景；切回独立背景来源即可恢复原配置。媒体库支持 CDN 或对象存储插件提供的公开位图附件地址，主题不主动通过服务器抓取外部图源。
+
+### 首页展示区（默认关闭）
+
+- **入口与用途**：在「外观 → SnowLight → 首页展示区」配置，适合作品集、专栏导航、企业或公共服务入口及常用指引。轮播适合时效公告，展示区用于相对固定的长期入口。配置独立保存在 `snowlight_home_showcase` 选项中（不自动加载），未添加或全部停用时前台不输出任何节点，也不加载 `assets/css/showcase.css` 或前端脚本。
+- **模块与卡片**：最多支持 6 组展示区，每组最多 12 张卡片；展示区和卡片均可单独启用/停用、通过键盘按钮调整顺序，删除前提供二次确认。每组可选择显示位置（「头图之后、文章之前」或「文章之后」）、桌面列数（自适应 / 2 / 3 / 4 列）与移动端列数（单列默认，可选双列且在超窄屏自动回退单列）。1–2 张卡片会自动居中平衡，不拉伸为异常大图。
+- **卡片内容与图片**：支持纯文本标题和说明（不支持 HTML、脚本或短代码）、有限内置线性图标、无图简洁卡片、媒体库位图（复用附件安全校验，支持 CDN / 对象存储插件，不支持 SVG）或访客侧加载的公开 HTTPS 外链图片（带 `referrerpolicy="no-referrer"` 与懒加载，不经服务器抓取）。目标链接可选已公开且未加密的站内页面/文章，或安全的相对路径与 `http(s)` 链接（默认同页打开，自定义链接可选新标签页并自动附加 `rel="noopener noreferrer"`）。
+- **显示边界**：仅在站点首页第 1 页显示，支持默认文章首页与标准静态首页（`page.php`）；不在第 2 页及后续分页、搜索、分类/标签/作者/日期归档或独立文章页重复渲染，也不干扰「更早的文章」无刷新加载。单项字段校验失败时会明确提示对应展示区与卡片并保留原有效值，其余有效修改正常保存。

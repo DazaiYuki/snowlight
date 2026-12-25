@@ -35,6 +35,7 @@ jobs:
       - name: Test avatar permissions and CDN fallback
         run: |
           php tests/run-php-tests.php
+          php tests/test-showcase.php
           node tests/cdn-fallback.test.mjs
       - name: Package theme
         shell: bash

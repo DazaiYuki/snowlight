@@ -103,3 +103,68 @@
  .sl-admin-sync-note--warn{border-left-color:#f0b85c;background:#2f271a}
  .sl-admin-sync-note p{color:var(--sl-a-text)}
 }
+
+/* Homepage Showcase admin repeater */
+.sl-sc-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px 0 16px;padding:12px 14px;border:1px solid var(--sl-a-border);border-radius:12px;background:var(--sl-a-bg)}
+.sl-sc-toolbar__info{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.sl-sc-count{font-size:13px;color:var(--sl-a-muted);font-weight:550}
+.sl-sc-empty{padding:24px 20px;border:1px dashed #abc6d7;border-radius:12px;background:var(--sl-a-bg);text-align:center}
+.sl-sc-empty p{margin:0 0 6px;color:var(--sl-a-muted)}
+.sl-sc-empty p:last-child{margin-bottom:0}
+.sl-sc-empty strong{color:var(--sl-a-text);font-size:15px}
+.sl-sc-empty[hidden],.sl-sc-empty-cards[hidden],.sl-sc-confirm[hidden],.sl-sc-control[hidden]{display:none!important}
+.sl-sc-sections{display:flex;flex-direction:column;gap:14px}
+.sl-sc-section{border:1px solid var(--sl-a-border);border-radius:14px;background:var(--sl-a-bg);overflow:hidden}
+.sl-sc-section.is-disabled>.sl-sc-section__summary{opacity:.78}
+.sl-sc-section--invalid,.sl-sc-card--invalid{border-color:#c93b3e;box-shadow:0 0 0 1px #c93b3e33}
+.sl-sc-section__summary,.sl-sc-card__summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:14px;font-weight:620;color:var(--sl-a-text);display:flex;align-items:center;gap:8px}
+.sl-sc-section__summary::-webkit-details-marker,.sl-sc-card__summary::-webkit-details-marker{display:none}
+.sl-sc-section__summary::before,.sl-sc-card__summary::before{content:"▸";flex:none;color:var(--sl-a-accent);transition:transform .16s ease}
+.sl-sc-section[open]>.sl-sc-section__summary::before,.sl-sc-card[open]>.sl-sc-card__summary::before{transform:rotate(90deg)}
+.sl-sc-section__summary-main,.sl-sc-card__summary-main{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;flex:1}
+.sl-sc-section__summary-title,.sl-sc-card__summary-title{color:var(--sl-a-text);overflow-wrap:anywhere}
+.sl-sc-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:560;line-height:1.4;background:var(--sl-a-card);border:1px solid var(--sl-a-border);color:var(--sl-a-muted)}
+.sl-sc-badge--index{background:var(--sl-a-tint);border-color:transparent;color:var(--sl-a-accent);font-variant-numeric:tabular-nums}
+.sl-sc-badge--on{background:#e6f6ec;border-color:#b5e2c6;color:#1b6a3b}
+.sl-sc-badge--off{background:#f2f4f7;border-color:#d4dbe3;color:#5a6978}
+.sl-sc-section__body{padding:0 16px 16px;border-top:1px solid var(--sl-a-border);background:var(--sl-a-card)}
+.sl-sc-item-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--sl-a-border);margin-bottom:12px}
+.sl-sc-switch-label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sl-a-text);cursor:pointer}
+.sl-sc-item-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.sl-sc-btn-danger{color:#a42628!important;border-color:#d8a3a4!important}
+.sl-sc-confirm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:10px;border:1px solid #e2a4a6;background:#fdf3f3;color:#6f1d20;font-size:13px}
+.sl-sc-confirm__actions{display:flex;gap:8px;align-items:center}
+.sl-sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-bottom:14px}
+.sl-sc-control{min-width:0}
+.sl-sc-control--full{grid-column:1 / -1}
+.sl-sc-control>label,.sl-sc-field-label{display:block;font-size:13px;font-weight:600;color:var(--sl-a-text)}
+.sl-sc-control :is(input[type=text],input[type=url],select,textarea){display:block;width:100%;max-width:100%;margin-top:5px;min-height:36px;box-sizing:border-box;border:1px solid #6f8798;border-radius:8px;padding:6px 10px;color:var(--sl-a-text);background-color:var(--sl-a-card)}
+.sl-sc-control textarea{min-height:60px;line-height:1.5;resize:vertical}
+.sl-sc-control select{padding-right:30px}
+.sl-sc-help{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--sl-a-muted)}
+.sl-sc-check-inline{display:inline-flex!important;align-items:center;gap:6px;margin-top:8px;font-weight:500!important;font-size:12.5px!important;cursor:pointer}
+.sl-sc-icon-picker{display:flex;align-items:center;gap:8px;margin-top:5px}
+.sl-sc-icon-picker select{margin-top:0;flex:1;min-width:0}
+.sl-sc-icon-preview{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--sl-a-border);background:var(--sl-a-bg);color:var(--sl-a-accent)}
+.sl-sc-icon-svg{display:block;width:18px;height:18px}
+.sl-sc-media-preview{width:84px;height:56px}
+.sl-sc-cards-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--sl-a-border)}
+.sl-sc-cards-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.sl-sc-cards-header h4{margin:0;font-size:14px;color:var(--sl-a-text)}
+.sl-sc-cards-limit{font-weight:400;color:var(--sl-a-muted);font-size:13px}
+.sl-sc-empty-cards{margin:0;padding:14px;border:1px dashed var(--sl-a-border);border-radius:10px;text-align:center;font-size:13px;color:var(--sl-a-muted)}
+.sl-sc-cards{display:flex;flex-direction:column;gap:10px}
+.sl-sc-card{border:1px solid var(--sl-a-border);border-radius:11px;background:var(--sl-a-bg);overflow:hidden}
+.sl-sc-card.is-disabled>.sl-sc-card__summary{opacity:.72}
+.sl-sc-card__body{padding:0 14px 14px;border-top:1px solid var(--sl-a-border);background:var(--sl-a-card)}
+@media(max-width:720px){.sl-sc-grid{grid-template-columns:1fr}.sl-sc-toolbar{align-items:stretch}}
+@media(prefers-color-scheme:dark){
+ .sl-sc-badge--on{background:#183a27;border-color:#2f6c47;color:#a7ebbf}
+ .sl-sc-badge--off{background:#233140;border-color:#3c5366;color:#abc0d2}
+ .sl-sc-confirm{background:#342026;border-color:#87464b;color:#ffd0d2}
+ .sl-sc-btn-danger{color:#ffb6b6!important;border-color:#87464b!important}
+ .sl-sc-control :is(input[type=text],input[type=url],select,textarea){border-color:#6f8aa0}
+}
+@media(forced-colors:active){
+ .sl-sc-section,.sl-sc-card,.sl-sc-confirm{border:1px solid CanvasText}
+}

@@ -25,7 +25,7 @@ function snowlight_gallery_external_url( $value ) {
     $parts = wp_parse_url( $value );
     if ( ! is_array( $parts ) || 'https' !== strtolower( $parts['scheme'] ?? '' ) || empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['fragment'] ) || ( isset( $parts['port'] ) && 443 !== (int) $parts['port'] ) ) return '';
     $host = strtolower( $parts['host'] );
-    if ( ! preg_match( '~^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$~D', $host ) || preg_match( '~\.(?:localhost|local|internal|test|invalid|home|lan)$~D', $host ) || preg_match( '~\.svgz?$~i', $parts['path'] ?? '' ) ) return '';
+    if ( ! preg_match( '~^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$~D', $host ) || preg_match( '~\.(?:localhost|local|internal|test|invalid|home|lan)$~D', $host ) || preg_match( '~\.svgz?$~i', rawurldecode( $parts['path'] ?? '' ) ) ) return '';
     return esc_url_raw( $value, array( 'https' ) ) === $value ? $value : '';
 }
 

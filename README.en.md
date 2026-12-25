@@ -10,11 +10,11 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0.2** · Stable release
+> **1.1.0** · Stable release
 
 ## Features
 
-- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, random Media Library galleries, separate desktop/mobile image sources, a synchronized full-screen hero and site background, and customizable footer icons and content.
+- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), optional Homepage Showcase card sections for portfolios or service directories (off by default with no extra assets loaded), light/dark themes, custom wallpapers, random Media Library galleries, separate desktop/mobile image sources, a synchronized full-screen hero and site background, and customizable footer icons and content.
 - **Reading & comments**: Native posts, categories, archives, author pages, and links; numeric pagination and async load-more; auto TOC, image lightbox, and threaded comments with avatar and device-info toggles.
 - **Avatars & optional static CDN**: Existing avatar plugins take priority; when none is active, users with upload permission can pick and square-crop a Media Library avatar on their profile without touching the original file. Native avatars follow WordPress and existing plugin settings. Optional jsDelivr (pinned to stable release tags) or custom HTTPS static CDN is off by default and serves only SHA-256-verified non-critical enhancement assets with SRI and same-origin fallback; core first-paint assets always stay local.
 - **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
@@ -28,7 +28,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-v1.0.2.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-v1.1.0.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 

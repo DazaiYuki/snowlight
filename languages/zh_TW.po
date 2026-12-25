@@ -2256,3 +2256,561 @@ msgstr "本站頭像優先（預設）"
 #: inc/admin-settings.php
 msgid "仅 WordPress 原生头像"
 msgstr "僅 WordPress 原生頭像"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "首页展示区"
+msgstr "首頁展示區"
+
+#: inc/showcase.php
+msgid "无图标"
+msgstr "無圖示"
+
+#: inc/showcase.php
+msgid "精选亮点"
+msgstr "精選亮點"
+
+#: inc/showcase.php
+msgid "导览探索"
+msgstr "導覽探索"
+
+#: inc/showcase.php
+msgid "服务入口"
+msgstr "服務入口"
+
+#: inc/showcase.php
+msgid "指南文档"
+msgstr "指南文件"
+
+#: inc/showcase.php
+msgid "作品项目"
+msgstr "作品專案"
+
+#: inc/showcase.php
+msgid "日程预约"
+msgstr "日程預約"
+
+#: inc/showcase.php
+msgid "公告通知"
+msgstr "公告通知"
+
+#: inc/showcase.php
+msgid "机构部门"
+msgstr "機構部門"
+
+#: inc/showcase.php
+msgid "团队人员"
+msgstr "團隊人員"
+
+#: inc/showcase.php
+msgid "安全保障"
+msgstr "安全保障"
+
+#: inc/showcase.php
+msgid "关怀健康"
+msgstr "關懷健康"
+
+#: inc/showcase.php
+msgid "联系咨询"
+msgstr "聯絡諮詢"
+
+#: inc/showcase.php
+msgid "时间安排"
+msgstr "時間安排"
+
+#: inc/showcase.php
+msgid "位置交通"
+msgstr "位置交通"
+
+#: inc/showcase.php
+msgid "门户网站"
+msgstr "入口網站"
+
+#: inc/showcase.php
+msgid "资料下载"
+msgstr "資料下載"
+
+#: inc/showcase.php
+msgid "帮助问答"
+msgstr "說明問答"
+
+#: inc/showcase.php
+msgid "头图之后、文章之前（默认）"
+msgstr "頭圖之後、文章之前（預設）"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "文章之后"
+msgstr "文章之後"
+
+#: inc/showcase.php
+msgid "自适应（推荐）"
+msgstr "自適應（建議）"
+
+#: inc/showcase.php
+msgid "2 列"
+msgstr "2 欄"
+
+#: inc/showcase.php
+msgid "3 列"
+msgstr "3 欄"
+
+#: inc/showcase.php
+msgid "4 列"
+msgstr "4 欄"
+
+#: inc/showcase.php
+msgid "单列（默认）"
+msgstr "單欄（預設）"
+
+#: inc/showcase.php
+msgid "双列（超窄屏自动回退单列）"
+msgstr "雙欄（超窄螢幕自動回退單欄）"
+
+#: inc/showcase.php
+msgid "无图（简洁卡片）"
+msgstr "無圖（簡潔卡片）"
+
+#: inc/showcase.php
+msgid "媒体库图片"
+msgstr "媒體庫圖片"
+
+#: inc/showcase.php
+msgid "HTTPS 外链图片"
+msgstr "HTTPS 外部圖片"
+
+#: inc/showcase.php
+msgid "无链接（纯展示）"
+msgstr "無連結（純展示）"
+
+#: inc/showcase.php
+msgid "站内页面 / 文章"
+msgstr "站內頁面 / 文章"
+
+#: inc/showcase.php
+msgid "自定义链接"
+msgstr "自訂連結"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s不允许包含 HTML 标签，已保留原值。"
+msgstr "%1$s的%2$s不允許包含 HTML 標籤，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s超过 %3$d 个字符上限，已保留原值。"
+msgstr "%1$s的%2$s超過 %3$d 個字元上限，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的%2$s格式无效，已保留原值。"
+msgstr "%1$s的%2$s格式無效，已保留原值。"
+
+#: inc/showcase.php
+msgid "提交的数据结构无效，已保留原设置。"
+msgstr "提交的資料結構無效，已保留原設定。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区数量超出上限（最多 %d 组），已忽略超出部分。"
+msgstr "展示區數量超出上限（最多 %d 組），已忽略超出部分。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %d"
+msgstr "展示區 %d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s数据格式无效，已跳过。"
+msgstr "%s資料格式無效，已略過。"
+
+#: inc/showcase.php
+msgid "说明"
+msgstr "說明"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的显示位置无效，已保留原值。"
+msgstr "%s的顯示位置無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的桌面列数无效，已保留原值。"
+msgstr "%s的桌面欄數無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的移动端列数无效，已保留原值。"
+msgstr "%s的行動端欄數無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%1$s的卡片数量超出上限（最多 %2$d 张），已忽略超出部分。"
+msgstr "%1$s的卡片數量超出上限（最多 %2$d 張），已忽略超出部分。"
+
+#: inc/showcase.php
+#, php-format
+msgid "展示区 %1$d · 卡片 %2$d"
+msgstr "展示區 %1$d · 卡片 %2$d"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的内置图标无效，已保留原值。"
+msgstr "%s的內建圖示無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的图片来源无效，已保留原值。"
+msgstr "%s的圖片來源無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效，已保留原值。"
+msgstr "%s的媒體庫圖片無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的媒体库图片无效或不支持该格式，已保留原值。"
+msgstr "%s的媒體庫圖片無效或不支援此格式，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片地址无效，已保留原值。"
+msgstr "%s的外部圖片網址無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的外链图片必须为公开 HTTPS 位图地址，已保留原值。"
+msgstr "%s的外部圖片必須為公開 HTTPS 點陣圖網址，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的链接类型无效，已保留原值。"
+msgstr "%s的連結類型無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章无效，已保留原值。"
+msgstr "%s所選的站內頁面或文章無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s所选的站内页面或文章不可公开访问，已保留原值。"
+msgstr "%s所選的站內頁面或文章不可公開存取，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，已保留原值。"
+msgstr "%s的目標連結無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的目标链接无效，仅支持站内相对路径或 http(s) 链接，已保留原值。"
+msgstr "%s的目標連結無效，僅支援站內相對路徑或 http(s) 連結，已保留原值。"
+
+#: inc/showcase.php
+msgid "展示卡片图片"
+msgstr "展示卡片圖片"
+
+#: inc/showcase.php
+msgid "（新标签页打开）"
+msgstr "（在新分頁開啟）"
+
+#: inc/showcase.php
+msgid "提交的配置体积超出限制，已保留原设置。"
+msgstr "提交的設定大小超出限制，已保留原設定。"
+
+#: inc/showcase.php
+#, php-format
+msgid "页面 #%d"
+msgstr "頁面 #%d"
+
+#: inc/showcase.php
+#, php-format
+msgid "文章 #%d"
+msgstr "文章 #%d"
+
+#: inc/showcase.php
+msgid "请选择站内页面或文章…"
+msgstr "請選擇站內頁面或文章…"
+
+#: inc/showcase.php
+msgid "页面"
+msgstr "頁面"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名卡片"
+msgstr "未命名卡片"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已启用"
+msgstr "已啟用"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "已停用"
+msgstr "已停用"
+
+#: inc/showcase.php
+msgid "启用此卡片"
+msgstr "啟用此卡片"
+
+#: inc/showcase.php
+msgid "上移卡片"
+msgstr "上移卡片"
+
+#: inc/showcase.php
+msgid "上移"
+msgstr "上移"
+
+#: inc/showcase.php
+msgid "下移卡片"
+msgstr "下移卡片"
+
+#: inc/showcase.php
+msgid "下移"
+msgstr "下移"
+
+#: inc/showcase.php
+msgid "删除卡片"
+msgstr "刪除卡片"
+
+#: inc/showcase.php
+msgid "确认删除卡片"
+msgstr "確認刪除卡片"
+
+#: inc/showcase.php
+msgid "确定删除这张卡片？保存后将从首页移除。"
+msgstr "確定要刪除這張卡片嗎？儲存後將從首頁移除。"
+
+#: inc/showcase.php
+msgid "确认删除"
+msgstr "確認刪除"
+
+#: inc/showcase.php
+msgid "取消"
+msgstr "取消"
+
+#: inc/showcase.php
+msgid "卡片标题"
+msgstr "卡片標題"
+
+#: inc/showcase.php
+msgid "例如：服务指南、作品集、公告入口"
+msgstr "例如：服務指南、作品集、公告入口"
+
+#: inc/showcase.php
+msgid "内置图标（可选）"
+msgstr "內建圖示（選用）"
+
+#: inc/showcase.php
+msgid "简短说明（纯文本，可选）"
+msgstr "簡短說明（純文字，選用）"
+
+#: inc/showcase.php
+msgid "简洁介绍此入口或服务内容，不支持 HTML 或短代码。"
+msgstr "簡潔介紹此入口或服務內容，不支援 HTML 或短代碼。"
+
+#: inc/showcase.php
+msgid "封面图片"
+msgstr "封面圖片"
+
+#: inc/showcase.php
+msgid "外链 HTTPS 图片地址"
+msgstr "外部 HTTPS 圖片網址"
+
+#: inc/showcase.php
+msgid "由访客浏览器加载并附带 no-referrer，不支持 SVG。"
+msgstr "由訪客瀏覽器載入並附帶 no-referrer，不支援 SVG。"
+
+#: inc/showcase.php
+msgid "目标链接"
+msgstr "目標連結"
+
+#: inc/showcase.php
+msgid "选择站内页面或文章"
+msgstr "選擇站內頁面或文章"
+
+#: inc/showcase.php
+msgid "仅列出已公开且未加密的页面和文章；卡片标题留空时自动沿用目标标题。"
+msgstr "僅列出已公開且未受密碼保護的頁面與文章；卡片標題留空時自動沿用目標標題。"
+
+#: inc/showcase.php
+msgid "链接地址"
+msgstr "連結網址"
+
+#: inc/showcase.php
+msgid "在新标签页打开（自动附加 rel=noopener noreferrer）"
+msgstr "在新分頁開啟（自動附加 rel=noopener noreferrer）"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "未命名展示区"
+msgstr "未命名展示區"
+
+#: inc/admin-settings.php inc/showcase.php
+msgid "头图之后"
+msgstr "頭圖之後"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "%d 张卡片"
+msgstr "%d 張卡片"
+
+#: inc/showcase.php
+msgid "启用此展示区"
+msgstr "啟用此展示區"
+
+#: inc/showcase.php
+msgid "上移展示区"
+msgstr "上移展示區"
+
+#: inc/showcase.php
+msgid "下移展示区"
+msgstr "下移展示區"
+
+#: inc/showcase.php
+msgid "删除展示区"
+msgstr "刪除展示區"
+
+#: inc/showcase.php
+msgid "确认删除展示区"
+msgstr "確認刪除展示區"
+
+#: inc/showcase.php
+msgid "确定删除整个展示区及其中的所有卡片？保存后生效。"
+msgstr "確定要刪除整個展示區及其中的所有卡片嗎？儲存後生效。"
+
+#: inc/showcase.php
+msgid "展示区标题（可选）"
+msgstr "展示區標題（選用）"
+
+#: inc/showcase.php
+msgid "例如：常用服务、精选作品、快捷入口"
+msgstr "例如：常用服務、精選作品、快捷入口"
+
+#: inc/showcase.php
+msgid "显示位置"
+msgstr "顯示位置"
+
+#: inc/showcase.php
+msgid "展示区说明（纯文本，可选）"
+msgstr "展示區說明（純文字，選用）"
+
+#: inc/showcase.php
+msgid "用一句话补充说明本组卡片的用途。"
+msgstr "用一句話補充說明本組卡片的用途。"
+
+#: inc/showcase.php
+msgid "桌面端列数"
+msgstr "桌面端欄數"
+
+#: inc/showcase.php
+msgid "移动端列数"
+msgstr "行動端欄數"
+
+#: inc/showcase.php
+msgid "卡片列表"
+msgstr "卡片清單"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "（%1$d / %2$d）"
+msgstr "（%1$d / %2$d）"
+
+#: inc/showcase.php
+msgid "添加卡片"
+msgstr "新增卡片"
+
+#: inc/showcase.php
+msgid "此展示区还没有卡片，点击“添加卡片”创建入口项。"
+msgstr "此展示區還沒有卡片，點擊「新增卡片」建立入口項目。"
+
+#: inc/showcase.php
+msgid "首页展示区设置已保存。"
+msgstr "首頁展示區設定已儲存。"
+
+#: inc/showcase.php
+msgid "已清空所有首页展示区，前台恢复默认不显示。"
+msgstr "已清空所有首頁展示區，前台恢復預設不顯示。"
+
+#: inc/showcase.php
+msgid "部分字段未通过校验，已保留原有效值；其余有效更改已保存。"
+msgstr "部分欄位未通過驗證，已保留原有效值；其餘有效變更已儲存。"
+
+#: inc/showcase.php
+msgid "提交的数据无效，已保留原有设置。"
+msgstr "提交的資料無效，已保留原有設定。"
+
+#: inc/showcase.php
+msgid "请先勾选确认框再清空首页展示区。"
+msgstr "請先勾選確認方塊再清空首頁展示區。"
+
+#: inc/showcase.php
+msgid "在首页头图之后或文章列表之后展示可重复配置的入口卡片，适合个人作品集、专栏导航、机构服务入口或常用指引。默认不添加任何展示区，且不加载额外样式或脚本；仅显示在站点首页第 1 页（支持默认文章首页与标准静态首页），不会在分页、搜索或归档页重复出现。"
+msgstr "在首頁頭圖之後或文章列表之後顯示可重複設定的入口卡片，適合個人作品集、專欄導覽、機構服務入口或常用指引。預設不新增任何展示區，也不載入額外樣式或腳本；僅顯示於網站首頁第 1 頁（支援預設文章首頁與標準靜態首頁），不會在分頁、搜尋或彙整頁重複出現。"
+
+#: inc/showcase.php
+msgid "添加展示区"
+msgstr "新增展示區"
+
+#: inc/admin-settings.php inc/showcase.php
+#, php-format
+msgid "已配置 %1$d / %2$d 组"
+msgstr "已設定 %1$d / %2$d 組"
+
+#: inc/showcase.php
+msgid "当前尚未配置首页展示区"
+msgstr "目前尚未設定首頁展示區"
+
+#: inc/showcase.php
+msgid "未配置时前台保持简洁，不渲染展示模块也不加载额外前端 CSS。点击上方“添加展示区”即可开始创建（最多 6 组，每组最多 12 张卡片）。"
+msgstr "未設定時前台保持簡潔，不輸出展示模組也不載入額外前端 CSS。點擊上方「新增展示區」即可開始建立（最多 6 組，每組最多 12 張卡片）。"
+
+#: inc/showcase.php
+msgid "清空所有首页展示区"
+msgstr "清空所有首頁展示區"
+
+#: inc/admin-settings.php
+msgid "已添加展示区。"
+msgstr "已新增展示區。"
+
+#: inc/admin-settings.php
+msgid "已移除展示区，保存后生效。"
+msgstr "已移除展示區，儲存後生效。"
+
+#: inc/admin-settings.php
+msgid "已调整展示区顺序。"
+msgstr "已調整展示區順序。"
+
+#: inc/admin-settings.php
+msgid "已添加卡片。"
+msgstr "已新增卡片。"
+
+#: inc/admin-settings.php
+msgid "已移除卡片，保存后生效。"
+msgstr "已移除卡片，儲存後生效。"
+
+#: inc/admin-settings.php
+msgid "已调整卡片顺序。"
+msgstr "已調整卡片順序。"
+
+#: inc/showcase.php
+msgid "提交的数据不完整或已被截断，已保留原设置。"
+msgstr "提交的資料不完整或已被截斷，已保留原設定。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的启用状态无效，已保留原值。"
+msgstr "%s的啟用狀態無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "%s的新标签页打开设置无效，已保留原值。"
+msgstr "%s的新分頁開啟設定無效，已保留原值。"
+
+#: inc/showcase.php
+#, php-format
+msgid "已选内容已失效或不再公开（ID #%d）"
+msgstr "已選內容已失效或不再公開（ID #%d）"
+
+#: inc/ai-summary.php
+msgid "已缓存的文章 AI 纯文本摘要。"
+msgstr "已快取的文章 AI 純文字摘要。"

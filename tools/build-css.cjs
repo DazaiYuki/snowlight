@@ -11,7 +11,7 @@ for(const arg of args){
 }
 const root=path.resolve(__dirname,'..');
 const MANIFEST_REL='assets/css-manifest.php';
-const paths=['style.css','assets/css/site.css','assets/reading.css','assets/css/home-nav.css','assets/css/hero-styles.css','assets/archives.css','assets/css/image-viewer.css','assets/css/annotations.css'];
+const paths=['style.css','assets/css/site.css','assets/reading.css','assets/css/home-nav.css','assets/css/hero-styles.css','assets/css/showcase.css','assets/archives.css','assets/css/image-viewer.css','assets/css/annotations.css'];
 const sha256=buf=>crypto.createHash('sha256').update(buf).digest('hex');
 const phpString=s=>"'"+String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
 function readThemeVersion(){

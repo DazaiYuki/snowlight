@@ -7,6 +7,10 @@
 
 get_header();
 
+if ( function_exists( 'snowlight_render_home_showcase' ) ) {
+	snowlight_render_home_showcase( 'before_posts' );
+}
+
 while ( have_posts() ) :
 	the_post();
 	$snowlight_page_cover = '';
@@ -77,5 +81,9 @@ while ( have_posts() ) :
 		comments_template();
 	}
 endwhile;
+
+if ( function_exists( 'snowlight_render_home_showcase' ) ) {
+	snowlight_render_home_showcase( 'after_posts' );
+}
 
 get_footer();

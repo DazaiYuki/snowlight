@@ -322,3 +322,89 @@ function snowlight_ai_run($post_id,$hash,$attempt=0,$manual=false) {
     } finally {snowlight_ai_unlock($post_id,$token);}
 }
 add_action('snowlight_ai_run','snowlight_ai_run',10,4);
+
+/**
+ * Whether the REST request explicitly asked for a top-level field via _fields.
+ * Keeps ordinary post/collection requests from doing extra lookup or hashing work.
+ */
+function snowlight_ai_rest_requests_field( $request, $field_name ) {
+    if ( ! $request instanceof WP_REST_Request || ! is_string( $field_name ) || '' === $field_name ) {
+        return false;
+    }
+    $fields = $request->get_param( '_fields' );
+    if ( is_string( $fields ) ) {
+        $parts = preg_split( '/[\s,]+/', $fields, -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+    } elseif ( is_array( $fields ) ) {
+        $parts = array();
+        foreach ( $fields as $entry ) {
+            if ( ! is_string( $entry ) ) {
+                continue;
+            }
+            $tokens = preg_split( '/[\s,]+/', $entry, -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+            foreach ( $tokens as $token ) {
+                $parts[] = $token;
+            }
+        }
+    } else {
+        return false;
+    }
+    foreach ( $parts as $token ) {
+        if ( $token === $field_name ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * Read-only REST field callback for cached public post summaries.
+ */
+function snowlight_ai_rest_summary( $post_data, $field_name = 'snowlight_ai_summary', $request = null ) {
+    if ( 'snowlight_ai_summary' !== $field_name || ! is_array( $post_data ) || ! isset( $post_data['id'] ) ) {
+        return '';
+    }
+    if ( ! $request instanceof WP_REST_Request || 'view' !== $request->get_param( 'context' ) ) {
+        return '';
+    }
+    if ( ! snowlight_ai_rest_requests_field( $request, 'snowlight_ai_summary' ) ) {
+        return '';
+    }
+    $raw_id = $post_data['id'];
+    if ( ! is_int( $raw_id ) && ! ( is_string( $raw_id ) && ctype_digit( $raw_id ) ) ) {
+        return '';
+    }
+    $post_id = absint( $raw_id );
+    if ( $post_id <= 0 ) {
+        return '';
+    }
+    $post = get_post( $post_id );
+    if (
+        ! $post instanceof WP_Post
+        || 'post' !== $post->post_type
+        || ( function_exists( 'is_post_type_viewable' ) && ! is_post_type_viewable( $post->post_type ) )
+        || 'publish' !== $post->post_status
+        || '' !== (string) $post->post_password
+        || wp_is_post_revision( $post->ID )
+        || wp_is_post_autosave( $post->ID )
+    ) {
+        return '';
+    }
+    return snowlight_ai_summary( $post );
+}
+
+function snowlight_ai_register_rest_field() {
+    register_rest_field(
+        'post',
+        'snowlight_ai_summary',
+        array(
+            'get_callback' => 'snowlight_ai_rest_summary',
+            'schema'       => array(
+                'description' => __( '已缓存的文章 AI 纯文本摘要。', 'snowlight' ),
+                'type'        => 'string',
+                'readonly'    => true,
+                'context'     => array( 'view' ),
+            ),
+        )
+    );
+}
+add_action( 'rest_api_init', 'snowlight_ai_register_rest_field' );
