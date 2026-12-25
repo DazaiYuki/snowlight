@@ -98,6 +98,11 @@ if ( $snowlight_is_front_hero ) {
 				?>
 			</div>
 			<div class="site-search site-header__action">
+				<input class="sl-search-native-toggle" type="checkbox" id="snowlight-search-disclosure">
+				<label class="sl-search-native-label" for="snowlight-search-disclosure">
+					<span class="sl-search-open__icon" aria-hidden="true"></span>
+					<span class="screen-reader-text"><?php esc_html_e( '搜索文章', 'snowlight' ); ?></span>
+				</label>
 				<?php get_search_form( array( 'aria_label' => __( '搜索文章', 'snowlight' ) ) ); ?>
 			</div>
 		</nav>

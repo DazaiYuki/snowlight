@@ -167,7 +167,11 @@ function snowlight_enqueue_optimized_style( $handle, $relative, $deps, $fallback
 				$src_size === $entry['src_size'] &&
 				is_array( $entry['variants'] )
 			) {
-				$variants = $listing ? array( '.listing.min.css', '.min.css' ) : array( '.min.css' );
+				if ( 'singular' === $listing ) {
+					$variants = array( '.singular.min.css', '.min.css' );
+				} else {
+					$variants = $listing ? array( '.listing.min.css', '.min.css' ) : array( '.min.css' );
+				}
 				foreach ( $variants as $suffix ) {
 					if ( ! isset( $entry['variants'][ $suffix ] ) || ! is_array( $entry['variants'][ $suffix ] ) ) {
 						continue;
@@ -768,13 +772,27 @@ add_action( 'wp_head', static function () {
 	echo '<style id="sl-first-paint">html{color-scheme:light dark;background:var(--sl-bg,#f4f8fb)}@media(prefers-color-scheme:dark){html{background:var(--sl-bg,#121820)}}html[data-sl-scheme="light"]{color-scheme:light;background:var(--sl-bg,#f4f8fb)}html[data-sl-scheme="dark"]{color-scheme:dark;background:var(--sl-bg,#121820)}</style>' . "\n";
 }, 1 );
 
+/**
+ * Only the exact parent standard singular templates may use the pruned bundle.
+ * Child/plugin templates and Customizer always retain the full stylesheet.
+ */
+function snowlight_use_singular_styles() {
+	if ( ! ( is_singular( 'post' ) || ( is_page() && ! is_front_page() ) ) ||
+		is_page_template() || is_customize_preview() || empty( $GLOBALS['template'] ) ||
+		! is_string( $GLOBALS['template'] ) ) return false;
+	$dir = wp_normalize_path( trailingslashit( get_template_directory() ) );
+	if ( ! in_array( wp_normalize_path( $GLOBALS['template'] ), array( $dir . 'single.php', $dir . 'page.php' ), true ) ) return false;
+	return (bool) apply_filters( 'snowlight_use_singular_styles', true );
+}
+
 function snowlight_interaction_assets() {
 	$parent_version = (string) wp_get_theme( get_template() )->get( 'Version' );
 	// Core list routes render index.php, not the native comment composer.
 	// Plugins that inject singular content can opt out; custom archives remain conservative.
 	$list_route = is_home() || is_author() || is_category() || is_tag() || is_date() || is_search();
 	$listing = $list_route && ! is_singular() && ! is_customize_preview() && apply_filters( 'snowlight_use_listing_styles', true );
-	snowlight_enqueue_optimized_style( 'snowlight-reading', 'assets/reading.css', array( 'snowlight-phase1' ), $parent_version, false, $listing );
+	$variant = $listing ? true : ( snowlight_use_singular_styles() ? 'singular' : false );
+	snowlight_enqueue_optimized_style( 'snowlight-reading', 'assets/reading.css', array( 'snowlight-phase1' ), $parent_version, false, $variant );
 	snowlight_enqueue_optimized_script(
 		'snowlight-reading',
 		'assets/reading.js',

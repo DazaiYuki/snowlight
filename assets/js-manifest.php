@@ -53,11 +53,11 @@ return array(
 			'ver'        => 'b70cb55ef89f',
 		),
 		'assets/reading.js' => array(
-			'src_size'   => 70707,
-			'src_sha256' => '986917f53e0e5e6e6b57b8c39200994b33507e4d20684d0f66e973264b7535ed',
-			'min_size'   => 38697,
-			'min_sha256' => 'ddd383a3ffd84d637fd73eabd8bed9f39df71eafdf2f78abfc6931543a7eb75e',
-			'ver'        => 'ddd383a3ffd8',
+			'src_size'   => 71509,
+			'src_sha256' => '9825c48fca19bf8811c2b2487c05cb2e3dbea5a4a3d694ae342bae10ab1f6eb4',
+			'min_size'   => 39108,
+			'min_sha256' => '1355bea727c99c51c59a19676ab29fe284ebf04ce92be90ebb98f5832d293fe7',
+			'ver'        => '1355bea727c9',
 		),
 	),
 );

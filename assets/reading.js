@@ -1620,9 +1620,14 @@
 
   const form = siteSearch.querySelector(':scope > .search-form');
   if (!form) return;
+  const nativeToggle = siteSearch.querySelector(':scope > .sl-search-native-toggle');
+  const nativeLabel = siteSearch.querySelector(':scope > .sl-search-native-label');
+  const nativeWasOpen = Boolean(nativeToggle && nativeToggle.checked);
 
   const searchInput = form.querySelector('input[type="search"], .search-field');
   if (!searchInput) return;
+  const nativeSelection = nativeWasOpen && document.activeElement === searchInput
+    ? [searchInput.selectionStart, searchInput.selectionEnd] : null;
 
   let seq = 1;
   let dialogId = 'sl-search-dialog-' + seq;
@@ -1790,6 +1795,8 @@
   }
 
   syncSearchMode();
+  if (nativeToggle) { nativeToggle.checked = false; nativeToggle.hidden = true; }
+  if (nativeLabel) nativeLabel.hidden = true;
   if (desktopSearchMQ) {
     desktopSearchMQ.addEventListener('change', syncSearchMode);
   }
@@ -1830,6 +1837,12 @@
     }
     restoreFocus();
   });
+  if (nativeWasOpen && (!desktopSearchMQ || desktopSearchMQ.matches)) {
+    opener.click();
+    if (nativeSelection && typeof searchInput.setSelectionRange === 'function') {
+      try { searchInput.setSelectionRange(nativeSelection[0], nativeSelection[1]); } catch (_) {}
+    }
+  }
 })();
 
 (function () {

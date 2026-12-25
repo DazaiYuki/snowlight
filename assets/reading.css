@@ -5975,7 +5975,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
   .post-grid > .post-card.post-card--with-media { --sl-cover-glass: Canvas; background: Canvas; color: CanvasText; }
 }
 
-/* Consistent geometric hierarchy: 16px surfaces, 12px panels, 8px controls.
+/* Consistent geometric hierarchy: 15px surfaces, 12px nested panels, 10px controls.
    Do not override circular avatars, true icon buttons, or native prose blocks. */
 .post-grid > .post-card,
 .post-grid > .post-card.post-card--with-media,
