@@ -32,9 +32,10 @@ jobs:
         run: |
           php --version
           git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
-      - name: Test avatar permissions and CDN fallback
+      - name: Test theme security, updates and rendering
         run: |
           php tests/run-php-tests.php
+          php tests/test-theme-updates.php
           php tests/test-showcase.php
           php tests/test-palette.php
           python3 tests/test-palette-contrast.py

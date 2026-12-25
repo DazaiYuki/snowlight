@@ -14,7 +14,7 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 
 [檢視預覽圖](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.zh-TW.png) · [宣傳封面](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全螢幕封面預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.zh-TW.png) · [手機版全螢幕預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.zh-TW.png)
 
-> **1.2.0** · 正式版本
+> **1.2.1** · 正式版本
 
 ## 特色
 
@@ -34,7 +34,7 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 
 在「外觀 → SnowLight → 更新設定」可啟用或停用 GitHub 穩定版更新檢查，安裝及自動更新由 WordPress 原生機制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-v1.2.0.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-v1.2.1.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
 2. 在後台「外觀 → 佈景主題」啟用 SnowLight。
 3. 在「外觀 → SnowLight」設定首頁、閱讀、留言、頁尾及選用的統計與 AI 功能；選單、網站識別與媒體沿用 WordPress 原生設定。
 

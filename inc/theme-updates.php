@@ -94,7 +94,7 @@ function snowlight_latest_release( $force = false ) {
 	$response = wp_safe_remote_get(
 		'https://api.github.com/repos/DazaiYuki/snowlight/releases/latest',
 		array( 'timeout' => 5, 'redirection' => 0, 'limit_response_size' => 262144,
-			'headers' => array( 'Accept' => 'application/vnd.github+json', 'X-GitHub-Api-Version' => '2022-11-28', 'User-Agent' => 'SnowLight-WordPress-Update' ) )
+			'headers' => array_merge( array( 'Accept' => 'application/vnd.github+json', 'X-GitHub-Api-Version' => '2022-11-28', 'User-Agent' => 'SnowLight-WordPress-Update' ), $force ? array( 'Cache-Control' => 'no-cache', 'Pragma' => 'no-cache' ) : array() ) )
 	);
 	$release = ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response )
 		? snowlight_validate_release( json_decode( wp_remote_retrieve_body( $response ), true ) ) : false;
@@ -128,36 +128,80 @@ function snowlight_theme_update_response( $update, $theme, $stylesheet ) {
 }
 add_filter( 'update_themes_github.com', 'snowlight_theme_update_response', 10, 3 );
 
-/** Fetch through an allowlisted HTTPS redirect chain. */
-function snowlight_fetch_release_file( $url, $limit, $file = '' ) {
+/** Fetch through an allowlisted HTTPS redirect chain. Never reveal signed URLs. */
+function snowlight_fetch_release_file( $url, $limit, $file = '', $fresh = false ) {
 	for ( $hop = 0; $hop < 5; $hop++ ) {
 		$parts = wp_parse_url( $url );
 		if ( ! is_array( $parts ) || ( $parts['scheme'] ?? '' ) !== 'https' || ! in_array( $parts['host'] ?? '', array( 'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com' ), true )
 			|| isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) ) {
 			return new WP_Error( 'snowlight_update_redirect', __( 'SnowLight 更新返回了非预期的下载地址。', 'snowlight' ) );
 		}
-		$args = array( 'timeout' => $file ? 60 : 10, 'redirection' => 0, 'limit_response_size' => $limit + 1, 'headers' => array( 'User-Agent' => 'SnowLight-WordPress-Update' ) );
+		$headers = array( 'User-Agent' => 'SnowLight-WordPress-Update' );
+		if ( $fresh ) {
+			$headers['Cache-Control'] = 'no-cache';
+			$headers['Pragma'] = 'no-cache';
+		}
+		$args = array( 'timeout' => $file ? 60 : 10, 'redirection' => 0, 'limit_response_size' => $limit + 1, 'headers' => $headers );
 		if ( $file ) {
 			$args['stream'] = true;
 			$args['filename'] = $file;
 		}
 		$response = wp_safe_remote_get( $url, $args );
 		if ( is_wp_error( $response ) ) {
-			return $response;
+			return new WP_Error( 'snowlight_update_network', __( '下载 SnowLight 发布文件时网络连接失败或超时，请检查服务器网络后重试。', 'snowlight' ), array( 'retry' => true ) );
 		}
-		$code = wp_remote_retrieve_response_code( $response );
+		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 200 === $code ) {
 			return $response;
 		}
 		if ( ! in_array( $code, array( 301, 302, 303, 307, 308 ), true ) ) {
-			break;
+			// A CDN signed URL can expire while cached; retry from the canonical URL,
+			// never the failed signed URL. Do not immediately retry API rate limits.
+			$retry = in_array( $code, array( 408, 500, 502, 503, 504 ), true )
+				|| ( 'github.com' !== $parts['host'] && in_array( $code, array( 403, 404 ), true ) );
+			return new WP_Error( 'snowlight_update_http', sprintf( __( '下载 SnowLight 发布文件时服务器返回 HTTP %d，请稍后重试。', 'snowlight' ), $code ), array( 'retry' => $retry ) );
 		}
 		$url = wp_remote_retrieve_header( $response, 'location' );
 		if ( ! is_string( $url ) ) {
 			break;
 		}
 	}
-	return new WP_Error( 'snowlight_update_download', __( '无法下载 SnowLight 发布文件。', 'snowlight' ) );
+	return new WP_Error( 'snowlight_update_redirect', __( 'SnowLight 更新返回了非预期的下载地址。', 'snowlight' ) );
+}
+
+/** Each attempt downloads the checksum and a new temporary ZIP; nothing unverified escapes. */
+function snowlight_download_verified_release( $package, $release, $fresh = false ) {
+	$checksum = snowlight_fetch_release_file( $package . '.sha256', 1024, '', $fresh );
+	if ( is_wp_error( $checksum ) ) {
+		return $checksum;
+	}
+	$body = wp_remote_retrieve_body( $checksum );
+	if ( ! preg_match( '/^([a-f0-9]{64})  snowlight-v' . preg_quote( $release['version'], '/' ) . '\\.zip\\r?\\n?$/D', $body, $hash ) ) {
+		return new WP_Error( 'snowlight_update_checksum', __( 'SnowLight 发布校验值缺失或格式无效。', 'snowlight' ), array( 'retry' => true ) );
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$tmp = wp_tempnam( 'snowlight-update.zip' );
+	if ( ! $tmp ) {
+		return new WP_Error( 'snowlight_update_temp', __( 'WordPress 无法创建临时文件。', 'snowlight' ) );
+	}
+	$result = snowlight_fetch_release_file( $package, $release['size'], $tmp, $fresh );
+	clearstatcache( true, $tmp );
+	if ( ! is_wp_error( $result ) && ( ! is_file( $tmp ) || @filesize( $tmp ) !== $release['size'] ) ) {
+		$result = new WP_Error( 'snowlight_update_length', __( 'SnowLight 发布文件长度与官方记录不一致，可能下载不完整。', 'snowlight' ), array( 'retry' => true ) );
+	}
+	if ( ! is_wp_error( $result ) ) {
+		$actual = @hash_file( 'sha256', $tmp );
+		if ( ! is_string( $actual ) ) {
+			$result = new WP_Error( 'snowlight_update_temp', __( 'WordPress 无法读取临时文件，请检查服务器磁盘和权限。', 'snowlight' ) );
+		} elseif ( ! hash_equals( $hash[1], $actual ) ) {
+			$result = new WP_Error( 'snowlight_update_integrity', __( 'SnowLight 发布文件未通过 SHA-256 校验。', 'snowlight' ), array( 'retry' => true ) );
+		}
+	}
+	if ( is_wp_error( $result ) ) {
+		@unlink( $tmp );
+		return $result;
+	}
+	return $tmp;
 }
 
 function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) {
@@ -167,30 +211,27 @@ function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) 
 	if ( false !== $reply ) {
 		return $reply;
 	}
-	if ( ! snowlight_updates_enabled() || ! is_string( $package ) || ! preg_match( '#^https://github\.com/DazaiYuki/snowlight/releases/download/v((?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))/snowlight-v\1\.zip$#D', $package, $matches ) ) {
+	if ( ! snowlight_updates_enabled() || ! is_string( $package ) || ! preg_match( '#^https://github\\.com/DazaiYuki/snowlight/releases/download/v((?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*))/snowlight-v\\1\\.zip$#D', $package, $matches ) ) {
 		return new WP_Error( 'snowlight_update_package', __( 'SnowLight 更新已关闭，或安装包地址无效。', 'snowlight' ) );
 	}
 	$release = snowlight_latest_release();
 	if ( ! $release || $release['version'] !== $matches[1] || ! version_compare( $release['version'], wp_get_theme( 'snowlight' )->get( 'Version' ), '>' ) ) {
 		return new WP_Error( 'snowlight_update_release', __( 'SnowLight 发布版本已变化或暂不可用，请重新检查更新。', 'snowlight' ) );
 	}
-	$checksum = snowlight_fetch_release_file( $package . '.sha256', 1024 );
-	$body = is_wp_error( $checksum ) ? '' : wp_remote_retrieve_body( $checksum );
-	if ( ! preg_match( '/^([a-f0-9]{64})  snowlight-v' . preg_quote( $release['version'], '/' ) . '\.zip\r?\n?$/D', $body, $hash ) ) {
-		return new WP_Error( 'snowlight_update_checksum', __( 'SnowLight 发布校验值缺失或格式无效。', 'snowlight' ) );
+	$result = snowlight_download_verified_release( $package, $release );
+	if ( ! is_wp_error( $result ) || empty( $result->get_error_data()['retry'] ) ) {
+		return $result;
 	}
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	$tmp = wp_tempnam( 'snowlight-update.zip' );
-	if ( ! $tmp ) {
-		return new WP_Error( 'snowlight_update_temp', __( 'WordPress 无法创建临时文件。', 'snowlight' ) );
+	// One retry only: revalidate current official metadata and keep the original
+	// requested version. Never fall through to the unverified core downloader.
+	$fresh_release = snowlight_latest_release( true );
+	if ( ! $fresh_release ) {
+		return $result;
 	}
-	$result = snowlight_fetch_release_file( $package, $release['size'], $tmp );
-	clearstatcache( true, $tmp );
-	if ( is_wp_error( $result ) || filesize( $tmp ) !== $release['size'] || ! hash_equals( $hash[1], (string) hash_file( 'sha256', $tmp ) ) ) {
-		@unlink( $tmp );
-		return new WP_Error( 'snowlight_update_integrity', __( 'SnowLight 发布文件未通过 SHA-256 校验。', 'snowlight' ) );
+	if ( $fresh_release['version'] !== $release['version'] || ! version_compare( $fresh_release['version'], wp_get_theme( 'snowlight' )->get( 'Version' ), '>' ) ) {
+		return new WP_Error( 'snowlight_update_release', __( 'SnowLight 发布版本已变化或暂不可用，请重新检查更新。', 'snowlight' ) );
 	}
-	return $tmp;
+	return snowlight_download_verified_release( $package, $fresh_release, true );
 }
 add_filter( 'upgrader_pre_download', 'snowlight_verify_theme_download', 10, 4 );
 

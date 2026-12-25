@@ -2894,3 +2894,20 @@ msgstr "選擇全屏時，首屏高度自動跟隨目前視口；內容過長時
 #: inc/admin-settings.php inc/hero-styles.php
 msgid "向下阅读"
 msgstr "向下閱讀"
+
+#: inc/theme-updates.php:151
+msgid "下载 SnowLight 发布文件时网络连接失败或超时，请检查服务器网络后重试。"
+msgstr "下載 SnowLight 發佈檔案時網絡連線失敗或逾時，請檢查伺服器網絡後重試。"
+
+#: inc/theme-updates.php:162
+#, php-format
+msgid "下载 SnowLight 发布文件时服务器返回 HTTP %d，请稍后重试。"
+msgstr "下載 SnowLight 發佈檔案時伺服器傳回 HTTP %d，請稍後重試。"
+
+#: inc/theme-updates.php:190
+msgid "SnowLight 发布文件长度与官方记录不一致，可能下载不完整。"
+msgstr "SnowLight 發佈檔案的大小與官方記錄不符，下載可能不完整。"
+
+#: inc/theme-updates.php:195
+msgid "WordPress 无法读取临时文件，请检查服务器磁盘和权限。"
+msgstr "WordPress 無法讀取暫存檔案，請檢查伺服器磁碟及權限。"

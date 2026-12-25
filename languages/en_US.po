@@ -2896,3 +2896,20 @@ msgstr "Fullscreen follows the current viewport height. Longer content naturally
 #: inc/admin-settings.php inc/hero-styles.php
 msgid "向下阅读"
 msgstr "Scroll to content"
+
+#: inc/theme-updates.php:151
+msgid "下载 SnowLight 发布文件时网络连接失败或超时，请检查服务器网络后重试。"
+msgstr "The connection failed or timed out while downloading the SnowLight release. Check your server network and try again."
+
+#: inc/theme-updates.php:162
+#, php-format
+msgid "下载 SnowLight 发布文件时服务器返回 HTTP %d，请稍后重试。"
+msgstr "The server returned HTTP %d while downloading the SnowLight release. Try again later."
+
+#: inc/theme-updates.php:190
+msgid "SnowLight 发布文件长度与官方记录不一致，可能下载不完整。"
+msgstr "The SnowLight release file size differs from the official record. The download may be incomplete."
+
+#: inc/theme-updates.php:195
+msgid "WordPress 无法读取临时文件，请检查服务器磁盘和权限。"
+msgstr "WordPress cannot read the temporary file. Check server storage and permissions."

@@ -14,7 +14,7 @@ SnowLight 是一款面向个人博客和作品集的 WordPress 主题。雪蓝�
 
 [查看预览图](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.png) · [宣传封面](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全屏封面预览](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.png) · [全屏手机预览](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
 
-> **1.2.0** · 正式版本
+> **1.2.1** · 正式版本
 
 ## 特点
 
@@ -34,7 +34,7 @@ SnowLight 是一款面向个人博客和作品集的 WordPress 主题。雪蓝�
 
 在「外观 → SnowLight → 更新设置」可开关 GitHub 稳定版更新检查；安装与自动更新由 WordPress 原生机制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下载 `snowlight-v1.2.0.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下载 `snowlight-v1.2.1.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
 2. 在后台「外观 → 主题」启用 SnowLight。
 3. 在「外观 → SnowLight」配置首页、阅读、评论、页脚及可选的统计与 AI 功能，菜单、站点身份与媒体沿用 WordPress 原生设置。
 

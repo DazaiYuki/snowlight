@@ -2896,3 +2896,20 @@ msgstr ""
 #: inc/admin-settings.php inc/hero-styles.php
 msgid "向下阅读"
 msgstr ""
+
+#: inc/theme-updates.php:151
+msgid "下载 SnowLight 发布文件时网络连接失败或超时，请检查服务器网络后重试。"
+msgstr ""
+
+#: inc/theme-updates.php:162
+#, php-format
+msgid "下载 SnowLight 发布文件时服务器返回 HTTP %d，请稍后重试。"
+msgstr ""
+
+#: inc/theme-updates.php:190
+msgid "SnowLight 发布文件长度与官方记录不一致，可能下载不完整。"
+msgstr ""
+
+#: inc/theme-updates.php:195
+msgid "WordPress 无法读取临时文件，请检查服务器磁盘和权限。"
+msgstr ""
