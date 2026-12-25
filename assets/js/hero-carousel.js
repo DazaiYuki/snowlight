@@ -11,6 +11,12 @@
 (function () {
 	'use strict';
 
+	window.__slCdnRan = window.__slCdnRan || {};
+	if (window.__slCdnRan['snowlight-hero-carousel']) {
+		return;
+	}
+	window.__slCdnRan['snowlight-hero-carousel'] = 1;
+
 	var i18n = window.snowlightHeroCarouselI18n || {};
 	var TRANSITION_MS = 450;
 

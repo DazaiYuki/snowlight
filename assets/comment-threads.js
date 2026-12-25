@@ -1,6 +1,12 @@
 (function () {
 	'use strict';
 
+	window.__slCdnRan = window.__slCdnRan || {};
+	if (window.__slCdnRan['snowlight-comment-threads']) {
+		return;
+	}
+	window.__slCdnRan['snowlight-comment-threads'] = 1;
+
 	var VISIBLE_LIMIT = 2;
 	var config = window.snowlightCommentThreads || {};
 	var labels = {

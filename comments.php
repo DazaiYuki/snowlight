@@ -157,14 +157,14 @@ if ( post_password_required() ) {
 				}
 
 				$local_url = '';
-				if ( $user_id > 0 && is_callable( $snowlight_get_author_avatar_url ) ) {
-					$local_url = $snowlight_get_author_avatar_url( $user_id, $avatar_size );
-				} elseif ( $is_approved_comment && 0 === $user_id && is_callable( $snowlight_get_comment_avatar_url ) ) {
+				if ( $is_approved_comment && is_callable( $snowlight_get_comment_avatar_url ) ) {
 					$local_url = $snowlight_get_comment_avatar_url( $id_or_email, $avatar_size );
+				} elseif ( $user_id > 0 && is_callable( $snowlight_get_author_avatar_url ) ) {
+					$local_url = $snowlight_get_author_avatar_url( $user_id, $avatar_size );
 				}
 				if ( is_string( $local_url ) && '' !== $local_url ) {
 					return sprintf(
-						'<img src="%1$s" alt="" width="%2$d" height="%2$d" class="avatar avatar-%2$d photo sl-comment-avatar" loading="lazy" decoding="async" referrerpolicy="no-referrer" />',
+						'<span class="avatar avatar-%2$d sl-comment-avatar sl-comment-avatar--fallback sl-comment-avatar--has-photo" aria-hidden="true"><svg class="sl-comment-avatar__svg" viewBox="0 0 32 32" width="%2$d" height="%2$d" focusable="false" aria-hidden="true"><circle cx="16" cy="12" r="5.25" fill="currentColor" opacity="0.72" /><path d="M6.75 26.5c1.35-4.3 4.8-6.75 9.25-6.75s7.9 2.45 9.25 6.75" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.72" /></svg><img src="%1$s" alt="" width="%2$d" height="%2$d" class="photo sl-comment-avatar__img" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></span>',
 						esc_url( $local_url ),
 						$avatar_size
 					);

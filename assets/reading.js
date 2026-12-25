@@ -124,7 +124,7 @@
     if (photo.complete && !photo.naturalWidth) onError();
   });
   // Keep native avatar failures decorative and let their local fallback or name remain.
-  const authorAvatarSelector = 'img.entry-author__avatar,img.entry-author-panel__photo,img.post-card__author-avatar,img.author-profile__avatar-img,img.sl-comment-avatar';
+  const authorAvatarSelector = 'img.entry-author__avatar,img.entry-author-panel__photo,img.post-card__author-avatar,img.author-profile__avatar-img,img.sl-comment-avatar,img.sl-comment-avatar__img';
   const hideFailedAuthorAvatar = (photo) => { if (photo && photo.matches && photo.matches(authorAvatarSelector)) photo.hidden = true; };
   document.addEventListener('error', (event) => hideFailedAuthorAvatar(event.target), true);
   document.querySelectorAll(authorAvatarSelector).forEach((photo) => { if (photo.complete && !photo.naturalWidth) hideFailedAuthorAvatar(photo); });
@@ -1867,7 +1867,7 @@
 
   var IMG_FAILED_CLASS = 'is-image-failed';
   var CONTAINER_FAILED_CLASS = 'has-image-failed';
-  var SELECTOR = '.site-hero__image, .post-card__image, .entry-hero__image';
+  var SELECTOR = '.site-hero__image, .sl-hero-cinematic__image, .sl-wallpaper-stage__image, .post-card__image, .entry-hero__image';
 
   function hasRealSource(img) {
     var currentSrc = (img.currentSrc || '').trim();
@@ -1883,8 +1883,12 @@
       return null;
     }
 
-    if (img.classList.contains('site-hero__image')) {
+    if (img.classList.contains('site-hero__image') || img.classList.contains('sl-hero-cinematic__image')) {
       return img.closest('.site-hero');
+    }
+
+    if (img.classList.contains('sl-wallpaper-stage__image')) {
+      return img.closest('.sl-wallpaper-stage');
     }
 
     if (img.classList.contains('post-card__image')) {

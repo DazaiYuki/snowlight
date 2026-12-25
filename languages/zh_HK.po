@@ -1784,17 +1784,475 @@ msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户�
 msgstr "預設隱藏網站頂端的 WordPress 管理工具列；後台及使用者原生權限不受影響。"
 
 #: inc/admin-settings.php inc/theme-updates.php
-msgid "注册用户头像来源"
-msgstr "註冊使用者頭像來源"
-
-#: inc/admin-settings.php inc/theme-updates.php
-msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
-msgstr "原生來源遵循 WordPress 頭像設定，可能由訪客瀏覽器請求外部頭像服務；僅本站模式停用外部頭像。匿名留言仍只顯示本站頭像。"
-
-#: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 原生头像"
 msgstr "WordPress 原生頭像"
 
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "仅本站头像"
 msgstr "僅本站頭像"
+
+#: inc/avatars.php
+msgid "第三方头像提供者"
+msgstr "第三方頭像提供者"
+
+#: inc/user-avatar-admin.php
+msgid "图片尺寸无效或超出允许范围。"
+msgstr "圖片尺寸無效或超出允許範圍。"
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域参数无效。"
+msgstr "裁剪區域參數無效。"
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域超出原图边界。"
+msgstr "裁剪區域超出原圖邊界。"
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪区域必须为正方形。"
+msgstr "頭像裁剪區域必須為正方形。"
+
+#: inc/user-avatar-admin.php
+msgid "目标用户无效。"
+msgstr "目標用戶無效。"
+
+#: inc/user-avatar-admin.php
+msgid "所选文件不是有效的本地位图图片（不支持 SVG 或外链）。"
+msgstr "所選檔案不是有效的本地點陣圖片（不支援 SVG 或外部連結）。"
+
+#: inc/user-avatar-admin.php
+msgid "无法读取所选媒体文件。"
+msgstr "無法讀取所選媒體檔案。"
+
+#: inc/user-avatar-admin.php
+msgid "当前服务器图像编辑器无法处理该图片。"
+msgstr "目前伺服器圖像編輯器無法處理該圖片。"
+
+#: inc/user-avatar-admin.php
+msgid "方形裁剪失败，请重试或更换图片。"
+msgstr "方形裁剪失敗，請重試或更換圖片。"
+
+#: inc/user-avatar-admin.php
+msgid "无法写入站点媒体目录。"
+msgstr "無法寫入網站媒體目錄。"
+
+#: inc/user-avatar-admin.php
+msgid "保存裁剪后的头像失败。"
+msgstr "儲存裁剪後的頭像失敗。"
+
+#: inc/user-avatar-admin.php
+msgid "生成的头像文件未通过安全校验。"
+msgstr "生成的頭像檔案未通過安全驗證。"
+
+#: inc/user-avatar-admin.php
+#, php-format, python-format
+msgid "用户 #%d 的站内头像"
+msgstr "用戶 #%d 的站內頭像"
+
+#: inc/user-avatar-admin.php
+msgid "无法将裁剪后的头像注册到媒体库。"
+msgstr "無法將裁剪後的頭像登記至媒體庫。"
+
+#: inc/user-avatar-admin.php
+msgid "站内头像（SnowLight）"
+msgstr "站內頭像（SnowLight）"
+
+#: inc/user-avatar-admin.php
+msgid "本地头像"
+msgstr "本地頭像"
+
+#: inc/user-avatar-admin.php
+msgid "重新选择头像"
+msgstr "重新選擇頭像"
+
+#: inc/user-avatar-admin.php
+msgid "选择或上传头像"
+msgstr "選擇或上載頭像"
+
+#: inc/user-avatar-admin.php
+msgid "移除头像"
+msgstr "移除頭像"
+
+#: inc/user-avatar-admin.php
+msgid "从 WordPress 媒体库选择或上传本地图片（支持 JPG、PNG、WebP、GIF、AVIF，不支持 SVG），并进行方形裁剪。裁剪后生成独立方形附件，不会修改原图。若站点后续启用专用头像插件，主题将自动让位于插件。"
+msgstr "從 WordPress 媒體庫選擇或上載本地圖片（支援 JPG、PNG、WebP、GIF、AVIF，不支援 SVG），並進行方形裁剪。裁剪後生成獨立方形附件，不會修改原圖。若網站之後啟用專用頭像插件，佈景主題將自動讓位給插件。"
+
+#: inc/user-avatar-admin.php
+msgid "当前账号没有上传媒体文件的权限，无法选择或上传站内头像；如已由管理员设置头像，可点击移除恢复默认头像。"
+msgstr "目前帳戶沒有上載媒體檔案的權限，無法選擇或上載站內頭像；如已由管理員設定頭像，可點擊移除恢復預設頭像。"
+
+#: inc/user-avatar-admin.php
+msgid "调整方形头像裁剪区域"
+msgstr "調整方形頭像裁剪區域"
+
+#: inc/user-avatar-admin.php
+msgid "拖动调整方形裁剪区域"
+msgstr "拖動調整方形裁剪區域"
+
+#: inc/user-avatar-admin.php
+msgid "选区大小"
+msgstr "選區大小"
+
+#: inc/user-avatar-admin.php
+msgid "水平位置"
+msgstr "水平位置"
+
+#: inc/user-avatar-admin.php
+msgid "垂直位置"
+msgstr "垂直位置"
+
+#: inc/user-avatar-admin.php
+msgid "应用方形裁剪"
+msgstr "套用方形裁剪"
+
+#: inc/user-avatar-admin.php
+msgid "取消裁剪"
+msgstr "取消裁剪"
+
+#: inc/user-avatar-admin.php
+msgid "选择站内头像"
+msgstr "選擇站內頭像"
+
+#: inc/user-avatar-admin.php
+msgid "选择并裁剪"
+msgstr "選擇並裁剪"
+
+#: inc/user-avatar-admin.php
+msgid "正在生成方形头像…"
+msgstr "正在生成方形頭像…"
+
+#: inc/user-avatar-admin.php
+msgid "方形头像已生成，请点击页面底部的“更新个人资料”保存更改。"
+msgstr "方形頭像已生成，請點擊頁面底部的「更新個人資料」以儲存變更。"
+
+#: inc/user-avatar-admin.php
+msgid "头像已标记为移除，请点击页面底部的“更新个人资料”生效。"
+msgstr "頭像已標記為移除，請點擊頁面底部的「更新個人資料」使其生效。"
+
+#: inc/user-avatar-admin.php
+msgid "仅支持本地 JPG、PNG、WebP、GIF 或 AVIF 图片，不支持 SVG。"
+msgstr "僅支援本地 JPG、PNG、WebP、GIF 或 AVIF 圖片，不支援 SVG。"
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪失败，请稍后重试。"
+msgstr "頭像裁剪失敗，請稍後再試。"
+
+#: inc/user-avatar-admin.php
+msgid "请求方式无效。"
+msgstr "請求方式無效。"
+
+#: inc/user-avatar-admin.php
+msgid "当前站点已由头像插件接管头像管理。"
+msgstr "目前網站已由頭像插件接管頭像管理。"
+
+#: inc/user-avatar-admin.php
+msgid "安全校验失败，请刷新页面后重试。"
+msgstr "安全驗證失敗，請重新載入頁面後再試。"
+
+#: inc/user-avatar-admin.php
+msgid "您没有权限为此用户上传或裁剪头像。"
+msgstr "您沒有權限為此用戶上載或裁剪頭像。"
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体附件无效。"
+msgstr "所選媒體附件無效。"
+
+#: inc/static-cdn.php
+msgid "关闭（仅本站加载，默认）"
+msgstr "關閉（僅本站載入，預設）"
+
+#: inc/static-cdn.php
+msgid "jsDelivr 官方生产节点（锁定正式版本标签）"
+msgstr "jsDelivr 官方正式節點（鎖定正式版本標籤）"
+
+#: inc/static-cdn.php
+msgid "自定义 HTTPS 静态前缀"
+msgstr "自訂 HTTPS 靜態前綴"
+
+#: inc/admin-settings.php
+msgid "静态资源加速（可选）"
+msgstr "靜態資源加速（選用）"
+
+#: inc/admin-settings.php
+msgid "默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。"
+msgstr "預設僅由本站載入。僅對通過發佈 SHA-256 驗證的非關鍵增強資源啟用；核心首屏樣式與指令碼、後台、登入頁及用戶內容始終保留本站。載入失敗或 SRI 不符時自動回退本站。jsDelivr 雖有近中國節點，但不保證中國大陸各網絡商穩定可用。"
+
+#: inc/admin-settings.php
+msgid "自定义静态 CDN 前缀"
+msgstr "自訂靜態 CDN 前綴"
+
+#: inc/admin-settings.php
+msgid "仅在选择“自定义 HTTPS 静态前缀”时生效。须为公网 HTTPS 地址（如 https://static.example.com/wp-content/themes/snowlight），仍仅分发经校验的非关键静态资源并启用 SRI 与本站回退。"
+msgstr "僅在選擇「自訂 HTTPS 靜態前綴」時生效。須為公網 HTTPS 網址（如 https://static.example.com/wp-content/themes/snowlight），仍僅分發經驗證的非關鍵靜態資源並啟用 SRI 與本站回退。"
+
+#: inc/admin-settings.php
+msgid "仅本站（默认）"
+msgstr "僅本站（預設）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（调试模式）"
+msgstr "已回退本站（偵錯模式）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（非正式版本）"
+msgstr "已回退本站（非正式版本）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（开发目录）"
+msgstr "已回退本站（開發目錄）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（前缀未配置）"
+msgstr "已回退本站（前綴未設定）"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "jsDelivr v%s"
+msgstr "jsDelivr v%s"
+
+#: inc/admin-settings.php
+msgid "静态 CDN"
+msgstr "靜態 CDN"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。下方可按需开启非关键静态资源的 CDN 加速，不会影响站点自身服务器或反向代理 CDN。"
+msgstr "佈景主題按頁面類型載入資源，圖片檢視器不預載原圖。下方可按需開啟非關鍵靜態資源的 CDN 加速，不會影響網站自身伺服器或反向代理 CDN。"
+
+#: inc/admin-settings.php
+msgid "站内用户头像"
+msgstr "站內用戶頭像"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "已检测到站内头像提供者（%s），主题不注册重复的资料页头像编辑入口，也不覆盖其值。"
+msgstr "已偵測到站內頭像提供者（%s），佈景主題不註冊重複的個人資料頁頭像編輯入口，亦不覆寫其值。"
+
+#: inc/admin-settings.php
+msgid "未检测到第三方头像插件。具备上传权限的用户可在 WordPress 个人资料页直接选择、裁剪或移除站内头像。"
+msgstr "未偵測到第三方頭像插件。具備上載權限的用戶可在 WordPress 個人資料頁直接選擇、裁剪或移除站內頭像。"
+
+#: inc/admin-settings.php
+msgid "编辑个人资料头像"
+msgstr "編輯個人資料頭像"
+
+#: inc/theme-updates.php
+msgid "更新设置"
+msgstr "更新設定"
+
+#: inc/theme-updates.php
+msgid "已禁用"
+msgstr "已停用"
+
+#: inc/theme-updates.php
+msgid "有新版本"
+msgstr "有新版本"
+
+#: inc/theme-updates.php
+msgid "已是最新版本"
+msgstr "已是最新版本"
+
+#: inc/theme-updates.php
+msgid "尚未检查"
+msgstr "尚未檢查"
+
+#: inc/theme-updates.php
+msgid "查询失败"
+msgstr "查詢失敗"
+
+#: inc/theme-updates.php
+msgid "GitHub 拒绝请求（HTTP 403），可能达到请求频率限制。"
+msgstr "GitHub 拒絕請求（HTTP 403），可能已達請求頻率限制。"
+
+#: inc/theme-updates.php
+msgid "GitHub 请求频率受限（HTTP 429），请稍后重试。"
+msgstr "GitHub 請求頻率受限（HTTP 429），請稍後重試。"
+
+#: inc/theme-updates.php
+msgid "连接 GitHub 超时，请稍后重试。"
+msgstr "連線至 GitHub 逾時，請稍後重試。"
+
+#: inc/theme-updates.php
+msgid "暂时无法连接 GitHub，请检查服务器网络。"
+msgstr "暫時無法連線至 GitHub，請檢查伺服器網絡。"
+
+#: inc/theme-updates.php
+msgid "GitHub 返回的版本或发行文件格式不符合要求。"
+msgstr "GitHub 傳回的版本或發佈檔案格式不符合要求。"
+
+#: inc/theme-updates.php
+msgid "未找到公开稳定版本（HTTP 404）。"
+msgstr "找不到公開穩定版本（HTTP 404）。"
+
+#: inc/theme-updates.php
+msgid "GitHub 暂时无法提供版本信息，请稍后重试。"
+msgstr "GitHub 暫時無法提供版本資訊，請稍後重試。"
+
+#: inc/theme-updates.php
+msgid "更新设置已保存。"
+msgstr "更新設定已儲存。"
+
+#: inc/theme-updates.php
+msgid "已完成 GitHub 版本检查。"
+msgstr "已完成 GitHub 版本檢查。"
+
+#: inc/theme-updates.php
+msgid "本次检查未成功，未更改已安装版本。"
+msgstr "本次檢查未成功，已安裝版本未變更。"
+
+#: inc/theme-updates.php
+msgid "请先启用版本检查并保存设置。"
+msgstr "請先啟用版本檢查並儲存設定。"
+
+#: inc/theme-updates.php
+msgid "仅检查 SnowLight 的 GitHub 官方稳定版；安装与自动更新仍由 WordPress 管理。"
+msgstr "僅檢查 SnowLight 的 GitHub 官方穩定版；安裝與自動更新仍由 WordPress 管理。"
+
+#: inc/theme-updates.php
+msgid "当前版本"
+msgstr "目前版本"
+
+#: inc/theme-updates.php
+msgid "最近查到的稳定版"
+msgstr "最近查到的穩定版"
+
+#: inc/theme-updates.php
+msgid "检查状态"
+msgstr "檢查狀態"
+
+#: inc/theme-updates.php
+#, php-format, python-format
+msgid "上次检查：%s"
+msgstr "上次檢查：%s"
+
+#: inc/theme-updates.php
+msgid "关闭后不再向 GitHub 查询 SnowLight 版本，也不会通过此更新源升级。"
+msgstr "關閉後不再向 GitHub 查詢 SnowLight 版本，也不會透過此更新來源升級。"
+
+#: inc/theme-updates.php
+msgid "检查更新"
+msgstr "檢查更新"
+
+#: inc/theme-updates.php
+msgid "前往 WordPress 更新页"
+msgstr "前往 WordPress 更新頁面"
+
+#: inc/theme-updates.php
+msgid "检查更新不会下载安装；如有新版本，请在 WordPress 更新页安装。"
+msgstr "檢查更新不會下載安裝；如有新版本，請在 WordPress 更新頁面安裝。"
+
+#: inc/admin-settings.php inc/reader-count.php
+#, python-format
+msgid "阅读量：%s 次"
+msgstr "閱讀量：%s 次"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "在文章卡片及正文显示累计阅读量。关闭显示不会删除数据。"
+msgstr "在文章卡片及正文顯示累計閱讀量。關閉顯示不會刪除資料。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "每篇文章每个浏览器每日最多计一次；关闭统计后保留累计阅读量。不记录原始 IP 或永久标识。"
+msgstr "每篇文章每個瀏覽器每日最多計一次；關閉統計後保留累計閱讀量。不記錄原始 IP 或永久識別碼。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "前台仅显示站内累计阅读量，不累计 Google Analytics 报表数据。"
+msgstr "前台僅顯示站內累計閱讀量，不累計 Google Analytics 報表資料。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "存在尚未完成处理的阅读量数据。请先检查重复、非法或超出范围的文章阅读量字段，再切换主题。"
+msgstr "尚有未完成處理的閱讀量資料。請先檢查重複、不合法或超出範圍的文章閱讀量欄位，再切換主題。"
+
+#: inc/admin-settings.php
+msgid "首页封面图源"
+msgstr "首頁封面圖源"
+
+#: inc/admin-settings.php
+msgid "控制首页顶部封面使用的图片；轮播模式下由各张幻灯片分别设置。"
+msgstr "控制首頁頂部封面使用的圖片；輪播模式下由各張投影片分別設定。"
+
+#: inc/admin-settings.php
+msgid "全站背景图源"
+msgstr "全站背景圖源"
+
+#: inc/admin-settings.php
+msgid "控制页面正文后方的全站背景图；选择“跟随首页封面（全屏）”时与电影感全幅图首页封面连贯使用同一张图片。"
+msgstr "控制頁面正文後方的全站背景圖；選擇「跟隨首頁封面（全螢幕）」時與電影感全幅圖首頁封面連貫使用同一張圖片。"
+
+#: inc/admin-settings.php
+msgid "跟随首页封面（全屏）"
+msgstr "跟隨首頁封面（全螢幕）"
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "從媒體庫多選，最多 60 張（支援 JPEG、PNG、WebP、AVIF、GIF）。橫圖與直圖會配合裝置；頁面快取可能保留本次選擇。"
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "從媒體庫多選，最多 60 張（支援 JPEG、PNG、WebP、AVIF，不支援 SVG 與 GIF）。橫圖與直圖會配合裝置；頁面快取可能保留本次選擇。"
+
+#: inc/admin-settings.php
+msgid "从媒体库选择 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "從媒體庫選擇 JPEG、PNG、WebP 或 AVIF 圖片（不支援 SVG 與 GIF）。"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "无效设置项：%s"
+msgstr "無效設定項目：%s"
+
+#: inc/admin-settings.php
+msgid "已开启全屏连贯模式：首页电影感全幅图与全站背景将共用同一张封面图，独立背景设置已保留但暂不生效。内页将跟随已明确配置的首页封面图源；若首页仅使用自动精选文章配图，内页保持默认纯色背景。"
+msgstr "已開啟全螢幕連貫模式：首頁電影感全幅圖與全站背景將共用同一張封面圖，獨立背景設定已保留但暫不生效。內頁將跟隨已明確設定的首頁封面圖源；若首頁僅使用自動精選文章配圖，內頁保持預設純色背景。"
+
+#: inc/admin-settings.php
+msgid "模式互斥：当前首页头图样式为“公告 / 活动轮播”，与“跟随首页封面（全屏）”互斥。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "模式互斥：目前首頁頭圖樣式為「公告 / 活動輪播」，與「跟隨首頁封面（全螢幕）」互斥。目前已安全回退為預設純色背景，獨立背景設定已保留但暫不生效。請前往「首頁」切換為「電影感全幅圖」，或在此改用獨立背景圖源。"
+
+#: inc/admin-settings.php
+msgid "提示：“跟随首页封面（全屏）”仅在首页头图样式为“电影感全幅图”时生效。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "提示：「跟隨首頁封面（全螢幕）」僅在首頁頭圖樣式為「電影感全幅圖」時生效。目前已安全回退為預設純色背景，獨立背景設定已保留但暫不生效。請前往「首頁」切換為「電影感全幅圖」，或在此改用獨立背景圖源。"
+
+#: inc/admin-settings.php
+msgid "前往首页设置"
+msgstr "前往首頁設定"
+
+#: inc/admin-settings.php
+msgid "外观当前已开启“跟随首页封面（全屏）”：首页电影感全幅图将与页面背景连贯共用同一张封面图。"
+msgstr "外觀目前已開啟「跟隨首頁封面（全螢幕）」：首頁電影感全幅圖將與頁面背景連貫共用同一張封面圖。"
+
+#: inc/admin-settings.php
+msgid "模式互斥：外观当前设为“跟随首页封面（全屏）”，与“公告 / 活动轮播”互斥。使用轮播时全站背景将安全回退为默认纯色背景（独立背景设置保留但不生效），直到切回“电影感全幅图”或更改外观背景图源。"
+msgstr "模式互斥：外觀目前設為「跟隨首頁封面（全螢幕）」，與「公告 / 活動輪播」互斥。使用輪播時全站背景將安全回退為預設純色背景（獨立背景設定保留但不生效），直到切回「電影感全幅圖」或更改外觀背景圖源。"
+
+#: inc/admin-settings.php
+msgid "提示：外观当前设为“跟随首页封面（全屏）”，仅在“电影感全幅图”下连贯生效；当前头图样式下全站背景将安全回退为默认纯色背景。"
+msgstr "提示：外觀目前設為「跟隨首頁封面（全螢幕）」，僅在「電影感全幅圖」下連貫生效；目前頭圖樣式下全站背景將安全回退為預設純色背景。"
+
+#: inc/admin-settings.php
+msgid "前往外观设置"
+msgstr "前往外觀設定"
+
+#: functions.php
+msgid "可选的前端背景壁纸。仅允许站点媒体库中的 JPEG、PNG、WebP 或 AVIF 图片，未设置时保持默认纯色背景。"
+msgstr "可選的前端背景牆紙。僅允許網站媒體庫中的 JPEG、PNG、WebP 或 AVIF 圖片，未設定時保持預設純色背景。"
+
+#: functions.php
+msgid "仅支持媒体库中的 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "僅支援媒體庫中的 JPEG、PNG、WebP 或 AVIF 圖片（不支援 SVG 與 GIF）。"
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体没有可读取的站内原图。请先将原图上传到本站媒体库再裁剪，原头像不会更改。"
+msgstr "所選媒體沒有可讀取的站內原圖。請先將原圖上傳至本站媒體庫再裁剪，原頭像不會變更。"
+
+#: inc/admin-settings.php
+msgid "头像来源"
+msgstr "頭像來源"
+
+#: inc/admin-settings.php
+msgid "默认优先本站头像，未设置时使用 WordPress 原生头像（通常为 Gravatar，遵循已有插件）。仅原生模式不使用主题内置本站头像；仅本站模式不发送外部头像请求。评论也遵循该设置。"
+msgstr "預設優先使用站內頭像，未設定時使用 WordPress 原生頭像（通常為 Gravatar，遵循現有外掛）。僅原生模式不使用佈景主題內建站內頭像；僅本站模式不傳送外部頭像請求。留言也遵循此設定。"
+
+#: inc/admin-settings.php
+msgid "本站头像优先（默认）"
+msgstr "本站頭像優先（預設）"
+
+#: inc/admin-settings.php
+msgid "仅 WordPress 原生头像"
+msgstr "僅 WordPress 原生頭像"

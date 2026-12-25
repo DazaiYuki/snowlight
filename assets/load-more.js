@@ -1,6 +1,12 @@
 ;(function () {
 	'use strict';
 
+	window.__slCdnRan = window.__slCdnRan || {};
+	if (window.__slCdnRan['snowlight-load-more']) {
+		return;
+	}
+	window.__slCdnRan['snowlight-load-more'] = 1;
+
 	if (
 		typeof window === 'undefined' ||
 		typeof document === 'undefined' ||

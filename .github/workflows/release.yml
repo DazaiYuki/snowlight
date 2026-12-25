@@ -32,6 +32,10 @@ jobs:
         run: |
           php --version
           git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
+      - name: Test avatar permissions and CDN fallback
+        run: |
+          php tests/run-php-tests.php
+          node tests/cdn-fallback.test.mjs
       - name: Package theme
         shell: bash
         run: |

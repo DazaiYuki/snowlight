@@ -2775,6 +2775,7 @@ dialog.sl-search-dialog .search-form input[type="submit"]:focus-visible {
 }
 
 .site-hero.has-image-failed .site-hero__image.is-image-failed,
+.site-hero.has-image-failed .sl-hero-cinematic__image.is-image-failed,
 .post-card__media.has-image-failed .post-card__image.is-image-failed,
 .entry-header--cover .entry-hero__media.has-image-failed .entry-hero__image.is-image-failed {
   visibility: hidden;
@@ -3307,6 +3308,65 @@ body.sl-has-wallpaper.sl-wallpaper-strong {
     --sl-wallpaper-image: none;
   }
   body.sl-has-wallpaper .site-main {
+    background-image: none;
+  }
+}
+
+/* Synchronized fullscreen hero cover + site background: single rendered layer. */
+.sl-wallpaper-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--sl-hero-bg, #26394a);
+  background-image: linear-gradient(145deg, #17202b 0%, var(--sl-hero-bg, #2f3a46) 54%, #121a24 100%);
+}
+.sl-wallpaper-stage.has-image-failed .sl-wallpaper-stage__image.is-image-failed {
+  visibility: hidden;
+  color: transparent;
+}
+.sl-wallpaper-stage__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+body.sl-wallpaper-hero-sync .site-hero.site-hero--synced-backdrop {
+  z-index: 1;
+  background-color: transparent;
+  background-image: none;
+}
+body.sl-wallpaper-hero-sync .site-main {
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--sl-wallpaper-veil-top) 0%,
+    var(--sl-wallpaper-veil-mid) 18%,
+    var(--sl-wallpaper-veil-mid) 88%,
+    var(--sl-wallpaper-veil-top) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+body.sl-wallpaper-hero-sync .site-footer {
+  position: relative;
+  z-index: 1;
+  background-color: var(--sl-wallpaper-veil-top);
+}
+@media (forced-colors: active), print {
+  .sl-wallpaper-stage {
+    display: none;
+  }
+  body.sl-wallpaper-hero-sync .site-hero.site-hero--synced-backdrop,
+  body.sl-wallpaper-hero-sync .site-main,
+  body.sl-wallpaper-hero-sync .site-footer {
+    background-color: transparent;
     background-image: none;
   }
 }
@@ -6042,4 +6102,6 @@ picture.sl-hero-picture{display:contents}
 
 .entry-author-panel__avatar--fallback{position:relative;overflow:hidden}
 .entry-author-panel__photo{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
-.entry-author-panel__photo[hidden],.entry-author__avatar[hidden],.post-card__author-avatar[hidden],.sl-comment-avatar[hidden]{display:none!important}
+.comments-area .sl-comment-avatar--has-photo{position:relative;overflow:hidden}
+.comments-area .sl-comment-avatar__img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.entry-author-panel__photo[hidden],.entry-author__avatar[hidden],.post-card__author-avatar[hidden],.sl-comment-avatar[hidden],.sl-comment-avatar__img[hidden]{display:none!important}

@@ -1,6 +1,9 @@
 /*! Snowlight glossary inline annotations. Dependency-free progressive enhancement. */
 (function () {
   'use strict';
+  window.__slCdnRan = window.__slCdnRan || {};
+  if (window.__slCdnRan['snowlight-annotations']) return;
+  window.__slCdnRan['snowlight-annotations'] = 1;
 
   var doc = document;
   var win = window;

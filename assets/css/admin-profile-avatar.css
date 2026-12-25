@@ -1,0 +1,27 @@
+/* Scoped styles for the WordPress profile local avatar picker & square cropper. */
+.sl-profile-avatar__row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.sl-profile-avatar__preview{position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;background:#e8f2f9;border:1px solid #c3d7e6;display:flex;align-items:center;justify-content:center;color:#236e9d;font-size:32px;font-weight:700;flex:0 0 96px}
+.sl-profile-avatar__preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sl-profile-avatar__controls{flex:1 1 260px;min-width:0}
+.sl-profile-avatar__buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sl-profile-avatar__status{margin:8px 0 0;color:#1d6336;font-weight:500}
+.sl-profile-avatar__error{margin:8px 0 0;color:#b32d2e;font-weight:500}
+.sl-profile-avatar__status[hidden],.sl-profile-avatar__error[hidden],.sl-profile-cropper[hidden]{display:none}
+.sl-profile-cropper{margin-top:14px;padding:14px;border:1px solid #c3d7e6;border-radius:10px;background:#f7fbfe;max-width:620px}
+.sl-profile-cropper__title{margin:0 0 10px;font-weight:600;color:#182b3d}
+.sl-profile-cropper__workspace{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sl-profile-cropper__stage{position:relative;display:inline-block;max-width:340px;max-height:340px;overflow:hidden;background:#1c2733;border-radius:8px;cursor:move;touch-action:none;user-select:none}
+.sl-profile-cropper__stage:focus-visible{outline:2px solid #2271b1;outline-offset:2px}
+.sl-profile-cropper__stage img{display:block;max-width:340px;max-height:340px;width:auto;height:auto;pointer-events:none}
+.sl-profile-cropper__box{position:absolute;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(15,23,42,.52);border-radius:4px;pointer-events:none}
+.sl-profile-cropper__sidebar{display:flex;flex-direction:column;gap:10px;min-width:190px;flex:1 1 190px}
+.sl-profile-cropper__preview{width:96px;height:96px;border-radius:50%;border:1px solid #c3d7e6;background:#e8f2f9;display:block}
+.sl-profile-cropper__slider{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#3c434a}
+.sl-profile-cropper__slider input[type=range]{width:100%;max-width:220px}
+.sl-profile-cropper__actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+@media (max-width:600px){
+  .sl-profile-cropper__stage,.sl-profile-cropper__stage img{max-width:100%;max-height:260px}
+}
+@media (forced-colors:active){
+  .sl-profile-cropper__box{border-color:Highlight}
+}

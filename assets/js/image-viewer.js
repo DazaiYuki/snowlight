@@ -1,6 +1,9 @@
 /* Snowlight native article image viewer; no runtime dependencies or preload. */
 (function () {
   'use strict';
+  window.__slCdnRan = window.__slCdnRan || {};
+  if (window.__slCdnRan['snowlight-image-viewer']) return;
+  window.__slCdnRan['snowlight-image-viewer'] = 1;
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   var root=document.querySelector('.entry-content');
   if(!root)return;

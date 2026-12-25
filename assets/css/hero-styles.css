@@ -172,6 +172,12 @@
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.site-hero.site-hero--cinematic.site-hero--synced-backdrop {
+	z-index: 1;
+	background-color: transparent;
+	background-image: none;
+}
+
 .sl-hero-cinematic__image {
 	position: absolute;
 	inset: 0;

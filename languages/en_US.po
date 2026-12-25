@@ -1786,17 +1786,475 @@ msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户�
 msgstr "Hide the WordPress toolbar on the public-facing site by default. Dashboard access and user permissions are unaffected."
 
 #: inc/admin-settings.php inc/theme-updates.php
-msgid "注册用户头像来源"
-msgstr "Registered-user avatar source"
-
-#: inc/admin-settings.php inc/theme-updates.php
-msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
-msgstr "The native source follows WordPress avatar settings and may contact an external avatar service from the browser. Local-only mode disables external portraits. Guest comments still use only local avatars."
-
-#: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 原生头像"
 msgstr "Native WordPress avatars"
 
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "仅本站头像"
 msgstr "Local site avatars only"
+
+#: inc/avatars.php
+msgid "第三方头像提供者"
+msgstr "Third-party avatar provider"
+
+#: inc/user-avatar-admin.php
+msgid "图片尺寸无效或超出允许范围。"
+msgstr "Image dimensions are invalid or exceed the allowed limit."
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域参数无效。"
+msgstr "Crop coordinates are invalid."
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域超出原图边界。"
+msgstr "Crop area exceeds the source image bounds."
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪区域必须为正方形。"
+msgstr "Avatar crop selection must be square."
+
+#: inc/user-avatar-admin.php
+msgid "目标用户无效。"
+msgstr "Invalid target user."
+
+#: inc/user-avatar-admin.php
+msgid "所选文件不是有效的本地位图图片（不支持 SVG 或外链）。"
+msgstr "The selected file is not a valid local raster image (SVG and external URLs are not allowed)."
+
+#: inc/user-avatar-admin.php
+msgid "无法读取所选媒体文件。"
+msgstr "Could not read the selected media file."
+
+#: inc/user-avatar-admin.php
+msgid "当前服务器图像编辑器无法处理该图片。"
+msgstr "The server image editor cannot process this image."
+
+#: inc/user-avatar-admin.php
+msgid "方形裁剪失败，请重试或更换图片。"
+msgstr "Square cropping failed. Please try again or choose another image."
+
+#: inc/user-avatar-admin.php
+msgid "无法写入站点媒体目录。"
+msgstr "Unable to write to the site uploads directory."
+
+#: inc/user-avatar-admin.php
+msgid "保存裁剪后的头像失败。"
+msgstr "Failed to save the cropped avatar."
+
+#: inc/user-avatar-admin.php
+msgid "生成的头像文件未通过安全校验。"
+msgstr "The generated avatar file failed security validation."
+
+#: inc/user-avatar-admin.php
+#, php-format, python-format
+msgid "用户 #%d 的站内头像"
+msgstr "Local avatar for user #%d"
+
+#: inc/user-avatar-admin.php
+msgid "无法将裁剪后的头像注册到媒体库。"
+msgstr "Could not register the cropped avatar in the Media Library."
+
+#: inc/user-avatar-admin.php
+msgid "站内头像（SnowLight）"
+msgstr "Local Avatar (SnowLight)"
+
+#: inc/user-avatar-admin.php
+msgid "本地头像"
+msgstr "Local avatar"
+
+#: inc/user-avatar-admin.php
+msgid "重新选择头像"
+msgstr "Change avatar"
+
+#: inc/user-avatar-admin.php
+msgid "选择或上传头像"
+msgstr "Choose or upload avatar"
+
+#: inc/user-avatar-admin.php
+msgid "移除头像"
+msgstr "Remove avatar"
+
+#: inc/user-avatar-admin.php
+msgid "从 WordPress 媒体库选择或上传本地图片（支持 JPG、PNG、WebP、GIF、AVIF，不支持 SVG），并进行方形裁剪。裁剪后生成独立方形附件，不会修改原图。若站点后续启用专用头像插件，主题将自动让位于插件。"
+msgstr "Select or upload a local raster image from the WordPress Media Library (JPG, PNG, WebP, GIF, AVIF; SVG is not supported) and crop it to a square. A separate square attachment is created without modifying the original image. If an avatar plugin is activated later, SnowLight automatically defers to it."
+
+#: inc/user-avatar-admin.php
+msgid "当前账号没有上传媒体文件的权限，无法选择或上传站内头像；如已由管理员设置头像，可点击移除恢复默认头像。"
+msgstr "This account does not have permission to upload media files. If an administrator set a local avatar, you can still remove it to restore the default avatar."
+
+#: inc/user-avatar-admin.php
+msgid "调整方形头像裁剪区域"
+msgstr "Adjust square avatar crop"
+
+#: inc/user-avatar-admin.php
+msgid "拖动调整方形裁剪区域"
+msgstr "Drag to adjust square crop area"
+
+#: inc/user-avatar-admin.php
+msgid "选区大小"
+msgstr "Crop size"
+
+#: inc/user-avatar-admin.php
+msgid "水平位置"
+msgstr "Horizontal position"
+
+#: inc/user-avatar-admin.php
+msgid "垂直位置"
+msgstr "Vertical position"
+
+#: inc/user-avatar-admin.php
+msgid "应用方形裁剪"
+msgstr "Apply square crop"
+
+#: inc/user-avatar-admin.php
+msgid "取消裁剪"
+msgstr "Cancel crop"
+
+#: inc/user-avatar-admin.php
+msgid "选择站内头像"
+msgstr "Choose local avatar"
+
+#: inc/user-avatar-admin.php
+msgid "选择并裁剪"
+msgstr "Select and crop"
+
+#: inc/user-avatar-admin.php
+msgid "正在生成方形头像…"
+msgstr "Generating square avatar..."
+
+#: inc/user-avatar-admin.php
+msgid "方形头像已生成，请点击页面底部的“更新个人资料”保存更改。"
+msgstr "Square avatar generated. Click \"Update Profile\" at the bottom of the page to save."
+
+#: inc/user-avatar-admin.php
+msgid "头像已标记为移除，请点击页面底部的“更新个人资料”生效。"
+msgstr "Avatar marked for removal. Click \"Update Profile\" at the bottom of the page to apply."
+
+#: inc/user-avatar-admin.php
+msgid "仅支持本地 JPG、PNG、WebP、GIF 或 AVIF 图片，不支持 SVG。"
+msgstr "Only local JPG, PNG, WebP, GIF, or AVIF images are supported (SVG is not allowed)."
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪失败，请稍后重试。"
+msgstr "Avatar cropping failed. Please try again."
+
+#: inc/user-avatar-admin.php
+msgid "请求方式无效。"
+msgstr "Invalid request method."
+
+#: inc/user-avatar-admin.php
+msgid "当前站点已由头像插件接管头像管理。"
+msgstr "Avatar management is currently handled by an active avatar plugin."
+
+#: inc/user-avatar-admin.php
+msgid "安全校验失败，请刷新页面后重试。"
+msgstr "Security check failed. Refresh the page and try again."
+
+#: inc/user-avatar-admin.php
+msgid "您没有权限为此用户上传或裁剪头像。"
+msgstr "You do not have permission to upload or crop an avatar for this user."
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体附件无效。"
+msgstr "The selected media attachment is invalid."
+
+#: inc/static-cdn.php
+msgid "关闭（仅本站加载，默认）"
+msgstr "Off (serve from this site only, default)"
+
+#: inc/static-cdn.php
+msgid "jsDelivr 官方生产节点（锁定正式版本标签）"
+msgstr "jsDelivr official production CDN (pinned to release tag)"
+
+#: inc/static-cdn.php
+msgid "自定义 HTTPS 静态前缀"
+msgstr "Custom HTTPS static prefix"
+
+#: inc/admin-settings.php
+msgid "静态资源加速（可选）"
+msgstr "Static asset CDN (optional)"
+
+#: inc/admin-settings.php
+msgid "默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。"
+msgstr "Off by default (same-origin only). Applies only to manifest SHA-256 verified non-critical enhancement assets; core first-paint CSS/JS, admin, login, and user content always stay on your origin. Automatically falls back to same-origin on error or SRI mismatch. jsDelivr has Near-China POPs, but mainland China ISP availability is not guaranteed."
+
+#: inc/admin-settings.php
+msgid "自定义静态 CDN 前缀"
+msgstr "Custom static CDN prefix"
+
+#: inc/admin-settings.php
+msgid "仅在选择“自定义 HTTPS 静态前缀”时生效。须为公网 HTTPS 地址（如 https://static.example.com/wp-content/themes/snowlight），仍仅分发经校验的非关键静态资源并启用 SRI 与本站回退。"
+msgstr "Active only when Custom HTTPS static prefix is selected. Must be a public HTTPS base URL (for example https://static.example.com/wp-content/themes/snowlight). Still limited to verified non-critical assets with SRI and same-origin fallback."
+
+#: inc/admin-settings.php
+msgid "仅本站（默认）"
+msgstr "Same-origin only (default)"
+
+#: inc/admin-settings.php
+msgid "已回退本站（调试模式）"
+msgstr "Local fallback (SCRIPT_DEBUG)"
+
+#: inc/admin-settings.php
+msgid "已回退本站（非正式版本）"
+msgstr "Local fallback (unreleased version)"
+
+#: inc/admin-settings.php
+msgid "已回退本站（开发目录）"
+msgstr "Local fallback (development checkout)"
+
+#: inc/admin-settings.php
+msgid "已回退本站（前缀未配置）"
+msgstr "Local fallback (prefix not set)"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "jsDelivr v%s"
+msgstr "jsDelivr v%s"
+
+#: inc/admin-settings.php
+msgid "静态 CDN"
+msgstr "Static CDN"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。下方可按需开启非关键静态资源的 CDN 加速，不会影响站点自身服务器或反向代理 CDN。"
+msgstr "Assets are loaded per page type and the image viewer never preloads full-size files. Optionally enable CDN delivery for non-critical static assets below; your own server or reverse-proxy CDN continues to work normally."
+
+#: inc/admin-settings.php
+msgid "站内用户头像"
+msgstr "Local User Avatars"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "已检测到站内头像提供者（%s），主题不注册重复的资料页头像编辑入口，也不覆盖其值。"
+msgstr "Detected active avatar provider (%s). SnowLight will not add a duplicate profile avatar editor or override its avatars."
+
+#: inc/admin-settings.php
+msgid "未检测到第三方头像插件。具备上传权限的用户可在 WordPress 个人资料页直接选择、裁剪或移除站内头像。"
+msgstr "No third-party avatar plugin detected. Users with upload permission can select, crop, or remove a local avatar on their WordPress profile page."
+
+#: inc/admin-settings.php
+msgid "编辑个人资料头像"
+msgstr "Edit profile avatar"
+
+#: inc/theme-updates.php
+msgid "更新设置"
+msgstr "Update Settings"
+
+#: inc/theme-updates.php
+msgid "已禁用"
+msgstr "Disabled"
+
+#: inc/theme-updates.php
+msgid "有新版本"
+msgstr "Update available"
+
+#: inc/theme-updates.php
+msgid "已是最新版本"
+msgstr "Up to date"
+
+#: inc/theme-updates.php
+msgid "尚未检查"
+msgstr "Not checked yet"
+
+#: inc/theme-updates.php
+msgid "查询失败"
+msgstr "Check failed"
+
+#: inc/theme-updates.php
+msgid "GitHub 拒绝请求（HTTP 403），可能达到请求频率限制。"
+msgstr "GitHub rejected the request (HTTP 403), possibly due to a rate limit."
+
+#: inc/theme-updates.php
+msgid "GitHub 请求频率受限（HTTP 429），请稍后重试。"
+msgstr "GitHub rate limit reached (HTTP 429). Try again later."
+
+#: inc/theme-updates.php
+msgid "连接 GitHub 超时，请稍后重试。"
+msgstr "The GitHub connection timed out. Try again later."
+
+#: inc/theme-updates.php
+msgid "暂时无法连接 GitHub，请检查服务器网络。"
+msgstr "Unable to connect to GitHub. Check the server network."
+
+#: inc/theme-updates.php
+msgid "GitHub 返回的版本或发行文件格式不符合要求。"
+msgstr "The release version or assets returned by GitHub are not valid."
+
+#: inc/theme-updates.php
+msgid "未找到公开稳定版本（HTTP 404）。"
+msgstr "No public stable release was found (HTTP 404)."
+
+#: inc/theme-updates.php
+msgid "GitHub 暂时无法提供版本信息，请稍后重试。"
+msgstr "GitHub cannot provide release information right now. Try again later."
+
+#: inc/theme-updates.php
+msgid "更新设置已保存。"
+msgstr "Update settings saved."
+
+#: inc/theme-updates.php
+msgid "已完成 GitHub 版本检查。"
+msgstr "GitHub release check completed."
+
+#: inc/theme-updates.php
+msgid "本次检查未成功，未更改已安装版本。"
+msgstr "The check failed; the installed version is unchanged."
+
+#: inc/theme-updates.php
+msgid "请先启用版本检查并保存设置。"
+msgstr "Enable update checks and save your settings first."
+
+#: inc/theme-updates.php
+msgid "仅检查 SnowLight 的 GitHub 官方稳定版；安装与自动更新仍由 WordPress 管理。"
+msgstr "Only official SnowLight stable releases on GitHub are checked. WordPress manages installation and automatic updates."
+
+#: inc/theme-updates.php
+msgid "当前版本"
+msgstr "Installed version"
+
+#: inc/theme-updates.php
+msgid "最近查到的稳定版"
+msgstr "Last detected stable release"
+
+#: inc/theme-updates.php
+msgid "检查状态"
+msgstr "Check status"
+
+#: inc/theme-updates.php
+#, php-format, python-format
+msgid "上次检查：%s"
+msgstr "Last checked: %s"
+
+#: inc/theme-updates.php
+msgid "关闭后不再向 GitHub 查询 SnowLight 版本，也不会通过此更新源升级。"
+msgstr "Disable to stop SnowLight version checks on GitHub and upgrades from this update source."
+
+#: inc/theme-updates.php
+msgid "检查更新"
+msgstr "Check for Updates"
+
+#: inc/theme-updates.php
+msgid "前往 WordPress 更新页"
+msgstr "Go to WordPress Updates"
+
+#: inc/theme-updates.php
+msgid "检查更新不会下载安装；如有新版本，请在 WordPress 更新页安装。"
+msgstr "Checking does not download or install updates. Install new versions on the WordPress Updates screen."
+
+#: inc/admin-settings.php inc/reader-count.php
+#, python-format
+msgid "阅读量：%s 次"
+msgstr "Views: %s"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "在文章卡片及正文显示累计阅读量。关闭显示不会删除数据。"
+msgstr "Display cumulative views on article cards and posts. Hiding counts does not delete data."
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "每篇文章每个浏览器每日最多计一次；关闭统计后保留累计阅读量。不记录原始 IP 或永久标识。"
+msgstr "Count at most once per article per browser per day. Turning off analytics preserves cumulative views. No raw IP or permanent identifier is retained."
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "前台仅显示站内累计阅读量，不累计 Google Analytics 报表数据。"
+msgstr "Public pages show cumulative local views only, without adding Google Analytics report data."
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "存在尚未完成处理的阅读量数据。请先检查重复、非法或超出范围的文章阅读量字段，再切换主题。"
+msgstr "Some view counts still need processing. Before switching themes, check for duplicate, invalid, or out-of-range view fields."
+
+#: inc/admin-settings.php
+msgid "首页封面图源"
+msgstr "Homepage cover image source"
+
+#: inc/admin-settings.php
+msgid "控制首页顶部封面使用的图片；轮播模式下由各张幻灯片分别设置。"
+msgstr "Controls the image used for the homepage top cover. In slideshow mode, each slide is configured individually."
+
+#: inc/admin-settings.php
+msgid "全站背景图源"
+msgstr "Site-wide background image source"
+
+#: inc/admin-settings.php
+msgid "控制页面正文后方的全站背景图；选择“跟随首页封面（全屏）”时与电影感全幅图首页封面连贯使用同一张图片。"
+msgstr "Controls the site-wide background behind page content. Choose “Follow homepage cover (fullscreen)” to share the same photo seamlessly with the Cinematic Full Image cover."
+
+#: inc/admin-settings.php
+msgid "跟随首页封面（全屏）"
+msgstr "Follow homepage cover (fullscreen)"
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "Select up to 60 Media Library images (JPEG, PNG, WebP, AVIF, GIF). Orientations match the device; page caching may retain the selection."
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "Select up to 60 Media Library images (JPEG, PNG, WebP, AVIF; SVG and GIF are not supported). Orientations match the device; page caching may retain the selection."
+
+#: inc/admin-settings.php
+msgid "从媒体库选择 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "Choose a JPEG, PNG, WebP, or AVIF image from the Media Library (SVG and GIF are not supported)."
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "无效设置项：%s"
+msgstr "Invalid setting(s): %s"
+
+#: inc/admin-settings.php
+msgid "已开启全屏连贯模式：首页电影感全幅图与全站背景将共用同一张封面图，独立背景设置已保留但暂不生效。内页将跟随已明确配置的首页封面图源；若首页仅使用自动精选文章配图，内页保持默认纯色背景。"
+msgstr "Fullscreen sync is active: the Cinematic Full Image homepage cover and site background share the same photo, and independent background settings are kept inactive. Inner pages follow an explicitly configured cover source; if the homepage relies only on an auto-featured post image, inner pages use the default solid background."
+
+#: inc/admin-settings.php
+msgid "模式互斥：当前首页头图样式为“公告 / 活动轮播”，与“跟随首页封面（全屏）”互斥。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "Mutually exclusive mode: the homepage hero style is set to “Slideshow”, which cannot be combined with “Follow homepage cover (fullscreen)”. The background safely falls back to the default solid color while keeping your independent background settings inactive. Switch the homepage hero style to “Cinematic Full Image” or choose an independent background source here."
+
+#: inc/admin-settings.php
+msgid "提示：“跟随首页封面（全屏）”仅在首页头图样式为“电影感全幅图”时生效。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "Note: “Follow homepage cover (fullscreen)” only takes effect when the homepage hero style is “Cinematic Full Image”. The background safely falls back to the default solid color while keeping your independent background settings inactive. Switch to “Cinematic Full Image” on the Homepage tab or choose an independent background source here."
+
+#: inc/admin-settings.php
+msgid "前往首页设置"
+msgstr "Go to Homepage settings"
+
+#: inc/admin-settings.php
+msgid "外观当前已开启“跟随首页封面（全屏）”：首页电影感全幅图将与页面背景连贯共用同一张封面图。"
+msgstr "Appearance is set to “Follow homepage cover (fullscreen)”: the Cinematic Full Image homepage cover and page background will seamlessly share the same image."
+
+#: inc/admin-settings.php
+msgid "模式互斥：外观当前设为“跟随首页封面（全屏）”，与“公告 / 活动轮播”互斥。使用轮播时全站背景将安全回退为默认纯色背景（独立背景设置保留但不生效），直到切回“电影感全幅图”或更改外观背景图源。"
+msgstr "Mutually exclusive mode: Appearance is set to “Follow homepage cover (fullscreen)”, which cannot be combined with “Slideshow”. While Slideshow is active, the site background safely falls back to the default solid color (independent background settings remain saved but inactive) until you switch back to “Cinematic Full Image” or change the background source."
+
+#: inc/admin-settings.php
+msgid "提示：外观当前设为“跟随首页封面（全屏）”，仅在“电影感全幅图”下连贯生效；当前头图样式下全站背景将安全回退为默认纯色背景。"
+msgstr "Note: Appearance is set to “Follow homepage cover (fullscreen)”, which only takes effect with “Cinematic Full Image”. With the current hero style, the site background safely falls back to the default solid color."
+
+#: inc/admin-settings.php
+msgid "前往外观设置"
+msgstr "Go to Appearance settings"
+
+#: functions.php
+msgid "可选的前端背景壁纸。仅允许站点媒体库中的 JPEG、PNG、WebP 或 AVIF 图片，未设置时保持默认纯色背景。"
+msgstr "Optional front-end background wallpaper. Only JPEG, PNG, WebP, or AVIF images from the site Media Library are allowed. Uses the default solid background when unset."
+
+#: functions.php
+msgid "仅支持媒体库中的 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "Supports Media Library JPEG, PNG, WebP, or AVIF images only (SVG and GIF are not supported)."
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体没有可读取的站内原图。请先将原图上传到本站媒体库再裁剪，原头像不会更改。"
+msgstr "The selected media has no readable local original. Upload the original image to this site’s Media Library before cropping. Your current avatar will not change."
+
+#: inc/admin-settings.php
+msgid "头像来源"
+msgstr "Avatar source"
+
+#: inc/admin-settings.php
+msgid "默认优先本站头像，未设置时使用 WordPress 原生头像（通常为 Gravatar，遵循已有插件）。仅原生模式不使用主题内置本站头像；仅本站模式不发送外部头像请求。评论也遵循该设置。"
+msgstr "Prefer site-hosted avatars by default, then WordPress native avatars (usually Gravatar, respecting installed plugins). Native-only mode ignores the theme’s built-in local avatar; local-only mode makes no external avatar requests. Applies to comments too."
+
+#: inc/admin-settings.php
+msgid "本站头像优先（默认）"
+msgstr "Prefer local avatars (default)"
+
+#: inc/admin-settings.php
+msgid "仅 WordPress 原生头像"
+msgstr "WordPress native avatars only"

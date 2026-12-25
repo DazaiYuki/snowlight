@@ -1784,17 +1784,475 @@ msgid "默认隐藏网站顶部的 WordPress 管理工具栏；后台和用户�
 msgstr "既定でサイト表示中の WordPress 管理バーを非表示にします。管理画面とユーザー権限には影響しません。"
 
 #: inc/admin-settings.php inc/theme-updates.php
-msgid "注册用户头像来源"
-msgstr "登録ユーザーのアバター取得元"
-
-#: inc/admin-settings.php inc/theme-updates.php
-msgid "原生来源遵循 WordPress 头像设置，可能由访客浏览器请求外部头像服务；仅本站模式取消外链头像。匿名评论仍只显示本站头像。"
-msgstr "WordPress 標準のアバター設定に従い、ブラウザーから外部アバターサービスに接続する場合があります。サイト内のみの設定では外部画像を使用しません。ゲストコメントは引き続きローカル画像のみです。"
-
-#: inc/admin-settings.php inc/theme-updates.php
 msgid "WordPress 原生头像"
 msgstr "WordPress 標準アバター"
 
 #: inc/admin-settings.php inc/theme-updates.php
 msgid "仅本站头像"
 msgstr "サイト内のアバターのみ"
+
+#: inc/avatars.php
+msgid "第三方头像提供者"
+msgstr "サードパーティ製アバタープロバイダー"
+
+#: inc/user-avatar-admin.php
+msgid "图片尺寸无效或超出允许范围。"
+msgstr "画像サイズが無効か、許可された上限を超えています。"
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域参数无效。"
+msgstr "切り抜き範囲の指定が無効です。"
+
+#: inc/user-avatar-admin.php
+msgid "裁剪区域超出原图边界。"
+msgstr "切り抜き範囲が元画像の領域を超えています。"
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪区域必须为正方形。"
+msgstr "アバターの切り抜き範囲は正方形である必要があります。"
+
+#: inc/user-avatar-admin.php
+msgid "目标用户无效。"
+msgstr "対象ユーザーが無効です。"
+
+#: inc/user-avatar-admin.php
+msgid "所选文件不是有效的本地位图图片（不支持 SVG 或外链）。"
+msgstr "選択されたファイルは有効なローカルのラスター画像ではありません（SVG や外部 URL は非対応）。"
+
+#: inc/user-avatar-admin.php
+msgid "无法读取所选媒体文件。"
+msgstr "選択されたメディアファイルを読み込めませんでした。"
+
+#: inc/user-avatar-admin.php
+msgid "当前服务器图像编辑器无法处理该图片。"
+msgstr "サーバーの画像エディターでこの画像を処理できません。"
+
+#: inc/user-avatar-admin.php
+msgid "方形裁剪失败，请重试或更换图片。"
+msgstr "正方形の切り抜きに失敗しました。再試行するか別の画像を選択してください。"
+
+#: inc/user-avatar-admin.php
+msgid "无法写入站点媒体目录。"
+msgstr "サイトのメディアディレクトリに書き込めませんでした。"
+
+#: inc/user-avatar-admin.php
+msgid "保存裁剪后的头像失败。"
+msgstr "切り抜いたアバターの保存に失敗しました。"
+
+#: inc/user-avatar-admin.php
+msgid "生成的头像文件未通过安全校验。"
+msgstr "生成されたアバターファイルがセキュリティ検証を通過しませんでした。"
+
+#: inc/user-avatar-admin.php
+#, php-format, python-format
+msgid "用户 #%d 的站内头像"
+msgstr "ユーザー #%d のサイト内アバター"
+
+#: inc/user-avatar-admin.php
+msgid "无法将裁剪后的头像注册到媒体库。"
+msgstr "切り抜いたアバターをメディアライブラリに登録できませんでした。"
+
+#: inc/user-avatar-admin.php
+msgid "站内头像（SnowLight）"
+msgstr "サイト内アバター（SnowLight）"
+
+#: inc/user-avatar-admin.php
+msgid "本地头像"
+msgstr "ローカルアバター"
+
+#: inc/user-avatar-admin.php
+msgid "重新选择头像"
+msgstr "アバターを変更"
+
+#: inc/user-avatar-admin.php
+msgid "选择或上传头像"
+msgstr "アバターを選択またはアップロード"
+
+#: inc/user-avatar-admin.php
+msgid "移除头像"
+msgstr "アバターを削除"
+
+#: inc/user-avatar-admin.php
+msgid "从 WordPress 媒体库选择或上传本地图片（支持 JPG、PNG、WebP、GIF、AVIF，不支持 SVG），并进行方形裁剪。裁剪后生成独立方形附件，不会修改原图。若站点后续启用专用头像插件，主题将自动让位于插件。"
+msgstr "WordPress メディアライブラリからローカル画像（JPG・PNG・WebP・GIF・AVIF 対応、SVG 非対応）を選択またはアップロードし、正方形に切り抜きます。元画像は変更せず独立した正方形の添付ファイルを生成します。専用アバタープラグインを有効化した場合は自動でプラグインを優先します。"
+
+#: inc/user-avatar-admin.php
+msgid "当前账号没有上传媒体文件的权限，无法选择或上传站内头像；如已由管理员设置头像，可点击移除恢复默认头像。"
+msgstr "このアカウントにはメディアをアップロードする権限がありません。管理者が設定したローカルアバターがある場合は、削除して既定に戻せます。"
+
+#: inc/user-avatar-admin.php
+msgid "调整方形头像裁剪区域"
+msgstr "正方形アバターの切り抜き範囲を調整"
+
+#: inc/user-avatar-admin.php
+msgid "拖动调整方形裁剪区域"
+msgstr "ドラッグして正方形の切り抜き範囲を調整"
+
+#: inc/user-avatar-admin.php
+msgid "选区大小"
+msgstr "切り抜きサイズ"
+
+#: inc/user-avatar-admin.php
+msgid "水平位置"
+msgstr "横位置"
+
+#: inc/user-avatar-admin.php
+msgid "垂直位置"
+msgstr "縦位置"
+
+#: inc/user-avatar-admin.php
+msgid "应用方形裁剪"
+msgstr "正方形切り抜きを適用"
+
+#: inc/user-avatar-admin.php
+msgid "取消裁剪"
+msgstr "切り抜きをキャンセル"
+
+#: inc/user-avatar-admin.php
+msgid "选择站内头像"
+msgstr "サイト内アバターを選択"
+
+#: inc/user-avatar-admin.php
+msgid "选择并裁剪"
+msgstr "選択して切り抜く"
+
+#: inc/user-avatar-admin.php
+msgid "正在生成方形头像…"
+msgstr "正方形アバターを生成中…"
+
+#: inc/user-avatar-admin.php
+msgid "方形头像已生成，请点击页面底部的“更新个人资料”保存更改。"
+msgstr "正方形アバターを生成しました。ページ下部の「プロフィールを更新」をクリックして保存してください。"
+
+#: inc/user-avatar-admin.php
+msgid "头像已标记为移除，请点击页面底部的“更新个人资料”生效。"
+msgstr "アバターを削除対象にしました。ページ下部の「プロフィールを更新」をクリックして反映してください。"
+
+#: inc/user-avatar-admin.php
+msgid "仅支持本地 JPG、PNG、WebP、GIF 或 AVIF 图片，不支持 SVG。"
+msgstr "ローカルの JPG・PNG・WebP・GIF・AVIF 画像のみ対応しています（SVG は非対応）。"
+
+#: inc/user-avatar-admin.php
+msgid "头像裁剪失败，请稍后重试。"
+msgstr "アバターの切り抜きに失敗しました。もう一度お試しください。"
+
+#: inc/user-avatar-admin.php
+msgid "请求方式无效。"
+msgstr "無効なリクエスト方式です。"
+
+#: inc/user-avatar-admin.php
+msgid "当前站点已由头像插件接管头像管理。"
+msgstr "現在このサイトのアバター管理はアバタープラグインが担当しています。"
+
+#: inc/user-avatar-admin.php
+msgid "安全校验失败，请刷新页面后重试。"
+msgstr "セキュリティ検証に失敗しました。ページを再読み込みしてやり直してください。"
+
+#: inc/user-avatar-admin.php
+msgid "您没有权限为此用户上传或裁剪头像。"
+msgstr "このユーザーのアバターをアップロードまたは切り抜く権限がありません。"
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体附件无效。"
+msgstr "選択されたメディア添付ファイルが無効です。"
+
+#: inc/static-cdn.php
+msgid "关闭（仅本站加载，默认）"
+msgstr "オフ（自サイトからのみ配信・既定）"
+
+#: inc/static-cdn.php
+msgid "jsDelivr 官方生产节点（锁定正式版本标签）"
+msgstr "jsDelivr 公式本番 CDN（正式リリースタグ固定）"
+
+#: inc/static-cdn.php
+msgid "自定义 HTTPS 静态前缀"
+msgstr "カスタム HTTPS 静的プレフィックス"
+
+#: inc/admin-settings.php
+msgid "静态资源加速（可选）"
+msgstr "静的アセット CDN（任意）"
+
+#: inc/admin-settings.php
+msgid "默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。"
+msgstr "既定はオフ（自サイトのみ）。SHA-256 検証済みの非クリティカルな拡張アセットのみ対象とし、初期描画の主要 CSS/JS、管理画面、ログイン画面、ユーザーコンテンツは常に自サイトから配信します。読み込み失敗や SRI 不一致時は自動で自サイトへフォールバックします。jsDelivr は中国近接ノードを持ちますが、中国本土の各回線での安定接続は保証されません。"
+
+#: inc/admin-settings.php
+msgid "自定义静态 CDN 前缀"
+msgstr "カスタム静的 CDN プレフィックス"
+
+#: inc/admin-settings.php
+msgid "仅在选择“自定义 HTTPS 静态前缀”时生效。须为公网 HTTPS 地址（如 https://static.example.com/wp-content/themes/snowlight），仍仅分发经校验的非关键静态资源并启用 SRI 与本站回退。"
+msgstr "「カスタム HTTPS 静的プレフィックス」選択時のみ有効です。公開 HTTPS URL（例: https://static.example.com/wp-content/themes/snowlight）を指定してください。検証済みの非クリティカルなアセットのみを SRI と自サイトフォールバック付きで配信します。"
+
+#: inc/admin-settings.php
+msgid "仅本站（默认）"
+msgstr "自サイトのみ（既定）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（调试模式）"
+msgstr "自サイトにフォールバック（デバッグモード）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（非正式版本）"
+msgstr "自サイトにフォールバック（非正式版）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（开发目录）"
+msgstr "自サイトにフォールバック（開発ディレクトリ）"
+
+#: inc/admin-settings.php
+msgid "已回退本站（前缀未配置）"
+msgstr "自サイトにフォールバック（プレフィックス未設定）"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "jsDelivr v%s"
+msgstr "jsDelivr v%s"
+
+#: inc/admin-settings.php
+msgid "静态 CDN"
+msgstr "静的 CDN"
+
+#: inc/admin-settings.php
+msgid "主题按页面类型加载资源，图片查看器不预加载原图。下方可按需开启非关键静态资源的 CDN 加速，不会影响站点自身服务器或反向代理 CDN。"
+msgstr "ページ種別に応じてアセットを読み込み、画像ビューアーは元画像を事前読み込みしません。以下から非クリティカルな静的アセットの CDN 配信を任意で有効にできます。サーバー側やリバースプロキシの CDN には影響しません。"
+
+#: inc/admin-settings.php
+msgid "站内用户头像"
+msgstr "サイト内ユーザーアバター"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "已检测到站内头像提供者（%s），主题不注册重复的资料页头像编辑入口，也不覆盖其值。"
+msgstr "有効なアバタープロバイダー（%s）を検出しました。テーマは重複するプロフィール設定を追加せず、値を上書きしません。"
+
+#: inc/admin-settings.php
+msgid "未检测到第三方头像插件。具备上传权限的用户可在 WordPress 个人资料页直接选择、裁剪或移除站内头像。"
+msgstr "サードパーティ製アバタープラグインは検出されませんでした。アップロード権限を持つユーザーは WordPress プロフィール画面からローカルアバターを選択・切り抜き・削除できます。"
+
+#: inc/admin-settings.php
+msgid "编辑个人资料头像"
+msgstr "プロフィールアバターを編集"
+
+#: inc/theme-updates.php
+msgid "更新设置"
+msgstr "更新設定"
+
+#: inc/theme-updates.php
+msgid "已禁用"
+msgstr "無効"
+
+#: inc/theme-updates.php
+msgid "有新版本"
+msgstr "新しいバージョンあり"
+
+#: inc/theme-updates.php
+msgid "已是最新版本"
+msgstr "最新バージョンです"
+
+#: inc/theme-updates.php
+msgid "尚未检查"
+msgstr "未確認"
+
+#: inc/theme-updates.php
+msgid "查询失败"
+msgstr "確認失敗"
+
+#: inc/theme-updates.php
+msgid "GitHub 拒绝请求（HTTP 403），可能达到请求频率限制。"
+msgstr "GitHub がリクエストを拒否しました（HTTP 403）。レート制限の可能性があります。"
+
+#: inc/theme-updates.php
+msgid "GitHub 请求频率受限（HTTP 429），请稍后重试。"
+msgstr "GitHub のレート制限に達しました（HTTP 429）。時間をおいて再試行してください。"
+
+#: inc/theme-updates.php
+msgid "连接 GitHub 超时，请稍后重试。"
+msgstr "GitHub への接続がタイムアウトしました。時間をおいて再試行してください。"
+
+#: inc/theme-updates.php
+msgid "暂时无法连接 GitHub，请检查服务器网络。"
+msgstr "GitHub に接続できません。サーバーのネットワークを確認してください。"
+
+#: inc/theme-updates.php
+msgid "GitHub 返回的版本或发行文件格式不符合要求。"
+msgstr "GitHub が返したバージョンまたはリリースファイルの形式が無効です。"
+
+#: inc/theme-updates.php
+msgid "未找到公开稳定版本（HTTP 404）。"
+msgstr "公開された安定版が見つかりません（HTTP 404）。"
+
+#: inc/theme-updates.php
+msgid "GitHub 暂时无法提供版本信息，请稍后重试。"
+msgstr "現在 GitHub からバージョン情報を取得できません。時間をおいて再試行してください。"
+
+#: inc/theme-updates.php
+msgid "更新设置已保存。"
+msgstr "更新設定を保存しました。"
+
+#: inc/theme-updates.php
+msgid "已完成 GitHub 版本检查。"
+msgstr "GitHub のバージョン確認が完了しました。"
+
+#: inc/theme-updates.php
+msgid "本次检查未成功，未更改已安装版本。"
+msgstr "確認に失敗しました。インストール済みのバージョンに変更はありません。"
+
+#: inc/theme-updates.php
+msgid "请先启用版本检查并保存设置。"
+msgstr "バージョン確認を有効にしてから設定を保存してください。"
+
+#: inc/theme-updates.php
+msgid "仅检查 SnowLight 的 GitHub 官方稳定版；安装与自动更新仍由 WordPress 管理。"
+msgstr "GitHub の SnowLight 公式安定版のみを確認します。インストールと自動更新は WordPress が管理します。"
+
+#: inc/theme-updates.php
+msgid "当前版本"
+msgstr "現在のバージョン"
+
+#: inc/theme-updates.php
+msgid "最近查到的稳定版"
+msgstr "最後に確認した安定版"
+
+#: inc/theme-updates.php
+msgid "检查状态"
+msgstr "確認状況"
+
+#: inc/theme-updates.php
+#, php-format, python-format
+msgid "上次检查：%s"
+msgstr "前回の確認：%s"
+
+#: inc/theme-updates.php
+msgid "关闭后不再向 GitHub 查询 SnowLight 版本，也不会通过此更新源升级。"
+msgstr "無効にすると GitHub での SnowLight のバージョン確認と、この更新元からのアップグレードが停止します。"
+
+#: inc/theme-updates.php
+msgid "检查更新"
+msgstr "更新を確認"
+
+#: inc/theme-updates.php
+msgid "前往 WordPress 更新页"
+msgstr "WordPress の更新画面へ"
+
+#: inc/theme-updates.php
+msgid "检查更新不会下载安装；如有新版本，请在 WordPress 更新页安装。"
+msgstr "確認ではダウンロードやインストールは行いません。新しいバージョンは WordPress の更新画面からインストールしてください。"
+
+#: inc/admin-settings.php inc/reader-count.php
+#, python-format
+msgid "阅读量：%s 次"
+msgstr "閲覧数：%s 回"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "在文章卡片及正文显示累计阅读量。关闭显示不会删除数据。"
+msgstr "記事カードと本文に累積閲覧数を表示します。表示を無効にしてもデータは削除されません。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "每篇文章每个浏览器每日最多计一次；关闭统计后保留累计阅读量。不记录原始 IP 或永久标识。"
+msgstr "1記事・1ブラウザにつき1日1回まで計測します。統計を無効にしても累積閲覧数は保持されます。生のIPアドレスや永続的な識別子は保存しません。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "前台仅显示站内累计阅读量，不累计 Google Analytics 报表数据。"
+msgstr "公開ページにはサイト内の累積閲覧数のみを表示し、Google Analytics のレポート数値は加算しません。"
+
+#: inc/admin-settings.php inc/reader-count.php
+msgid "存在尚未完成处理的阅读量数据。请先检查重复、非法或超出范围的文章阅读量字段，再切换主题。"
+msgstr "未処理の閲覧数データがあります。テーマ切り替え前に、閲覧数フィールドの重複、不正値、範囲外の値を確認してください。"
+
+#: inc/admin-settings.php
+msgid "首页封面图源"
+msgstr "トップページカバー画像の取得元"
+
+#: inc/admin-settings.php
+msgid "控制首页顶部封面使用的图片；轮播模式下由各张幻灯片分别设置。"
+msgstr "トップページ上部のカバー画像を制御します。スライドショーモードでは各スライドで個別に設定します。"
+
+#: inc/admin-settings.php
+msgid "全站背景图源"
+msgstr "サイト全体の背景画像の取得元"
+
+#: inc/admin-settings.php
+msgid "控制页面正文后方的全站背景图；选择“跟随首页封面（全屏）”时与电影感全幅图首页封面连贯使用同一张图片。"
+msgstr "ページ本文の背後に表示するサイト全体の背景画像を制御します。「トップページカバーに連動（全画面）」を選ぶと、シネマティック全幅カバーと同じ画像を連続表示します。"
+
+#: inc/admin-settings.php
+msgid "跟随首页封面（全屏）"
+msgstr "トップページカバーに連動（全画面）"
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "メディアライブラリから最大60枚を選択（JPEG、PNG、WebP、AVIF、GIF 対応）。端末に合わせて縦横の画像を選びます。キャッシュにより選択が固定される場合があります。"
+
+#: inc/admin-settings.php
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。"
+msgstr "メディアライブラリから最大60枚を選択（JPEG、PNG、WebP、AVIF 対応。SVG・GIF は非対応）。端末に合わせて縦横の画像を選びます。キャッシュにより選択が固定される場合があります。"
+
+#: inc/admin-settings.php
+msgid "从媒体库选择 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "メディアライブラリから JPEG、PNG、WebP、または AVIF 画像を選択します（SVG・GIF は非対応）。"
+
+#: inc/admin-settings.php
+#, php-format, python-format
+msgid "无效设置项：%s"
+msgstr "無効な設定項目：%s"
+
+#: inc/admin-settings.php
+msgid "已开启全屏连贯模式：首页电影感全幅图与全站背景将共用同一张封面图，独立背景设置已保留但暂不生效。内页将跟随已明确配置的首页封面图源；若首页仅使用自动精选文章配图，内页保持默认纯色背景。"
+msgstr "全画面連動モードが有効です。トップページのシネマティック全幅カバーと背景は同じ画像を共有し、個別の背景設定は保持されたまま無効になります。下層ページは明示的に設定されたカバー取得元に連動し、トップページが自動ピックアップ記事画像のみの場合は標準の単色背景になります。"
+
+#: inc/admin-settings.php
+msgid "模式互斥：当前首页头图样式为“公告 / 活动轮播”，与“跟随首页封面（全屏）”互斥。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "モード競合：現在のトップページヒーロースタイルは「スライドショー」のため、「トップページカバーに連動（全画面）」とは併用できません。背景は安全に標準の単色へフォールバックし、個別の背景設定は保持されたまま無効になります。「トップページ」で「シネマティック全幅画像」に切り替えるか、ここで個別の背景取得元を選択してください。"
+
+#: inc/admin-settings.php
+msgid "提示：“跟随首页封面（全屏）”仅在首页头图样式为“电影感全幅图”时生效。当前已安全回退为默认纯色背景，独立背景设置已保留但暂不生效。请前往“首页”切换为“电影感全幅图”，或在此改用独立背景图源。"
+msgstr "ヒント：「トップページカバーに連動（全画面）」は、トップページのヒーロースタイルが「シネマティック全幅画像」のときのみ有効です。現在は安全に標準の単色背景へフォールバックし、個別の背景設定は保持されたまま無効になります。「トップページ」で「シネマティック全幅画像」に切り替えるか、ここで個別の背景取得元を選択してください。"
+
+#: inc/admin-settings.php
+msgid "前往首页设置"
+msgstr "トップページ設定へ"
+
+#: inc/admin-settings.php
+msgid "外观当前已开启“跟随首页封面（全屏）”：首页电影感全幅图将与页面背景连贯共用同一张封面图。"
+msgstr "外観で「トップページカバーに連動（全画面）」が有効です。トップページのシネマティック全幅画像とページ背景が同じ画像を連続表示します。"
+
+#: inc/admin-settings.php
+msgid "模式互斥：外观当前设为“跟随首页封面（全屏）”，与“公告 / 活动轮播”互斥。使用轮播时全站背景将安全回退为默认纯色背景（独立背景设置保留但不生效），直到切回“电影感全幅图”或更改外观背景图源。"
+msgstr "モード競合：外観で「トップページカバーに連動（全画面）」が設定されているため、「スライドショー」とは併用できません。スライドショー使用中はサイト全体の背景が安全に標準の単色へフォールバックします（個別の背景設定は保持されたまま無効）。「シネマティック全幅画像」に戻すか、外観の背景取得元を変更してください。"
+
+#: inc/admin-settings.php
+msgid "提示：外观当前设为“跟随首页封面（全屏）”，仅在“电影感全幅图”下连贯生效；当前头图样式下全站背景将安全回退为默认纯色背景。"
+msgstr "ヒント：外観で「トップページカバーに連動（全画面）」が設定されていますが、「シネマティック全幅画像」でのみ有効です。現在のヒーロースタイルではサイト全体の背景は安全に標準の単色へフォールバックします。"
+
+#: inc/admin-settings.php
+msgid "前往外观设置"
+msgstr "外観設定へ"
+
+#: functions.php
+msgid "可选的前端背景壁纸。仅允许站点媒体库中的 JPEG、PNG、WebP 或 AVIF 图片，未设置时保持默认纯色背景。"
+msgstr "任意のフロントエンド背景壁紙です。サイトのメディアライブラリ内の JPEG、PNG、WebP、または AVIF 画像のみ使用できます。未設定時は標準の単色背景になります。"
+
+#: functions.php
+msgid "仅支持媒体库中的 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。"
+msgstr "メディアライブラリ内の JPEG、PNG、WebP、または AVIF 画像のみ対応しています（SVG・GIF は非対応）。"
+
+#: inc/user-avatar-admin.php
+msgid "所选媒体没有可读取的站内原图。请先将原图上传到本站媒体库再裁剪，原头像不会更改。"
+msgstr "選択したメディアには読み取り可能なローカルの原画像がありません。元の画像をサイトのメディアライブラリにアップロードしてからトリミングしてください。現在のアバターは変更されません。"
+
+#: inc/admin-settings.php
+msgid "头像来源"
+msgstr "アバターの取得元"
+
+#: inc/admin-settings.php
+msgid "默认优先本站头像，未设置时使用 WordPress 原生头像（通常为 Gravatar，遵循已有插件）。仅原生模式不使用主题内置本站头像；仅本站模式不发送外部头像请求。评论也遵循该设置。"
+msgstr "初期設定ではサイト内アバターを優先し、未設定時は WordPress 標準アバター（通常は Gravatar、既存プラグインに従う）を使用します。標準のみではテーマ内蔵のアバターを使わず、サイト内のみでは外部へのアバターリクエストを行いません。コメントにも適用します。"
+
+#: inc/admin-settings.php
+msgid "本站头像优先（默认）"
+msgstr "サイト内アバターを優先（既定）"
+
+#: inc/admin-settings.php
+msgid "仅 WordPress 原生头像"
+msgstr "WordPress 標準アバターのみ"

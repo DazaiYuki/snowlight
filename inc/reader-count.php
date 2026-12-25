@@ -101,58 +101,163 @@ add_action( 'before_delete_post', static function ( $id ) {
 
 function snowlight_reader_public_post( int $id ): bool {
     $post = get_post( $id );
-    return $post && 'post' === $post->post_type && 'publish' === $post->post_status && '' === $post->post_password;
+    return $post && 'post' === $post->post_type && 'publish' === $post->post_status && '' === $post->post_password && is_post_publicly_viewable( $post );
 }
-function snowlight_reader_legacy( int $id ): ?int {
-    if ( ! snowlight_reader_public_post( $id ) ) return null;
-    $values = get_post_meta( $id, 'views', false );
-    if ( ! is_array( $values ) || count( $values ) !== 1 ) return null;
-    if ( ! is_int( $values[0] ) && ! is_string( $values[0] ) ) return null;
-    $v = (string) $values[0];
-    if ( ! preg_match( '/^(?:0|[1-9][0-9]{0,15})$/D', $v ) ) return null;
-    $n = filter_var( $v, FILTER_VALIDATE_INT );
-    return false !== $n && $n >= 0 && $n <= 9007199254740991 ? $n : null;
+/** Shared post-meta value. Keep it numeric and within PHP/JS exact integer range. */
+function snowlight_reader_max(): int {
+    return min( PHP_INT_MAX, 9007199254740991 );
 }
-/** Fetch totals in one query for a page of posts. Zero included explicitly. */
+function snowlight_reader_value( $value ): ?int {
+    if ( ! is_int( $value ) && ! is_string( $value ) ) return null;
+    $v = (string) $value;
+    if ( ! preg_match( '/^(?:0|[1-9][0-9]*)$/D', $v ) ) return null;
+    $max = (string) snowlight_reader_max();
+    if ( strlen( $v ) > strlen( $max ) || ( strlen( $v ) === strlen( $max ) && strcmp( $v, $max ) > 0 ) ) return null;
+    return (int) $v;
+}
+function snowlight_reader_add( int $base, int $delta ): ?int {
+    return $delta > snowlight_reader_max() - $base ? null : $base + $delta;
+}
+/** Read views and any remaining 1.0.x totals in one database snapshot. */
 function snowlight_reader_counts( array $ids ): array {
-    if ( ! snowlight_reader_display() || ! snowlight_reader_ready() ) return array();
+    if ( ! snowlight_reader_display() ) return array();
     $ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
     if ( ! $ids ) return array();
     global $wpdb;
     list( $totals ) = snowlight_reader_tables();
+    $ready = snowlight_reader_ready();
     $args = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+    $select_total = $ready ? 'COALESCE(t.total,0)' : '0';
+    $join_total = $ready ? "LEFT JOIN $totals t ON t.post_id=p.ID" : '';
+    $group_total = $ready ? ',t.total' : '';
     $old = $wpdb->suppress_errors( true );
-    $rows = $wpdb->get_results( $wpdb->prepare( "SELECT post_id,total FROM $totals WHERE post_id IN ($args)", ...$ids ), ARRAY_A );
+    $rows = $wpdb->get_results( $wpdb->prepare(
+        "SELECT p.ID AS post_id, COUNT(m.meta_id) AS meta_count, MAX(m.meta_value) AS meta_value, $select_total AS pending FROM $wpdb->posts p LEFT JOIN $wpdb->postmeta m ON m.post_id=p.ID AND m.meta_key='views' $join_total WHERE p.ID IN ($args) AND p.post_type='post' AND p.post_status='publish' AND p.post_password='' GROUP BY p.ID$group_total",
+        ...$ids ), ARRAY_A );
     $failed = ! is_array( $rows ) || '' !== $wpdb->last_error;
     $wpdb->suppress_errors( $old );
     if ( $failed ) return array();
-    $out = array_fill_keys( $ids, 0 );
-    foreach ( $rows as $row ) $out[(int) $row['post_id']] = max( 0, (int) $row['total'] );
+    $out = array();
+    foreach ( $rows as $row ) {
+        $n = (int) $row['meta_count'];
+        $base = 0 === $n ? 0 : ( 1 === $n ? snowlight_reader_value( $row['meta_value'] ) : null );
+        $pending = snowlight_reader_value( $row['pending'] );
+        if ( null === $base || null === $pending ) continue;
+        if ( 0 === $n && 0 === $pending && ! $ready && ! snowlight_reader_tracking() ) continue;
+        $sum = snowlight_reader_add( $base, $pending );
+        if ( null !== $sum ) $out[(int) $row['post_id']] = $sum;
+    }
     return $out;
 }
 function snowlight_reader_meta( int $id, array $counts ): ?array {
-    if ( ! snowlight_reader_display() || ! snowlight_reader_public_post( $id ) ) return null;
-    $old = snowlight_reader_legacy( $id );
-    if ( array_key_exists( $id, $counts ) && ( snowlight_reader_tracking() || $counts[$id] > 0 ) ) {
-        $n = number_format_i18n( $counts[$id] );
-        return array( 'count' => $n, 'label' => sprintf( __( '去重阅读：%s 次', 'snowlight' ), $n ), 'history' => false, 'legacy' => $old );
-    }
-    if ( null === $old ) return null;
-    $n = number_format_i18n( $old );
-    return array( 'count' => $n, 'label' => sprintf( __( '历史浏览：%s 次', 'snowlight' ), $n ), 'history' => true, 'legacy' => null );
+    if ( ! snowlight_reader_display() || ! snowlight_reader_public_post( $id ) || ! array_key_exists( $id, $counts ) ) return null;
+    $n = number_format_i18n( $counts[$id] );
+    return array( 'count' => $n, 'label' => sprintf( __( '阅读量：%s 次', 'snowlight' ), $n ) );
 }
 function snowlight_reader_render( ?array $meta, string $class ): void {
     if ( ! $meta ) return;
-    $title = $meta['label'];
-    if ( null !== $meta['legacy'] ) $title .= ' · ' . sprintf( __( '旧主题历史浏览：%s 次（未计入）', 'snowlight' ), number_format_i18n( $meta['legacy'] ) );
     ?>
-    <span class="<?php echo esc_attr( $class ); ?>" title="<?php echo esc_attr( $title ); ?>">
+    <span class="<?php echo esc_attr( $class ); ?>" title="<?php echo esc_attr( $meta['label'] ); ?>">
         <svg class="post-card__meta-icon post-card__views-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3.25c-3.19 0-5.85 2.02-6.95 4.75 1.1 2.73 3.76 4.75 6.95 4.75s5.85-2.02 6.95-4.75C13.85 5.27 11.19 3.25 8 3.25Zm0 7.75a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.6a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z"/></svg>
         <span class="screen-reader-text"><?php echo esc_html( $meta['label'] ); ?></span>
-        <span class="post-card__views-count" aria-hidden="true"><?php if ( $meta['history'] ) esc_html_e( '历史', 'snowlight' ); ?> <?php echo esc_html( $meta['count'] ); ?></span>
+        <span class="post-card__views-count" aria-hidden="true"><?php echo esc_html( $meta['count'] ); ?></span>
     </span>
     <?php
 }
+
+/** Fail closed if any table would commit independently. SQLite reports InnoDB via its SQL adapter. */
+function snowlight_reader_transactional(): bool {
+    global $wpdb;
+    static $safe = null;
+    if ( null !== $safe ) return $safe;
+    list( $totals, $seen ) = snowlight_reader_tables();
+    $required = array( $wpdb->postmeta, $totals, $seen );
+    $old = $wpdb->suppress_errors( true );
+    $rows = $wpdb->get_results( 'SHOW TABLE STATUS', ARRAY_A );
+    $wpdb->suppress_errors( $old );
+    if ( ! is_array( $rows ) || '' !== $wpdb->last_error ) return $safe = false;
+    $engines = array_column( $rows, 'Engine', 'Name' );
+    foreach ( $required as $table ) if ( 'innodb' !== strtolower( (string) ( $engines[$table] ?? '' ) ) ) return $safe = false;
+    return $safe = true;
+}
+/**
+ * Serialize on the totals row, which is a unique per-post mutex on both MySQL and SQLite.
+ * Its value is an unapplied 1.0.x balance; clearing it is part of the same commit as views.
+ * With no marker parameters this only migrates a previous balance.
+ */
+function snowlight_reader_apply( int $id, ?int $day = null, ?string $hash = null ) {
+    if ( ! snowlight_reader_ready() || ! snowlight_reader_public_post( $id ) || ! snowlight_reader_transactional() ) return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) );
+    global $wpdb;
+    list( $totals, $seen ) = snowlight_reader_tables();
+    $err = static function ( string $code = 'snowlight_store', int $status = 503 ) use ( $wpdb ) {
+        $wpdb->query( 'ROLLBACK' );
+        return new WP_Error( $code, 'Unavailable', array( 'status' => $status ) );
+    };
+    if ( false === $wpdb->query( 'START TRANSACTION' ) ) return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) );
+    // The duplicate-key update obtains an exclusive lock in one statement.
+    // INSERT IGNORE followed by UPDATE would upgrade competing shared locks
+    // and could deadlock on an existing row.
+    if ( false === $wpdb->query( $wpdb->prepare( "INSERT INTO $totals (post_id,total) VALUES (%d,0) ON DUPLICATE KEY UPDATE total=total", $id ) ) ) return $err();
+    $raw = $wpdb->get_var( $wpdb->prepare( "SELECT total FROM $totals WHERE post_id=%d", $id ) );
+    if ( '' !== $wpdb->last_error ) return $err();
+    $pending = snowlight_reader_value( $raw );
+    if ( null === $pending ) return $err( 'snowlight_view_data', 409 );
+    $added = 0;
+    if ( null !== $day && null !== $hash ) {
+        $added = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $seen (post_id,read_day,reader_hash) VALUES (%d,%d,%s)", $id, $day, $hash ) );
+        if ( false === $added ) return $err();
+    }
+    if ( 0 === $pending && 0 === $added ) {
+        if ( false === $wpdb->query( 'COMMIT' ) ) return $err();
+        return false;
+    }
+    $meta = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id,meta_value FROM $wpdb->postmeta WHERE post_id=%d AND meta_key='views' ORDER BY meta_id", $id ), ARRAY_A );
+    if ( ! is_array( $meta ) || '' !== $wpdb->last_error ) return $err();
+    if ( count( $meta ) > 1 ) return $err( 'snowlight_view_data', 409 );
+    $base = $meta ? snowlight_reader_value( $meta[0]['meta_value'] ) : 0;
+    $sum = null === $base ? null : snowlight_reader_add( $base, $pending );
+    $next = null === $sum ? null : snowlight_reader_add( $sum, $added );
+    if ( null === $next ) return $err( 'snowlight_view_data', 409 );
+    if ( $meta ) {
+        $written = $wpdb->query( $wpdb->prepare( "UPDATE $wpdb->postmeta SET meta_value=%s WHERE meta_id=%d AND meta_value=%s", (string) $next, (int) $meta[0]['meta_id'], (string) $meta[0]['meta_value'] ) );
+    } else {
+        $written = $wpdb->query( $wpdb->prepare( "INSERT INTO $wpdb->postmeta (post_id,meta_key,meta_value) VALUES (%d,'views',%s)", $id, (string) $next ) );
+    }
+    if ( 1 !== $written ) return $err();
+    if ( $pending > 0 && 1 !== $wpdb->query( $wpdb->prepare( "UPDATE $totals SET total=0 WHERE post_id=%d AND total=%d", $id, $pending ) ) ) return $err();
+    if ( false === $wpdb->query( 'COMMIT' ) ) return $err();
+    wp_cache_delete( $id, 'post_meta' );
+    return 1 === $added;
+}
+
+/** Bound migration work per request. A bad row is preserved for manual repair, not overwritten. */
+function snowlight_reader_migrate(): void {
+    if ( ! snowlight_reader_ready() || ! snowlight_reader_transactional() ) return;
+    global $wpdb;
+    list( $totals ) = snowlight_reader_tables();
+    $cursor = absint( get_option( 'snowlight_reader_migration_cursor', 0 ) );
+    $ids = $wpdb->get_col( $wpdb->prepare( "SELECT t.post_id FROM $totals t JOIN $wpdb->posts p ON p.ID=t.post_id WHERE t.total>0 AND t.post_id>%d AND p.post_type='post' AND p.post_status='publish' AND p.post_password='' ORDER BY t.post_id LIMIT 50", $cursor ) );
+    if ( ! is_array( $ids ) || '' !== $wpdb->last_error ) return;
+    foreach ( $ids as $id ) snowlight_reader_apply( (int) $id );
+    update_option( 'snowlight_reader_migration_cursor', count( $ids ) === 50 ? (int) end( $ids ) : 0, false );
+    if ( count( $ids ) === 50 && ! wp_next_scheduled( 'snowlight_reader_migrate' ) ) wp_schedule_single_event( time() + MINUTE_IN_SECONDS, 'snowlight_reader_migrate' );
+}
+add_action( 'admin_init', static function () {
+    if ( current_user_can( 'edit_theme_options' ) ) snowlight_reader_migrate();
+}, 20 );
+add_action( 'admin_notices', static function () {
+    if ( ! current_user_can( 'edit_theme_options' ) || ! snowlight_reader_ready() ) return;
+    global $wpdb;
+    list( $totals ) = snowlight_reader_tables();
+    $pending = $wpdb->get_var( "SELECT COUNT(*) FROM $totals t JOIN $wpdb->posts p ON p.ID=t.post_id WHERE t.total>0 AND p.post_type='post' AND p.post_status='publish' AND p.post_password=''" );
+    if ( (int) $pending > 0 ) {
+        echo '<div class="notice notice-warning"><p>' . esc_html__( '存在尚未完成处理的阅读量数据。请先检查重复、非法或超出范围的文章阅读量字段，再切换主题。', 'snowlight' ) . '</p></div>';
+    }
+} );
+add_action( 'snowlight_reader_migrate', 'snowlight_reader_migrate' );
+add_action( 'snowlight_reader_cleanup', 'snowlight_reader_migrate', 20 );
+add_action( 'switch_theme', static function () { wp_clear_scheduled_hook( 'snowlight_reader_migrate' ); } );
+
 function snowlight_reader_same_origin(): bool {
     $origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? wp_unslash( $_SERVER['HTTP_ORIGIN'] ) : '';
     if ( ! is_string( $origin ) || strlen( $origin ) > 512 ) return false;
@@ -181,17 +286,9 @@ function snowlight_reader_record( WP_REST_Request $request ) {
     if ( $rate >= 240 ) return new WP_Error( 'snowlight_rate', 'Too many requests', array( 'status' => 429 ) );
     set_transient( $rate_key, $rate + 1, HOUR_IN_SECONDS );
     $hash = hash_hmac( 'sha256', $day . '|' . $id . '|' . $data['reader'], wp_salt( 'nonce' ) );
-    global $wpdb;
-    list( $totals, $seen ) = snowlight_reader_tables();
-    // A unique key resolves concurrent requests. Roll back the marker if increment fails.
-    if ( false === $wpdb->query( 'START TRANSACTION' ) ) return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) );
-    $added = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $seen (post_id,read_day,reader_hash) VALUES (%d,%d,%s)", $id, $day, $hash ) );
-    if ( false === $added ) { $wpdb->query( 'ROLLBACK' ); return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) ); }
-    if ( 1 === $added && false === $wpdb->query( $wpdb->prepare( "INSERT INTO $totals (post_id,total) VALUES (%d,1) ON DUPLICATE KEY UPDATE total=total+1", $id ) ) ) {
-        $wpdb->query( 'ROLLBACK' ); return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) );
-    }
-    if ( false === $wpdb->query( 'COMMIT' ) ) { $wpdb->query( 'ROLLBACK' ); return new WP_Error( 'snowlight_store', 'Unavailable', array( 'status' => 503 ) ); }
-    return new WP_REST_Response( array( 'counted' => 1 === $added ), 200, array( 'Cache-Control' => 'no-store' ) );
+    $counted = snowlight_reader_apply( $id, $day, $hash );
+    if ( is_wp_error( $counted ) ) return $counted;
+    return new WP_REST_Response( array( 'counted' => $counted ), 200, array( 'Cache-Control' => 'no-store' ) );
 }
 add_action( 'rest_api_init', static function () {
     if ( snowlight_reader_tracking() ) register_rest_route( 'snowlight/v1', '/read', array( 'methods' => WP_REST_Server::CREATABLE, 'callback' => 'snowlight_reader_record', 'permission_callback' => '__return_true' ) );

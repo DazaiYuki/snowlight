@@ -20,6 +20,7 @@ RUNTIME = TOP | {
     'assets/comment-threads.min.js',
     'assets/css-manifest.php',
     'assets/css/admin-ai-manage.css',
+    'assets/css/admin-profile-avatar.css',
     'assets/css/admin-settings.css',
     'assets/css/annotations.css',
     'assets/css/annotations.min.css',
@@ -34,6 +35,7 @@ RUNTIME = TOP | {
     'assets/css/site.min.css',
     'assets/js-manifest.php',
     'assets/js/admin-ai-manage.js',
+    'assets/js/admin-profile-avatar.js',
     'assets/js/admin-settings.js',
     'assets/js/annotations.js',
     'assets/js/annotations.min.js',
@@ -62,6 +64,7 @@ RUNTIME = TOP | {
     'inc/ai-summary.php',
     'inc/author-avatar.php',
     'inc/author-profile.php',
+    'inc/avatars.php',
     'inc/comment-device.php',
     'inc/friend-links.php',
     'inc/gallery.php',
@@ -69,7 +72,9 @@ RUNTIME = TOP | {
     'inc/image-viewer.php',
     'inc/legacy-archive-page.php',
     'inc/reader-count.php',
+    'inc/static-cdn.php',
     'inc/theme-updates.php',
+    'inc/user-avatar-admin.php',
     'languages/en_US.mo',
     'languages/en_US.po',
     'languages/ja.mo',
@@ -114,7 +119,7 @@ with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         zi.external_attr = 0o100644 << 16
         z.writestr(zi, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         included.append(name)
-assert TOP <= set(included), "Missing required runtime files"
+assert RUNTIME == set(included), f"Missing runtime files: {sorted(RUNTIME - set(included))}"
 with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None and all(n.startswith("snowlight/") for n in z.namelist())
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()

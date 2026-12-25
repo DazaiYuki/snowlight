@@ -213,6 +213,9 @@ function snowlight_hero_sanitize_url( $value ) {
  * @return int
  */
 function snowlight_hero_sanitize_attachment_id( $value ) {
+	if ( function_exists( 'snowlight_gallery_validate_attachment_id' ) ) {
+		return snowlight_gallery_validate_attachment_id( $value, 'hero' );
+	}
 	$attachment_id = snowlight_sanitize_hero_image_id( $value );
 	if ( $attachment_id <= 0 ) {
 		return 0;
@@ -996,13 +999,17 @@ function snowlight_hero_render_copy_block( $model ) {
  * @param array<string, mixed> $model Resolved hero model.
  */
 function snowlight_hero_render_cinematic( $model ) {
+	$synced_backdrop = function_exists( 'snowlight_is_front_hero_wallpaper_synced' ) && snowlight_is_front_hero_wallpaper_synced();
 	$section_classes = 'site-hero site-hero--cinematic';
 	if ( ! empty( $model['is_featured'] ) ) {
 		$section_classes .= ' site-hero--featured';
 	}
+	if ( $synced_backdrop ) {
+		$section_classes .= ' site-hero--synced-backdrop';
+	}
 	?>
 	<section class="<?php echo esc_attr( $section_classes ); ?>" aria-label="<?php echo esc_attr( $model['aria_label'] ); ?>">
-		<?php if ( (! empty( $model['image_id'] ) || ! empty( $model['media'] )) ) : ?>
+		<?php if ( ! $synced_backdrop && ( ! empty( $model['image_id'] ) || ! empty( $model['media'] ) ) ) : ?>
 			<?php
 			echo snowlight_gallery_image( $model['media'] ?? null,
 				$model['image_id'],

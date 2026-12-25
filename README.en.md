@@ -10,14 +10,15 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0.1** · Stable release
+> **1.0.2** · Stable release
 
 ## Features
 
-- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, random Media Library galleries or separate desktop/mobile image sources, and customizable footer icons and content.
+- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, random Media Library galleries, separate desktop/mobile image sources, a synchronized full-screen hero and site background, and customizable footer icons and content.
 - **Reading & comments**: Native posts, categories, archives, author pages, and links; numeric pagination and async load-more; auto TOC, image lightbox, and threaded comments with avatar and device-info toggles.
+- **Avatars & optional static CDN**: Existing avatar plugins take priority; when none is active, users with upload permission can pick and square-crop a Media Library avatar on their profile without touching the original file. Native avatars follow WordPress and existing plugin settings. Optional jsDelivr (pinned to stable release tags) or custom HTTPS static CDN is off by default and serves only SHA-256-verified non-critical enhancement assets with SRI and same-origin fallback; core first-paint assets always stay local.
 - **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
-- **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, legacy count support), Google Analytics 4, or both (external analytics require visitor consent).
+- **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, cumulative counts stored in WordPress post metadata), Google Analytics 4, or both (external analytics require visitor consent).
 - **Optional AI**: Cached async summaries and term annotations using one shared API and separate prompts, with batch management and manual editing. Saves stay non-blocking, visitors never hit the model directly, and API keys live encrypted on the server or in `wp-config.php`.
 - **Lightweight**: Route-aware prebuilt CSS/JS, system fonts, responsive images and lazy loading. No external fonts, frontend framework or page-cache plugin required; respects reduced-motion preferences.
 - **Security & privacy**: Analytics and automatic AI generation are off by default. Admin actions check capabilities and nonces; AI uses a restricted, server-side HTTPS endpoint. See the [testing and deployment notes](docs/usage.md).
@@ -25,9 +26,9 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 ## Installation
 
-Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight Updates; WordPress manages installation and optional automatic updates.
+Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-v1.0.1.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-v1.0.2.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 

@@ -125,16 +125,15 @@ if ( $snowlight_is_front_hero ) {
 			$snowlight_redirect_url = home_url( '/' );
 			if ( $snowlight_logged_in ) {
 				$snowlight_user       = wp_get_current_user();
-                $avatar_html = get_avatar( $snowlight_user->ID, 96, '404', '', array(
-                    'class' => 'sl-ref-account__photo', 'loading' => 'eager',
-                    'extra_attr' => 'referrerpolicy="no-referrer" decoding="async"',
-                ) );
-                if ( is_string( $avatar_html ) ) {
-                    $snowlight_user_avatar = wp_kses( $avatar_html, array( 'img' => array(
-                        'src'=>true, 'srcset'=>true, 'sizes'=>true, 'alt'=>true, 'class'=>true,
-                        'width'=>true, 'height'=>true, 'loading'=>true, 'decoding'=>true, 'referrerpolicy'=>true,
-                    ) ), array( 'https', 'http' ) );
-                }
+				$snowlight_avatar_url = function_exists( 'snowlight_get_user_avatar_url' )
+					? snowlight_get_user_avatar_url( (int) $snowlight_user->ID, 96, array( 'default' => '404' ) )
+					: '';
+				if ( '' !== $snowlight_avatar_url ) {
+					$snowlight_user_avatar = sprintf(
+						'<img src="%s" alt="" width="96" height="96" class="sl-ref-account__photo" loading="eager" decoding="async" referrerpolicy="no-referrer">',
+						esc_url( $snowlight_avatar_url )
+					);
+				}
 				$snowlight_user_label = '' !== trim( (string) $snowlight_user->display_name )
 					? trim( (string) $snowlight_user->display_name )
 					: trim( (string) $snowlight_user->user_login );

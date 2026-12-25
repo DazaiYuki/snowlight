@@ -41,12 +41,55 @@ function snowlight_validate_release( $data ) {
 	return count( $found ) === 2 ? array( 'version' => $version, 'size' => $found['snowlight-v' . $version . '.zip'] ) : false;
 }
 
-function snowlight_latest_release() {
+/** Cache and display only normalized public metadata and an enumerated outcome. */
+function snowlight_update_check_history() {
+	$record = get_site_option( 'snowlight_github_check_history_v1', array() );
+	if ( ! is_array( $record ) ) {
+		$record = array();
+	}
+	$version = $record['version'] ?? '';
+	if ( ! is_string( $version ) || strlen( $version ) > 39 || ! preg_match( '/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/D', $version ) ) {
+		$version = '';
+	}
+	$status = $record['status'] ?? 'unchecked';
+	if ( ! in_array( $status, array( 'success', 'forbidden', 'rate_limit', 'timeout', 'network', 'format', 'http', 'not_found' ), true ) ) {
+		$status = 'unchecked';
+	}
+	return array( 'version' => $version, 'status' => $status, 'checked_at' => max( 0, (int) ( $record['checked_at'] ?? 0 ) ) );
+}
+
+function snowlight_update_check_error( $response ) {
+	if ( is_wp_error( $response ) ) {
+		// Keep the underlying transport error private; only its category is recorded.
+		return preg_match( '/(?:curl error 28|timed?\s*out|timeout|超时|超時|タイムアウト)/iu', $response->get_error_message() ) ? 'timeout' : 'network';
+	}
+	$code = wp_remote_retrieve_response_code( $response );
+	if ( 403 === $code ) {
+		return 'forbidden';
+	}
+	if ( 429 === $code ) {
+		return 'rate_limit';
+	}
+	if ( 404 === $code ) {
+		return 'not_found';
+	}
+	return 200 === $code ? 'format' : 'http';
+}
+
+function snowlight_valid_cached_release( $cached ) {
+	return is_array( $cached ) && isset( $cached['version'], $cached['size'] )
+		&& is_string( $cached['version'] ) && strlen( $cached['version'] ) <= 39
+		&& preg_match( '/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/D', $cached['version'] )
+		&& is_int( $cached['size'] ) && $cached['size'] > 0 && $cached['size'] <= 64 * 1024 * 1024;
+}
+
+function snowlight_latest_release( $force = false ) {
+	if ( ! snowlight_updates_enabled() || ( ! is_admin() && ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) ) {
+		return false;
+	}
 	$cached = get_site_transient( 'snowlight_github_release_v1' );
-	if ( false !== $cached ) {
-		return is_array( $cached ) && isset( $cached['version'], $cached['size'] )
-			&& is_string( $cached['version'] ) && preg_match( '/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/D', $cached['version'] )
-			&& is_int( $cached['size'] ) && $cached['size'] > 0 && $cached['size'] <= 64 * 1024 * 1024 ? $cached : false;
+	if ( ! $force && false !== $cached ) {
+		return snowlight_valid_cached_release( $cached ) ? $cached : false;
 	}
 	$response = wp_safe_remote_get(
 		'https://api.github.com/repos/DazaiYuki/snowlight/releases/latest',
@@ -55,6 +98,13 @@ function snowlight_latest_release() {
 	);
 	$release = ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response )
 		? snowlight_validate_release( json_decode( wp_remote_retrieve_body( $response ), true ) ) : false;
+	$record = snowlight_update_check_history();
+	$record['checked_at'] = time();
+	$record['status'] = $release ? 'success' : snowlight_update_check_error( $response );
+	if ( $release ) {
+		$record['version'] = $release['version'];
+	}
+	update_site_option( 'snowlight_github_check_history_v1', $record );
 	set_site_transient( 'snowlight_github_release_v1', $release ?: 'unavailable', $release ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS );
 	return $release;
 }
@@ -144,38 +194,140 @@ function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) 
 }
 add_filter( 'upgrader_pre_download', 'snowlight_verify_theme_download', 10, 4 );
 
-function snowlight_updates_admin_menu() {
-	add_theme_page( __( 'SnowLight 更新', 'snowlight' ), __( 'SnowLight 更新', 'snowlight' ), 'update_themes', 'snowlight-updates', 'snowlight_updates_admin_page' );
+/** Site-level screen; multisite network options remain restricted to super admins. */
+function snowlight_update_settings_access() {
+	return current_user_can( 'edit_theme_options' ) && current_user_can( 'update_themes' );
 }
-add_action( 'admin_menu', 'snowlight_updates_admin_menu' );
 
-function snowlight_updates_admin_page() {
-	if ( ! current_user_can( 'update_themes' ) ) {
-		wp_die( esc_html__( '您没有更新主题的权限。', 'snowlight' ) );
+function snowlight_update_settings_url() {
+	return add_query_arg( array( 'page' => 'snowlight-settings', 'tab' => 'updates' ), admin_url( 'themes.php' ) );
+}
+
+/** Redirect old bookmarks without registering a duplicate appearance menu. */
+function snowlight_update_settings_legacy_redirect() {
+	global $pagenow;
+	if ( 'themes.php' !== $pagenow || ! isset( $_GET['page'] ) || 'snowlight-updates' !== $_GET['page'] ) {
+		return;
 	}
-	if ( isset( $_POST['snowlight_updates_action'] ) ) {
-		check_admin_referer( 'snowlight_updates_configure' );
-		$action = sanitize_key( wp_unslash( $_POST['snowlight_updates_action'] ) );
-		if ( 'save' === $action ) {
-			update_site_option( 'snowlight_github_updates', isset( $_POST['snowlight_github_updates'] ) ? '1' : '0' );
+	if ( ! snowlight_update_settings_access() ) {
+		wp_die( esc_html__( '您没有更新主题的权限。', 'snowlight' ), '', array( 'response' => 403 ) );
+	}
+	wp_safe_redirect( snowlight_update_settings_url() );
+	exit;
+}
+add_action( 'admin_init', 'snowlight_update_settings_legacy_redirect' );
+
+function snowlight_update_settings_apply( $action, $enabled = false ) {
+	if ( 'save' === $action ) {
+		$previous = snowlight_updates_enabled();
+		update_site_option( 'snowlight_github_updates', $enabled ? '1' : '0' );
+		if ( $previous !== snowlight_updates_enabled() ) {
+			delete_site_transient( 'snowlight_github_release_v1' );
+			delete_site_transient( 'update_themes' );
 		}
-		delete_site_transient( 'snowlight_github_release_v1' );
-		delete_site_transient( 'update_themes' );
-		if ( 'check' === $action && snowlight_updates_enabled() ) {
-			wp_update_themes();
+		return 'saved';
+	}
+	if ( ! snowlight_updates_enabled() ) {
+		return 'disabled';
+	}
+	// Manual checks are explicit and bypass the normal 6h/30m cache exactly once.
+	$release = snowlight_latest_release( true );
+	delete_site_transient( 'update_themes' );
+	if ( $release ) {
+		wp_update_themes();
+	}
+	return $release ? 'checked' : 'failed';
+}
+
+function snowlight_update_settings_post() {
+	if ( ! snowlight_update_settings_access() ) {
+		wp_die( esc_html__( '您没有更新主题的权限。', 'snowlight' ), '', array( 'response' => 403 ) );
+	}
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		wp_die( esc_html__( 'Invalid request.' ), '', array( 'response' => 405 ) );
+	}
+	check_admin_referer( 'snowlight_updates_configure' );
+	$action = isset( $_POST['snowlight_updates_action'] ) && is_string( $_POST['snowlight_updates_action'] ) ? sanitize_key( wp_unslash( $_POST['snowlight_updates_action'] ) ) : '';
+	if ( ! in_array( $action, array( 'save', 'check' ), true ) || ( isset( $_POST['snowlight_github_updates'] ) && '1' !== $_POST['snowlight_github_updates'] ) ) {
+		wp_die( esc_html__( 'Invalid request.' ), '', array( 'response' => 400 ) );
+	}
+	$notice = snowlight_update_settings_apply( $action, isset( $_POST['snowlight_github_updates'] ) );
+	wp_safe_redirect( add_query_arg( 'sl_update_notice', $notice, snowlight_update_settings_url() ) );
+	exit;
+}
+add_action( 'admin_post_snowlight_update_settings', 'snowlight_update_settings_post' );
+
+function snowlight_update_settings_status() {
+	$record = snowlight_update_check_history();
+	if ( 'unchecked' === $record['status'] ) {
+		$cached = get_site_transient( 'snowlight_github_release_v1' );
+		if ( snowlight_valid_cached_release( $cached ) ) {
+			$record['version'] = $cached['version'];
+			$record['status'] = 'success';
+		} elseif ( 'unavailable' === $cached ) {
+			$record['status'] = 'http';
 		}
 	}
+	$record['current'] = wp_get_theme( 'snowlight' )->get( 'Version' );
+	$record['enabled'] = snowlight_updates_enabled();
+	if ( ! $record['enabled'] ) {
+		$record['state'] = 'disabled';
+	} elseif ( 'success' === $record['status'] && '' !== $record['version'] ) {
+		$record['state'] = version_compare( $record['version'], $record['current'], '>' ) ? 'available' : 'latest';
+	} else {
+		$record['state'] = 'unchecked' === $record['status'] ? 'unchecked' : 'failed';
+	}
+	return $record;
+}
+
+function snowlight_update_settings_render() {
+	if ( ! snowlight_update_settings_access() ) {
+		wp_die( esc_html__( '您没有更新主题的权限。', 'snowlight' ), '', array( 'response' => 403 ) );
+	}
+	$info = snowlight_update_settings_status();
+	$states = array(
+		'disabled' => __( '已禁用', 'snowlight' ), 'available' => __( '有新版本', 'snowlight' ),
+		'latest' => __( '已是最新版本', 'snowlight' ), 'unchecked' => __( '尚未检查', 'snowlight' ),
+		'failed' => __( '查询失败', 'snowlight' ),
+	);
+	$issues = array(
+		'forbidden' => __( 'GitHub 拒绝请求（HTTP 403），可能达到请求频率限制。', 'snowlight' ),
+		'rate_limit' => __( 'GitHub 请求频率受限（HTTP 429），请稍后重试。', 'snowlight' ),
+		'timeout' => __( '连接 GitHub 超时，请稍后重试。', 'snowlight' ),
+		'network' => __( '暂时无法连接 GitHub，请检查服务器网络。', 'snowlight' ),
+		'format' => __( 'GitHub 返回的版本或发行文件格式不符合要求。', 'snowlight' ),
+		'not_found' => __( '未找到公开稳定版本（HTTP 404）。', 'snowlight' ),
+		'http' => __( 'GitHub 暂时无法提供版本信息，请稍后重试。', 'snowlight' ),
+	);
+	$notice = isset( $_GET['sl_update_notice'] ) && is_string( $_GET['sl_update_notice'] ) ? sanitize_key( wp_unslash( $_GET['sl_update_notice'] ) ) : '';
+	$messages = array( 'saved' => __( '更新设置已保存。', 'snowlight' ), 'checked' => __( '已完成 GitHub 版本检查。', 'snowlight' ), 'failed' => __( '本次检查未成功，未更改已安装版本。', 'snowlight' ), 'disabled' => __( '请先启用版本检查并保存设置。', 'snowlight' ) );
 	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'SnowLight 更新', 'snowlight' ); ?></h1>
-		<p><?php esc_html_e( '仅检查官方 GitHub 稳定版本。安装与可选的自动更新由 WordPress 管理。', 'snowlight' ); ?></p>
-		<form method="post">
-			<?php wp_nonce_field( 'snowlight_updates_configure' ); ?>
-			<p><label><input type="checkbox" name="snowlight_github_updates" value="1" <?php checked( snowlight_updates_enabled() ); ?>> <?php esc_html_e( '检查稳定版本更新', 'snowlight' ); ?></label></p>
-			<p><button type="submit" class="button button-primary" name="snowlight_updates_action" value="save"><?php esc_html_e( 'Save Changes' ); ?></button>
-			<button type="submit" class="button" name="snowlight_updates_action" value="check"><?php esc_html_e( 'Check Again' ); ?></button>
-			<a class="button" href="<?php echo esc_url( self_admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( 'WordPress 更新', 'snowlight' ); ?></a></p>
-		</form>
+	<p class="description"><?php esc_html_e( '仅检查 SnowLight 的 GitHub 官方稳定版；安装与自动更新仍由 WordPress 管理。', 'snowlight' ); ?></p>
+	<?php if ( isset( $messages[ $notice ] ) ) : ?>
+	<div class="notice <?php echo in_array( $notice, array( 'failed', 'disabled' ), true ) ? 'notice-warning' : 'notice-success'; ?> inline" role="status"><p><?php echo esc_html( $messages[ $notice ] ); ?></p></div>
+	<?php endif; ?>
+	<div class="sl-admin-summary">
+		<div class="sl-admin-card"><span><?php esc_html_e( '当前版本', 'snowlight' ); ?></span><strong><?php echo esc_html( $info['current'] ); ?></strong></div>
+		<div class="sl-admin-card"><span><?php esc_html_e( '最近查到的稳定版', 'snowlight' ); ?></span><strong><?php echo esc_html( $info['version'] ?: '—' ); ?></strong></div>
+		<div class="sl-admin-card"><span><?php esc_html_e( '检查状态', 'snowlight' ); ?></span><strong><?php echo esc_html( $states[ $info['state'] ] ); ?></strong></div>
 	</div>
+	<?php if ( $info['checked_at'] ) : ?><p class="description"><?php echo esc_html( sprintf( __( '上次检查：%s', 'snowlight' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $info['checked_at'] ) ) ); ?></p><?php endif; ?>
+	<?php if ( 'failed' === $info['state'] && isset( $issues[ $info['status'] ] ) ) : ?><div class="notice notice-warning inline"><p><?php echo esc_html( $issues[ $info['status'] ] ); ?></p></div><?php endif; ?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="snowlight_update_settings">
+		<?php wp_nonce_field( 'snowlight_updates_configure' ); ?>
+		<div class="sl-admin-field">
+			<div class="sl-admin-field-copy"><label for="sl-github-updates"><?php esc_html_e( '检查稳定版本更新', 'snowlight' ); ?></label><p><?php esc_html_e( '关闭后不再向 GitHub 查询 SnowLight 版本，也不会通过此更新源升级。', 'snowlight' ); ?></p></div>
+			<div class="sl-admin-field-input"><label><input id="sl-github-updates" type="checkbox" name="snowlight_github_updates" value="1" <?php checked( $info['enabled'] ); ?>> <?php esc_html_e( '开启', 'snowlight' ); ?></label></div>
+		</div>
+		<div class="sl-admin-save"><button type="submit" class="button button-primary" name="snowlight_updates_action" value="save"><?php esc_html_e( '保存更改', 'snowlight' ); ?></button></div>
+	</form>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="snowlight_update_settings">
+		<?php wp_nonce_field( 'snowlight_updates_configure' ); ?>
+		<div class="sl-admin-links"><button type="submit" class="button" name="snowlight_updates_action" value="check" <?php disabled( ! $info['enabled'] ); ?>><?php esc_html_e( '检查更新', 'snowlight' ); ?></button>
+			<a class="button" href="<?php echo esc_url( is_multisite() ? network_admin_url( 'update-core.php' ) : admin_url( 'update-core.php' ) ); ?>"><?php esc_html_e( '前往 WordPress 更新页', 'snowlight' ); ?></a></div>
+		<p class="description"><?php esc_html_e( '检查更新不会下载安装；如有新版本，请在 WordPress 更新页安装。', 'snowlight' ); ?></p>
+	</form>
 	<?php
 }

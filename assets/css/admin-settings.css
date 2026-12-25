@@ -92,4 +92,14 @@
 
 .sl-admin .sl-admin-migration h3{margin:12px 0 6px;color:#1d2327}.sl-admin .sl-admin-migration li{overflow-wrap:anywhere}.sl-admin .sl-admin-migration code{font-size:12px;white-space:normal}
 .sl-admin-gallery-preview{display:flex;flex-wrap:wrap;gap:6px}.sl-admin-gallery-preview img{width:60px;height:48px;object-fit:cover;border-radius:7px}
-.sl-admin-field[hidden]{display:none!important}
+.sl-admin-field[hidden],.sl-admin-sync-note[hidden]{display:none!important}
+.sl-admin-field--invalid{background:#fdf3f3;border-radius:10px;padding-inline:12px}
+.sl-admin-sync-note{margin:12px 0;padding:12px 15px;border:1px solid var(--sl-a-border);border-left:4px solid var(--sl-a-accent);border-radius:10px;background:var(--sl-a-bg)}
+.sl-admin-sync-note--warn{border-left-color:#c97a16;background:#fff8ec}
+.sl-admin-sync-note p{margin:0;color:var(--sl-a-text);font-size:13px;line-height:1.55}
+.sl-admin-sync-note p+p{margin-top:6px}
+@media(prefers-color-scheme:dark){
+ .sl-admin-field--invalid{background:#342026}
+ .sl-admin-sync-note--warn{border-left-color:#f0b85c;background:#2f271a}
+ .sl-admin-sync-note p{color:var(--sl-a-text)}
+}
