@@ -6,7 +6,7 @@
   <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg" width="100%">
 </picture>
 
-SnowLight is a WordPress theme for personal blogs and portfolios. Soft snow-blue accents, frosted glass, and generous reading layouts give it a quiet look. It pairs a customizable appearance with a lightweight frontend.
+SnowLight is a modern WordPress theme for personal blogs and portfolios, built with a performance-first design and actively maintained security. Soft snow-blue accents, frosted glass, and airy reading layouts keep the look calm, while appearance, analytics, and AI features stay opt-in.
 
 Neon and Astra 6.3 assisted development; the author is responsible for design, testing, and maintenance.
 
@@ -14,7 +14,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.en.png) · [Promotional cover](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [Full-screen cover preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.en.png) · [Mobile full-screen preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
 
-> **1.2.7** · Stable release
+> **1.2.8** · Stable release
 
 ## Features
 
@@ -25,20 +25,20 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 - **Avatars & optional static CDN**: Existing avatar plugins take priority; when none is active, users with upload permission can pick and square-crop a Media Library avatar on their profile without touching the original file. Native avatars follow WordPress and existing plugin settings. Optional jsDelivr (pinned to stable release tags) or custom HTTPS static CDN is off by default and serves only SHA-256-verified non-critical enhancement assets with SRI and same-origin fallback; core first-paint assets always stay local.
 - **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
 - **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, cumulative counts stored in WordPress post metadata), Google Analytics 4, or both (external analytics require visitor consent).
-- **Optional AI**: Cached async summaries and term annotations using one shared API and separate prompts, with batch management and manual editing. Saves stay non-blocking, visitors never hit the model directly, and API keys live encrypted on the server or in `wp-config.php`.
-- **Lightweight**: Route-aware prebuilt CSS/JS, system fonts, responsive images and lazy loading. No external fonts, frontend framework or page-cache plugin required; respects reduced-motion preferences.
-- **Security & privacy**: Analytics and automatic AI generation are off by default. Admin actions check capabilities and nonces; AI uses a restricted, server-side HTTPS endpoint. See the [testing and deployment notes](docs/usage.md).
+- **Optional AI features**: Cached async summaries and term annotations with shared provider settings (including custom OpenAI Chat-compatible endpoints) and an explicit API test that runs only against saved settings. Summaries and annotations have separate prompts and separate per-article generation modes, with batch management and manual editing; saves stay non-blocking, the glossary uses progressive enhancement at 6 items per page, visitors never contact the model directly, and API keys stay encrypted on the server or in `wp-config.php`.
+- **Lightweight**: Route-aware prebuilt CSS/JS, system fonts, responsive images, and lazy loading. No external fonts or frontend framework required, and it runs smoothly even without a page-cache plugin; respects reduced-motion preferences.
+- **Security & privacy**: Analytics and automatic AI generation are off by default. Admin actions check capabilities and nonces, and AI requests use a restricted, server-side HTTPS endpoint with maintained security boundaries. See the [testing and deployment notes](docs/usage.md).
 - **UI languages**: Simplified Chinese, Traditional Chinese, English, and Japanese.
 
 ## Installation
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-v1.2.7.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-php83-v1.2.8.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 
-Requirements: WordPress 6.0+ and PHP 7.4+. Currently tested on WordPress 7.2 and PHP 8.4. Back up an existing site before changing themes.
+Requirements: WordPress 6.0+ and PHP 8.3+ (latest patched PHP 8.4 or 8.5 recommended). Full testing currently covers WordPress 7.2 and PHP 8.4 only. To upgrade from 1.2.7 or earlier, back up the site, check PHP and upload the new ZIP manually.
 
 Optional dev commands: `npm ci`, `npm run build`, `npm run check` (Node.js is not needed to deploy).
 

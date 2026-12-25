@@ -8,9 +8,158 @@
   const tools = document.querySelector('.sl-tools');
   const header = document.querySelector('.site-header');
   const narrow = matchMedia('(max-width: 959px)');
+  let closeAppearancePanel = null;
+  let closeHeaderOverlays = null;
+  const toolsTopBtn = tools ? tools.querySelector('.sl-tools__top') : null;
+  const toolsAppearanceBtn = tools
+    ? (tools.querySelector('.sl-tools__appearance') || tools.querySelector('button[aria-controls="sl-appearance"]'))
+    : null;
+  const quickScrollReducedMotionMQ = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  const quickScrollKeys = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'PageUp', 'PageDown', 'Home', 'End', ' '
+  ]);
+  const quickScrollCaptureOpts = { passive: true, capture: true };
+  let quickScrollRaf = 0;
+  let quickScrollActive = false;
+  let quickScrollLastY = 0;
+  let supportsInstantScroll;
+
+  function setScrollTopInstant(y) {
+    if (supportsInstantScroll !== false) {
+      try {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        supportsInstantScroll = true;
+        return;
+      } catch {
+        supportsInstantScroll = false;
+      }
+    }
+    const prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(window.scrollX, y);
+    root.style.scrollBehavior = prevBehavior;
+  }
+
+  function onQuickScrollKeydown(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || !quickScrollKeys.has(e.key)) return;
+    const target = e.target;
+    if (target instanceof Element && (target.isContentEditable || target.closest('input, textarea, select'))) return;
+    cancelQuickScroll();
+  }
+
+  function onQuickScrollVisibility() {
+    if (document.hidden) cancelQuickScroll();
+  }
+
+  function cancelQuickScroll() {
+    if (quickScrollRaf) {
+      cancelAnimationFrame(quickScrollRaf);
+      quickScrollRaf = 0;
+    }
+    if (!quickScrollActive) return;
+    quickScrollActive = false;
+    window.removeEventListener('wheel', cancelQuickScroll, quickScrollCaptureOpts);
+    window.removeEventListener('touchstart', cancelQuickScroll, quickScrollCaptureOpts);
+    window.removeEventListener('keydown', onQuickScrollKeydown, quickScrollCaptureOpts);
+    window.removeEventListener('popstate', cancelQuickScroll);
+    window.removeEventListener('hashchange', cancelQuickScroll);
+    window.removeEventListener('pagehide', cancelQuickScroll);
+    document.removeEventListener('visibilitychange', onQuickScrollVisibility);
+  }
+
+  function getScrollTopOffset(target) {
+    const rootStyle = window.getComputedStyle(root);
+    const scrollPaddingTop = parseFloat(rootStyle.scrollPaddingTop) || 0;
+    const scrollMarginTop = target ? (parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0) : 0;
+    let fixedTop = 0;
+    const adminBar = document.getElementById('wpadminbar');
+    if (adminBar) {
+      const adminStyle = window.getComputedStyle(adminBar);
+      const adminRect = adminBar.getBoundingClientRect();
+      if (adminStyle.position === 'fixed' && adminStyle.display !== 'none' &&
+          adminStyle.visibility !== 'hidden' && adminRect.height > 0 && adminRect.bottom > 0) {
+        fixedTop = adminRect.bottom;
+      }
+    }
+    if (header) {
+      const headerStyle = window.getComputedStyle(header);
+      const headerRect = header.getBoundingClientRect();
+      if ((headerStyle.position === 'fixed' || headerStyle.position === 'sticky') &&
+          headerStyle.display !== 'none' && headerStyle.visibility !== 'hidden' && headerRect.height > 0) {
+        const headerBottom = (!header.classList.contains('sl-away') && headerRect.top >= 0)
+          ? headerRect.bottom
+          : Math.max((parseFloat(headerStyle.top) || 0) + (parseFloat(headerStyle.marginTop) || 0), fixedTop) + headerRect.height;
+        if (headerBottom > fixedTop) fixedTop = headerBottom;
+      }
+    }
+    return Math.max(scrollPaddingTop + scrollMarginTop, fixedTop + 12);
+  }
+
+  function quickScrollTo(destY, immediate = false) {
+    cancelQuickScroll();
+    const maxScrollY = Math.max(0, root.scrollHeight - window.innerHeight);
+    const targetY = Math.min(maxScrollY, Math.max(0, Math.round(destY)));
+    const startY = window.scrollY;
+    const delta = targetY - startY;
+    if (Math.abs(delta) < 1) {
+      if (startY !== targetY) setScrollTopInstant(targetY);
+      return;
+    }
+    if (immediate || quickScrollReducedMotionMQ?.matches || typeof requestAnimationFrame !== 'function') {
+      setScrollTopInstant(targetY);
+      return;
+    }
+    const duration = Math.min(340, Math.max(180, Math.round(160 + Math.sqrt(Math.abs(delta)) * 3.2)));
+    let startTime = null;
+    quickScrollActive = true;
+    quickScrollLastY = startY;
+    window.addEventListener('wheel', cancelQuickScroll, quickScrollCaptureOpts);
+    window.addEventListener('touchstart', cancelQuickScroll, quickScrollCaptureOpts);
+    window.addEventListener('keydown', onQuickScrollKeydown, quickScrollCaptureOpts);
+    window.addEventListener('popstate', cancelQuickScroll);
+    window.addEventListener('hashchange', cancelQuickScroll);
+    window.addEventListener('pagehide', cancelQuickScroll);
+    document.addEventListener('visibilitychange', onQuickScrollVisibility);
+
+    const step = (now) => {
+      quickScrollRaf = 0;
+      if (!quickScrollActive) return;
+      if (quickScrollReducedMotionMQ?.matches) {
+        cancelQuickScroll();
+        setScrollTopInstant(targetY);
+        return;
+      }
+      if (Math.abs(window.scrollY - quickScrollLastY) > 3) {
+        cancelQuickScroll();
+        return;
+      }
+      if (startTime === null) startTime = now;
+      const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const nextY = progress >= 1 ? targetY : Math.round(startY + delta * eased);
+      setScrollTopInstant(nextY);
+      quickScrollLastY = window.scrollY;
+      if (progress >= 1) {
+        cancelQuickScroll();
+        return;
+      }
+      quickScrollRaf = requestAnimationFrame(step);
+    };
+    quickScrollRaf = requestAnimationFrame(step);
+  }
+
+  function quickScrollToTarget(target) {
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const offset = getScrollTopOffset(target);
+    quickScrollTo(rect.top + window.scrollY - offset);
+  }
   if (tools) {
-    const button = tools.querySelector('.sl-tools__appearance') || tools.querySelector('button[aria-controls="sl-appearance"]');
-    const topBtn = tools.querySelector('.sl-tools__top');
+    const button = toolsAppearanceBtn;
+    const topBtn = toolsTopBtn;
     const panel = tools.querySelector('fieldset');
     const key = 'snowlight.scheme';
     const reduceMotionMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,8 +188,13 @@
     if (panel && 'inert' in panel) panel.inert = panel.hidden;
     tools.hidden = false;
     if (button && panel) {
+      closeAppearancePanel = () => {
+        if (!panel.hidden) toggle(false);
+      };
       button.addEventListener('click', () => {
-        toggle(panel.hidden);
+        const opening = panel.hidden;
+        if (opening) closeHeaderOverlays?.();
+        toggle(opening);
       });
       panel.addEventListener('change', event => {
         const target = event.target;
@@ -76,7 +230,7 @@
       topBtn.hidden = false;
       if ('inert' in topBtn) topBtn.inert = true;
       function transferTopFocus() {
-        const target = document.querySelector('.skip-link, .site-title a, header a[href], main') || document.body;
+        const target = header || document.querySelector('main') || document.body;
         if (!target) return;
         const needsTabIndex = !target.matches('a[href], button, input, select, textarea, [tabindex]');
         if (needsTabIndex) {
@@ -109,12 +263,14 @@
       window.addEventListener('scroll', onTopScroll, { passive: true });
       window.addEventListener('resize', onTopResize, { passive: true });
       window.addEventListener('pageshow', onTopResize);
-      topBtn.addEventListener('click', () => {
+      topBtn.addEventListener('click', (event) => {
         if (!topVisible) return;
         if (panel && !panel.hidden) toggle(false);
         const wasFocused = document.activeElement === topBtn || topBtn.contains(document.activeElement);
-        window.scrollTo({ top: 0, behavior: reduceMotionMQ.matches ? 'auto' : 'smooth' });
-        if (wasFocused) transferTopFocus();
+        quickScrollTo(0, reduceMotionMQ.matches);
+        // Only keyboard / assistive activation needs a new focus destination.
+        if (!event.detail) transferTopFocus();
+        else if (wasFocused) topBtn.blur();
       });
     }
   }
@@ -259,6 +415,149 @@
   }
   let wasRefNavOpen = false;
   let navCloseState = null;
+  const isRefInner = header.classList.contains('site-header--reference-inner');
+  let navViewportBound = false;
+  let navReturnY = null;
+  function restoreNavScroll() {
+    if (navReturnY !== null && Math.abs(window.scrollY - navReturnY) > 1) {
+      setScrollTopInstant(navReturnY);
+    }
+  }
+  // A menu link owns its destination. Do not restore the reading position over it.
+  siteNav?.addEventListener('click', e => {
+    if (navViewportBound && e.target.closest('a[href]') && !e.defaultPrevented &&
+        !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) navReturnY = null;
+  });
+
+  let navViewportRaf = 0;
+  let navVvOffsetApplied = 0;
+  let lastNavMaxH = '';
+  let lastHeaderMaxH = '';
+  let lastNavVvTop = '';
+  let lastNavSafeBottom = '';
+  function clearNavViewportVars() {
+    if (navViewportRaf) {
+      cancelAnimationFrame(navViewportRaf);
+      navViewportRaf = 0;
+    }
+    navVvOffsetApplied = 0;
+    if (lastNavMaxH) {
+      header.style.removeProperty('--sl-nav-max-h');
+      lastNavMaxH = '';
+    }
+    if (lastHeaderMaxH) {
+      header.style.removeProperty('--sl-nav-header-max-h');
+      lastHeaderMaxH = '';
+    }
+    if (lastNavVvTop) {
+      header.style.removeProperty('--sl-nav-vv-top');
+      lastNavVvTop = '';
+    }
+    if (lastNavSafeBottom) {
+      header.style.removeProperty('--sl-nav-safe-bottom');
+      lastNavSafeBottom = '';
+    }
+    header.classList.remove('sl-ref-vv-shifted');
+  }
+  function syncNavViewport() {
+    navViewportRaf = 0;
+    if (!isRefHome || desktopMenu.matches || !navToggle?.checked) {
+      clearNavViewportVars();
+      return;
+    }
+    const vv = window.visualViewport;
+    const scale = vv ? vv.scale : 1;
+    if (vv && Number.isFinite(scale) && scale > 1.05) {
+      clearNavViewportVars();
+      return;
+    }
+    const vvHeight = vv ? vv.height : window.innerHeight;
+    const vvOffsetTop = vv ? Math.max(0, vv.offsetTop) : 0;
+    if (!Number.isFinite(vvHeight) || vvHeight <= 0) return;
+
+    const headerRect = header.getBoundingClientRect();
+    const baseHeaderTop = headerRect.top - navVvOffsetApplied;
+    const desiredVvOffset = Math.max(0, Math.round(vvOffsetTop - Math.max(0, baseHeaderTop)));
+    const effectiveHeaderTopInVV = (baseHeaderTop + desiredVvOffset) - vvOffsetTop;
+
+    const nextVvTop = desiredVvOffset > 0 ? desiredVvOffset + 'px' : '';
+    if (nextVvTop !== lastNavVvTop) {
+      lastNavVvTop = nextVvTop;
+      navVvOffsetApplied = desiredVvOffset;
+      if (nextVvTop) {
+        header.style.setProperty('--sl-nav-vv-top', nextVvTop);
+        header.classList.add('sl-ref-vv-shifted');
+      } else {
+        header.style.removeProperty('--sl-nav-vv-top');
+        header.classList.remove('sl-ref-vv-shifted');
+      }
+    } else {
+      navVvOffsetApplied = desiredVvOffset;
+    }
+
+    if (vv && vvHeight >= window.innerHeight - 2 && !vvOffsetTop) restoreNavScroll();
+    const kbOpen = Boolean(vv && (window.innerHeight - vvHeight) > 120);
+    const nextSafeBottom = kbOpen ? '0px' : '';
+    if (nextSafeBottom !== lastNavSafeBottom) {
+      lastNavSafeBottom = nextSafeBottom;
+      if (nextSafeBottom) header.style.setProperty('--sl-nav-safe-bottom', nextSafeBottom);
+      else header.style.removeProperty('--sl-nav-safe-bottom');
+    }
+
+    if (isRefInner) {
+      const navAvailable = Math.max(44, Math.floor(vvHeight - (effectiveHeaderTopInVV + headerRect.height)));
+      const nextNavMaxH = navAvailable + 'px';
+      if (nextNavMaxH !== lastNavMaxH) {
+        lastNavMaxH = nextNavMaxH;
+        header.style.setProperty('--sl-nav-max-h', nextNavMaxH);
+      }
+    } else {
+      const headerAvailable = Math.max(88, Math.floor(vvHeight - Math.max(0, effectiveHeaderTopInVV)));
+      const nextHeaderMaxH = headerAvailable + 'px';
+      if (nextHeaderMaxH !== lastHeaderMaxH) {
+        lastHeaderMaxH = nextHeaderMaxH;
+        header.style.setProperty('--sl-nav-header-max-h', nextHeaderMaxH);
+      }
+    }
+  }
+  function scheduleNavViewport() {
+    if (!navViewportBound || navViewportRaf) return;
+    navViewportRaf = requestAnimationFrame(syncNavViewport);
+  }
+  function bindNavViewport() {
+    if (navViewportBound) {
+      scheduleNavViewport();
+      return;
+    }
+    cancelQuickScroll();
+    navReturnY = window.scrollY;
+    root.classList.add('sl-menu-open');
+    if (tools) tools.inert = true;
+    navViewportBound = true;
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleNavViewport, { passive: true });
+      window.visualViewport.addEventListener('scroll', scheduleNavViewport, { passive: true });
+    }
+    window.addEventListener('resize', scheduleNavViewport, { passive: true });
+    window.addEventListener('orientationchange', scheduleNavViewport, { passive: true });
+    scheduleNavViewport();
+  }
+  function unbindNavViewport() {
+    if (navViewportBound) {
+      navViewportBound = false;
+      root.classList.remove('sl-menu-open');
+      if (tools) tools.inert = false;
+      restoreNavScroll();
+      navReturnY = null;
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', scheduleNavViewport);
+        window.visualViewport.removeEventListener('scroll', scheduleNavViewport);
+      }
+      window.removeEventListener('resize', scheduleNavViewport);
+      window.removeEventListener('orientationchange', scheduleNavViewport);
+    }
+    clearNavViewportVars();
+  }
   function cancelNavClose() {
     if (navCloseState) {
       window.clearTimeout(navCloseState.timer);
@@ -399,16 +698,33 @@
     if (navOpen && accountDetails?.open) {
       accountDetails.open = false;
     }
+    if (navOpen) {
+      closeAppearancePanel?.();
+    }
     if (!desktopMenu.matches) {
       for (const entry of menuEntries) {
         if (!navOpen) entry.item.classList.remove('sl-submenu-open', 'sl-submenu-dismissed');
         syncMenuEntry(entry);
       }
     }
-    if (navOpen) reveal();
+    if (navOpen) {
+      reveal();
+      bindNavViewport();
+    } else {
+      unbindNavViewport();
+    }
   }
+  closeHeaderOverlays = () => {
+    if (accountDetails?.open) {
+      accountDetails.open = false;
+    }
+    if (isRefHome && navToggle?.checked) {
+      navToggle.checked = false;
+      syncRefNavState();
+    }
+  };
   header.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     if (tools && !tools.querySelector('fieldset')?.hidden) return;
     if (accountDetails?.open) {
       e.preventDefault();
@@ -451,7 +767,17 @@
     }
   });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || e.defaultPrevented || !desktopMenu.matches || header.contains(e.target)) return;
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing || e.keyCode === 229 || header.contains(e.target)) return;
+    if (!desktopMenu.matches) {
+      // Dismissing a virtual keyboard can leave focus on the document.
+      if (navViewportBound && navToggle?.checked && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        closeHeaderOverlays();
+        navToggle.focus({ preventScroll: true });
+        reveal();
+      }
+      return;
+    }
     const opened = menuEntries.filter(entry => isSubmenuVisible(entry, false));
     if (!opened.length) return;
     e.preventDefault();
@@ -510,6 +836,13 @@
     syncMenuEntry(entry);
   }
   if (isRefHome && navToggle) {
+    // Native label activation scrolls the clipped checkbox into view before change.
+    header.querySelector('label.site-nav-toggle')?.addEventListener('click', e => {
+      if (desktopMenu.matches || e.defaultPrevented || e.target === navToggle || navToggle.disabled) return;
+      e.preventDefault();
+      navToggle.focus({ preventScroll: true });
+      navToggle.click();
+    });
     navToggle.addEventListener('change', syncRefNavState);
     syncRefNavState();
   }
@@ -622,6 +955,8 @@
   header.addEventListener('focusin', reveal);
   window.addEventListener('scroll', queue, {passive:true});
   window.addEventListener('resize', queue);
+  window.addEventListener('pagehide', unbindNavViewport);
+  window.addEventListener('pageshow', e => { if (e.persisted) syncRefNavState(); });
   window.addEventListener('pageshow', () => { syncRefNavState(); reveal(); update(); });
   update();
   root.classList.add('sl-enhanced');
@@ -948,8 +1283,27 @@
         return targetId ? document.getElementById(targetId) : null;
       };
 
+      const pushTocHash = (link) => {
+        const nextHash = link.getAttribute('href');
+        if (!nextHash || nextHash.length <= 1) return;
+        const nextRaw = nextHash.slice(1);
+        let currentDecoded = location.hash.slice(1);
+        let nextDecoded = nextRaw;
+        try { currentDecoded = decodeURIComponent(currentDecoded); } catch {}
+        try { nextDecoded = decodeURIComponent(nextRaw); } catch {}
+        if (location.hash.length > 1 && currentDecoded === nextDecoded) return;
+        try {
+          history.pushState(history.state, '', location.href.split('#')[0] + nextHash);
+        } catch {}
+      };
+
+      let pendingTocFocusTimer = 0;
       const focusTocTarget = (target) => {
         if (!target) return;
+        if (pendingTocFocusTimer) {
+          clearTimeout(pendingTocFocusTimer);
+          pendingTocFocusTimer = 0;
+        }
         if (!target.hasAttribute('tabindex')) {
           target.setAttribute('tabindex', '-1');
           target.addEventListener(
@@ -962,8 +1316,11 @@
         }
         target.focus({ preventScroll: true });
         if (document.activeElement !== target) {
-          setTimeout(() => {
-            if (target.isConnected) target.focus({ preventScroll: true });
+          pendingTocFocusTimer = setTimeout(() => {
+            pendingTocFocusTimer = 0;
+            if (target.isConnected && document.activeElement !== target) {
+              target.focus({ preventScroll: true });
+            }
           }, 0);
         }
       };
@@ -977,18 +1334,26 @@
 
         const target = resolveTocTarget(link);
         if (target) {
+          e.preventDefault();
           const idx = tocIdToIndex.get(target.id);
           if (idx !== undefined) setActiveTocIndex(idx);
+          pushTocHash(link);
           focusTocTarget(target);
+          quickScrollToTarget(target);
         }
       });
 
-      var headerNavCheckbox = header && header.querySelector('.site-nav-checkbox');
+      var isSingleToc = Boolean(
+        document.body &&
+        document.body.classList.contains('single') &&
+        !document.body.classList.contains('home')
+      );
       var sourceTocNav = toc.querySelector('nav');
       var tocDialog = typeof HTMLDialogElement === 'function' ? document.createElement('dialog') : null;
       if (
-        header &&
-        headerNavCheckbox &&
+        isSingleToc &&
+        tools &&
+        toolsAppearanceBtn &&
         sourceTocNav &&
         tocDialog &&
         typeof tocDialog.showModal === 'function' &&
@@ -998,11 +1363,12 @@
         var tocMq = window.matchMedia('(width < 960px)');
         var tocTrigger = document.createElement('button');
         tocTrigger.type = 'button';
-        tocTrigger.className = 'toc-dialog-trigger';
+        tocTrigger.className = 'sl-tools__btn toc-dialog-trigger';
         tocTrigger.setAttribute('aria-haspopup', 'dialog');
         tocTrigger.setAttribute('aria-expanded', 'false');
         tocTrigger.setAttribute('aria-label', t('tocAriaLabel', '文章目录'));
         tocTrigger.title = t('tocTitle', '目录');
+        tocTrigger.hidden = !tocMq.matches;
 
         var svgNs = 'http://www.w3.org/2000/svg';
         var tocIcon = document.createElementNS(svgNs, 'svg');
@@ -1025,7 +1391,11 @@
         );
         tocIcon.append(tocIconPath);
         tocTrigger.append(tocIcon);
-        headerNavCheckbox.before(tocTrigger);
+        if (toolsTopBtn && toolsTopBtn.parentElement === tools) {
+          toolsTopBtn.after(tocTrigger);
+        } else {
+          toolsAppearanceBtn.before(tocTrigger);
+        }
 
         tocDialog.className = 'toc-dialog';
         tocDialog.setAttribute('aria-label', t('tocAriaLabel', '文章目录'));
@@ -1091,7 +1461,9 @@
 
 
         tocTrigger.addEventListener('click', function () {
-          if (!tocMq.matches || tocDialog.open) return;
+          if (!tocMq.matches || tocTrigger.hidden || tocDialog.open) return;
+          closeAppearancePanel?.();
+          closeHeaderOverlays?.();
           skipRestoreTocFocus = false;
           restoreDesktopTocFocusOnClose = false;
           tocDialog.showModal();
@@ -1133,6 +1505,9 @@
 
           var target = resolveTocTarget(link);
           skipRestoreTocFocus = Boolean(target);
+          if (target) {
+            e.preventDefault();
+          }
           if (tocDialog.open) {
             tocDialog.close();
           }
@@ -1140,13 +1515,15 @@
           if (target) {
             var idx = tocIdToIndex.get(target.id);
             if (idx !== undefined) setActiveTocIndex(idx);
+            pushTocHash(link);
             focusTocTarget(target);
+            quickScrollToTarget(target);
           }
         });
 
         tocDialog.addEventListener('close', function () {
           tocTrigger.setAttribute('aria-expanded', 'false');
-          var shouldRestore = !skipRestoreTocFocus && tocMq.matches;
+          var shouldRestore = !skipRestoreTocFocus && tocMq.matches && !tocTrigger.hidden;
           var shouldRestoreDesktop = restoreDesktopTocFocusOnClose && !tocMq.matches;
           skipRestoreTocFocus = false;
           restoreDesktopTocFocusOnClose = false;
@@ -1158,6 +1535,7 @@
         });
 
         function onTocViewportChange(e) {
+          tocTrigger.hidden = !e.matches;
           if (!e.matches && tocDialog.open) {
             skipRestoreTocFocus = true;
             restoreDesktopTocFocusOnClose = true;

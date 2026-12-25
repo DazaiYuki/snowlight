@@ -28,7 +28,7 @@ function snowlight_annotation_current($post){
 }
 function snowlight_annotation_display($post){
     static $cache=array();
-    if(!$post instanceof WP_Post||!get_theme_mod('snowlight_ai_annotation_show',true))return array();
+    if(!snowlight_ai_allowed($post,'annotation',snowlight_ai_config()))return array();
     if(!isset($cache[$post->ID]))$cache[$post->ID]=snowlight_annotation_current($post);
     return $cache[$post->ID];
 }
@@ -37,10 +37,10 @@ function snowlight_annotation_status($id,$hash,$state,$error='',$attempt=0){
 }
 function snowlight_annotation_queue($post,$manual=false,$delay=35){
     $config=snowlight_ai_config();
-    if(!snowlight_ai_eligible($post,$config)||(!$manual&&!$config['annotation_auto'])||!snowlight_ai_key($config)||!$config['endpoint']||!$config['model'])return false;
+    if(!snowlight_ai_eligible($post,$config,'annotation')||(!$manual&&!snowlight_ai_auto_for($post,'annotation',$config))||!snowlight_ai_key($config)||!$config['endpoint']||!$config['model'])return false;
     $hash=snowlight_ai_fingerprint($post);$state=get_post_meta($post->ID,'_snowlight_ai_annotation_state',true);
     if(!$manual&&hash_equals($hash,(string)get_post_meta($post->ID,'_snowlight_ai_annotation_hash',true))&&is_array($state)&&'ready'===($state['state']??''))return true;
-    if(snowlight_ai_queue_pending('snowlight_annotation_run',$post->ID,$hash,$state,$config['annotation_auto'])){
+    if(snowlight_ai_queue_pending('snowlight_annotation_run',$post->ID,$hash,$state,snowlight_ai_auto_for($post,'annotation',$config))){
         if(!snowlight_ai_queue_active($state,$hash))snowlight_annotation_status($post->ID,$hash,'queued');
         return true;
     }
@@ -50,14 +50,15 @@ function snowlight_annotation_queue($post,$manual=false,$delay=35){
     snowlight_annotation_status($post->ID,$hash,'queued');return true;
 }
 add_action('wp_after_insert_post',static function($post_id,$post,$update,$before){
-    if(!snowlight_ai_config()['annotation_auto'])return;
-    if($before instanceof WP_Post&&$before->post_status===$post->post_status&&$before->post_content===$post->post_content&&$before->post_title===$post->post_title&&$before->post_password===$post->post_password)return;
+    if ('post'!==$post->post_type || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)) return;
+    $changed = snowlight_ai_mode_saved($post_id,'annotation');
+    if(!$changed && $before instanceof WP_Post&&$before->post_status===$post->post_status&&$before->post_content===$post->post_content&&$before->post_title===$post->post_title&&$before->post_password===$post->post_password)return;
     snowlight_annotation_queue($post,false);
 },11,4);
 function snowlight_annotation_run($id,$hash,$attempt=0,$manual=false){
     if(!is_string($hash)||!preg_match('/^[0-9a-f]{64}$/D',$hash))return;
     $post=get_post(absint($id));$config=snowlight_ai_config();
-    if(!snowlight_ai_eligible($post,$config)||!hash_equals($hash,snowlight_ai_fingerprint($post))||(!$manual&&!$config['annotation_auto']))return;
+    if(!snowlight_ai_eligible($post,$config,'annotation')||!hash_equals($hash,snowlight_ai_fingerprint($post))||(!$manual&&!snowlight_ai_auto_for($post,'annotation',$config)))return;
     $state=get_post_meta($id,'_snowlight_ai_annotation_state',true);
     if(!is_array($state)||($state['hash']??'')!==$hash||!in_array($state['state']??'',array('queued','running'),true))return;
     $token=snowlight_ai_lock($post->ID);
@@ -68,12 +69,12 @@ function snowlight_annotation_run($id,$hash,$attempt=0,$manual=false){
         // Recheck the job after acquiring the shared worker lock.
         clean_post_cache($id);$post=get_post($id);$config=snowlight_ai_config();
         $state=get_post_meta($id,'_snowlight_ai_annotation_state',true);
-        if(!is_array($state)||($state['hash']??'')!==$hash||!in_array($state['state']??'',array('queued','running'),true)||!snowlight_ai_eligible($post,$config)||!hash_equals($hash,snowlight_ai_fingerprint($post))||(!$manual&&!$config['annotation_auto']))return;
+        if(!is_array($state)||($state['hash']??'')!==$hash||!in_array($state['state']??'',array('queued','running'),true)||!snowlight_ai_eligible($post,$config,'annotation')||!hash_equals($hash,snowlight_ai_fingerprint($post))||(!$manual&&!snowlight_ai_auto_for($post,'annotation',$config)))return;
         snowlight_annotation_status($id,$hash,'running','',$attempt);
         $result=snowlight_ai_provider_raw($post,$config,$config['annotation_prompt']."\n".'Return a single JSON object mapping terms appearing in the article to plain-text explanations. Return {} if none qualify. No other output.');
         clean_post_cache($id);$latest=get_post($id);$current=snowlight_ai_config();
         $state=get_post_meta($id,'_snowlight_ai_annotation_state',true);
-        if(!is_array($state)||($state['hash']??'')!==$hash||'running'!==($state['state']??'')||!snowlight_ai_eligible($latest,$current)||!hash_equals($hash,snowlight_ai_fingerprint($latest))||(!$manual&&!$current['annotation_auto']))return;
+        if(!is_array($state)||($state['hash']??'')!==$hash||'running'!==($state['state']??'')||!snowlight_ai_eligible($latest,$current,'annotation')||!hash_equals($hash,snowlight_ai_fingerprint($latest))||(!$manual&&!snowlight_ai_auto_for($latest,'annotation',$current)))return;
         if(!is_wp_error($result)){
             $raw=trim($result);
             if(preg_match('/^\\x60{3}(?:json)?\s*(.*?)\s*\\x60{3}$/is',$raw,$match))$raw=$match[1];
@@ -98,7 +99,7 @@ add_action('wp_enqueue_scripts',static function(){
     $version=(string)wp_get_theme(get_template())->get('Version');
     snowlight_enqueue_optimized_style('snowlight-annotations','assets/css/annotations.css',array(),$version);
     snowlight_enqueue_optimized_script('snowlight-annotations','assets/js/annotations.js',array(),$version,array('in_footer'=>true,'strategy'=>'defer'));
-    wp_localize_script('snowlight-annotations','snowlightAnnotationsI18n',array('close'=>__('关闭','snowlight'),'explanation'=>__('术语解释','snowlight')));
+    wp_localize_script('snowlight-annotations','snowlightAnnotationsI18n',array('prev'=>__('上一页','snowlight'),'next'=>__('下一页','snowlight'),'pages'=>__('注解分页','snowlight'),'close'=>__('关闭','snowlight'),'explanation'=>__('术语解释','snowlight')));
 },28);
 function snowlight_annotation_render(){
     $items=snowlight_annotation_display(get_post());

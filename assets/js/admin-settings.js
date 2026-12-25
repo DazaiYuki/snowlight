@@ -143,12 +143,56 @@
     window.addEventListener('pageshow',syncFields);
     syncFields();
   }
-  var removeKey=document.getElementById('sl-ai-remove_key');
-  var apiKey=document.getElementById('sl-ai-key');
-  if(removeKey&&apiKey){
-    function syncKey(){disclose(apiKey.closest('.sl-admin-field'),!removeKey.checked,removeKey);}
-    removeKey.addEventListener('change',syncKey);
-    syncKey();
+  var provider=document.getElementById('sl-ai-provider');
+  if(provider){
+    var endpoint=document.getElementById('sl-ai-endpoint');
+    var custom=endpoint.value;
+    function syncProvider(){
+      var url=provider.options[provider.selectedIndex].dataset.url;
+      if(!endpoint.readOnly)custom=endpoint.value;
+      endpoint.value=url||custom;
+      endpoint.readOnly=!!url;
+    }
+    provider.disabled=false;
+    provider.addEventListener('change',syncProvider);
+    syncProvider();
+    var test=document.getElementById('sl-ai-test-btn');
+    var remove=document.getElementById('sl-ai-delete-btn');
+    var result=document.querySelector('.sl-ai-result');
+    test.closest('.sl-ai-actions').hidden=false;
+    test.addEventListener('click',async function(){
+      if(test.disabled)return;
+      test.disabled=true;
+      result.dataset.state='busy';
+      result.textContent=test.dataset.busy;
+      try{
+        var body=new FormData();
+        body.set('action','snowlight_ai_test');
+        body.set('_wpnonce',test.dataset.nonce);
+        var response=await fetch(test.form.getAttribute('action'),{method:'POST',credentials:'same-origin',body:body});
+        if(!response.ok)throw Error();
+        var data=await response.json();
+        if(typeof data.message!=='string'||typeof data.ok!=='boolean')throw Error();
+        result.dataset.state=data.ok?'success':'error';
+        result.textContent=data.message;
+      }catch(err){
+        result.dataset.state='error';
+        result.textContent=test.dataset.error;
+      }finally{test.disabled=false;}
+    });
+    if(remove)remove.addEventListener('click',function(){
+      if(!window.confirm(remove.dataset.confirm))return;
+      var form=document.createElement('form');
+      form.method='post';
+      form.action=remove.form.getAttribute('action');
+      var fields={action:'snowlight_ai_delete',_wpnonce:remove.dataset.nonce,confirm:'1'};
+      Object.keys(fields).forEach(function(name){
+        var input=document.createElement('input');
+        input.type='hidden';input.name=name;input.value=fields[name];form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+    });
   }
   var updates=document.getElementById('sl-github-updates');
   var check=document.querySelector('button[name="snowlight_updates_action"][value="check"]');

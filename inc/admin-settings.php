@@ -15,7 +15,7 @@ function snowlight_admin_tabs() {
         'comments' => array( __( '评论', 'snowlight' ), 'dashicons-admin-comments' ),
         'performance' => array( __( '性能', 'snowlight' ), 'dashicons-performance' ),
     );
-    if (current_user_can('manage_options')) $tabs['ai'] = array( __('AI 摘要','snowlight'), 'dashicons-format-aside' );
+    if (current_user_can('manage_options')) $tabs['ai'] = array( __('AI 功能','snowlight'), 'dashicons-format-aside' );
     if (snowlight_update_settings_access()) $tabs['updates'] = array( __('更新设置','snowlight'), 'dashicons-update' );
     return $tabs;
 }
@@ -78,6 +78,7 @@ function snowlight_admin_fields( $tab ) {
                 'site_icon' => $f( __( '站点图标', 'snowlight' ), 'media', 0, 'snowlight_admin_sanitize_site_icon', __( '浏览器标签与设备快捷方式使用的 WordPress 原生图标。建议选择至少 512×512 的正方形图片。', 'snowlight' ) ),
                 'snowlight_use_site_icon_as_logo' => $f( __( '站点标志', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox' ),
                 'custom_logo' => $f( __( '站点标志', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id', __( '自定义标志优先。未选图片时，默认使用站点图标；没有图标时显示站点名称。', 'snowlight' ) ),
+                'snowlight_home_share_image' => $f( __( '首页 SEO 预览图', 'snowlight' ), 'media', 0, 'snowlight_sanitize_home_share_image', __( '只用于首页分享，与封面和背景无关。启用 SEO 插件时请在插件中设置。Google 会自行选择预览图。', 'snowlight' ) ),
             );
             if ( ! current_user_can( 'manage_options' ) ) unset( $out['site_icon'] );
             return $out;
@@ -270,7 +271,7 @@ function snowlight_admin_fields( $tab ) {
             );
         case 'performance':
             return array(
-                'snowlight_cdn_mode' => $f( __( '静态资源加速（可选）', 'snowlight' ), 'select', 'local', 'snowlight_sanitize_cdn_mode', __( '默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。', 'snowlight' ), snowlight_cdn_mode_choices() ),
+                'snowlight_cdn_mode' => $f( __( '静态资源加速（可选）', 'snowlight' ), 'select', 'local', 'snowlight_sanitize_cdn_mode', __( '默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。', 'snowlight' ), snowlight_cdn_mode_choices() ),
                 'snowlight_cdn_custom_base' => $f( __( '自定义静态 CDN 前缀', 'snowlight' ), 'text', '', 'snowlight_sanitize_cdn_custom_base', __( '仅在选择“自定义 HTTPS 静态前缀”时生效。须为公网 HTTPS 地址（如 https://static.example.com/wp-content/themes/snowlight），仍仅分发经校验的非关键静态资源并启用 SRI 与本站回退。', 'snowlight' ) ),
             );
     }

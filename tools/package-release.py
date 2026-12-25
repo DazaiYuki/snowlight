@@ -39,6 +39,8 @@ RUNTIME = TOP | {
     'assets/css/showcase.min.css',
     'assets/css/site.css',
     'assets/css/site.min.css',
+    'assets/js/ai-editor.js',
+    'inc/ai-editor.php',
     'assets/js-manifest.php',
     'assets/js/admin-ai-manage.js',
     'assets/js/admin-profile-avatar.js',
@@ -113,7 +115,7 @@ assert args.preview or args.tag == "v" + version, "Tag must exactly match stable
 names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
 output = pathlib.Path(args.output).resolve()
 output.mkdir(parents=True, exist_ok=True)
-archive = output / f"snowlight-v{version}.zip"
+archive = output / f"snowlight-php83-v{version}.zip"
 # ZIP preserves DOS time in two-second units. Give each stable version a
 # reproducible stamp so extractors retaining mtimes change asset cache keys.
 # This is a version counter, not the build clock or publication date.

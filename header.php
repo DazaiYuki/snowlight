@@ -9,7 +9,17 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php wp_head(); ?>
+	<?php
+    $snowlight_share = snowlight_home_share_enabled();
+    $snowlight_buffer_level = ob_get_level();
+    if ( $snowlight_share ) ob_start();
+    wp_head();
+    if ( $snowlight_share && ob_get_level() === $snowlight_buffer_level + 1 ) {
+        $snowlight_head = ob_get_flush();
+        snowlight_home_share_meta( $snowlight_head );
+        unset( $snowlight_head );
+    }
+    ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>

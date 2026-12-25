@@ -1613,7 +1613,7 @@ function snowlight_render_home_showcase( $position = 'before_posts' ) {
 				: '(min-width: 48rem) 265px, (min-width: 32.5rem) 46vw, 94vw' );
 
 		echo '<div class="sl-showcase__grid">';
-		foreach ( $section['cards'] as $card ) {
+		foreach ( $section['cards'] as $card_index => $card ) {
 			$has_media = ( 'media' === $card['image_type'] && $card['image_id'] > 0 && '' !== $card['image_url'] )
 				|| ( 'external' === $card['image_type'] && '' !== $card['image_url'] );
 			$has_link  = '' !== $card['href'];
@@ -1645,6 +1645,9 @@ function snowlight_render_home_showcase( $position = 'before_posts' ) {
 			}
 
 			if ( $has_media ) {
+				$promote = 'before_posts' === $position && 0 === $sec_index && 0 === $card_index
+					&& function_exists( 'snowlight_compact_image_priority' ) && 'showcase' === snowlight_compact_image_priority();
+				$priority_attrs = $promote ? ' loading="eager" decoding="async" fetchpriority="high"' : ' loading="lazy" decoding="async" fetchpriority="low"';
 				$img_alt = $has_text ? '' : ( '' !== $section['title'] ? $section['title'] : __( '展示卡片图片', 'snowlight' ) );
 				echo '<div class="sl-showcase-card__media"' . ( '' === $img_alt ? ' aria-hidden="true"' : '' ) . '>';
 				if ( 'media' === $card['image_type'] ) {
@@ -1657,10 +1660,10 @@ function snowlight_render_home_showcase( $position = 'before_posts' ) {
 					if ( ! empty( $card['image_srcset'] ) ) {
 						$img_attrs .= ' srcset="' . esc_attr( $card['image_srcset'] ) . '" sizes="' . esc_attr( $sizes_attr ) . '"';
 					}
-					$img_attrs .= ' loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer"';
+					$img_attrs .= $priority_attrs . ' referrerpolicy="no-referrer"';
 					echo '<img' . $img_attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every attribute escaped above.
 				} else {
-					echo '<img class="sl-showcase-card__image" src="' . esc_url( $card['image_url'], array( 'https' ) ) . '" alt="' . esc_attr( $img_alt ) . '" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">';
+					echo '<img class="sl-showcase-card__image" src="' . esc_url( $card['image_url'], array( 'https' ) ) . '" alt="' . esc_attr( $img_alt ) . '"' . $priority_attrs . ' referrerpolicy="no-referrer">';
 				}
 				echo '</div>';
 			}

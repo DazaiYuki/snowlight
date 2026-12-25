@@ -1,6 +1,6 @@
 <?php
 /**
- * Cached AI article summaries. All provider requests run from WP-Cron, never
+ * Cached AI article summaries. Article generation runs from WP-Cron, never
  * from a post-save hook, an admin form submission or a reader's page.
  * @package Snowlight
  */
@@ -10,7 +10,7 @@ function snowlight_ai_defaults() {
     return array(
         'auto' => false,
         'annotation_auto' => false,
-        'annotation_prompt' => __( '只解释文章中真实出现、普通读者不容易理解且有助于理解文章的术语，避免常见词、重复项和剧透。最多 10 个，以文章语言返回 JSON 对象，键为原文术语，值为简洁解释，不添加 Markdown。', 'snowlight' ),
+        'annotation_prompt' => __( '读者具备普通阅读能力和基本的网络、游戏常识。只挑原文中理解内容确有门槛的专业术语、领域缩写或专有概念，如 CDN、Dust2 地图点位 LT。跳过常用词（如迁移、不稳定、显示异常）、从上下文就能理解或作者已解释的词。避免重复和剧透。最多 10 项，不设下限，没有合适的词就返回 {}。只输出 JSON 对象，以原文术语为键，用文章的语言简洁解释，不加 Markdown。', 'snowlight' ),
         'endpoint' => 'https://api.openai.com/v1/chat/completions',
         'model' => 'gpt-4o-mini',
         'prompt' => __( '用文章本身的语言，以简洁客观的文字概括原文核心内容。不编造事实，不添加标题或 Markdown，输出一段约 100–150 字的摘要。', 'snowlight' ),
@@ -24,6 +24,13 @@ function snowlight_ai_prompt_value($key,$value) {
     $defaults=snowlight_ai_defaults();
     if(!in_array($key,array('prompt','annotation_prompt'),true))return '';
     $value=is_string($value)?trim(sanitize_textarea_field($value)):'';
+    // Recognize only exact localized defaults saved by earlier versions.
+    if ( 'annotation_prompt' === $key && in_array( $value, array(
+        '只解释文章中真实出现、普通读者不容易理解且有助于理解文章的术语，避免常见词、重复项和剧透。最多 10 个，以文章语言返回 JSON 对象，键为原文术语，值为简洁解释，不添加 Markdown。',
+        'Explain only actual, unfamiliar terms that help readers understand the article. Avoid common words, repetition and spoilers. Return at most 10 entries as a JSON object in the article\'s language, using the original term as key and a concise explanation as value. No Markdown.',
+        '記事内の理解に役立つ難しい用語のみ説明し、一般語や重複、ネタバレは避けてください。最大10件、記事と同じ言語で元の用語をキー、簡潔な説明を値とする JSON オブジェクトを返してください。Markdown は不要です。',
+        '只解釋文章中真實出現、一般讀者不易理解且有助於理解文章的術語，避免常見詞、重複項及劇透。最多 10 個，以文章語言傳回 JSON 物件，鍵為原文術語，值為簡潔解釋，不加入 Markdown。',
+    ), true ) ) return $defaults[$key];
     return ''===$value?$defaults[$key]:$value;
 }
 function snowlight_ai_config() {
@@ -62,10 +69,9 @@ function snowlight_ai_endpoint( $url ) {
 function snowlight_ai_fingerprint( $post ) {
     return hash( 'sha256', $post->post_title . "\0" . $post->post_content );
 }
-function snowlight_ai_eligible( $post, $config ) {
-    if ( ! $post instanceof WP_Post || 'post' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password || wp_is_post_revision($post->ID) || wp_is_post_autosave($post->ID) ) return false;
-    $exclude = array_map('absint', preg_split('/[\s,，]+/u', (string)$config['exclude'], -1, PREG_SPLIT_NO_EMPTY) ?: array());
-    return ! in_array( $post->ID, $exclude, true ) && '' !== trim($post->post_content);
+function snowlight_ai_eligible( $post, $config, $kind = 'summary' ) {
+    return snowlight_ai_allowed( $post, $kind, $config ) && ! wp_is_post_revision( $post->ID )
+        && ! wp_is_post_autosave( $post->ID ) && '' !== trim( $post->post_content );
 }
 function snowlight_ai_plain( $text, $limit=1600 ) {
     if (!is_string($text)) return '';
@@ -73,7 +79,7 @@ function snowlight_ai_plain( $text, $limit=1600 ) {
     return function_exists('mb_substr') ? mb_substr($text,0,$limit,'UTF-8') : wp_html_excerpt($text,$limit,'');
 }
 function snowlight_ai_current_summary( $post ) {
-    if ( ! $post instanceof WP_Post || 'publish'!==$post->post_status || $post->post_password ) return '';
+    if ( ! snowlight_ai_allowed( $post, 'summary', snowlight_ai_config() ) ) return '';
     $hash=get_post_meta($post->ID,'_snowlight_ai_summary_hash',true);
     if (is_string($hash) && ''!==$hash && !hash_equals($hash,snowlight_ai_fingerprint($post))) return '';
     // Read legacy Iro data directly, and preserve its meta key across theme switches.
@@ -130,11 +136,11 @@ function snowlight_ai_status( $post_id, $hash, $state, $error='', $attempt=0 ) {
 }
 function snowlight_ai_queue( $post, $manual=false, $delay=15 ) {
     $config=snowlight_ai_config();
-    if ( ! snowlight_ai_eligible($post,$config) || (! $manual && (!$config['auto'] || has_excerpt($post))) || !snowlight_ai_key($config) || !$config['endpoint'] || !$config['model'] ) return false;
+    if ( ! snowlight_ai_eligible($post,$config) || (! $manual && !snowlight_ai_auto_for($post,'summary',$config)) || !snowlight_ai_key($config) || !$config['endpoint'] || !$config['model'] ) return false;
     $hash=snowlight_ai_fingerprint($post);
     if (!$manual && hash_equals($hash,(string)get_post_meta($post->ID,'_snowlight_ai_summary_hash',true)) && ''!==snowlight_ai_plain(get_post_meta($post->ID,'ai_summon_excerpt',true))) return true;
     $state=get_post_meta($post->ID,'_snowlight_ai_state',true);
-    if (snowlight_ai_queue_pending('snowlight_ai_run',$post->ID,$hash,$state,$config['auto'] && !has_excerpt($post))) {
+    if (snowlight_ai_queue_pending('snowlight_ai_run',$post->ID,$hash,$state,snowlight_ai_auto_for($post,'summary',$config))) {
         if (!snowlight_ai_queue_active($state,$hash)) snowlight_ai_status($post->ID,$hash,'queued');
         return true;
     }
@@ -145,8 +151,9 @@ function snowlight_ai_queue( $post, $manual=false, $delay=15 ) {
     return true;
 }
 add_action('wp_after_insert_post',static function($post_id,$post,$update,$before){
-    if (!snowlight_ai_config()['auto']) return;
-    if ($before instanceof WP_Post && $before->post_status===$post->post_status && $before->post_content===$post->post_content && $before->post_title===$post->post_title && $before->post_excerpt===$post->post_excerpt && $before->post_password===$post->post_password) return;
+    if ('post'!==$post->post_type || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)) return;
+    $changed = snowlight_ai_mode_saved($post_id,'summary');
+    if (!$changed && $before instanceof WP_Post && $before->post_status===$post->post_status && $before->post_content===$post->post_content && $before->post_title===$post->post_title && $before->post_excerpt===$post->post_excerpt && $before->post_password===$post->post_password) return;
     snowlight_ai_queue($post,false);
 },10,4);
 
@@ -285,7 +292,7 @@ function snowlight_ai_provider($post,$config){
 function snowlight_ai_run($post_id,$hash,$attempt=0,$manual=false) {
     if (!is_string($hash) || !preg_match('/^[0-9a-f]{64}$/D',$hash)) return;
     $post=get_post(absint($post_id));$config=snowlight_ai_config();
-    if (!snowlight_ai_eligible($post,$config) || !hash_equals($hash,snowlight_ai_fingerprint($post)) || (!$manual && (!$config['auto'] || has_excerpt($post)))) return;
+    if (!snowlight_ai_eligible($post,$config) || !hash_equals($hash,snowlight_ai_fingerprint($post)) || (!$manual && !snowlight_ai_auto_for($post,'summary',$config))) return;
     $state=get_post_meta($post_id,'_snowlight_ai_state',true);
     if (!is_array($state) || ($state['hash']??'')!==$hash || !in_array($state['state']??'',array('queued','running'),true)) return;
     $token=snowlight_ai_lock($post->ID);
@@ -298,7 +305,7 @@ function snowlight_ai_run($post_id,$hash,$attempt=0,$manual=false) {
         clean_post_cache($post_id);
         $post=get_post($post_id);$config=snowlight_ai_config();
         $state=get_post_meta($post_id,'_snowlight_ai_state',true);
-        if (!is_array($state) || ($state['hash']??'')!==$hash || !in_array($state['state']??'',array('queued','running'),true) || !snowlight_ai_eligible($post,$config) || !hash_equals($hash,snowlight_ai_fingerprint($post)) || (!$manual && (!$config['auto'] || has_excerpt($post)))) return;
+        if (!is_array($state) || ($state['hash']??'')!==$hash || !in_array($state['state']??'',array('queued','running'),true) || !snowlight_ai_eligible($post,$config) || !hash_equals($hash,snowlight_ai_fingerprint($post)) || (!$manual && !snowlight_ai_auto_for($post,'summary',$config))) return;
         // All HTTP runs here only. No access token, provider response or article is logged.
         snowlight_ai_status($post_id,$hash,'running','',$attempt);
         $result=snowlight_ai_provider($post,$config);
@@ -307,7 +314,7 @@ function snowlight_ai_run($post_id,$hash,$attempt=0,$manual=false) {
         $latest=get_post($post_id);$current=snowlight_ai_config();
         $state=get_post_meta($post_id,'_snowlight_ai_state',true);
         if (!is_array($state) || ($state['hash']??'')!==$hash || 'running'!==($state['state']??'')) return;
-        if (!snowlight_ai_eligible($latest,$current) || !hash_equals($hash,snowlight_ai_fingerprint($latest)) || (!$manual && (!$current['auto'] || has_excerpt($latest)))) return;
+        if (!snowlight_ai_eligible($latest,$current) || !hash_equals($hash,snowlight_ai_fingerprint($latest)) || (!$manual && !snowlight_ai_auto_for($latest,'summary',$current))) return;
         if (is_wp_error($result)) {
             $error=$result->get_error_code();
             if (in_array($error,array('transport','retry'),true) && $attempt<2 && wp_schedule_single_event(time()+($attempt+1)*180,'snowlight_ai_run',array((int)$post_id,$hash,$attempt+1,(bool)$manual))) {

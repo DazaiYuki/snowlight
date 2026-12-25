@@ -12,8 +12,9 @@ function snowlight_updates_enabled() {
 	return (bool) apply_filters( 'snowlight_github_updates_enabled', '0' !== (string) get_site_option( 'snowlight_github_updates', '1' ) );
 }
 
+// Older clients advertise PHP 7.4 unconditionally. Keep their package names distinct.
 function snowlight_release_asset_url( $version, $suffix = '' ) {
-	return 'https://github.com/DazaiYuki/snowlight/releases/download/v' . $version . '/snowlight-v' . $version . '.zip' . $suffix;
+	return 'https://github.com/DazaiYuki/snowlight/releases/download/v' . $version . '/snowlight-php83-v' . $version . '.zip' . $suffix;
 }
 
 /** Validate a stable release and its two published assets. */
@@ -25,7 +26,7 @@ function snowlight_validate_release( $data ) {
 		return false;
 	}
 	$version = $matches[1];
-	$expected = array( 'snowlight-v' . $version . '.zip' => snowlight_release_asset_url( $version ), 'snowlight-v' . $version . '.zip.sha256' => snowlight_release_asset_url( $version, '.sha256' ) );
+	$expected = array( 'snowlight-php83-v' . $version . '.zip' => snowlight_release_asset_url( $version ), 'snowlight-php83-v' . $version . '.zip.sha256' => snowlight_release_asset_url( $version, '.sha256' ) );
 	$found = array();
 	foreach ( $data['assets'] as $asset ) {
 		if ( ! is_array( $asset ) || ! isset( $asset['name'], $asset['browser_download_url'], $asset['state'], $asset['size'] ) || ! is_string( $asset['name'] ) || ! isset( $expected[ $asset['name'] ] ) ) {
@@ -38,7 +39,7 @@ function snowlight_validate_release( $data ) {
 		}
 		$found[ $asset['name'] ] = $asset['size'];
 	}
-	return count( $found ) === 2 ? array( 'version' => $version, 'size' => $found['snowlight-v' . $version . '.zip'] ) : false;
+	return count( $found ) === 2 ? array( 'version' => $version, 'size' => $found['snowlight-php83-v' . $version . '.zip'] ) : false;
 }
 
 /** Cache and display only normalized public metadata and an enumerated outcome. */
@@ -109,7 +110,7 @@ function snowlight_latest_release( $force = false ) {
 	return $release;
 }
 function snowlight_theme_update_response( $update, $theme, $stylesheet ) {
-	if ( 'snowlight' !== $stylesheet || 'https://github.com/DazaiYuki/snowlight' !== ( $theme['UpdateURI'] ?? '' ) || ! isset( $theme['Version'] ) || ! snowlight_updates_enabled() ) {
+	if ( version_compare( PHP_VERSION, '8.3', '<' ) || 'snowlight' !== $stylesheet || 'https://github.com/DazaiYuki/snowlight' !== ( $theme['UpdateURI'] ?? '' ) || ! isset( $theme['Version'] ) || ! snowlight_updates_enabled() ) {
 		return $update;
 	}
 	// Do not initiate GitHub traffic on public requests.
@@ -124,7 +125,7 @@ function snowlight_theme_update_response( $update, $theme, $stylesheet ) {
 	return array( 'theme' => 'snowlight', 'version' => $version,
 		'url' => 'https://github.com/DazaiYuki/snowlight/releases/tag/v' . $version,
 		'package' => snowlight_release_asset_url( $version ),
-		'requires' => '6.0', 'requires_php' => '7.4' );
+		'requires' => '6.0', 'requires_php' => '8.3' );
 }
 add_filter( 'update_themes_github.com', 'snowlight_theme_update_response', 10, 3 );
 
@@ -176,7 +177,7 @@ function snowlight_download_verified_release( $package, $release, $fresh = false
 		return $checksum;
 	}
 	$body = wp_remote_retrieve_body( $checksum );
-	if ( ! preg_match( '/^([a-f0-9]{64})  snowlight-v' . preg_quote( $release['version'], '/' ) . '\\.zip\\r?\\n?$/D', $body, $hash ) ) {
+	if ( ! preg_match( '/^([a-f0-9]{64})  snowlight-php83-v' . preg_quote( $release['version'], '/' ) . '\\.zip\\r?\\n?$/D', $body, $hash ) ) {
 		return new WP_Error( 'snowlight_update_checksum', __( 'SnowLight 发布校验值缺失或格式无效。', 'snowlight' ), array( 'retry' => true ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -211,7 +212,7 @@ function snowlight_verify_theme_download( $reply, $package, $upgrader, $extra ) 
 	if ( false !== $reply ) {
 		return $reply;
 	}
-	if ( ! snowlight_updates_enabled() || ! is_string( $package ) || ! preg_match( '#^https://github\\.com/DazaiYuki/snowlight/releases/download/v((?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*))/snowlight-v\\1\\.zip$#D', $package, $matches ) ) {
+	if ( version_compare( PHP_VERSION, '8.3', '<' ) || ! snowlight_updates_enabled() || ! is_string( $package ) || ! preg_match( '#^https://github\\.com/DazaiYuki/snowlight/releases/download/v((?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*))/snowlight-php83-v\\1\\.zip$#D', $package, $matches ) ) {
 		return new WP_Error( 'snowlight_update_package', __( 'SnowLight 更新已关闭，或安装包地址无效。', 'snowlight' ) );
 	}
 	$release = snowlight_latest_release();

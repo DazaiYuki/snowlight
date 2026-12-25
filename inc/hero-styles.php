@@ -1102,7 +1102,7 @@ function snowlight_hero_render_editorial( $model ) {
 							array(
 								'class'         => 'sl-hero-editorial__image',
 								'alt'           => (string) $model['image_alt'],
-								'sizes'         => ! $show_text ? '100vw' : '(min-width: 1120px) 520px, (min-width: 820px) 46vw, calc(100vw - 3rem)',
+								'sizes'         => ! $show_text ? '100vw' : '(min-width: 1120px) 488px, (min-width: 820px) calc(45.6vw - 1.425rem), (min-width: 768px) calc(100vw - 3rem), calc(100vw - 31px)',
 								'loading'       => 'eager',
 								'fetchpriority' => 'high',
 								'decoding'      => 'async',

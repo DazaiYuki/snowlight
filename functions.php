@@ -14,6 +14,7 @@ require_once get_template_directory() . '/inc/comment-device.php';
 require_once get_template_directory() . '/inc/reader-count.php';
 require_once get_template_directory() . '/inc/image-viewer.php';
 require_once get_template_directory() . '/inc/ai-secret.php';
+require_once get_template_directory() . '/inc/ai-editor.php';
 require_once get_template_directory() . '/inc/ai-summary.php';
 require_once get_template_directory() . '/inc/ai-annotations.php';
 if ( is_admin() ) {
@@ -1583,6 +1584,9 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
                     } elseif ( ! empty( $hero_data['image_id'] ) ) {
                         $result = snowlight_build_wallpaper_data( $hero_data['media'] ?? null, (int) $hero_data['image_id'], $intensity, true );
                     }
+                    if ( is_array( $result ) && empty( $hero_data['is_custom'] ) ) {
+                        $result['featured_id'] = (int) ( $hero_data['post_id'] ?? 0 );
+                    }
                 } else {
                     $hero_source = snowlight_gallery_source( get_theme_mod( 'snowlight_hero_source', 'media' ) );
                     if ( 'gallery' === $hero_source || 'external' === $hero_source ) {
@@ -1622,6 +1626,23 @@ if ( ! function_exists( 'snowlight_is_front_hero_wallpaper_synced' ) ) {
     }
 }
 
+// A fixed decorative background isn't always the largest visible content.
+// In compact mode reserve high priority for exactly one leading content image.
+function snowlight_compact_image_priority() {
+    global $wp_query;
+    if ( ! is_front_page() || is_paged() || 'follow_hero_compact' !== snowlight_wallpaper_get_source()
+        || ! snowlight_is_front_hero_wallpaper_synced() ) return '';
+    $sections = snowlight_showcase_get_renderable_sections( 'before_posts' );
+    if ( $sections ) return ! empty( $sections[0]['cards'][0]['image_url'] ) ? 'showcase' : '';
+    if ( ! is_home() || empty( $wp_query->posts ) ) return '';
+    $wallpaper = snowlight_get_wallpaper_data();
+    foreach ( $wp_query->posts as $first ) {
+        if ( (int) $first->ID === ( $wallpaper['featured_id'] ?? 0 ) ) continue;
+        return ! post_password_required( $first ) && has_post_thumbnail( $first ) ? 'post' : '';
+    }
+    return '';
+}
+
 if ( ! function_exists( 'snowlight_render_synced_wallpaper_stage' ) ) {
     function snowlight_render_synced_wallpaper_stage() {
         if ( ! snowlight_is_front_hero_wallpaper_synced() ) {
@@ -1641,7 +1662,7 @@ if ( ! function_exists( 'snowlight_render_synced_wallpaper_stage' ) ) {
                 'alt'           => '',
                 'sizes'         => '100vw',
                 'loading'       => 'eager',
-                'fetchpriority' => 'high',
+                'fetchpriority' => snowlight_compact_image_priority() ? 'auto' : 'high',
                 'decoding'      => 'async',
             ),
             'wallpaper'
@@ -1850,3 +1871,46 @@ add_action( 'wp_enqueue_scripts', 'snowlight_enqueue_comment_threads_script' );
 
 // Compatibility with the native bookmark-based Iro friend-link page.
 require_once get_template_directory() . '/inc/friend-links.php';
+
+/** Share artwork is independent of the visual hero, wallpaper and their preloads. */
+function snowlight_home_share_data( $id ) {
+    $id = absint( $id );
+    $file = $id ? get_post( $id ) : null;
+    if ( ! $file || 'attachment' !== $file->post_type || ! in_array( $file->post_status, array( 'inherit', 'publish' ), true )
+        || $file->post_password || ! wp_attachment_is_image( $id )
+        || ! in_array( get_post_mime_type( $id ), array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif' ), true ) ) return false;
+    if ( $file->post_parent ) {
+        $parent = get_post( $file->post_parent );
+        if ( ! $parent || ! is_post_publicly_viewable( $parent ) || $parent->post_password ) return false;
+    }
+    $image = wp_get_attachment_image_src( $id, 'full' );
+    if ( ! $image || (int) $image[1] < 1 || (int) $image[2] < 1 ) return false;
+    $url = wp_parse_url( $image[0] );
+    if ( empty( $url['host'] ) || ! in_array( $url['scheme'] ?? '', array( 'https', 'http' ), true )
+        || array_intersect( array_keys( $url ), array( 'user', 'pass', 'fragment' ) )
+        || ! filter_var( $image[0], FILTER_VALIDATE_URL ) ) return false;
+    return $image;
+}
+
+function snowlight_sanitize_home_share_image( $value ) {
+    return snowlight_home_share_data( $value ) ? absint( $value ) : 0;
+}
+
+function snowlight_home_share_enabled() {
+    if ( ! get_theme_mod( 'snowlight_home_share_image' ) || ! is_front_page() || is_paged() || get_query_var( 'page' ) > 1
+        || is_preview() || is_feed() || is_embed() || ( is_singular() && ( ! is_post_publicly_viewable( get_queried_object() ) || get_queried_object()->post_password ) ) ) return false;
+    if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' )
+        || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) || defined( 'SLIM_SEO_VER' ) ) return false;
+    return apply_filters( 'snowlight_home_share_enabled', true );
+}
+
+// Inspect only the head on an opted-in homepage. Never duplicate another publisher's social metadata.
+function snowlight_home_share_meta( $head ) {
+    if ( preg_match( '~(?:og:image|twitter:image|primaryImageOfPage|property\s*=\s*["\']?og:|name\s*=\s*["\']?twitter:card)~i', $head ) ) return;
+    $image = snowlight_home_share_data( get_theme_mod( 'snowlight_home_share_image' ) );
+    if ( ! $image ) return;
+    printf( '<meta property="og:image" content="%s">' . "\n", esc_url( $image[0] ) );
+    printf( '<meta property="og:image:width" content="%d">' . "\n", (int) $image[1] );
+    printf( '<meta property="og:image:height" content="%d">' . "\n", (int) $image[2] );
+    printf( '<meta name="twitter:image" content="%s">' . "\n", esc_url( $image[0] ) );
+}

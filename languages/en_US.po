@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.2.7\n"
+"Project-Id-Version: Snowlight 1.2.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -1975,8 +1975,6 @@ msgid "静态资源加速（可选）"
 msgstr "Static asset CDN (optional)"
 
 #: inc/admin-settings.php
-msgid "默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。"
-msgstr "Off by default (same-origin only). Applies only to manifest SHA-256 verified non-critical enhancement assets; core first-paint CSS/JS, admin, login, and user content always stay on your origin. Automatically falls back to same-origin on error or SRI mismatch. jsDelivr has Near-China POPs, but mainland China ISP availability is not guaranteed."
 
 #: inc/admin-settings.php
 msgid "自定义静态 CDN 前缀"
@@ -3243,3 +3241,78 @@ msgstr "Wide showcase"
 
 msgid "编辑分栏"
 msgstr "Editorial split"
+
+msgid "AI 功能"
+msgstr "AI features"
+
+msgid "AI 注解"
+msgstr "AI annotations"
+
+msgid "跟随全站"
+msgstr "Use site settings"
+
+msgid "开启后，公开发布或更新本文时可自动生成。关闭后停止生成并隐藏已有内容。全站显示开关、排除列表和文章密码优先。"
+msgstr "On generates content when you publish or update this public post. Off stops generation and hides saved content. Site visibility settings, exclusions and password protection take priority."
+
+msgid "注解分页"
+msgstr "Glossary pages"
+
+msgid "阿里云百炼（中国）"
+msgstr "Alibaba Cloud Model Studio (China)"
+
+msgid "自定义"
+msgstr "Custom"
+
+msgid "服务商"
+msgstr "Provider"
+
+msgid "切换服务商或地址时，请输入新密钥或先删除旧密钥。模型名称需自行填写。"
+msgstr "Enter a new key or remove the old one before changing providers or URLs. Enter the model name yourself."
+
+msgid "模型连接失败"
+msgstr "Model connection failed"
+
+msgid "模型连接超时"
+msgstr "Model connection timed out"
+
+msgid "模型连接成功"
+msgstr "Model connected"
+
+msgid "请先保存有效的地址、模型和密钥。"
+msgstr "Save a valid URL, model and API key first."
+
+msgid "请稍后再测试，每 30 秒可测试一次。"
+msgstr "Please wait 30 seconds between tests."
+
+msgid "密钥已移除。"
+msgstr "Key removed."
+
+msgid "地址已更改，请先更换或移除旧密钥。"
+msgstr "The URL changed. Replace or remove the previous key first."
+
+msgid "正在测试…"
+msgstr "Testing…"
+
+msgid "测试失败，请刷新页面后重试。"
+msgstr "Test failed. Reload the page and try again."
+
+msgid "测试 API"
+msgstr "Test API"
+
+msgid "删除已保存的密钥？此操作无法撤销，未保存的更改也会丢失。"
+msgstr "Remove the saved key? This cannot be undone. Unsaved changes will be lost."
+
+msgid "只测试已保存的配置，不发送文章内容。"
+msgstr "Tests saved settings only. No post content is sent."
+
+msgid "读者具备普通阅读能力和基本的网络、游戏常识。只挑原文中理解内容确有门槛的专业术语、领域缩写或专有概念，如 CDN、Dust2 地图点位 LT。跳过常用词（如迁移、不稳定、显示异常）、从上下文就能理解或作者已解释的词。避免重复和剧透。最多 10 项，不设下限，没有合适的词就返回 {}。只输出 JSON 对象，以原文术语为键，用文章的语言简洁解释，不加 Markdown。"
+msgstr "Assume a general reader familiar with basic internet and gaming concepts. Explain only specialist terms, domain abbreviations or unique concepts in the text that are genuinely hard to understand, such as CDN or LT on Dust2. Skip everyday wording (such as migration, unstable or display issues), terms clear from context and terms already explained by the author. Avoid repeats and spoilers. At most 10 entries, no minimum. Return {} if none qualify. Output only a JSON object mapping exact terms to brief explanations in the language of the article. No Markdown."
+
+msgid "首页 SEO 预览图"
+msgstr "Homepage SEO preview image"
+
+msgid "只用于首页分享，与封面和背景无关。启用 SEO 插件时请在插件中设置。Google 会自行选择预览图。"
+msgstr "For homepage sharing only. This does not change the cover or background. If you use an SEO plugin, set the image there. Google chooses its own preview."
+
+msgid "默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。"
+msgstr "Local by default. Only verified, non-critical assets use the CDN, with local fallback on failure. Performance depends on the visitor’s network and CDN node. Switch back to local delivery at any time."

@@ -81,7 +81,7 @@ function snowlight_ai_manage_action(){
                 $queued=0;$skipped=0;$delay=15;
                 foreach($ids as $id){
                     $post=get_post($id);
-                    if(!current_user_can('edit_post',$id)||!snowlight_ai_eligible($post,snowlight_ai_config())||('missing'===$mode&&snowlight_ai_manage_has_current($post,$kind))){++$skipped;continue;}
+                    if(!current_user_can('edit_post',$id)||!snowlight_ai_eligible($post,snowlight_ai_config(),$kind)||('missing'===$mode&&snowlight_ai_manage_has_current($post,$kind))){++$skipped;continue;}
                     if(call_user_func($spec['queue'],$post,true,$delay)){++$queued;$delay+=20;}else ++$skipped;
                 }
                 $result='bulk';$extra=array('queued'=>$queued,'skipped'=>$skipped);
@@ -193,7 +193,7 @@ function snowlight_ai_manage_render($kind){
         $stale=is_string($old_hash)&&''!==$old_hash&&!hash_equals($old_hash,$h);
         $label=$statuses[$current_state]??($stale?__('旧内容（文章已更新）','snowlight'):($content?__('已有内容（兼容 Iro）','snowlight'):__('尚未生成','snowlight')));
         $badge=isset($statuses[$current_state])?sanitize_html_class((string)$current_state):($stale?'stale':($content?'has':'none'));
-        $eligible=snowlight_ai_eligible($post,$config);$post_title=snowlight_ai_manage_title($post);
+        $eligible=snowlight_ai_eligible($post,$config,$kind);$post_title=snowlight_ai_manage_title($post);
         echo '<tr><th scope="row" class="check-column"><input type="checkbox" name="post_ids[]" value="'.esc_attr((string)$post->ID).'" aria-label="'.esc_attr($post_title).'"'.(!$eligible?' disabled':'').'></th><td class="title column-title column-primary"><strong><a href="'.esc_url(get_edit_post_link($post->ID)).'">'.esc_html($post_title).'</a></strong><div class="sl-ai-meta">#'.esc_html((string)$post->ID).' · '.esc_html(get_the_date('',$post)).'</div><button type="button" class="toggle-row"><span class="screen-reader-text">'.esc_html__('显示更多细节','snowlight').'</span></button></td><td class="column-status" data-colname="'.esc_attr__('内容 / 状态','snowlight').'"><span class="sl-ai-status sl-ai-status--'.esc_attr($badge).'">'.esc_html($label).'</span>';
         if(!$eligible)echo '<small class="sl-ai-note">'.esc_html__('排除或不符合生成条件','snowlight').'</small>';
         if('failed'===$current_state){

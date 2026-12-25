@@ -6,7 +6,7 @@
   <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg" width="100%">
 </picture>
 
-SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主題。雪光藍、輕透的毛玻璃效果與舒展的文章排版，是它最鮮明的特色。閱讀介面、配色、流量統計與 AI 功能皆可依需求調整，讓網站保有自己的風格。
+SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈景主題，重視效能優先與持續維護的安全性。雪光藍、輕透的毛玻璃效果與舒展的排版帶來清爽的閱讀體驗，外觀、統計與 AI 功能皆可依需求啟用。
 
 本佈景主題在開發過程中使用 Neon 與 Astra 6.3 進行 AI 輔助開發，由作者負責設計、測試與維護。
 
@@ -14,7 +14,7 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 
 [檢視預覽圖](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.zh-TW.png) · [宣傳封面](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全螢幕封面預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.zh-TW.png) · [手機版全螢幕預覽](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.zh-TW.png)
 
-> **1.2.7** · 正式版本
+> **1.2.8** · 正式版本
 
 ## 特色
 
@@ -25,20 +25,20 @@ SnowLight 是一款為個人部落格與作品集設計的 WordPress 佈景主�
 - **個人頭像與靜態資源加速（選用）**：優先相容站內頭像外掛；未安裝相關外掛時，可在個人資料頁從媒體庫挑選圖片並裁切為正方形，不修改原始圖片。原生頭像遵循 WordPress 與既有外掛設定。靜態資源可使用 jsDelivr 正式版標籤或自訂 HTTPS 前綴，僅分發經 SHA-256 驗證的非關鍵增強檔案，支援 SRI 與同源備援，核心首屏資源始終由網站本身提供。
 - **原生設定**：提供獨立的佈景主題設定頁，同時沿用 WordPress 原生的網站識別、選單及媒體庫。
 - **閱讀次數統計（選用）**：內建站內去重計數（同一瀏覽器瀏覽同一文章每日最多計入一次，可選擇是否設定停留時間門檻；累計閱讀次數儲存於 WordPress 文章自訂欄位），也支援 Google Analytics 4 或兩者並用（外部統計須經訪客同意）。
-- **AI 輔助（選用）**：支援文章摘要與術語註解，共用 API 並可分別設定提示詞；在後台非同步產生並快取，支援批次管理與手動編輯，不影響文章儲存。訪客不會直接連線至模型，金鑰在伺服器端加密儲存，也可由 `wp-config.php` 提供。
-- **輕量運作**：依頁面載入預先建置的 CSS/JS，使用系統字型、響應式圖片及延遲載入，不依賴外部字型或前端框架，也不必安裝頁面快取外掛。支援系統減少動態效果的偏好設定。
-- **安全與隱私**：統計與自動 AI 產生功能預設關閉；管理操作會驗證權限及 nonce，AI 請求僅透過受限制的伺服器端 HTTPS 介面發送。獨立安全性迴歸與冷快取 Lighthouse 測試請參閱[使用說明](docs/usage.md)。
+- **AI 功能（選用）**：支援文章摘要與術語註解，共用服務商設定（含自訂 OpenAI Chat 相容介面），提供僅針對已儲存設定的手動 API 測試；兩項功能各自獨立設定提示詞與單篇生成模式，於後台非同步產生並快取，支援批次管理與手動編輯，不影響文章儲存。術語表採用每頁 6 條的漸進增強分頁；訪客不會直接連線至模型，金鑰在伺服器端加密儲存，也可由 `wp-config.php` 提供。
+- **輕量運作**：依頁面載入預先建置的 CSS/JS，使用系統字型、響應式圖片與延遲載入，不依賴外部字型或前端框架，未搭配頁面快取外掛也能流暢運作。支援系統減少動態效果的偏好設定。
+- **安全與隱私**：統計與自動 AI 產生功能預設關閉；管理操作驗證權限與 nonce，AI 請求僅透過受限的伺服器端 HTTPS 介面發送，並持續維護安全邊界。獨立安全性迴歸與冷快取 Lighthouse 實測範圍請參閱[使用說明](docs/usage.md)。
 - **多語系介面**：內建簡體中文、繁體中文、英文與日文。
 
 ## 安裝與部署
 
 在「外觀 → SnowLight → 更新設定」可啟用或停用 GitHub 穩定版更新檢查，安裝及自動更新由 WordPress 原生機制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-v1.2.7.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下載 `snowlight-php83-v1.2.8.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
 2. 在後台「外觀 → 佈景主題」啟用 SnowLight。
 3. 在「外觀 → SnowLight」設定首頁、閱讀、留言、頁尾及選用的統計與 AI 功能；選單、網站識別與媒體沿用 WordPress 原生設定。
 
-最低需求：WordPress 6.0+、PHP 7.4+。目前測試環境為 WordPress 7.2／PHP 8.4。既有網站在更換佈景主題前，請先備份。
+最低需求：WordPress 6.0+、PHP 8.3+，建議使用最新修補版 PHP 8.4 或 8.5；目前完整測試僅涵蓋 WordPress 7.2／PHP 8.4。 從 1.2.7 或更早版本升級，請先備份並確認 PHP 版本，再上傳新版 ZIP 取代舊版。
 
 開發時可執行 `npm ci`、`npm run build` 及 `npm run check`；WordPress 部署不需要 Node.js。
 

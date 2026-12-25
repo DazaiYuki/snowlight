@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.2.7\n"
+"Project-Id-Version: Snowlight 1.2.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -1975,8 +1975,6 @@ msgid "静态资源加速（可选）"
 msgstr ""
 
 #: inc/admin-settings.php
-msgid "默认仅本站加载。仅对通过发布 SHA-256 校验的非关键增强资源启用；核心首屏样式与脚本、后台、登录页和用户内容始终保留本站。加载失败或 SRI 不匹配时自动回退本站。jsDelivr 虽有近中国节点，但不保证大陆各运营商稳定可用。"
-msgstr ""
 
 #: inc/admin-settings.php
 msgid "自定义静态 CDN 前缀"
@@ -3242,4 +3240,79 @@ msgid "宽幅展示"
 msgstr ""
 
 msgid "编辑分栏"
+msgstr ""
+
+msgid "AI 功能"
+msgstr ""
+
+msgid "AI 注解"
+msgstr ""
+
+msgid "跟随全站"
+msgstr ""
+
+msgid "开启后，公开发布或更新本文时可自动生成。关闭后停止生成并隐藏已有内容。全站显示开关、排除列表和文章密码优先。"
+msgstr ""
+
+msgid "注解分页"
+msgstr ""
+
+msgid "阿里云百炼（中国）"
+msgstr ""
+
+msgid "自定义"
+msgstr ""
+
+msgid "服务商"
+msgstr ""
+
+msgid "切换服务商或地址时，请输入新密钥或先删除旧密钥。模型名称需自行填写。"
+msgstr ""
+
+msgid "模型连接失败"
+msgstr ""
+
+msgid "模型连接超时"
+msgstr ""
+
+msgid "模型连接成功"
+msgstr ""
+
+msgid "请先保存有效的地址、模型和密钥。"
+msgstr ""
+
+msgid "请稍后再测试，每 30 秒可测试一次。"
+msgstr ""
+
+msgid "密钥已移除。"
+msgstr ""
+
+msgid "地址已更改，请先更换或移除旧密钥。"
+msgstr ""
+
+msgid "正在测试…"
+msgstr ""
+
+msgid "测试失败，请刷新页面后重试。"
+msgstr ""
+
+msgid "测试 API"
+msgstr ""
+
+msgid "删除已保存的密钥？此操作无法撤销，未保存的更改也会丢失。"
+msgstr ""
+
+msgid "只测试已保存的配置，不发送文章内容。"
+msgstr ""
+
+msgid "读者具备普通阅读能力和基本的网络、游戏常识。只挑原文中理解内容确有门槛的专业术语、领域缩写或专有概念，如 CDN、Dust2 地图点位 LT。跳过常用词（如迁移、不稳定、显示异常）、从上下文就能理解或作者已解释的词。避免重复和剧透。最多 10 项，不设下限，没有合适的词就返回 {}。只输出 JSON 对象，以原文术语为键，用文章的语言简洁解释，不加 Markdown。"
+msgstr ""
+
+msgid "首页 SEO 预览图"
+msgstr ""
+
+msgid "只用于首页分享，与封面和背景无关。启用 SEO 插件时请在插件中设置。Google 会自行选择预览图。"
+msgstr ""
+
+msgid "默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。"
 msgstr ""

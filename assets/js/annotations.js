@@ -8,6 +8,7 @@
   var doc = document;
   var win = window;
   var MAX_TERMS = 20;
+  var PAGE_SIZE = 6;
   var MAX_NODES = 3000;
   var MAX_TERM_LEN = 40;
   var MARGIN = 8;
@@ -30,7 +31,10 @@
   var i18n = win.snowlightAnnotationsI18n || {};
   var L = {
     close: String(i18n.close || (zh ? '关闭' : 'Close')),
-    explanation: String(i18n.explanation || (zh ? '注解' : 'Explanation'))
+    explanation: String(i18n.explanation || (zh ? '注解' : 'Explanation')),
+    prev: String(i18n.prev || (zh ? '上一页' : 'Previous')),
+    next: String(i18n.next || (zh ? '下一页' : 'Next')),
+    pages: String(i18n.pages || (zh ? '术语分页' : 'Glossary pages'))
   };
 
   var defs = new WeakMap();
@@ -255,6 +259,98 @@
     if (restore && b.isConnected) b.focus({ preventScroll: true });
   }
 
+  function readPairs(dl) {
+    var pairs = [];
+    var kids = dl.children;
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].localName !== 'dt') continue;
+      var nodes = [kids[i]];
+      while (i + 1 < kids.length && kids[i + 1].localName === 'dd') {
+        nodes.push(kids[++i]);
+      }
+      pairs.push(nodes);
+    }
+    return pairs;
+  }
+
+  function paginateGlossary(glossary) {
+    var dl = null;
+    for (var k = 0; k < glossary.children.length; k++) {
+      if (glossary.children[k].localName === 'dl') {
+        dl = glossary.children[k];
+        break;
+      }
+    }
+    if (!dl || glossary.querySelector('.sl-annotations-pager')) return;
+    var pairs = readPairs(dl);
+    if (pairs.length <= PAGE_SIZE) return;
+
+    var total = Math.ceil(pairs.length / PAGE_SIZE);
+    var page = 0;
+    if (!dl.id) {
+      var listId = 'sl-annotations-list';
+      var n = 2;
+      while (doc.getElementById(listId)) listId = 'sl-annotations-list-' + (n++);
+      dl.id = listId;
+    }
+
+    var pager = doc.createElement('nav');
+    pager.className = 'sl-annotations-pager';
+    pager.setAttribute('aria-label', L.pages);
+
+    var prev = doc.createElement('button');
+    prev.type = 'button';
+    prev.className = 'sl-annotations-page-btn';
+    prev.textContent = L.prev;
+    prev.setAttribute('aria-controls', dl.id);
+
+    var status = doc.createElement('span');
+    status.className = 'sl-annotations-page';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+
+    var next = doc.createElement('button');
+    next.type = 'button';
+    next.className = 'sl-annotations-page-btn';
+    next.textContent = L.next;
+    next.setAttribute('aria-controls', dl.id);
+
+    function render(target, scroll) {
+      page = Math.max(0, Math.min(total - 1, target));
+      var start = page * PAGE_SIZE;
+      var end = start + PAGE_SIZE;
+      for (var i = 0; i < pairs.length; i++) {
+        var hide = i < start || i >= end;
+        for (var j = 0; j < pairs[i].length; j++) pairs[i][j].hidden = hide;
+      }
+      status.textContent = (page + 1) + ' / ' + total;
+      prev.setAttribute('aria-disabled', page === 0 ? 'true' : 'false');
+      next.setAttribute('aria-disabled', page === total - 1 ? 'true' : 'false');
+      if (scroll) {
+        var r = dl.getBoundingClientRect();
+        var vh = doc.documentElement.clientHeight || win.innerHeight || 0;
+        if (r.top < 0 || (vh && r.top > vh)) {
+          var reduced = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          dl.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+        }
+      }
+    }
+
+    prev.addEventListener('click', function () {
+      if (page > 0) render(page - 1, true);
+    });
+    next.addEventListener('click', function () {
+      if (page < total - 1) render(page + 1, true);
+    });
+
+    pager.appendChild(prev);
+    pager.appendChild(status);
+    pager.appendChild(next);
+    dl.parentNode.insertBefore(pager, dl.nextSibling);
+    render(0, false);
+  }
+
   function init() {
     var glossary = doc.querySelector('article .entry-content .sl-annotations-glossary') ||
       doc.querySelector('.entry-content .sl-annotations-glossary');
@@ -263,6 +359,7 @@
     root.setAttribute('data-sl-annotated', '');
 
     var items = readTerms(glossary);
+    paginateGlossary(glossary);
     if (!items.length) return;
     var minLen = items[items.length - 1].t.length;
     var list = collect(root, minLen);

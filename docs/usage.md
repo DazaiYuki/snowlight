@@ -1,15 +1,16 @@
 # SnowLight（YukiRa / ユキラ）使用与升级说明
 
-SnowLight 是一个面向中文个人站点的独立经典 WordPress 主题，可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。本版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本 README.md。
+SnowLight 1.2.8 是一款面向个人博客与作品集的现代经典 WordPress 主题，注重性能优先与持续维护的安全性。主题可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。发布版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本文档与 [README.md](../README.md)。
 
 ## 运行环境与已测边界
-- 主题声明：`Requires at least: 6.0`，`Tested up to: 7.2`，`Requires PHP: 7.4`。
-- 实际已验证环境：WordPress 7.2 + PHP 8.4.29（原生激活、核心钩子、编辑器样式与自定义器），不依赖任何第三方插件。
-- 未测试范围：尚未在 WP 6.0–7.1 或 PHP 7.4–8.3 下实测，亦不保证兼容所有第三方插件。
+- 主题声明：`Requires at least: 6.0`，`Tested up to: 7.2`，`Requires PHP: 8.3`。推荐使用最新补丁版的 PHP 8.4 或 8.5。
+- 实际已验证环境：目前完整测试仅覆盖 WordPress 7.2 + PHP 8.4（含 PHP 8.4.29 下的原生激活、核心钩子、编辑器样式与自定义器），不依赖任何第三方插件。
+- 未测试范围：尚未在 WordPress 6.0–7.1、PHP 8.3 或 PHP 8.5 下进行完整实测，亦不保证兼容所有第三方插件。
 
 ## 安装与升级
-1. 首次安装：进入后台「外观 -> 主题 -> 添加主题 -> 上传主题」，上传主题 ZIP 并启用。
+1. 首次安装：确认运行环境满足 WordPress 6.0+ 与 PHP 8.3+（推荐最新补丁版 PHP 8.4 / 8.5），进入后台「外观 -> 主题 -> 添加主题 -> 上传主题」，上传 `snowlight-php83-v1.2.8.zip` 并启用。
 2. 覆盖升级：升级前请先备份数据库与旧版主题包，再进入「外观 -> 主题 -> 添加主题 -> 上传主题」，上传新版 ZIP 并确认替换当前主题。
+3. 从 1.2.7 及更早版本升级时，请先备份并确认 PHP 版本。旧版更新器无法识别新的 PHP 要求，需手动上传带有 php83 标识的安装包一次。
 
 ### 上线前检查与回滚
 - 先在独立测试站使用目标 WordPress/PHP/数据库版本验证，保存正式站数据库、wp-content/uploads、现用主题和插件的可恢复备份；安全保管 wp-config.php 与用于 AI 密钥加密的 Key/Salt（不要放进主题仓库）。不要将测试数据库或演示内容覆盖正式站。
@@ -76,28 +77,28 @@ CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开�
 ## 后台主题设置
 在「外观 → SnowLight」集中管理站点图标和标志、原生菜单入口、首页头图/轮播/分页、壁纸与页脚、阅读目录与大图查看器、评论展示。原生 WordPress 选项和 theme_mod 与自定义器共享同一份数据；性能页只显示实际环境状态。设置保存需要主题编辑权限与 nonce，不提交的字段保持不变。大图查看器不预载原图，也不接管对比滑块或普通导航链接。
 
-### AI article summaries (RC71)
-SnowLight reads Iro's existing ai_summon_excerpt metadata; manually written excerpts take precedence in listings. Appearance → SnowLight → AI Summary lets a site administrator set an OpenAI-compatible HTTPS Chat Completions endpoint, model, prompt and exclusions, enable auto-generation, and manage existing summaries. The optional SNOWLIGHT_AI_API_KEY wp-config.php constant takes precedence over the server-side stored key. Auto-generation is opt-in, only public non-password-protected posts are sent, and saving merely queues WP-Cron. Run WordPress cron regularly (via system cron if page caching or low traffic prevents automatic triggering). Frontend rendering reads only stored text, never requests or polls the API. If a cron event disappears or a worker is interrupted, use Regenerate in the relevant management screen: it restores missing jobs without duplicating a scheduled retry or active worker. Existing summaries, including Iro imports or caches created before stricter source filtering, are not automatically rescreened. Review spoiler-sensitive existing summaries before enabling their display; the article and listing switches can be changed separately without deleting cached data. When no AI or manually written excerpt is used, the fallback excerpt excludes recognized hidden/spoiler content. Superseded results are not shown for changed content. Requests are bounded to 5–60 seconds with at most two delayed retries for transport errors, 429 and 5xx. Configure the real provider before using generation. Use a trusted public HTTPS provider address on port 443 (explicit or implicit). Userinfo, fragments, queries, ambiguous numeric hosts, private and loopback addresses are rejected. The saved address is revalidated prior to every request; redirects are disabled. Hosting-level outbound network policy remains recommended to prevent access to internal services regardless of DNS changes.
+### AI 功能（摘要、术语注解与共用服务商配置）
 
-RC72: author archive uses the queried WordPress profile's public display name, native description and website. Empty biographies are omitted. Avatar display respects WordPress's avatar setting; 1.0.1 adds the native registered-author provider, with a local-only option and no remote guest email lookup. Summary extraction omits recognized spoiler blocks and legacy spoiler shortcodes before contacting the configured provider.
+在「外观 → SnowLight → AI 功能」统一管理服务商配置、模型与 API 密钥，供文章摘要与术语注解共用：
 
-### RC73: AI content management
-Settings use authenticated encryption (XChaCha20-Poly1305 when available; AES-256-GCM otherwise). The encryption secret is derived only from explicit non-placeholder wp-config.php WordPress keys/salts or a separate SNOWLIGHT_AI_ENCRYPTION_KEY constant (at least 32 bytes). No database-stored salt fallback is allowed. Legacy plaintext is migrated on an administrator request when possible; if encryption is unavailable, generation cannot use the old plaintext and the admin can remove/re-enter it. A SNOWLIGHT_AI_API_KEY constant can provide the key directly without storing it in the database. Back up the encryption material securely; changing it may require re-entering the API key. The separate Posts → AI Summary Management and Posts → Term Annotation Management pages provide search, filters, date sorting, 30 posts per page, bulk generation/regeneration, status, edit and clear. Bulk work is staggered into WordPress Cron; the reader never calls the API. Annotation data reuses iro_chatgpt_annotations, includes only actual visible terms and is rendered as a native glossary with optional, keyboard-accessible inline explanation popovers. No external assets or provider calls on frontend. Spoiler and explicit hidden containers, closed native Details disclosures (including their summaries), inert subtrees, and visibility:collapse sections are removed from provider input; open Details remain eligible.
+- **服务商与保存后显式测试**：支持多种内置服务商以及自定义 OpenAI Chat 兼容的 HTTPS（Chat Completions）接口。页面提供显式的手动 API 测试，仅针对**已保存**的配置发起验证（不会自动执行，也不使用未保存的表单内容），便于在启用生成前确认连通性。接口地址须为可信公网 HTTPS 地址（显式或隐式 443 端口），拒绝 userinfo、fragment、query、歧义数字主机、私有地址与回环地址；每次请求前均重新校验已保存地址并禁用重定向。仍建议在主机层面配置出站网络策略，避免因 DNS 变更访问内部服务。请求超时限制在 5–60 秒，遇到传输错误、429 或 5xx 最多延迟重试两次。
+- **密钥加密与存储边界**：服务端配置采用认证加密保存（可用时优先 XChaCha20-Poly1305，否则使用 AES-256-GCM）。加密密钥仅从 `wp-config.php` 中明确配置的非占位 WordPress Key/Salt 或独立的 `SNOWLIGHT_AI_ENCRYPTION_KEY` 常量（至少 32 字节）派生，不允许回退到数据库存储的盐值。管理员请求时会尽可能将旧版明文迁移为加密存储；若环境不支持加密，生成任务不会使用旧明文，管理员可移除或重新输入。也可通过 `wp-config.php` 的 `SNOWLIGHT_AI_API_KEY` 常量直接提供密钥（优先于服务端存储值且不入库）。请妥善备份加密凭据，变更后可能需要重新输入 API 密钥。
+- **独立提示词与单篇生成模式**：文章摘要与术语注解共用服务商配置，但各自拥有可编辑的本地化默认提示词（可单独恢复默认，留空时回退内置默认提示词），自定义提示词后仍保持纯文本摘要与 JSON 注解的输出约定。两项功能同时支持各自独立的单篇生成模式；自动生成默认关闭，仅处理公开且无密码保护的文章。保存文章只将任务排入 WP-Cron，不阻塞保存；前台仅读取已缓存内容，访客不直连模型也不轮询接口。低流量或启用页面缓存的站点建议通过系统定时任务定期运行 WP-Cron。若定时任务丢失或执行中断，可在管理页使用重新生成补建缺失任务，不会重复创建已有重试或运行中的任务。
+- **摘要兼容与剧透过滤**：兼容 Iro 原有的 `ai_summon_excerpt` 元数据，文章列表页中手动撰写的摘要优先；未启用 AI 且无手动摘要时，回退摘要会自动排除可识别的隐藏/剧透内容。文章更新后不会继续展示过期缓存；既有摘要（包括 Iro 导入或早期规则生成的缓存）不会自动重新筛查，启用展示前建议人工复核涉及剧透的条目。文章页与列表页显示开关可独立切换，不删除缓存。提交给服务商的正文会先剔除可识别的剧透/隐藏容器、旧版剧透短代码、折叠状态的原生 Details 区块（含其 summary）、`inert` 子树以及 `visibility:collapse` 区块；展开状态的 Details 仍可参与提取。
+- **术语表与后台批量管理**：术语注解复用 `iro_chatgpt_annotations` 数据，仅包含正文中实际可见的术语，前台以原生术语表展示并提供可键盘访问的行内释义浮层；术语表采用渐进增强分页，每页显示 6 条，不加载外部资源也不在前台调用接口。独立的「文章 → AI 摘要管理」与「文章 → 术语注解管理」页面提供搜索、筛选、日期排序、每页 30 篇分页、批量生成/重新生成、状态查看、手动编辑与清理；批量任务错峰排入 WP-Cron，已保存文章与既有缓存仅在主动发起重新生成后更新。
+- **作者归档说明**：作者归档使用所查询 WordPress 用户的公开显示名、原生简介与个人网站，空白简介自动省略；头像遵循 WordPress 与主题本地头像优先级，不对外查询访客邮箱。
 
-### RC74: Shared AI provider and independent prompts
-Both jobs use one endpoint, model and encrypted API key. Each has its own editable, localized default prompt. Restore either prompt without changing the other, then save; a blank prompt resolves to the built-in default. Plain-text summaries and JSON annotations retain their output contracts even when the prompt is customized. Saved articles and cached outputs are unchanged until an independent background regeneration is requested.
-
-#### REST API read-only summary field
-`post` REST responses expose a read-only `snowlight_ai_summary` field (`type: "string"`, `readonly: true`, `context: ["view"]`). Request it explicitly via `_fields`, for example `GET /wp-json/wp/v2/posts/:id?_fields=id,date,title,content,snowlight_ai_summary`. Ordinary requests without `snowlight_ai_summary` in `_fields` return an empty string without extra lookup or hashing work. Only publicly published, non-password-protected `post` items with "显示文章 AI 摘要" enabled and a valid current summary cache return the same plain-text summary as `single.php` (including existing compatible `ai_summon_excerpt` entries without a stored hash); stale caches, disabled display, private/draft/password posts, pages, and non-`view` contexts (including `edit`) return `""`. No update callback is registered, and no raw meta, hash, API key, provider config, HTTP request, or cron job is exposed or triggered.
+#### REST API 只读摘要字段
+`post` REST 响应暴露只读字段 `snowlight_ai_summary`（`type: "string"`、`readonly: true`、`context: ["view"]`），需通过 `_fields` 显式请求，例如 `GET /wp-json/wp/v2/posts/:id?_fields=id,date,title,content,snowlight_ai_summary`。未在 `_fields` 中包含 `snowlight_ai_summary` 的普通请求直接返回空字符串，不做额外查询或哈希计算。仅当文章为公开已发布、无密码保护的 `post`，且开启「显示文章 AI 摘要」并存在有效当前缓存时，才返回与 `single.php` 一致的纯文本摘要（包含无存储哈希的兼容 `ai_summon_excerpt` 条目）；过期缓存、关闭显示、私密/草稿/密码文章、页面及非 `view` 上下文（含 `edit`）均返回 `""`。该字段未注册更新回调，也不暴露原始元数据、哈希、API 密钥或服务商配置，不会触发 HTTP 请求或定时任务。
 
 ## 友情链接
 兼容 Iro 的根目录 `page-links.php` 与 3.x 的 `user/page-links.php` 两种已保存模板路径。原 WordPress 链接及分类可继续显示，无需迁移。站内配置的头像按需加载；外部头像默认由首字图标替代，避免跨站请求。新站可通过原生 WordPress 链接管理功能维护书签。
 
 ## 版本发布和更新检查
 
-WordPress 安装目录须为  snowlight/；主题启用后（包括以 SnowLight 为父主题的子主题），「外观 → SnowLight → 更新设置」可开关 GitHub 稳定版检查并手动刷新。升级操作位于 WordPress 自带的更新页面；是否自动安装由用户在 WordPress 中选择。未启用主题时，主题自身代码无法运行，需手动更新或启用后检查。无需填写 GitHub Token。正常检查缓存 6 小时，错误缓存 30 分钟，不从访客页面访问 GitHub。网络受限或校验失败时，保留现有安装。
+WordPress 安装目录须为 `snowlight/`；主题启用后（包括以 SnowLight 为父主题的子主题），「外观 → SnowLight → 更新设置」可开关 GitHub 稳定版检查并手动刷新。升级操作位于 WordPress 自带的更新页面；是否自动安装由用户在 WordPress 中选择。未启用主题时，主题自身代码无法运行，需手动更新或启用后检查。无需填写 GitHub Token。正常检查缓存 6 小时，错误缓存 30 分钟，不从访客页面访问 GitHub。网络受限或校验失败时，保留现有安装。注意：若旧版更新器向低于 PHP 8.3 的站点推送 1.2.8 更新包，请先将 PHP 升级至 8.3+（推荐最新补丁版 8.4 / 8.5）再执行升级。
 
-维护者发布正式版前，把 style.css 的 Version 设为 X.Y.Z（不含 v），同步 package.json 版本、执行 npm run build 和 npm run check 并提交生成文件，再推送与版本严格一致的 vX.Y.Z 标签。GitHub Actions 将进行构建、PHP lint、白名单打包、ZIP 完整性与 SHA-256 检查，生成 snowlight-vX.Y.Z.zip 及对应的 .zip.sha256，最后附加到正式 GitHub Release。theme ZIP 解压根目录为 snowlight/。普通 main 提交和 Actions 手动运行不会发布新版本；手动运行只生成供检查的 artifact，允许 RC 版本。更新检查忽略草稿、预发布、源码快照，下载时验证发布附件 SHA-256；此验证用于传输完整性，不能代替对发布者身份、仓库和发布流程的保护。
+维护者发布正式版前，把 style.css 的 Version 设为 X.Y.Z（不含 v），同步 package.json 版本、执行 npm run build 和 npm run check 并提交生成文件，再推送与版本严格一致的 vX.Y.Z 标签。GitHub Actions 将进行构建、PHP lint、白名单打包、ZIP 完整性与 SHA-256 检查，生成 snowlight-php83-vX.Y.Z.zip 及对应的 .zip.sha256，最后附加到正式 GitHub Release。theme ZIP 解压根目录为 snowlight/。普通 main 提交和 Actions 手动运行不会发布新版本；手动运行只生成供检查的 artifact，允许 RC 版本。更新检查忽略草稿、预发布、源码快照，下载时验证发布附件 SHA-256；此验证用于传输完整性，不能代替对发布者身份、仓库和发布流程的保护。
 
 ### 封面、背景与页脚自定义
 
@@ -116,7 +117,11 @@ WordPress 安装目录须为  snowlight/；主题启用后（包括以 SnowLight
 - 在「外观 → SnowLight → 性能」可选仅本站（默认）、jsDelivr 官方生产节点（`https://cdn.jsdelivr.net/gh/DazaiYuki/snowlight@vX.Y.Z/...`，不使用 fastly/gcore/testing 等测试端点）或自定义公网 HTTPS 前缀。不影响站点已有的服务器或反向代理 CDN。
 - **范围与约束**：仅分发发布包内经 manifest SHA-256 校验的非关键前端增强资源（`image-viewer.css/js`、`annotations.css/js`、`comment-threads.js`、`load-more.js`、`hero-carousel.js`）。核心首屏 CSS/JS（`site.css`、`style.css`、`reading.css`、`home-nav.css`、`hero-styles.css`、`archives.css`、`reading.js`）、统计脚本（`ga4.js`、`reader-count.js`）、后台/登录页及所有用户内容始终保留本站。
 - **完整性校验与降级**：处于 `SCRIPT_DEBUG`、Git 开发目录、非正式版本标签、子主题覆盖路径、源文件或压缩产物与 manifest SHA-256 不一致时，服务端自动回退本站。走 CDN 的标签均附带 `integrity="sha256-..."` 与 `crossorigin="anonymous"`；网络异常或 SRI 不匹配时由同源捕获脚本自动加载本站原文件并防止双重执行。禁用 JS 时上述增强资源均具备原生无脚本可用性。若站点启用了严格 CSP，需放行所选 CDN 域名或保持仅本站模式。
-- **网络说明**：jsDelivr 虽然拥有 Near China 节点，但无法保证中国大陆各运营商的持续可用性与延迟，建议结合目标访客网络实测后再决定是否开启。
+- **网络说明**：加速效果取决于访客网络与 CDN 节点。可随时切回本站。
+
+### 首页 SEO 预览图
+
+在「外观 → SnowLight → 站点身份」选择一张公开的媒体库图片，或移除图片以恢复默认行为。图片只写入首页分享元数据，不参与封面抽图和背景加载。使用 SEO 插件时请在插件中设置，Google 会自行决定是否采用预览图。
 
 ### 首页与背景图源
 

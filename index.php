@@ -144,6 +144,7 @@ if ( function_exists( 'snowlight_render_home_showcase' ) ) {
 		$snowlight_card_index       = 0;
 		$snowlight_skipped_featured = false;
 		$snowlight_has_list_image = false;
+		$snowlight_compact_lead = 'post' === snowlight_compact_image_priority();
 		while ( have_posts() ) :
 			the_post();
 			if ( ! $snowlight_skipped_featured && $snowlight_featured_post_id > 0 && absint( get_the_ID() ) === $snowlight_featured_post_id ) {
@@ -154,7 +155,8 @@ if ( function_exists( 'snowlight_render_home_showcase' ) ) {
 			++$snowlight_card_index;
 			$snowlight_has_thumb = has_post_thumbnail() && ! post_password_required();
 			// A text-only first card can leave the second card's image as the first visible LCP candidate.
-			$snowlight_priority_image = ! $snowlight_has_hero_image && ( $snowlight_is_lead || ( ! $snowlight_has_list_image && 2 === $snowlight_card_index ) );
+			$snowlight_priority_image = ( $snowlight_compact_lead && $snowlight_is_lead )
+				|| ( ! $snowlight_has_hero_image && ( $snowlight_is_lead || ( ! $snowlight_has_list_image && 2 === $snowlight_card_index ) ) );
 			if ( $snowlight_has_thumb ) {
 				$snowlight_has_list_image = true;
 			}
@@ -169,7 +171,7 @@ if ( function_exists( 'snowlight_render_home_showcase' ) ) {
 							array(
 								'class'         => 'post-card__image',
 								'alt'           => '',
-								'sizes'         => '(min-width: 56rem) 820px, calc(100vw - 31px)',
+								'sizes'         => '(min-width: 868px) 820px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 31px)',
 								'loading'       => $snowlight_priority_image ? 'eager' : 'lazy',
 								'fetchpriority' => $snowlight_priority_image ? 'high' : 'low',
 								'decoding'      => 'async',

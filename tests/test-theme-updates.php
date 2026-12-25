@@ -67,8 +67,8 @@ function response($code, $body = '', $headers = []) {
 function release_fixture($version = '1.2.0') {
     $url = snowlight_release_asset_url($version);
     return ['tag_name' => 'v' . $version, 'draft' => false, 'prerelease' => false, 'assets' => [
-        ['name' => 'snowlight-v' . $version . '.zip', 'browser_download_url' => $url, 'state' => 'uploaded', 'size' => strlen($GLOBALS['zip'])],
-        ['name' => 'snowlight-v' . $version . '.zip.sha256', 'browser_download_url' => $url . '.sha256', 'state' => 'uploaded', 'size' => 87],
+        ['name' => 'snowlight-php83-v' . $version . '.zip', 'browser_download_url' => $url, 'state' => 'uploaded', 'size' => strlen($GLOBALS['zip'])],
+        ['name' => 'snowlight-php83-v' . $version . '.zip.sha256', 'browser_download_url' => $url . '.sha256', 'state' => 'uploaded', 'size' => 87],
     ]];
 }
 function wp_safe_remote_get($request, $args) {
@@ -91,7 +91,7 @@ function wp_safe_remote_get($request, $args) {
         if ($attempt === 2) ensure(($args['headers']['Cache-Control'] ?? '') === 'no-cache', 'Retry checksum no-cache');
         if ($mode === 'checksum-network') return new WP_Error('http_request_failed', 'private URL');
         if ($mode === 'checksum-bad') return response(200, 'invalid');
-        return response(200, hash('sha256', $zip) . '  snowlight-v1.2.0.zip' . "\n");
+        return response(200, hash('sha256', $zip) . '  snowlight-php83-v1.2.0.zip' . "\n");
     }
     if ($request === $url) {
         ensure($args['stream'] === true && $args['limit_response_size'] === strlen($zip) + 1, 'ZIP streaming and limit');
@@ -132,6 +132,18 @@ $zip = 'fixture bytes, only used by the mock download';
 $url = snowlight_release_asset_url('1.2.0');
 $admin = true;
 $options = ['snowlight_github_updates' => '1'];
+$transients = [];
+$old = release_fixture();
+foreach ($old['assets'] as &$asset) {
+    foreach (['name', 'browser_download_url'] as $key) {
+        $asset[$key] = str_replace('snowlight-php83-v', 'snowlight-v', $asset[$key]);
+    }
+}
+unset($asset);
+ensure(!snowlight_validate_release($old), 'Legacy package names must not cross PHP channels');
+$transients['snowlight_github_release_v1'] = snowlight_validate_release(release_fixture());
+$metadata = snowlight_theme_update_response(false, ['UpdateURI'=>'https://github.com/DazaiYuki/snowlight','Version'=>'1.0.1'], 'snowlight');
+ensure($metadata['requires_php'] === '8.3' && $metadata['package'] === $url, 'Theme update PHP requirement and URL');
 $transients = [];
 $cases = [
     'normal' => ['ok', 1, 1],
