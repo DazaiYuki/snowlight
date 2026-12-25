@@ -227,10 +227,37 @@ if ( $snowlight_compact_heading ) {
 					<h2 class="post-card__title">
 						<a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo snowlight_get_post_title(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 					</h2>
-					<div class="post-card__excerpt">
-						<span class="post-card__summary-label"><?php esc_html_e( '摘要', 'snowlight' ); ?></span>
-						<?php the_excerpt(); ?>
-					</div>
+					<?php
+					snowlight_ai_listing_excerpt_marker( get_the_ID(), '' );
+					// The card has space for a useful native CJK excerpt. Respect plugin lengths
+					// other than the WordPress default and never rewrite manual or cached AI text.
+					$snowlight_card_excerpt_length = static function( $length ) {
+						return 55 === (int) $length && function_exists( 'wp_get_word_count_type' ) && 0 === strpos( wp_get_word_count_type(), 'characters' ) ? 105 : $length;
+					};
+					add_filter( 'excerpt_length', $snowlight_card_excerpt_length, 99 );
+					try {
+						$snowlight_card_excerpt = get_the_excerpt();
+					} finally {
+						remove_filter( 'excerpt_length', $snowlight_card_excerpt_length, 99 );
+					}
+					$snowlight_card_text = apply_filters( 'the_excerpt', $snowlight_card_excerpt );
+					$snowlight_cached_summary = snowlight_ai_listing_excerpt_marker( get_the_ID() );
+					// Check the actual filtered text as well, so an overriding plugin cannot be mislabeled.
+					$snowlight_excerpt_is_ai = '' !== $snowlight_cached_summary && snowlight_ai_plain( $snowlight_card_text ) === $snowlight_cached_summary;
+					?>
+					<?php if ( '' !== trim( wp_strip_all_tags( $snowlight_card_text ) ) ) : ?>
+						<div class="post-card__excerpt<?php echo $snowlight_excerpt_is_ai ? ' post-card__excerpt--ai' : ''; ?>">
+							<span class="post-card__summary-label">
+								<?php if ( $snowlight_excerpt_is_ai ) : ?>
+									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg>
+								<?php else : ?>
+									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 4h11M2.5 8h9M2.5 12h6.5"/></svg>
+								<?php endif; ?>
+								<span><?php echo esc_html( $snowlight_excerpt_is_ai ? __( 'AI 摘要', 'snowlight' ) : __( '摘要', 'snowlight' ) ); ?></span>
+							</span>
+							<div class="post-card__summary-text"><?php echo $snowlight_card_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Standard WordPress the_excerpt filter output. ?></div>
+						</div>
+					<?php endif; ?>
 				</div>
 			</article>
 		<?php endwhile; ?>
