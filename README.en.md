@@ -17,7 +17,8 @@ SnowLight is a WordPress theme for personal blogs and portfolios. Soft snow-blue
 - **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
 - **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, legacy count support), Google Analytics 4, or both (external analytics require visitor consent).
 - **Optional AI**: Cached async summaries and term annotations using one shared API and separate prompts, with batch management and manual editing. Saves stay non-blocking, visitors never hit the model directly, and API keys live encrypted on the server or in `wp-config.php`.
-- **Lightweight**: System sans-serif fonts, prebuilt minified CSS/JS, no external fonts or frontend frameworks, native responsive images, lazy loading, `prefers-reduced-motion`, and no page-cache plugin required.
+- **Lightweight**: Route-aware prebuilt CSS/JS, system fonts, responsive images and lazy loading. No external fonts, frontend framework or page-cache plugin required; respects reduced-motion preferences.
+- **Security & privacy**: Analytics and automatic AI generation are off by default. Admin actions check capabilities and nonces; AI uses a restricted, server-side HTTPS endpoint. See the [testing and deployment notes](docs/usage.md).
 - **UI languages**: Simplified Chinese, Traditional Chinese, English, and Japanese.
 
 ## Installation

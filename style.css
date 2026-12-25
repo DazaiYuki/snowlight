@@ -4182,3 +4182,23 @@ body.error404 .error-404__panel .sl-home-link:hover {
 }
 .site-footer .site-footer__analytics[hidden] { display: none; }
 .site-footer .site-footer__analytics:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Match the shape hierarchy in search, archive, and native pagination. */
+body.search .listing-header, body.error404 .error-404 .listing-header,
+body.search .listing-empty, body.error404 .error-404__panel,
+.sl-legacy-archive--archive { border-radius: var(--sl-radius-lg); }
+.sl-legacy-archive__empty, .sl-toc { border-radius: var(--sl-radius-md); }
+.navigation.pagination .page-numbers,
+.navigation.pagination a.page-numbers:hover,
+body.search .listing-header .listing-search :is(.search-field,.search-submit),
+body.error404 .error-404__panel .error-404__search :is(.search-field,.search-submit),
+body.search .listing-empty .sl-home-link,
+body.error404 .error-404__panel .sl-home-link,
+.sl-legacy-archive--archive .sl-legacy-archive__link,
+.sl-legacy-archive--timeline .sl-legacy-archive__month,
+.sl-legacy-archive--timeline .sl-legacy-archive__link,
+.sl-legacy-archive__page-link, .sl-legacy-archive__reset,
+.sl-legacy-archive__filter-select, .sl-legacy-archive__filter-submit,
+.sl-legacy-archive__filter-reset, .site-footer .site-footer__analytics {
+  border-radius: var(--sl-radius-sm);
+}

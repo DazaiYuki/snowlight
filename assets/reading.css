@@ -5665,7 +5665,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 }
 .post-card.post-card--no-media .post-card__category::before {
   content: ""; position: absolute; inset: .5rem 0; z-index: -1;
-  border-radius: 999px; background: color-mix(in srgb, var(--sl-accent) 8%, transparent);
+  border-radius: var(--sl-radius-sm); background: color-mix(in srgb, var(--sl-accent) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--sl-accent) 18%, var(--sl-border));
 }
 .post-card.post-card--no-media :is(.post-card__date-icon,.post-card__meta-icon,.post-card__views-icon,.post-card__category-icon) {
@@ -5788,7 +5788,7 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 .post-grid .post-card.post-card--with-media .post-card__title::before {
   background: var(--sl-cover-glass);
   border: 1px solid var(--sl-cover-rim);
-  border-radius: .5625rem;
+  border-radius: var(--sl-radius-sm);
   box-shadow: var(--sl-cover-shadow);
   -webkit-backdrop-filter: var(--sl-cover-blur);
   backdrop-filter: var(--sl-cover-blur);
@@ -5973,4 +5973,64 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 }
 @media (forced-colors: active) {
   .post-grid > .post-card.post-card--with-media { --sl-cover-glass: Canvas; background: Canvas; color: CanvasText; }
+}
+
+/* Consistent geometric hierarchy: 16px surfaces, 12px panels, 8px controls.
+   Do not override circular avatars, true icon buttons, or native prose blocks. */
+.post-grid > .post-card,
+.post-grid > .post-card.post-card--with-media,
+.post-grid > .post-card.post-card--no-media,
+.listing-header--archive, .listing-empty, .error-404 .error-404__panel,
+dialog.sl-search-dialog, .toc-dialog,
+.site-footer .site-footer__surface {
+  border-radius: var(--sl-radius-lg);
+}
+.post-grid .post-card .post-card__excerpt--ai {
+  border-radius: var(--sl-radius-md);
+}
+.sl-load-more-btn, .sl-load-more-prev,
+.listing-search .search-field, .listing-search .search-submit,
+.listing-empty__search .search-field, .listing-empty__search .search-submit,
+.error-404__search .search-field, .error-404__search .search-submit,
+.error-404 .sl-home-link, .sl-home-link,
+dialog.sl-search-dialog .search-form .search-field,
+dialog.sl-search-dialog .search-form :is(.search-submit,input[type="submit"]),
+.site-footer .site-footer__menu a,
+.site-footer .site-footer__menu a:focus-visible,
+.site-footer .site-footer__menu .current-menu-item > a,
+.site-footer .site-footer__menu a[aria-current="page"],
+.site-footer .site-footer__analytics,
+.post-grid .post-card.post-card--with-media :is(.post-card__date,.post-card__meta-group),
+.post-grid .post-card.post-card--with-media .post-card__title::before {
+  border-radius: var(--sl-radius-sm);
+}
+.post-card.post-card--no-media .post-card__meta-group > a:focus-visible,
+.post-card.post-card--with-media .post-card__meta-group > a:hover {
+  border-radius: var(--sl-radius-xs);
+}
+/* Article-only rules remain separate so listing CSS can prune them. */
+body.single .post-nav__item, body.single .entry-content > .sl-ai-summary,
+body.page .entry-content > .sl-ai-summary, body.single .entry-content .sl-friend-card,
+body.page .entry-content .sl-friend-card { border-radius: var(--sl-radius-md); }
+body.single .post-nav__media, body.single .entry-footer a,
+body.single .entry-content > nav.page-links > .post-page-numbers {
+  border-radius: var(--sl-radius-sm);
+}
+.comments-area { border-radius: var(--sl-radius-lg); }
+.comments-area .comment-list > .comment > .children,
+.comments-area .comment-respond, .comments-area .comment-list .comment-respond {
+  border-radius: var(--sl-radius-md);
+}
+.comments-area .reply a, .comments-area .comment-metadata a,
+.comments-area .comment-awaiting-moderation, .comments-area .comment-navigation a,
+.comments-area .comments-pagination .page-numbers,
+.comments-area .sl-thread-toggle, .comments-area .sl-thread-controls .sl-thread-toggle,
+.comments-area .comment-respond .sl-comment-login,
+.comments-area .comment-respond #cancel-comment-reply-link,
+.comments-area #cancel-comment-reply-link,
+.comments-area .comment-respond #commentform input:is([type="text"],[type="email"],[type="url"]),
+.comments-area .comment-respond #commentform textarea,
+.comments-area #commentform :is(input,button)[type="submit"],
+.comments-area .comment-respond #commentform .form-submit .submit {
+  border-radius: var(--sl-radius-sm);
 }

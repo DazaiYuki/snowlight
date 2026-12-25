@@ -26,7 +26,7 @@ function snowlight_ai_encryption_ready() {
 }
 function snowlight_ai_encrypt_secret($plain) {
     $key=snowlight_ai_encryption_key();
-    if(!is_string($plain)||''===$plain||''===$key||strlen($plain)>1000)return '';
+    if(!is_string($plain)||''===$plain||''===$key||strlen($plain)>1000||preg_match('/[\s\x00-\x1f\x7f]/',$plain))return '';
     $aad='snowlight-ai-provider-key:v1';
     try {
         if(function_exists('sodium_crypto_aead_xchacha20poly1305_ietf_encrypt')) {
@@ -59,7 +59,7 @@ function snowlight_ai_decrypt_secret($encoded) {
     }catch(Throwable $e){return '';}
 }
 function snowlight_ai_migrate_secret() {
-    if(!current_user_can('manage_options'))return;
+    if(!current_user_can('manage_options')||wp_doing_ajax()||wp_doing_cron())return;
     $saved=get_option('snowlight_ai_settings',array());
     if(!is_array($saved)||!array_key_exists('key',$saved)||!is_string($saved['key']))return;
     if(''=== (string)$saved['key']) {

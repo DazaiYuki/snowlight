@@ -50,6 +50,21 @@ WordPress 保留原有文章、评论、页面、用户及菜单数据；主题�
 CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开发时启用 SCRIPT_DEBUG 或移除压缩文件即可回退。修改 CSS 后在具备 PostCSS 8.4.49 的开发环境运行 node tools/build-css.cjs 更新产物，并运行 node tools/build-css.cjs --check 检查源文件与构建产物精确一致。首页文章列表、分类、标签、日期、作者归档及搜索结果使用去除原生评论区及明确只用于单篇文章或页面的规则的轻量版本；需要在列表中显示原生评论区或单篇内容的插件可通过 snowlight_use_listing_styles 过滤器返回 false。
 主题自带的前端脚本（`assets/reading.js`、`assets/load-more.js`、`assets/comment-threads.js`、`assets/js/hero-carousel.js`）同样保留可维护源文件并提供离线压缩版本，启用 SCRIPT_DEBUG 或产物缺失/过期时自动回退源文件；修改脚本后在具备 Terser 5.38.0 的开发环境运行 node tools/build-js.cjs 更新产物，并运行 node tools/build-js.cjs --check 校验一致性。
 主题不依赖静态页面缓存插件才能正常运行；已有无页面缓存的独立样例测试。实际速度仍取决于服务器、图片、网络和插件，不承诺 PageSpeed 固定分数。
+
+### 1.0 RC 实测记录（2026-12-25）
+
+独立 WordPress 7.2 / PHP 8.4 / SQLite 样例，Raspberry Pi 400 同时承担源站与 Chromium，Lighthouse 12.8.2 冷启动。以下为本地实验室结果，不是 PageSpeed Insights 的公开 URL 实地数据；预览站有意禁止索引，未将 SEO 分数视为正式站表现。
+
+启用 HTTP gzip，未启用页面缓存、CDN 或暖浏览器缓存：
+
+| 页面 | 手机性能分（3 次中位数及范围） | 桌面性能分（单次） | 手机 LCP（中位数） | 手机传输总量 |
+| --- | ---: | ---: | ---: | ---: |
+| 首页 | 85（83–85） | 98 | 1.8 秒 | 124 KiB |
+| 带封面文章 | 75（74–76） | 89 | 2.3 秒 | 163 KiB |
+
+首轮四种页面/设备组合的无障碍与最佳实践均为 100。低端设备文章页的主线程阻塞仍有优化余地；实际 MySQL/MariaDB、服务器压缩、图片内容和第三方插件会改变结果。用 Nginx / Apache 等宿主服务的文本压缩功能（gzip / Brotli）减少 CSS、JS、HTML 的传输；这不等于启用页面缓存。
+
+安全验收：31 个 PHP 文件语法检查，CSS/JS 19 个构建产物一致性检查；146 项隔离断言通过，覆盖公开内容/隐藏片段边界、管理员设置与非法接口校验、加密与篡改、队列重试和锁释放、阅读去重与清理。外部 AI 请求均在隔离环境拦截模拟，没有使用真实密钥。测试范围不包括宿主系统、WordPress 核心或任意第三方插件的完整安全认证。
 原生 Gutenberg 组件与评论流程已经测试，但旧主题及第三方插件的特殊短代码、滑块等不属于本主题的兼容性保证。正式站切换前建议在测试站核对典型页面。
 
 ## 许可说明
@@ -60,7 +75,7 @@ CSS 保留可维护的源文件，并随包提供预构建的压缩版本；开�
 在「外观 → SnowLight」集中管理站点图标和标志、原生菜单入口、首页头图/轮播/分页、壁纸与页脚、阅读目录与大图查看器、评论展示。原生 WordPress 选项和 theme_mod 与自定义器共享同一份数据；性能页只显示实际环境状态。设置保存需要主题编辑权限与 nonce，不提交的字段保持不变。大图查看器不预载原图，也不接管对比滑块或普通导航链接。
 
 ### AI article summaries (RC71)
-SnowLight reads Iro's existing ai_summon_excerpt metadata; manually written excerpts take precedence in listings. Appearance → SnowLight → AI Summary lets a site administrator set an OpenAI-compatible HTTPS Chat Completions endpoint, model, prompt and exclusions, enable auto-generation, and manage existing summaries. The optional SNOWLIGHT_AI_API_KEY wp-config.php constant takes precedence over the server-side stored key. Auto-generation is opt-in, only public non-password-protected posts are sent, and saving merely queues WP-Cron. Run WordPress cron regularly (via system cron if page caching or low traffic prevents automatic triggering). Frontend rendering reads only stored text, never requests or polls the API. If a cron event disappears or a worker is interrupted, use Regenerate in the relevant management screen: it restores missing jobs without duplicating a scheduled retry or active worker. Existing summaries, including Iro imports or caches created before stricter source filtering, are not automatically rescreened. Review spoiler-sensitive existing summaries before enabling their display; the article and listing switches can be changed separately without deleting cached data. When no AI or manually written excerpt is used, the fallback excerpt excludes recognized hidden/spoiler content. Superseded results are not shown for changed content. Requests are bounded to 5–60 seconds with at most two delayed retries for transport errors, 429 and 5xx. Configure the real provider before using generation. Use a trusted public HTTPS provider address; literal private or loopback addresses are rejected even when they match the WordPress host.
+SnowLight reads Iro's existing ai_summon_excerpt metadata; manually written excerpts take precedence in listings. Appearance → SnowLight → AI Summary lets a site administrator set an OpenAI-compatible HTTPS Chat Completions endpoint, model, prompt and exclusions, enable auto-generation, and manage existing summaries. The optional SNOWLIGHT_AI_API_KEY wp-config.php constant takes precedence over the server-side stored key. Auto-generation is opt-in, only public non-password-protected posts are sent, and saving merely queues WP-Cron. Run WordPress cron regularly (via system cron if page caching or low traffic prevents automatic triggering). Frontend rendering reads only stored text, never requests or polls the API. If a cron event disappears or a worker is interrupted, use Regenerate in the relevant management screen: it restores missing jobs without duplicating a scheduled retry or active worker. Existing summaries, including Iro imports or caches created before stricter source filtering, are not automatically rescreened. Review spoiler-sensitive existing summaries before enabling their display; the article and listing switches can be changed separately without deleting cached data. When no AI or manually written excerpt is used, the fallback excerpt excludes recognized hidden/spoiler content. Superseded results are not shown for changed content. Requests are bounded to 5–60 seconds with at most two delayed retries for transport errors, 429 and 5xx. Configure the real provider before using generation. Use a trusted public HTTPS provider address on port 443 (explicit or implicit). Userinfo, fragments, queries, ambiguous numeric hosts, private and loopback addresses are rejected. The saved address is revalidated prior to every request; redirects are disabled. Hosting-level outbound network policy remains recommended to prevent access to internal services regardless of DNS changes.
 
 RC72: author archive uses the queried WordPress profile's public display name, native description and website. Empty biographies are omitted. Avatar display respects WordPress's setting and the local-avatar resolver. Summary extraction omits recognized spoiler blocks and legacy spoiler shortcodes before contacting the configured provider.
 

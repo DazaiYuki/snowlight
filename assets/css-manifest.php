@@ -34,12 +34,12 @@ return array(
 			),
 		),
 		'assets/css/home-nav.css' => array(
-			'src_size'   => 59128,
-			'src_sha256' => 'cbed293d033e1b509fe6ea37c24174e19337484a656f18b0cef3ab7df41a9afd',
+			'src_size'   => 65286,
+			'src_sha256' => 'a60efb0b4893914aec34766a41212ea17a86f2107e18bb4ea1df085e4843f63b',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 44383,
-					'ver'  => 'f2276793e99c',
+					'size' => 50096,
+					'ver'  => 'a93c5ef7783b',
 				),
 			),
 		),
@@ -54,36 +54,36 @@ return array(
 			),
 		),
 		'assets/css/site.css' => array(
-			'src_size'   => 33414,
-			'src_sha256' => '0401ddd7c7f03968f6dd5f4cd53c065fae83525e951203ff80310be18e197315',
+			'src_size'   => 33561,
+			'src_sha256' => '10c0296b702b2a8ad1b8cda5448bc6a5a7eb6ea181478023bbbce893b91423df',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 27857,
-					'ver'  => '4e79c62c730e',
+					'size' => 27935,
+					'ver'  => '83dfbcbe58a5',
 				),
 			),
 		),
 		'assets/reading.css' => array(
-			'src_size'   => 171430,
-			'src_sha256' => 'f5d2813a2707e8e13350d14947332510128a5a40694d4cc8fa8660ba13e2786a',
+			'src_size'   => 174514,
+			'src_sha256' => '18c1024aae1b2d06e60206055b27d74f309e1b81a832711d42c235f468f56e9d',
 			'variants'   => array(
 				'.listing.min.css' => array(
-					'size' => 90296,
-					'ver'  => 'd51e030d9482',
+					'size' => 91722,
+					'ver'  => '732d9177b585',
 				),
 				'.min.css' => array(
-					'size' => 145413,
-					'ver'  => '1c37662f00f4',
+					'size' => 148205,
+					'ver'  => 'e8c63c9352eb',
 				),
 			),
 		),
 		'style.css' => array(
-			'src_size'   => 90591,
-			'src_sha256' => 'e92b60b2faa51faa09be887142a1faafa1c49ff1fd899c04d1b2dc160c10127d',
+			'src_size'   => 91685,
+			'src_sha256' => '6c334b40ef9b909e120dfd367e333ffc83d5395d50c21a54a44af6cee6d4bcb8',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 75932,
-					'ver'  => 'c3c63d870259',
+					'size' => 76933,
+					'ver'  => '79b7c8ce7a3c',
 				),
 			),
 		),

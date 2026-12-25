@@ -1921,3 +1921,76 @@
     }
   }
 }
+
+/* The reading island keeps its glass outline, with a smaller inset selection.
+   Navigation hit areas and disclosure geometry are unchanged. */
+@media (min-width: 960px) {
+
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li {
+    isolation: isolate;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a {
+    position: relative; isolation: isolate;
+    border-radius: var(--sl-radius-sm);
+    background: transparent; box-shadow: none;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a:is(:hover,:focus-visible),
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li:is(.current-menu-item,.current-menu-ancestor,.current_page_item) > a,
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a[aria-current="page"] {
+    background: transparent; color: var(--sl-ref-accent);
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a::before,
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle)::before {
+    content: ""; position: absolute; inset: 7px 2px; z-index: -1;
+    border-radius: var(--sl-radius-sm); pointer-events: none;
+    border: 1px solid transparent; background-color: transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a:is(:hover,:focus-visible)::before {
+    background-color: var(--sl-ref-hover-bg);
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li:is(.current-menu-item,.current-menu-ancestor,.current_page_item) > a::before,
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a[aria-current="page"]::before {
+    background-color: var(--sl-ref-hover-bg);
+    background-color: color-mix(in srgb, var(--sl-ref-accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--sl-ref-accent) 24%, transparent);
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle):is(:hover,:focus-within,.sl-submenu-open,.current-menu-item,.current-menu-ancestor) {
+    background: transparent;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle) > a::before {
+    content: none;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle):is(:hover,:focus-within,.sl-submenu-open)::before {
+    background-color: var(--sl-ref-hover-bg);
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle):is(.current-menu-item,.current-menu-ancestor,.current_page_item)::before {
+    background-color: var(--sl-ref-hover-bg);
+    background-color: color-mix(in srgb, var(--sl-ref-accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--sl-ref-accent) 24%, transparent);
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a:focus-visible {
+    outline: 2px solid var(--sl-ref-accent); outline-offset: -4px;
+  }
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > .sub-menu {
+    border-radius: var(--sl-radius-md);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a::before,
+    html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle)::before {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li:is(.current-menu-item,.current-menu-ancestor,.current_page_item) > a::before,
+    html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a[aria-current="page"]::before,
+    html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li.menu-item-has-children:has(> .sl-submenu-toggle):is(.current-menu-item,.current-menu-ancestor,.current_page_item)::before {
+      border-color: Highlight;
+    }
+  }
+}
+@media (max-width: 959px) {
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu > li > a,
+  html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .site-menu .sub-menu a { border-radius: var(--sl-radius-sm); }
+}
+html.sl-enhanced body .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home .sl-ref-account__panel { border-radius: var(--sl-radius-lg); }
