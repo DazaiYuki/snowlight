@@ -10,11 +10,11 @@ SnowLight 是一款面向个人博客和作品集的 WordPress 主题。雪蓝�
 
 [查看预览图](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0 RC** · 首个公开候选版
+> **1.0.0** · 首个正式版本
 
 ## 特点
 
-- **版式与外观**：自适应阅读岛导航、四款首页头图（经典、电影感、编辑式、轮播）、明暗配色、自定义壁纸及页脚自定义图标。
+- **版式与外观**：自适应阅读岛导航、四款首页头图（经典、电影感、编辑式、轮播）、明暗配色、自定义壁纸、媒体库随机图库、独立的桌面/移动外链图源、页脚图标与自定义内容。
 - **内容与阅读**：支持原生文章、分类、归档、作者页与友情链接，提供数字分页与无刷新加载；内置自动目录、大图灯箱和楼中楼评论（头像与设备信息可独立开关）。
 - **原生配置**：提供独立主题设置页，同时直接复用 WordPress 原生的站点身份、菜单与媒体库。
 - **可选阅读统计**：内置站内去重计数（同浏览器同文章每日最多计一次，可选停留时长门槛，保留旧主题历史阅读数），也支持 Google Analytics 4 或两者并行（外部统计需访客同意）。
@@ -25,12 +25,11 @@ SnowLight 是一款面向个人博客和作品集的 WordPress 主题。雪蓝�
 
 ## 安装部署
 
-正式版本发布后，可在 WordPress 的「外观 → SnowLight Updates」中开关 GitHub 更新检查；安装和自动更新由 WordPress 原生机制管理。
+在「外观 → SnowLight 更新」可开关 GitHub 稳定版更新检查；安装与自动更新由 WordPress 原生机制管理。
 
-
-1. 下载或克隆本仓库，将目录命名为 `snowlight` 后放入 `wp-content/themes/`。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases) 下载 `snowlight-v1.0.0.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
 2. 在后台「外观 → 主题」启用 SnowLight。
-3. 在「外观 → SnowLight」配置首页、阅读、评论、页脚图标及可选的统计与 AI 功能，菜单、站点身份与媒体沿用 WordPress 原生设置。
+3. 在「外观 → SnowLight」配置首页、阅读、评论、页脚及可选的统计与 AI 功能，菜单、站点身份与媒体沿用 WordPress 原生设置。
 
 最低要求：WordPress 6.0+、PHP 7.4+。当前测试环境为 WordPress 7.2 / PHP 8.4。已有站点更换主题前，请先备份。
 

@@ -82,12 +82,12 @@ return array(
 			),
 		),
 		'style.css' => array(
-			'src_size'   => 91736,
-			'src_sha256' => '88e575b1af5886b9c9734c0587b9f329adbbade4ef80687e7dc3d46ccbc0a325',
+			'src_size'   => 91732,
+			'src_sha256' => 'b2866d8ef4addcd94caa8840660224885fcc67c11b7716210e51bfd99a69e771',
 			'variants'   => array(
 				'.min.css' => array(
-					'size' => 76984,
-					'ver'  => '0507692afc03',
+					'size' => 76980,
+					'ver'  => '977e733097ed',
 				),
 			),
 		),

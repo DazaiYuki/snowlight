@@ -10,11 +10,11 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/screenshot.png)
 
-> **1.0 RC** · First public release candidate
+> **1.0.0** · First stable release
 
 ## Features
 
-- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, and a custom footer icon.
+- **Layout & look**: Responsive floating capsule navigation, four homepage hero modes (classic, cinematic, editorial, carousel), light/dark themes, custom wallpapers, random Media Library galleries or separate desktop/mobile image sources, and customizable footer icons and content.
 - **Reading & comments**: Native posts, categories, archives, author pages, and links; numeric pagination and async load-more; auto TOC, image lightbox, and threaded comments with avatar and device-info toggles.
 - **Native WordPress config**: Dedicated theme settings paired with WordPress native site identity, menus, and media library.
 - **Optional stats**: Built-in deduplicated views (once per browser per post per day, optional dwell time, legacy count support), Google Analytics 4, or both (external analytics require visitor consent).
@@ -27,10 +27,9 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight Updates; WordPress manages installation and optional automatic updates.
 
-
-1. Download or clone this repo, name the folder `snowlight`, and copy it to `wp-content/themes/`.
+1. Download `snowlight-v1.0.0.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
-3. Configure layout, footer icon, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
+3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 
 Requirements: WordPress 6.0+ and PHP 7.4+. Currently tested on WordPress 7.2 and PHP 8.4. Back up an existing site before changing themes.
 
