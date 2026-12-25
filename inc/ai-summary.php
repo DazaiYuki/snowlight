@@ -102,9 +102,11 @@ function snowlight_ai_queue( $post, $manual=false, $delay=15 ) {
     $hash=snowlight_ai_fingerprint($post);
     if (!$manual && hash_equals($hash,(string)get_post_meta($post->ID,'_snowlight_ai_summary_hash',true)) && ''!==snowlight_ai_plain(get_post_meta($post->ID,'ai_summon_excerpt',true))) return true;
     $state=get_post_meta($post->ID,'_snowlight_ai_state',true);
-    if (is_array($state) && ($state['hash']??'')===$hash && in_array($state['state']??'',array('queued','running'),true) && (int)($state['updated']??0)>time()-1800) return true;
+    if (snowlight_ai_queue_pending('snowlight_ai_run',$post->ID,$hash,$state,$config['auto'] && !has_excerpt($post))) {
+        if (!snowlight_ai_queue_active($state,$hash)) snowlight_ai_status($post->ID,$hash,'queued');
+        return true;
+    }
     $args=array((int)$post->ID,$hash,0,(bool)$manual);
-    if (wp_next_scheduled('snowlight_ai_run',$args)) return true;
     $scheduled=wp_schedule_single_event(time()+min(1800,max(10,absint($delay))),'snowlight_ai_run',$args,true);
     if (is_wp_error($scheduled) || !$scheduled) return false;
     snowlight_ai_status($post->ID,$hash,'queued');
@@ -115,6 +117,28 @@ add_action('wp_after_insert_post',static function($post_id,$post,$update,$before
     if ($before instanceof WP_Post && $before->post_status===$post->post_status && $before->post_content===$post->post_content && $before->post_title===$post->post_title && $before->post_excerpt===$post->post_excerpt && $before->post_password===$post->post_password) return;
     snowlight_ai_queue($post,false);
 },10,4);
+
+/**
+ * A stored queued/running label alone is not evidence of a live job.
+ * Check bounded retry arguments and an unexpired worker lease on write paths only.
+ */
+function snowlight_ai_queue_active($state,$hash) {
+    return is_array($state) && ($state['hash']??'')===$hash && in_array($state['state']??'',array('queued','running'),true);
+}
+function snowlight_ai_queue_pending($hook,$post_id,$hash,$state,$auto_allowed) {
+    if (snowlight_ai_queue_active($state,$hash) && 'running'===($state['state']??'')) {
+        $name='snowlight_ai_lock_'.absint($post_id);
+        wp_cache_delete($name,'options');
+        $lock=get_option($name);
+        if (is_array($lock) && (int)($lock['expires']??0)>time()) return true;
+    }
+    foreach ($auto_allowed?array(true,false):array(true) as $manual) {
+        for ($attempt=0;$attempt<=2;$attempt++) {
+            if (wp_next_scheduled($hook,array((int)$post_id,$hash,$attempt,$manual))) return true;
+        }
+    }
+    return false;
+}
 
 /** The lock is an atomic non-autoloaded option, shared by all PHP workers. */
 function snowlight_ai_lock($post_id) {
@@ -235,6 +259,11 @@ function snowlight_ai_run($post_id,$hash,$attempt=0,$manual=false) {
         return;
     }
     try {
+        // Another worker may have finished while this event waited for the lock.
+        clean_post_cache($post_id);
+        $post=get_post($post_id);$config=snowlight_ai_config();
+        $state=get_post_meta($post_id,'_snowlight_ai_state',true);
+        if (!is_array($state) || ($state['hash']??'')!==$hash || !in_array($state['state']??'',array('queued','running'),true) || !snowlight_ai_eligible($post,$config) || !hash_equals($hash,snowlight_ai_fingerprint($post)) || (!$manual && (!$config['auto'] || has_excerpt($post)))) return;
         // All HTTP runs here only. No access token, provider response or article is logged.
         snowlight_ai_status($post_id,$hash,'running','',$attempt);
         $result=snowlight_ai_provider($post,$config);

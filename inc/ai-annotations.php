@@ -40,9 +40,11 @@ function snowlight_annotation_queue($post,$manual=false,$delay=35){
     if(!snowlight_ai_eligible($post,$config)||(!$manual&&!$config['annotation_auto'])||!snowlight_ai_key($config)||!$config['endpoint']||!$config['model'])return false;
     $hash=snowlight_ai_fingerprint($post);$state=get_post_meta($post->ID,'_snowlight_ai_annotation_state',true);
     if(!$manual&&hash_equals($hash,(string)get_post_meta($post->ID,'_snowlight_ai_annotation_hash',true))&&is_array($state)&&'ready'===($state['state']??''))return true;
-    if(is_array($state)&&($state['hash']??'')===$hash&&in_array($state['state']??'',array('queued','running'),true)&&(int)($state['updated']??0)>time()-1800)return true;
+    if(snowlight_ai_queue_pending('snowlight_annotation_run',$post->ID,$hash,$state,$config['annotation_auto'])){
+        if(!snowlight_ai_queue_active($state,$hash))snowlight_annotation_status($post->ID,$hash,'queued');
+        return true;
+    }
     $args=array((int)$post->ID,$hash,0,(bool)$manual);
-    if(wp_next_scheduled('snowlight_annotation_run',$args))return true;
     $scheduled=wp_schedule_single_event(time()+min(1800,max(10,absint($delay))),'snowlight_annotation_run',$args,true);
     if(is_wp_error($scheduled)||!$scheduled)return false;
     snowlight_annotation_status($post->ID,$hash,'queued');return true;
@@ -63,6 +65,10 @@ function snowlight_annotation_run($id,$hash,$attempt=0,$manual=false){
         if($attempt<2)wp_schedule_single_event(time()+180,'snowlight_annotation_run',array((int)$id,$hash,$attempt+1,(bool)$manual));return;
     }
     try{
+        // Recheck the job after acquiring the shared worker lock.
+        clean_post_cache($id);$post=get_post($id);$config=snowlight_ai_config();
+        $state=get_post_meta($id,'_snowlight_ai_annotation_state',true);
+        if(!is_array($state)||($state['hash']??'')!==$hash||!in_array($state['state']??'',array('queued','running'),true)||!snowlight_ai_eligible($post,$config)||!hash_equals($hash,snowlight_ai_fingerprint($post))||(!$manual&&!$config['annotation_auto']))return;
         snowlight_annotation_status($id,$hash,'running','',$attempt);
         $result=snowlight_ai_provider_raw($post,$config,$config['annotation_prompt']."\n".'Return a single JSON object mapping terms appearing in the article to plain-text explanations. Return {} if none qualify. No other output.');
         clean_post_cache($id);$latest=get_post($id);$current=snowlight_ai_config();
