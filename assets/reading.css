@@ -183,93 +183,6 @@ body.snowlight--has-hero .listing-title {
   color: var(--sl-ink-soft);
 }
 
-/* Remove the old lead grid so its title and clickable surface use the full card. */
-@media (min-width: 768px) {
-  .snowlight--has-hero .post-grid > .post-card--with-media:first-child {
-    display: flex;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
-  }
-}
-
-/* Home cards. Only the photo moves. The link's containing block stays card-sized. */
-.home.snowlight--has-hero .post-card--with-media {
-  --sl-deck: 6rem;
-  --sl-title-drop: 1.5625rem;
-  --sl-title-inset: 1.3125rem;
-  border: 0;
-  background-color: var(--sl-surface);
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__media {
-  height: calc(100% - var(--sl-deck));
-  background: #10141a;
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__media::after {
-  background: linear-gradient(rgba(0, 0, 0, .2), transparent 40%);
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__body {
-  gap: 0;
-  padding: 0;
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__title {
-  align-self: flex-start;
-  max-width: 85%;
-  margin: 0 var(--sl-title-inset);
-  display: grid;
-  isolation: isolate;
-  font-size: 1.25rem;
-  line-height: 1.4;
-  letter-spacing: .025em;
-  text-shadow: none;
-}
-/* Blur the plate only. A filter on the heading would trap the stretched link. */
-.home.snowlight--has-hero .post-card--with-media .post-card__title::before {
-  content: "";
-  grid-area: 1 / 1;
-  z-index: -1;
-  backdrop-filter: blur(9px);
-  border: 1px solid var(--sl-pill-border);
-  background: var(--sl-pill-bg);
-  background: color-mix(in srgb, var(--sl-surface) 84%, transparent);
-  box-shadow: 0 3px 16px rgb(0 0 0 / .08);
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__title a {
-  grid-area: 1 / 1;
-  margin: .6875rem 1rem;
-  min-width: 0;
-  color: var(--sl-ink, var(--sl-text));
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__title a:focus-visible {
-  outline-color: var(--sl-accent);
-}
-.home.snowlight--has-hero .post-card--with-media .post-card__excerpt {
-  box-sizing: border-box;
-  height: calc(var(--sl-deck) - var(--sl-title-drop));
-  padding: .625rem calc(var(--sl-title-inset) + .3125rem) 0;
-  overflow: hidden;
-  font-size: .9375rem;
-  line-height: 1.6;
-  color: var(--sl-ink-soft, var(--sl-text));
-  text-shadow: none;
-}
-@media (max-width: 767px) {
-  .home.snowlight--has-hero .post-card--with-media {
-    --sl-deck: 5.0625rem;
-    --sl-title-drop: 1rem;
-    --sl-title-inset: .75rem;
-  }
-  .home.snowlight--has-hero .post-card--with-media .post-card__excerpt {
-    font-size: .875rem;
-    line-height: 1.5;
-  }
-}
-
 .snowlight--has-hero .post-card:focus-within {
   outline: 2px solid var(--sl-accent);
   outline-offset: 3px;
@@ -3295,90 +3208,6 @@ body.search .listing-title {
 }
 
 
-/* Refined home card surface, frosted title panel without backdrop-filter, and soft excerpt deck. */
-.home.snowlight--has-hero .post-card--with-media {
-  --sl-card-rim: var(--sl-border);
-  --sl-card-elev: var(--sl-card-shadow, 0 6px 20px rgb(15 23 42 / .08));
-  --sl-deck-top: var(--sl-surface-alt, var(--sl-surface));
-  --sl-deck-end: var(--sl-surface);
-  --sl-seam-mist: transparent;
-  --sl-seam-line: var(--sl-border);
-  --sl-plate-top: var(--sl-surface);
-  --sl-plate-mid: var(--sl-surface);
-  --sl-plate-end: var(--sl-surface);
-  --sl-plate-border: var(--sl-pill-border, var(--sl-border));
-  --sl-plate-highlight: var(--sl-pill-border);
-  --sl-plate-shadow: 0 6px 18px -4px rgb(15 23 42 / .14), 0 1px 3px rgb(15 23 42 / .08);
-  border: 0;
-  border-radius: 14px;
-  background-color: var(--sl-surface);
-  background-image: linear-gradient(
-    180deg,
-    var(--sl-surface) calc(100% - var(--sl-deck)),
-    var(--sl-deck-top) calc(100% - var(--sl-deck)),
-    var(--sl-deck-end) 100%
-  );
-  background-clip: padding-box;
-  box-shadow: var(--sl-card-elev), 0 0 0 1px var(--sl-card-rim);
-}
-
-@supports (color: color-mix(in srgb, #000 50%, transparent)) {
-  .home.snowlight--has-hero .post-card--with-media {
-    --sl-card-rim: color-mix(in srgb, var(--sl-border) 78%, transparent);
-    --sl-deck-top: color-mix(in srgb, var(--sl-surface-alt, var(--sl-surface)) 20%, var(--sl-surface));
-    --sl-deck-end: color-mix(in srgb, var(--sl-surface) 96%, var(--sl-surface-alt, var(--sl-surface)));
-    --sl-seam-mist: color-mix(in srgb, var(--sl-surface) 14%, transparent);
-    --sl-seam-line: color-mix(in srgb, var(--sl-border) 52%, transparent);
-    --sl-plate-top: color-mix(in srgb, var(--sl-surface) 89%, transparent);
-    --sl-plate-mid: color-mix(in srgb, var(--sl-surface) 94%, transparent);
-    --sl-plate-end: color-mix(in srgb, var(--sl-surface) 97%, transparent);
-    --sl-plate-border: color-mix(in srgb, var(--sl-pill-border, var(--sl-border)) 76%, transparent);
-    --sl-plate-highlight: color-mix(in srgb, var(--sl-surface) 78%, var(--sl-ink));
-  }
-}
-
-.home.snowlight--has-hero .post-card--with-media .post-card__media::after {
-  background:
-    linear-gradient(180deg, rgb(0 0 0 / .22) 0%, transparent 38%),
-    linear-gradient(180deg, transparent 84%, var(--sl-seam-mist) 100%);
-  box-shadow: inset 0 -1px 0 var(--sl-seam-line);
-}
-
-.home.snowlight--has-hero .post-card--with-media .post-card__title {
-  grid-template-columns: minmax(0, 1fr);
-  overflow: visible;
-}
-
-.home.snowlight--has-hero .post-card--with-media .post-card__title::before {
-  box-sizing: border-box;
-  border-radius: 8px;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  pointer-events: none;
-  border: 1px solid var(--sl-plate-border);
-  background: linear-gradient(
-    180deg,
-    var(--sl-plate-top) 0%,
-    var(--sl-plate-mid) 56%,
-    var(--sl-plate-end) 100%
-  );
-  background-clip: padding-box;
-  box-shadow:
-    inset 0 1px 0 var(--sl-plate-highlight),
-    var(--sl-plate-shadow);
-}
-
-.home.snowlight--has-hero .post-card--with-media .post-card__excerpt {
-  background: transparent;
-  padding: .625rem calc(var(--sl-title-inset) + .3125rem) 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .home.snowlight--has-hero .post-card--with-media:hover {
-    box-shadow: 0 4px 20px rgba(68, 134, 180, .32), 0 0 0 1px rgba(68, 134, 180, .38);
-  }
-}
-
 /* Optional frontend site wallpaper */
 body.sl-has-wallpaper {
   --sl-wallpaper-veil-top-pct: 86%;
@@ -5669,12 +5498,6 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
   }
 }
 
-/* Local cohesion for existing non-island frosted surfaces (no backdrop-filter). */
-.home.snowlight--has-hero .post-card--with-media {
-  --sl-plate-border: var(--sl-glass-rim);
-  --sl-plate-highlight: var(--sl-glass-highlight);
-}
-
 .comments-area {
   border-color: var(--sl-glass-rim, var(--sl-rule));
   background-image: linear-gradient(180deg, var(--sl-glass-sheen-top, transparent) 0%, transparent 34%);
@@ -5757,12 +5580,6 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
     color: CanvasText;
   }
 
-  .home.snowlight--has-hero .post-card--with-media .post-card__title::before {
-    background: Canvas;
-    border-color: CanvasText;
-    box-shadow: none;
-  }
-
   .comments-area {
     background-image: none;
     border-color: CanvasText;
@@ -5806,100 +5623,215 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
 .entry-meta .entry-views { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .entry-meta .entry-views svg { flex: none; width: 1em; height: 1em; }
 
-/* Compact article-card editorial layout. A cover remains an image rather
- * than a stack of floating UI labels. No per-card backdrop-filter. */
-.post-card .post-card__views { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.post-card .post-card__views-icon { flex: none; width: 14px; height: 14px; }
+/* The cover spans the metadata and headline rows. Intrinsic rows let
+ * larger text grow the image without overlapping either glass panel. */
+.post-card .post-card__views,
+.post-card .post-card__date { display: inline-flex; align-items: center; gap: .3rem; }
+.post-card .post-card__views { font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .post-card__date-icon, .post-card__category-icon { flex: none; width: 13px; height: 13px; }
-.post-card .post-card__date { display: inline-flex; align-items: center; gap: .25rem; }
-.post-card__date-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 767px) {
-  .post-card.post-card--with-media,
-  .home.snowlight--has-hero .post-card.post-card--with-media {
-    display: flex; position: relative; isolation: isolate; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    height: auto; min-height: 0; padding: 0; gap: 0; background: var(--sl-surface); border-radius: 12px;
-  }
-  .post-card.post-card--with-media .post-card__media,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__media {
-    position: relative; order: 0; inset: auto; z-index: 0; flex: none; height: auto; width: 100%; min-height: 174px;
-    aspect-ratio: 16 / 10; overflow: hidden; border: 0; border-radius: 0; margin: 0; pointer-events: none;
-  }
-  .post-card.post-card--with-media .post-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__media::after,
-  .post-card.post-card--with-media .post-card__media::after { background: linear-gradient(180deg, rgb(0 0 0 / .17), transparent 45%); box-shadow: none; }
-  .post-card.post-card--with-media .post-card__body,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__body {
-    position: static; z-index: auto; height: auto; flex: none; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    padding: .82rem .95rem .95rem; gap: .4rem; background: linear-gradient(165deg, var(--sl-surface-alt), var(--sl-surface) 78%);
-  }
-  .post-card.post-card--with-media .post-card__meta {
-    position: static; z-index: auto; display: block; margin: 0; pointer-events: none;
-  }
-  .post-card.post-card--with-media .post-card__date {
-    position: absolute; z-index: 3; top: .65rem; left: auto; right: .65rem;
-    max-width: calc(100% - 1.3rem); min-width: 0; font-size: .72rem; line-height: 1.35;
-    padding: .3rem .46rem; border-radius: 6px; border: 1px solid rgb(255 255 255 / .18);
-    background: rgb(16 29 45 / .78); color: #f3f8fd;
-  }
-  .post-card.post-card--with-media .post-card__meta-group {
-    position: relative; z-index: 3; display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto minmax(0, .8fr);
-    align-items: center; justify-items: start; width: 100%; min-width: 0; max-width: none;
-    gap: .12rem .3rem; padding: 0; margin: -.25rem 0 -.3rem;
-    border: 0; background: none; box-shadow: none; pointer-events: none;
-  }
-  .post-card.post-card--with-media .post-card__meta-group:empty { display: none; }
-  .post-card.post-card--with-media :is(.post-card__author, .post-card__category, .post-card__comments, .post-card__views) {
-    grid-column: auto; grid-row: auto; min-width: 0; max-width: 100%; width: auto; height: auto;
-    min-height: 32px; margin: 0; padding: 0; justify-self: start; align-self: center;
-    display: inline-flex; gap: .22rem; align-items: center; justify-content: flex-start;
-    background: transparent; border: 0; box-shadow: none; color: var(--sl-ink-soft, var(--sl-muted));
-    font-size: .75rem; line-height: 1.3; letter-spacing: 0; text-shadow: none; border-radius: 4px; box-sizing: border-box;
-  }
-  .post-card.post-card--with-media .post-card__author { min-height: 32px; }
-  .post-card.post-card--with-media .post-card__category { text-decoration: none; font-weight: 500; }
-  .post-card.post-card--with-media .post-card__category-name { max-width: 100%; }
-  .post-card.post-card--with-media .post-card__views-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .post-card.post-card--with-media .post-card__author-avatar { width: 16px; height: 16px; flex-basis: 16px; border-radius: 50%; }
-  .post-card.post-card--with-media :is(.post-card__author, .post-card__category, .post-card__comments)::before { content: none; }
-  .post-card.post-card--with-media .post-card__meta-group a:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 2px; }
-  .post-card.post-card--with-media .post-card__meta-group a:hover { color: var(--sl-accent); }
-  @media (max-width: 359px) {
-    .post-card.post-card--with-media .post-card__meta-group { grid-template-columns: minmax(0, 1fr) auto auto; }
-    .post-card.post-card--with-media .post-card__category { grid-column: 1 / -1; min-height: 24px; }
-  }
-  .post-card.post-card--with-media .post-card__title,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__title {
-    display: block; position: static; isolation: auto; align-self: stretch; max-width: none; margin: 0; padding: 0;
-    font-size: clamp(1rem, 4.5vw, 1.2rem); line-height: 1.4; font-weight: 700; letter-spacing: 0; color: var(--sl-ink, var(--sl-text)); text-shadow: none; text-wrap: pretty;
-  }
-  .post-card.post-card--with-media .post-card__title::before,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__title::before { content: none; }
-  .post-card.post-card--with-media .post-card__title a,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__title a {
-    position: static; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere;
-    margin: 0; color: inherit; text-decoration: none; line-height: inherit;
-  }
-  .post-card.post-card--with-media .post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .post-card.post-card--with-media .post-card__excerpt,
-  .home.snowlight--has-hero .post-card.post-card--with-media .post-card__excerpt {
-    height: auto; max-height: 3em; overflow: hidden; padding: 0; margin: 0; background: transparent; color: var(--sl-ink-soft, var(--sl-muted));
-    font-size: .875rem; line-height: 1.5; text-shadow: none; pointer-events: none;
-  }
-  .post-card--no-media .post-card__views { color: var(--sl-ink-soft, var(--sl-muted)); }
-  @media (prefers-reduced-transparency: reduce) {
-    .post-card.post-card--with-media .post-card__date { background: #172536; box-shadow: none; }
-  }
-  @media (forced-colors: active) {
-    .post-card.post-card--with-media .post-card__date { background: Canvas; color: CanvasText; box-shadow: none; border-color: CanvasText; }
-    .post-card.post-card--with-media :is(.post-card__author,.post-card__category,.post-card__comments,.post-card__views) { color: CanvasText; }
-    .post-card.post-card--with-media .post-card__body,
-    .home.snowlight--has-hero .post-card.post-card--with-media .post-card__body { background: Canvas; }
+.post-card .post-card__views-icon { flex: none; width: 14px; height: 14px; }
+.post-card__date-compact { display: none; }
+.post-card--no-media .post-card__views { color: var(--sl-ink-soft, var(--sl-muted)); }
+
+.post-grid > .post-card.post-card--with-media {
+  --sl-cover-inset: clamp(.625rem, 2.5vw, 1rem);
+  --sl-cover-glass: var(--sl-surface-alt);
+  --sl-cover-blur: none;
+  --sl-cover-rim: var(--sl-glass-rim, var(--sl-border));
+  --sl-cover-shadow: inset 0 1px 0 var(--sl-glass-highlight), 0 2px 8px rgb(15 37 64 / .09);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--sl-card-shadow), 0 0 0 1px var(--sl-glass-rim);
+  background: var(--sl-surface);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, red, blue)) {
+  @media (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .post-grid > .post-card.post-card--with-media {
+      --sl-cover-glass: color-mix(in srgb, var(--sl-surface-alt) 74%, transparent);
+      --sl-cover-blur: blur(9px) saturate(135%);
+    }
   }
 }
-.post-card__date-compact { display: none; }
+.post-grid .post-card.post-card--with-media .post-card__media {
+  grid-area: 1 / 1 / 3;
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  width: 100%;
+  height: auto;
+  min-height: clamp(11.75rem, 56vw, 19rem);
+  aspect-ratio: auto;
+  margin: 0 0 .875rem;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.post-card.post-card--with-media .post-card__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.post-grid .post-card.post-card--with-media .post-card__media::after { content: none; }
+.post-grid .post-card.post-card--with-media .post-card__body { display: contents; }
+.post-card.post-card--with-media .post-card__meta {
+  grid-area: 1 / 1;
+  position: static;
+  display: flex;
+  align-items: start;
+  align-self: start;
+  justify-content: space-between;
+  margin: var(--sl-cover-inset);
+  gap: .5rem;
+  font-size: .75rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--sl-ink);
+  pointer-events: none;
+}
+.post-grid .post-card.post-card--with-media :is(.post-card__date, .post-card__meta-group),
+.post-grid .post-card.post-card--with-media .post-card__title::before {
+  background: var(--sl-cover-glass);
+  border: 1px solid var(--sl-cover-rim);
+  border-radius: .5625rem;
+  box-shadow: var(--sl-cover-shadow);
+  -webkit-backdrop-filter: var(--sl-cover-blur);
+  backdrop-filter: var(--sl-cover-blur);
+}
+.post-card.post-card--with-media .post-card__date {
+  align-self: start;
+  flex: none;
+  max-width: calc(57% - .5rem);
+  padding: .375rem .5rem;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.post-card__date-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.post-card.post-card--with-media .post-card__meta-group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  max-width: min(43%, 7.5rem);
+  padding: .125rem;
+  gap: 0;
+}
+.post-card.post-card--with-media .post-card__meta-group:not(:has(> *)) { display: none; }
+.post-card.post-card--with-media .post-card__meta-group > :is(.post-card__author, .post-card__views, .post-card__comments, .post-card__category) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: start;
+  gap: .375rem;
+  margin: 0;
+  padding: 0 .375rem;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  min-height: max(24px, 1.5rem);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-decoration: none;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+.post-card.post-card--with-media .post-card__author { order: -2; }
+.post-card.post-card--with-media .post-card__views { order: -1; }
+.post-card.post-card--with-media .post-card__meta-group :is(svg, .post-card__author-avatar) { flex: none; width: 14px; height: 14px; }
+.post-card.post-card--with-media :is(.post-card__views-count, .post-card__comment-count) { overflow: hidden; text-overflow: ellipsis; }
+.post-card.post-card--with-media .post-card__meta-group > :is(.post-card__author, a)::before { content: none; }
+.post-card.post-card--with-media .post-card__meta-group > a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.post-card.post-card--with-media .post-card__meta-group > a:focus-visible,
+.post-grid .post-card.post-card--with-media .post-card__title a:focus-visible { outline: 2px solid currentColor; outline-offset: -1px; }
+
+/* Keep the stretched link's containing block on the article. Only the
+ * heading background samples the image behind it. */
+.post-grid .post-card.post-card--with-media .post-card__title {
+  grid-area: 2 / 1;
+  justify-self: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: auto;
+  color: var(--sl-ink);
+  overflow: visible;
+  margin: 0 calc(var(--sl-cover-inset) + .125rem);
+  max-width: 86%;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+  line-height: 1.42;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-shadow: none;
+}
+.post-grid .post-card.post-card--with-media .post-card__title::before {
+  content: "";
+  grid-area: 1 / 1;
+  z-index: 0;
+  pointer-events: none;
+}
+.post-grid .post-card.post-card--with-media .post-card__title a {
+  grid-area: 1 / 1;
+  z-index: 1;
+  min-width: 0;
+  margin: .625rem .875rem;
+  color: var(--sl-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.post-card.post-card--with-media .post-card__title a::after { content: ""; position: absolute; inset: 0; }
+.post-grid .post-card.post-card--with-media .post-card__excerpt {
+  grid-area: 3 / 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: .625rem calc(var(--sl-cover-inset) + .375rem) .875rem;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--sl-ink-soft);
+  text-shadow: none;
+}
+.post-card.post-card--with-media .post-card__excerpt p { display: inline; }
+.post-card.post-card--with-media .post-card__summary-label {
+  position: static;
+  display: inline;
+  clip-path: none;
+  background: none;
+  padding: 0;
+  vertical-align: baseline;
+  font-weight: 500;
+  margin: 0 .375rem 0 0;
+  font-size: .8125rem;
+  color: var(--sl-slate-strong);
+}
 @media (max-width: 359px) {
   .post-card.post-card--with-media .post-card__date-text { display: none; }
-  .post-card.post-card--with-media .post-card__date-compact { display: inline; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .post-card.post-card--with-media .post-card__date { font-size: .69rem; padding-inline: .36rem; }
+  .post-card.post-card--with-media .post-card__date-compact { display: inline; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .post-grid > .post-card.post-card--with-media {
+    --sl-cover-glass: var(--sl-surface);
+    --sl-cover-blur: none;
+    --sl-cover-shadow: none;
+    --sl-cover-rim: currentColor;
+  }
+}
+@media (forced-colors: active) {
+  .post-grid > .post-card.post-card--with-media { --sl-cover-glass: Canvas; background: Canvas; color: CanvasText; }
 }
