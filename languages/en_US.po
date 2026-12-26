@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.2\n"
+"Project-Id-Version: Snowlight 1.3.3\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -2067,8 +2067,8 @@ msgid "暂时无法连接 GitHub，请检查服务器网络。"
 msgstr "Unable to connect to GitHub. Check the server network."
 
 #: inc/theme-updates.php
-msgid "GitHub 返回的版本或发行文件格式不符合要求。"
-msgstr "The release version or assets returned by GitHub are not valid."
+msgid "无法核实 GitHub 上的稳定版或安装包。请稍后重新检查，或到官方发布页核对版本和校验文件。"
+msgstr "Could not verify the stable release or its files. Try again later or check the version and checksum on the official GitHub release page."
 
 #: inc/theme-updates.php
 msgid "未找到公开稳定版本（HTTP 404）。"

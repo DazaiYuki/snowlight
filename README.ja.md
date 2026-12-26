@@ -1,9 +1,9 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [English](README.en.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg">
-  <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-light.svg">
+  <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-light.svg" width="100%">
 </picture>
 
 SnowLight は、個人ブログやポートフォリオ向けのモダンな WordPress テーマです。パフォーマンス優先の設計と継続的に保守されたセキュリティを大切にしています。雪を思わせる淡いブルー、すりガラス調の質感、ゆとりのある読みやすいレイアウトに、外観や閲覧統計、AI 機能を必要に応じて組み合わせられます。
@@ -14,7 +14,7 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 [プレビューを開く](docs/brand/site-preview.ja.webp) · [プロモーション画像](docs/brand/snowlight-cover.webp) · [全画面カバープレビュー](docs/brand/fullscreen-preview.ja.webp) · [モバイル版全画面プレビュー](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.2** · 正式リリース
+> **1.3.3** · 正式リリース
 
 「ログイン設定」では、サイトのロゴとホームのカバーを使うほか、別の画像や WordPress 標準の画面も選べます。パスキーは初期状態で無効です。HTTPS の単一サイトで有効にすると、プロフィールから追加できます。通常はユーザー名またはメールアドレスを入力してから端末で認証します。端末で直接パスキーを選ぶ設定もあります。ログインとコメントのボット対策は別々に設定でき、どちらも初期状態では無効です。パスワードでもログインできます。認証プラグインを利用中の場合はそちらをお使いください。テーマ設定のバックアップには認証情報を含めません。
 
@@ -38,11 +38,13 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 正式版は WordPress の更新画面に表示されます。「外観 → SnowLight → 更新設定」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
-1. [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.2) から `snowlight-php83-v1.3.2.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
+1. [最新の正式版](https://github.com/DazaiYuki/SnowLight/releases/latest)の **Assets** からテーマのインストール用ファイル `snowlight-php83-v*.zip` をダウンロードします。GitHub が自動生成する `Source code (zip)` は選ばないでください。WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でファイルをアップロードします。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。
 3. 「外観 → SnowLight」からトップ表示、フッターの内容、各種オプション機能を設定し、メニューやサイト基本情報、メディアは WordPress 標準画面で管理します。
 
-動作要件：WordPress 6.0+ / PHP 8.3+（最新のパッチ適用済み PHP 8.4 または 8.5 を推奨）。現在のフルテスト対象は WordPress 7.2 / PHP 8.4 のみです。 1.2.7 以前から更新する際は、バックアップを取り、PHP のバージョンを確認してから新しい ZIP を手動でアップロードしてください。
+動作要件：WordPress 6.0+ / PHP 8.3+（最新のパッチ適用済み PHP 8.4 または 8.5 を推奨）。現在のフルテスト対象は WordPress 7.2 / PHP 8.4 のみです。
+
+1.3.2 以前のバージョンでは、リポジトリ名の変更により更新を検出できない場合があります。バックアップを取り、PHP のバージョンを確認してから、上記の手順で一度だけ ZIP をアップロードし、既存のテーマを置き換えてください。ディレクトリ名は `snowlight/` のままにしてください。
 
 開発時は `npm ci`、`npm run build`、`npm run check` を利用できます。WordPress への通常デプロイに Node.js は不要です。
 

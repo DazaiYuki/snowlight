@@ -1,6 +1,6 @@
 # SnowLight（YukiRa / ユキラ）使用与升级说明
 
-SnowLight 1.3.2是一款面向个人博客与作品集的现代经典 WordPress 主题，注重性能优先与持续维护的安全性。主题可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。发布版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本文档与 [README.md](../README.md)。
+SnowLight 1.3.3 是一款面向个人博客与作品集的现代经典 WordPress 主题，注重性能优先与持续维护的安全性。主题可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。发布版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本文档与 [README.md](../README.md)。
 
 ## 运行环境与已测边界
 - 主题声明：`Requires at least: 6.0`，`Tested up to: 7.2`，`Requires PHP: 8.3`。推荐使用最新补丁版的 PHP 8.4 或 8.5。
@@ -8,9 +8,9 @@ SnowLight 1.3.2是一款面向个人博客与作品集的现代经典 WordPress 
 - 未测试范围：尚未在 WordPress 6.0–7.1、PHP 8.3 或 PHP 8.5 下进行完整实测，亦不保证兼容所有第三方插件。
 
 ## 安装与升级
-1. 首次安装：确认运行环境满足 WordPress 6.0+ 与 PHP 8.3+（推荐最新补丁版 PHP 8.4 / 8.5），进入后台「外观 -> 主题 -> 添加主题 -> 上传主题」，上传 `snowlight-php83-v1.3.2.zip` 并启用。
+1. 首次安装前，请确认已安装 WordPress 6.0+ 和 PHP 8.3+（推荐使用 PHP 8.4 或 8.5 的最新补丁版）。在[最新正式版](https://github.com/DazaiYuki/SnowLight/releases/latest)的 **Assets** 下下载主题安装包 `snowlight-php83-v*.zip`。请勿选择 GitHub 自动生成的 `Source code (zip)`。在后台依次选择「外观 → 主题 → 添加主题 → 上传主题」，上传安装包并启用。
 2. 覆盖升级：升级前请先备份数据库与旧版主题包，再进入「外观 -> 主题 -> 添加主题 -> 上传主题」，上传新版 ZIP 并确认替换当前主题。
-3. 从 1.2.7 及更早版本升级时，请先备份并确认 PHP 版本。旧版更新器无法识别新的 PHP 要求，需手动上传带有 php83 标识的安装包一次。
+3. 从 1.3.2 或更早版本升级时，旧版可能无法识别更名后的仓库。请先备份并确认 PHP 版本，再按上面的步骤上传一次新版 ZIP，选择用上传的版本替换当前版本。保留原来的 `snowlight/` 目录。 1.2.7 及更早版本无法识别新版的 PHP 要求，请先确认服务器已安装 PHP 8.3 或以上版本。
 
 ### 上线前检查与回滚
 - 先在独立测试站使用目标 WordPress/PHP/数据库版本验证，保存正式站数据库、wp-content/uploads、现用主题和插件的可恢复备份；安全保管 wp-config.php 与用于 AI 密钥加密的 Key/Salt（不要放进主题仓库）。不要将测试数据库或演示内容覆盖正式站。

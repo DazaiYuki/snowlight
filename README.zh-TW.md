@@ -1,9 +1,9 @@
 [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [English](README.en.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg">
-  <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/snowlight-brand-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-light.svg">
+  <img alt="SnowLight · YukiRa (ユキラ) — WordPress theme" src="https://raw.githubusercontent.com/DazaiYuki/SnowLight/main/docs/brand/snowlight-brand-light.svg" width="100%">
 </picture>
 
 SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈景主題，重視效能優先與持續維護的安全性。雪光藍、輕透的毛玻璃效果與舒展的排版帶來清爽的閱讀體驗，外觀、統計與 AI 功能皆可依需求啟用。
@@ -14,7 +14,7 @@ SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈�
 
 [檢視預覽圖](docs/brand/site-preview.zh-TW.webp) · [宣傳封面](docs/brand/snowlight-cover.webp) · [全螢幕封面預覽](docs/brand/fullscreen-preview.zh-TW.webp) · [手機版全螢幕預覽](docs/brand/fullscreen-mobile.zh-TW.webp)
 
-> **1.3.2** · 正式版本
+> **1.3.3** · 正式版本
 
 「登入設定」可沿用網站標誌與首頁封面、另選圖片，或切回 WordPress 原生外觀。通行密鑰預設關閉。HTTPS 單一網站啟用後，使用者可在個人資料中新增。預設先輸入使用者名稱或電子郵件地址，再由裝置驗證。也可直接在裝置上選取已綁定的通行金鑰。登入與留言的人機驗證各自設定，預設皆關閉。仍可使用密碼登入。若已有外掛管理驗證，請沿用外掛。佈景主題設定備份不含憑證。
 
@@ -38,11 +38,13 @@ SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈�
 
 在「外觀 → SnowLight → 更新設定」可啟用或停用 GitHub 穩定版更新檢查，安裝及自動更新由 WordPress 原生機制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.2) 下載 `snowlight-php83-v1.3.2.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
+1. 在[最新正式版](https://github.com/DazaiYuki/SnowLight/releases/latest)的 **Assets** 下下載佈景主題安裝套件 `snowlight-php83-v*.zip`。請勿選擇 GitHub 自動產生的 `Source code (zip)`。在 WordPress 後台依序選取「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」，上傳安裝套件。
 2. 在後台「外觀 → 佈景主題」啟用 SnowLight。
 3. 在「外觀 → SnowLight」設定首頁、閱讀、留言、頁尾及選用的統計與 AI 功能；選單、網站識別與媒體沿用 WordPress 原生設定。
 
-最低需求：WordPress 6.0+、PHP 8.3+，建議使用最新修補版 PHP 8.4 或 8.5；目前完整測試僅涵蓋 WordPress 7.2／PHP 8.4。 從 1.2.7 或更早版本升級，請先備份並確認 PHP 版本，再上傳新版 ZIP 取代舊版。
+最低需求：WordPress 6.0+、PHP 8.3+，建議使用最新修補版 PHP 8.4 或 8.5；目前完整測試僅涵蓋 WordPress 7.2／PHP 8.4。
+
+從 1.3.2 或更早版本升級時，舊版可能無法辨識更名後的儲存庫。請先備份並確認 PHP 版本，再依上方步驟上傳一次新版 ZIP，選擇以新版本取代目前版本。請保留原有的 `snowlight/` 目錄。
 
 開發時可執行 `npm ci`、`npm run build` 及 `npm run check`；WordPress 部署不需要 Node.js。
 

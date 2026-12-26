@@ -75,7 +75,7 @@ function wp_safe_remote_get($request, $args) {
     global $mode, $attempt, $api, $temps, $url, $zip, $requests;
     $requests[] = $request;
     ensure($args['redirection'] === 0, 'Automatic redirect must remain disabled.');
-    if ($request === 'https://api.github.com/repos/DazaiYuki/snowlight/releases/latest') {
+    if ($request === 'https://api.github.com/repos/DazaiYuki/SnowLight/releases/latest') {
         ++$api;
         ensure($args['limit_response_size'] === 262144, 'Metadata limit');
         if ($api === 2) {
@@ -97,6 +97,9 @@ function wp_safe_remote_get($request, $args) {
         ensure($args['stream'] === true && $args['limit_response_size'] === strlen($zip) + 1, 'ZIP streaming and limit');
         if ($attempt === 2) ensure(($args['headers']['Cache-Control'] ?? '') === 'no-cache', 'Retry ZIP no-cache');
         $temps[] = $args['filename'];
+        if ($mode === 'redirect-repository') return response(302, '', ['location' => str_replace('/SnowLight/', '/other/', $url)]);
+        if ($mode === 'redirect-query') return response(302, '', ['location' => $url . '?download=1']);
+        if ($mode === 'redirect-confusing') return response(302, '', ['location' => 'https://release-assets.githubusercontent.com/\\other']);
         if ($mode === 'redirect') return response(302, '', ['location' => 'http://evil.invalid/private']);
         if ($mode === 'redirect-foreign') return response(302, '', ['location' => 'https://evil.invalid/private']);
         if ($mode === 'redirect-userinfo') return response(302, '', ['location' => 'https://user@release-assets.githubusercontent.com/private']);
@@ -144,6 +147,41 @@ ensure(!snowlight_validate_release($old), 'Legacy package names must not cross P
 $transients['snowlight_github_release_v1'] = snowlight_validate_release(release_fixture());
 $metadata = snowlight_theme_update_response(false, ['UpdateURI'=>'https://github.com/DazaiYuki/snowlight','Version'=>'1.0.1'], 'snowlight');
 ensure($metadata['requires_php'] === '8.3' && $metadata['package'] === $url, 'Theme update PHP requirement and URL');
+$rootUrl = 'https://github.com/DazaiYuki/SnowLight';
+foreach (['DazaiYuki/snowlight', 'DazaiYuki/SnowLight', 'dazaiyuki/SNOWLIGHT'] as $repo) {
+    $base = 'https://github.com/' . $repo;
+    $package = str_replace($rootUrl, $base, $url);
+    $release = release_fixture();
+    foreach ($release['assets'] as $index => $item) {
+        $release['assets'][$index]['browser_download_url'] = str_replace($rootUrl, $base, $item['browser_download_url']);
+    }
+    ensure(snowlight_validate_release($release) === $transients['snowlight_github_release_v1'], 'Case-compatible assets');
+    ensure(snowlight_theme_update_response(false, ['UpdateURI'=>$base,'Version'=>'1.0.1'], 'snowlight') === $metadata, 'Case-compatible Update URI');
+    $mode = 'normal'; $attempt = 0; $requests = []; $temps = [];
+    $path = snowlight_verify_theme_download(false, $package, new Theme_Upgrader(), ['theme'=>'snowlight']);
+    ensure(is_string($path) && file_get_contents($path) === $zip && $requests[0] === $url . '.sha256', 'Verified canonical download');
+    unlink($path);
+}
+$requests = [];
+$badUrls = [
+    $url . '?download=1', $url . '#foo', $url . "\n", $url . '.sha256', [], false,
+    str_replace('https:', 'http:', $url), str_replace('github.com', 'github.com.example', $url),
+    str_replace('github.com', 'github.com:443', $url), str_replace('github.com', 'user@github.com', $url),
+    str_replace('DazaiYuki/', 'DazaiYuki2/', $url), str_replace('/SnowLight/', '/SnowLight2/', $url),
+    str_replace('/SnowLight/', '/%53nowLight/', $url), str_replace('/SnowLight/', '/SnowLight%2f/', $url),
+    str_replace('/SnowLight/', '/SnowLight/../SnowLight/', $url), str_replace('/releases/', '/Releases/', $url),
+    str_replace('/v1.', '/V1.', $url), str_replace('/v1.', '/v2.', $url), str_replace('.zip', '.ZIP', $url),
+    str_replace('snowlight-php83', 'SnowLight-php83', $url),
+];
+foreach ($badUrls as $badUrl) {
+    $bad = release_fixture();
+    $bad['assets'][0]['browser_download_url'] = $badUrl;
+    ensure(!snowlight_validate_release($bad), 'Invalid asset URL');
+    $result = snowlight_verify_theme_download(false, $badUrl, new Theme_Upgrader(), ['theme'=>'snowlight']);
+    ensure(is_wp_error($result) && $result->get_error_code() === 'snowlight_update_package', 'Invalid package URL');
+}
+ensure($requests === [], 'Invalid URLs must not trigger HTTP');
+echo "PASS 3 repository spellings and " . count($badUrls) . " invalid URL variants\n";
 $transients = [];
 $cases = [
     'normal' => ['ok', 1, 1],
@@ -159,6 +197,9 @@ $cases = [
     'oversize' => ['snowlight_update_length', 2, 2],
     'checksum-network' => ['snowlight_update_network', 2, 2],
     'checksum-bad' => ['snowlight_update_checksum', 2, 2],
+    'redirect-repository' => ['snowlight_update_redirect', 1, 1],
+    'redirect-query' => ['snowlight_update_redirect', 1, 1],
+    'redirect-confusing' => ['snowlight_update_redirect', 1, 1],
     'redirect' => ['snowlight_update_redirect', 1, 1],
     'redirect-foreign' => ['snowlight_update_redirect', 1, 1],
     'redirect-userinfo' => ['snowlight_update_redirect', 1, 1],
