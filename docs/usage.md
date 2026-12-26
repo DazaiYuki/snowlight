@@ -1,6 +1,6 @@
 # SnowLight（YukiRa / ユキラ）使用与升级说明
 
-SnowLight 1.3.4 是一款面向个人博客与作品集的现代经典 WordPress 主题，注重性能优先与持续维护的安全性。主题可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。发布版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本文档与 [README.md](../README.md)。
+SnowLight 1.3.5 是一款面向个人博客与作品集的现代经典 WordPress 主题，注重性能优先与持续维护的安全性。主题可从公开仓库下载并安装，不代表已通过 WordPress.org 官方主题目录审核。早期 RC40 已在 WordPress 7.2 + PHP 8.4.29 上实际运行官方 Theme Check（20260901）；该次检查提示目录提交要求的 screenshot.png、readme.txt 及其他建议和警告，不是无警告通过。发布版已补入 screenshot.png；目录提交专用的 readme.txt 未添加，安装与设置说明见本文档与 [README.md](../README.md)。
 
 ## 运行环境与已测边界
 - 主题声明：`Requires at least: 6.0`，`Tested up to: 7.2`，`Requires PHP: 8.3`。推荐使用最新补丁版的 PHP 8.4 或 8.5。

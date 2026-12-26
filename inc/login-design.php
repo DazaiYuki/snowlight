@@ -205,19 +205,28 @@ function snowlight_login_design_enqueue(): void {
 		return $classes;
 	} );
 
-	// Keep core's link and accessible text. Earlier priority leaves the last word to plugins.
-	add_filter( 'login_headerurl', static fn() => home_url( '/' ), 5 );
+	// Only replace Core's default destination. Keep a plugin's own login link.
+	add_filter( 'login_headerurl', static fn( $link ) => __( 'https://wordpress.org/' ) === $link ? home_url( '/' ) : $link, 5 );
 	add_filter(
 		'login_headertext',
 		static function ( $fallback ) use ( $url ) {
+			// Branding plugins often return the site name here. Inspect their final
+			// label, leaving custom markup, distinct labels and hidden logos alone.
+			if ( ! is_string( $fallback ) || '' === trim( $fallback ) || str_contains( $fallback, '<' ) ) {
+				return $fallback;
+			}
 			$name = trim( wp_strip_all_tags( get_bloginfo( 'name' ) ) );
+			if ( __( 'Powered by WordPress' ) !== $fallback
+				&& wp_specialchars_decode( trim( $fallback ), ENT_QUOTES ) !== wp_specialchars_decode( $name, ENT_QUOTES ) ) {
+				return $fallback;
+			}
 			return sprintf(
 				'<img class="sl-login-logo" src="%s" alt="%s" referrerpolicy="no-referrer" decoding="async">',
 				esc_url( $url ),
 				esc_attr( $name ?: $fallback )
 			);
 		},
-		5
+		PHP_INT_MAX
 	);
 }
 add_action( 'login_enqueue_scripts', 'snowlight_login_design_enqueue' );
