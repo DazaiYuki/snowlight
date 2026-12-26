@@ -14,7 +14,9 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](docs/brand/site-preview.en.webp) · [Promotional cover](docs/brand/snowlight-cover.webp) · [Full-screen cover preview](docs/brand/fullscreen-preview.en.webp) · [Mobile full-screen preview](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.1** · Stable release
+> **1.3.2** · Stable release
+
+Login settings let you keep the native WordPress screen or use your site logo and cover. Passkeys are optional and off by default. On a single HTTPS site, enable them in SnowLight, then add a key in your profile. By default, enter your username or email first. You can also allow users to choose a passkey directly on their device. Login and comment checks are separate and off by default. Password sign-in remains available. If another plugin handles authentication, keep that plugin in charge. Settings backups never include credentials.
 
 Pinch or drag to explore an image, or use the keyboard to move through a gallery. Hide the author card under Reading. Comment checks are off by default. Choose a one-click check, a short sum or Cloudflare Turnstile under Comments. Administrators can export settings under Backup and restore. Restoring requires the same site address, WordPress security keys and media library. The backup excludes service secrets.
 
@@ -36,7 +38,7 @@ Pinch or drag to explore an image, or use the keyboard to move through a gallery
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-php83-v1.3.1.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-php83-v1.3.2.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.2), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 

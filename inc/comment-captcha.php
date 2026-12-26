@@ -41,9 +41,9 @@ function snowlight_comment_challenge_field( $field ) {
 add_filter( 'comment_form_submit_field', 'snowlight_comment_challenge_field', 10 );
 
 /** Cheap per-minute budget, independent of rotating visitor cookies or post IDs. */
-function snowlight_comment_challenge_limited( $bucket ) {
-	$actor = is_user_logged_in() ? 'user:' . get_current_user_id() : 'ip:' . ( $_SERVER['REMOTE_ADDR'] ?? '' );
-	$key   = 'sl_cc_' . $bucket . '_' . wp_hash( $actor . ':' . intdiv( time(), 60 ), 'nonce' );
+function snowlight_comment_challenge_limited( $bucket, $login = false ) {
+	$actor = ! $login && is_user_logged_in() ? 'user:' . get_current_user_id() : 'ip:' . ( $_SERVER['REMOTE_ADDR'] ?? '' );
+	$key   = ( $login ? 'sl_lc_' : 'sl_cc_' ) . $bucket . '_' . wp_hash( $actor . ':' . intdiv( time(), 60 ), 'nonce' );
 	$count = (int) get_transient( $key );
 	if ( $count >= ( 'issue' === $bucket ? 16 : 24 ) ) {
 		return true;
@@ -64,11 +64,11 @@ function snowlight_comment_challenge_unavailable() {
  * A guest uses one short-lived, host-only cookie per challenge. No tracking ID,
  * no IP binding and no collision when two tabs open their first form together.
  */
-function snowlight_comment_challenge_actor( $token, $issue = false ) {
-	if ( is_user_logged_in() ) {
+function snowlight_comment_challenge_actor( $token, $issue = false, $login = false ) {
+	if ( ! $login && is_user_logged_in() ) {
 		return wp_hash( 'user:' . get_current_user_id() . ':' . wp_get_session_token(), 'nonce' );
 	}
-	$name  = 'sl_cc_' . substr( $token, 0, 16 );
+	$name  = ( $login ? 'sl_lc_' : 'sl_cc_' ) . substr( $token, 0, 16 );
 	$value = $issue ? bin2hex( random_bytes( 16 ) ) : ( $_COOKIE[ $name ] ?? '' );
 	if ( ! is_string( $value ) || ! preg_match( '/^[a-f0-9]{32}$/D', $value ) ) {
 		return '';
@@ -87,16 +87,18 @@ function snowlight_comment_challenge_actor( $token, $issue = false ) {
 	return wp_hash( 'guest:' . $value, 'nonce' );
 }
 
+/** Comments always pass an integer. Only the native login adapter supplies the literal login scope. */
 function snowlight_comment_challenge_issue( $mode, $post_id ) {
-	if ( snowlight_comment_challenge_limited( 'issue' ) ) {
+	$login = 'login' === $post_id;
+	if ( snowlight_comment_challenge_limited( 'issue', $login ) ) {
 		return snowlight_comment_challenge_limit_error();
 	}
 	if ( ! in_array( $mode, array( 'click', 'math', 'turnstile' ), true )
-		|| ( 'turnstile' === $mode && ( ! snowlight_comment_challenge_site_key() || ! snowlight_turnstile_secret() ) ) ) {
+		|| ( 'turnstile' === $mode && ! $login && ( ! snowlight_comment_challenge_site_key() || ! snowlight_turnstile_secret() ) ) ) {
 		return snowlight_comment_challenge_unavailable();
 	}
 	$token    = bin2hex( random_bytes( 24 ) );
-	$actor    = snowlight_comment_challenge_actor( $token, true );
+	$actor    = snowlight_comment_challenge_actor( $token, true, $login );
 	$answer   = '1';
 	$question = '';
 	if ( 'math' === $mode ) {
@@ -107,7 +109,7 @@ function snowlight_comment_challenge_issue( $mode, $post_id ) {
 		$question = $a . ( $add ? ' + ' : ' − ' ) . $b . ' = ?';
 	}
 	$record = array( $mode, $post_id, $actor, time() + 300, $answer );
-	if ( ! $actor || ! set_transient( 'sl_cc_token_' . $token, $record, 300 ) ) {
+	if ( ! $actor || ! set_transient( ( $login ? 'sl_lc_token_' : 'sl_cc_token_' ) . $token, $record, 300 ) ) {
 		return snowlight_comment_challenge_unavailable();
 	}
 	return array( 'token' => $token, 'question' => $question, 'ttl' => 300 );
@@ -138,12 +140,13 @@ function snowlight_comment_challenge_ajax() {
 add_action( 'wp_ajax_snowlight_captcha', 'snowlight_comment_challenge_ajax' );
 add_action( 'wp_ajax_nopriv_snowlight_captcha', 'snowlight_comment_challenge_ajax' );
 
-function snowlight_comment_challenge_cloudflare( $response, $context, $invalid ) {
+function snowlight_comment_challenge_cloudflare( $response, $context, $invalid, $login = false ) {
 	if ( ! is_string( $response ) || '' === $response || strlen( $response ) > 2048 ) {
 		return $invalid;
 	}
-	$secret = snowlight_turnstile_secret();
-	if ( ! $secret || ! snowlight_comment_challenge_site_key() ) {
+	$secret = $login ? snowlight_login_secret() : snowlight_turnstile_secret();
+	$site   = $login ? snowlight_login_site_key() : snowlight_comment_challenge_site_key();
+	if ( ! $secret || ! $site ) {
 		return snowlight_comment_challenge_unavailable();
 	}
 	$result = wp_remote_post( 'https://challenges.cloudflare.com/turnstile/v0/siteverify', array(
@@ -160,8 +163,10 @@ function snowlight_comment_challenge_cloudflare( $response, $context, $invalid )
 		|| array_intersect( array_filter( (array) ( $data['error-codes'] ?? array() ), 'is_string' ), array( 'internal-error', 'invalid-input-secret', 'missing-input-secret' ) ) ) {
 		return snowlight_comment_challenge_unavailable();
 	}
-	if ( true !== $data['success'] || 'snowlight_comment' !== ( $data['action'] ?? '' )
-		|| $context !== ( $data['cdata'] ?? '' ) || wp_parse_url( home_url(), PHP_URL_HOST ) !== ( $data['hostname'] ?? '' ) ) {
+	$action = $login ? 'snowlight_login' : 'snowlight_comment';
+	$url    = $login ? site_url( 'wp-login.php', 'login_post' ) : home_url();
+	if ( true !== $data['success'] || $action !== ( $data['action'] ?? '' )
+		|| $context !== ( $data['cdata'] ?? '' ) || wp_parse_url( $url, PHP_URL_HOST ) !== ( $data['hostname'] ?? '' ) ) {
 		return $invalid;
 	}
 	return true;
@@ -169,7 +174,8 @@ function snowlight_comment_challenge_cloudflare( $response, $context, $invalid )
 
 /** Consume before checking the answer, including on failure and concurrent attempts. */
 function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
-	if ( snowlight_comment_challenge_limited( 'submit' ) ) {
+	$login = 'login' === $post_id;
+	if ( snowlight_comment_challenge_limited( 'submit', $login ) ) {
 		return snowlight_comment_challenge_limit_error();
 	}
 	$token   = $fields['sl_captcha_token'] ?? '';
@@ -178,15 +184,15 @@ function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
 	if ( ! is_string( $token ) || ! preg_match( '/^[a-f0-9]{48}$/D', $token ) ) {
 		return $invalid;
 	}
-	$key    = 'sl_cc_token_' . $token;
+	$key    = ( $login ? 'sl_lc_token_' : 'sl_cc_token_' ) . $token;
 	$record = get_transient( $key );
 	if ( ! is_array( $record ) || count( $record ) !== 5 || $mode !== $record[0] || $post_id !== $record[1]
-		|| time() >= $record[3] || ! hash_equals( $record[2], snowlight_comment_challenge_actor( $token ) )
+		|| time() >= $record[3] || ! hash_equals( $record[2], snowlight_comment_challenge_actor( $token, false, $login ) )
 		|| ! delete_transient( $key ) ) {
 		return $invalid;
 	}
 	if ( 'turnstile' === $mode ) {
-		return snowlight_comment_challenge_cloudflare( $fields['cf-turnstile-response'] ?? '', $post_id . '_' . $token, $invalid );
+		return snowlight_comment_challenge_cloudflare( $fields['cf-turnstile-response'] ?? '', $post_id . '_' . $token, $invalid, $login );
 	}
 	$answer = $fields['sl_captcha_answer'] ?? '';
 	return is_string( $answer ) && hash_equals( $record[4], trim( $answer ) ) ? true : $invalid;

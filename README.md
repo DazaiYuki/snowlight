@@ -14,7 +14,9 @@ SnowLight 是一款面向个人博客与作品集的现代 WordPress 主题，�
 
 [查看预览图](docs/brand/site-preview.webp) · [宣传封面](docs/brand/snowlight-cover.webp) · [全屏封面预览](docs/brand/fullscreen-preview.webp) · [全屏手机预览](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.1** · 正式版本
+> **1.3.2** · 正式版本
+
+在「登录设置」里，可以沿用站点标志和首页封面、另选图片，或切回 WordPress 原生外观。通行密钥默认关闭。HTTPS 单站点启用后，用户可在个人资料中添加，默认先输入用户名或邮箱，再通过设备验证。也可直接在设备上选择已绑定的通行密钥。登录与评论的人机验证可分别设置，默认均关闭。始终保留密码登录。如果插件已经接管验证，请继续使用插件。主题设置备份不含凭据。
 
 大图可捏合缩放、拖动查看或用键盘切换。文末作者卡可在「阅读」中关闭。「评论」可启用单击验证、数字加减或 Cloudflare Turnstile，默认不验证。管理员可在「备份与恢复」中导出本站设置。请保留原媒体库、站点地址和 WordPress 安全密钥，备份不含服务密钥。
 
@@ -36,7 +38,7 @@ SnowLight 是一款面向个人博客与作品集的现代 WordPress 主题，�
 
 在「外观 → SnowLight → 更新设置」可开关 GitHub 稳定版更新检查；安装与自动更新由 WordPress 原生机制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1) 下载 `snowlight-php83-v1.3.1.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.2) 下载 `snowlight-php83-v1.3.2.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
 2. 在后台「外观 → 主题」启用 SnowLight。
 3. 在「外观 → SnowLight」配置首页、阅读、评论、页脚及可选的统计与 AI 功能，菜单、站点身份与媒体沿用 WordPress 原生设置。
 

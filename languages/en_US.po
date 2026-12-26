@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.1\n"
+"Project-Id-Version: Snowlight 1.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3602,3 +3602,171 @@ msgstr "Couldn’t start comment verification. Reload this page and try again."
 
 msgid "请重新完成评论验证。验证结果有效期为 5 分钟。"
 msgstr "Please verify your comment again. Verification expires after 5 minutes."
+
+msgid "登录验证暂时不可用，请稍后再试。"
+msgstr "Login verification is temporarily unavailable. Please try again later."
+
+msgid "请完成登录验证。验证结果有效期为 5 分钟。"
+msgstr "Please verify your login. Verification expires after 5 minutes."
+
+msgid "无法开始登录验证，请刷新页面。"
+msgstr "Couldn’t start login verification. Reload this page and try again."
+
+msgid "登录验证"
+msgstr "Sign-in verification"
+
+msgid "请先完成登录验证。"
+msgstr "Complete verification before signing in."
+
+msgid "确认是本人操作"
+msgstr "I’m signing in myself"
+
+msgid "此站使用 Cloudflare Turnstile。请启用 JavaScript 后再登录。"
+msgstr "This site uses Cloudflare Turnstile. Enable JavaScript to sign in."
+
+msgid "用户可在个人资料中添加，登录时通过设备验证。密码登录始终可用。"
+msgstr "Users can add a passkey in their profile and verify on their device. Password sign-in stays available."
+
+msgid "先输入用户名或邮箱"
+msgstr "Ask for a username or email first"
+
+msgid "关闭后，可直接在设备上选择已绑定的通行密钥。密码登录仍需用户名或邮箱。"
+msgstr "Turn this off to choose a saved passkey directly on the device. Password sign-in still needs a username or email."
+
+msgid "登录人机验证"
+msgstr "Login verification"
+
+msgid "同时用于密码和通行密钥登录，与评论验证分开。内置验证可拦截简单脚本，Turnstile 会连接 Cloudflare。"
+msgstr "Applies to both passwords and passkeys, independently of comments. Built-in checks deter simple scripts. Turnstile connects to Cloudflare."
+
+msgid "登录页站点公钥"
+msgstr "Login site key"
+
+msgid "请填写登录页的 Turnstile 密钥。保存后，请保持后台登录，在隐私窗口测试。"
+msgstr "Use the Turnstile keys for your login page. After saving, stay signed in and test in a private window."
+
+msgid "登录设置未保存。请检查 Turnstile 公钥、私钥与站点安全密钥。"
+msgstr "Login settings were not saved. Check the Turnstile site key, secret key and WordPress security keys."
+
+msgid "登录验证未通过，请重试。"
+msgstr "The login check failed. Please try again."
+
+msgid "使用通行密钥登录"
+msgstr "Sign in with a passkey"
+
+msgid "改用密码登录"
+msgstr "Use a password instead"
+
+msgid "请按照设备提示完成验证。"
+msgstr "Follow the prompt on your device."
+
+msgid "通行密钥"
+msgstr "Passkeys"
+
+msgid "可以使用设备的面容识别、指纹或 PIN 登录。密码登录仍然可用。"
+msgstr "Sign in with your device’s face recognition, fingerprint or PIN. You can still use your password."
+
+msgid "尚未添加通行密钥。"
+msgstr "No passkeys yet."
+
+msgid "添加通行密钥"
+msgstr "Add a passkey"
+
+msgid "重命名"
+msgstr "Rename"
+
+msgid "删除"
+msgstr "Delete"
+
+msgid "通行密钥名称"
+msgstr "Passkey name"
+
+msgid "当前密码"
+msgstr "Current password"
+
+msgid "请输入当前站点密码，仅用于确认本次操作。"
+msgstr "Enter your current password for this site to confirm this action."
+
+msgid "删除后，这把通行密钥将无法再用于登录本站。"
+msgstr "This passkey will no longer work on this site after deletion."
+
+msgid "正在处理…"
+msgstr "Working…"
+
+msgid "操作未完成，请重试。"
+msgstr "Couldn’t complete the action. Please try again."
+
+msgid "已添加通行密钥。"
+msgstr "Passkey added."
+
+msgid "已更新通行密钥名称。"
+msgstr "Passkey renamed."
+
+msgid "已删除通行密钥。"
+msgstr "Passkey deleted."
+
+msgid "请在支持通行密钥的浏览器中通过 HTTPS 添加。"
+msgstr "To add a passkey, use a browser that supports passkeys over HTTPS."
+
+msgid "请启用 JavaScript 以管理通行密钥。"
+msgstr "Enable JavaScript to manage passkeys."
+
+msgid "登录设置"
+msgstr "Login settings"
+
+msgid "登录页外观"
+msgstr "Login page appearance"
+
+msgid "WordPress 原生"
+msgstr "WordPress default"
+
+msgid "登录页标志"
+msgstr "Login page logo"
+
+msgid "站点标志或图标"
+msgstr "Site logo or icon"
+
+msgid "自选图片"
+msgstr "Custom image"
+
+msgid "标志图片"
+msgstr "Logo image"
+
+msgid "登录页背景"
+msgstr "Login page background"
+
+msgid "沿用首页封面"
+msgstr "Use the homepage cover"
+
+msgid "图库随机"
+msgstr "Random image from gallery"
+
+msgid "无背景图"
+msgstr "No background image"
+
+msgid "首页使用轮播时，每次打开登录页只选一张。"
+msgstr "If the homepage uses a slideshow, the login page shows one slide each time it opens."
+
+msgid "背景图片"
+msgstr "Background image"
+
+msgid "HTTPS 图片地址"
+msgstr "HTTPS image URL"
+
+msgid "默认登录方式"
+msgstr "Default login method"
+
+msgid "密码"
+msgstr "Password"
+
+msgid "通行密钥需要 HTTPS 单站点，首页、登录页与后台必须使用同一域名和端口。"
+msgstr "Passkeys require a single WordPress site using HTTPS. The homepage, login page and dashboard must share the same domain and port."
+
+msgid "检测到通行密钥、双重验证或其他登录服务。为避免冲突，主题通行密钥已停用。"
+msgstr "Another service handles passkeys, two-factor authentication or sign-in. The theme’s passkey feature is off to avoid conflicts."
+
+msgid "服务器缺少通行密钥所需的组件。请检查主题文件与 PHP 扩展。"
+msgstr "The server is missing components required for passkeys. Check the theme files and PHP extensions."
+
+msgid "无法验证通行密钥。请重试，或使用密码登录。"
+msgstr "Couldn’t verify your passkey. Try again or sign in with your password."

@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.1\n"
+"Project-Id-Version: Snowlight 1.3.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3600,3 +3600,171 @@ msgstr "無法開始留言驗證，請重新載入頁面。"
 
 msgid "请重新完成评论验证。验证结果有效期为 5 分钟。"
 msgstr "請重新驗證留言。驗證結果有效期限為 5 分鐘。"
+
+msgid "登录验证暂时不可用，请稍后再试。"
+msgstr "登入驗證暫時無法使用，請稍後再試。"
+
+msgid "请完成登录验证。验证结果有效期为 5 分钟。"
+msgstr "請完成登入驗證。驗證結果有效期限為 5 分鐘。"
+
+msgid "无法开始登录验证，请刷新页面。"
+msgstr "無法開始登入驗證，請重新載入頁面。"
+
+msgid "登录验证"
+msgstr "登入驗證"
+
+msgid "请先完成登录验证。"
+msgstr "請先完成登入驗證。"
+
+msgid "确认是本人操作"
+msgstr "確認是本人操作"
+
+msgid "此站使用 Cloudflare Turnstile。请启用 JavaScript 后再登录。"
+msgstr "本站使用 Cloudflare Turnstile。請啟用 JavaScript 後再登入。"
+
+msgid "用户可在个人资料中添加，登录时通过设备验证。密码登录始终可用。"
+msgstr "使用者可在個人資料中新增，登入時由裝置驗證。仍可使用密碼登入。"
+
+msgid "先输入用户名或邮箱"
+msgstr "先輸入使用者名稱或電子郵件地址"
+
+msgid "关闭后，可直接在设备上选择已绑定的通行密钥。密码登录仍需用户名或邮箱。"
+msgstr "關閉後，可直接在裝置上選取已綁定的通行金鑰。密碼登入仍需使用者名稱或電子郵件地址。"
+
+msgid "登录人机验证"
+msgstr "登入人機驗證"
+
+msgid "同时用于密码和通行密钥登录，与评论验证分开。内置验证可拦截简单脚本，Turnstile 会连接 Cloudflare。"
+msgstr "適用於密碼和通行金鑰登入，與留言驗證分開。內建驗證可阻擋簡單的自動操作，Turnstile 會連線至 Cloudflare。"
+
+msgid "登录页站点公钥"
+msgstr "登入頁網站金鑰"
+
+msgid "请填写登录页的 Turnstile 密钥。保存后，请保持后台登录，在隐私窗口测试。"
+msgstr "請填寫登入頁的 Turnstile 金鑰。儲存後請保持登入，並在私密視窗測試。"
+
+msgid "登录设置未保存。请检查 Turnstile 公钥、私钥与站点安全密钥。"
+msgstr "未儲存登入設定。請檢查 Turnstile 網站金鑰、密鑰及 WordPress 安全性金鑰。"
+
+msgid "登录验证未通过，请重试。"
+msgstr "登入驗證未通過，請再試一次。"
+
+msgid "使用通行密钥登录"
+msgstr "使用通行金鑰登入"
+
+msgid "改用密码登录"
+msgstr "改用密碼登入"
+
+msgid "请按照设备提示完成验证。"
+msgstr "請依照裝置上的提示完成驗證。"
+
+msgid "通行密钥"
+msgstr "通行金鑰"
+
+msgid "可以使用设备的面容识别、指纹或 PIN 登录。密码登录仍然可用。"
+msgstr "可以使用裝置的臉部辨識、指紋或 PIN 碼登入。仍可使用密碼登入。"
+
+msgid "尚未添加通行密钥。"
+msgstr "尚未新增通行金鑰。"
+
+msgid "添加通行密钥"
+msgstr "新增通行金鑰"
+
+msgid "重命名"
+msgstr "重新命名"
+
+msgid "删除"
+msgstr "刪除"
+
+msgid "通行密钥名称"
+msgstr "通行金鑰名稱"
+
+msgid "当前密码"
+msgstr "目前的密碼"
+
+msgid "请输入当前站点密码，仅用于确认本次操作。"
+msgstr "請輸入目前的網站密碼，僅用於確認這次操作。"
+
+msgid "删除后，这把通行密钥将无法再用于登录本站。"
+msgstr "刪除後，將無法再使用這把通行金鑰登入本站。"
+
+msgid "正在处理…"
+msgstr "正在處理…"
+
+msgid "操作未完成，请重试。"
+msgstr "操作未完成，請再試一次。"
+
+msgid "已添加通行密钥。"
+msgstr "已新增通行金鑰。"
+
+msgid "已更新通行密钥名称。"
+msgstr "已更新通行金鑰名稱。"
+
+msgid "已删除通行密钥。"
+msgstr "已刪除通行金鑰。"
+
+msgid "请在支持通行密钥的浏览器中通过 HTTPS 添加。"
+msgstr "請使用支援通行金鑰的瀏覽器，透過 HTTPS 新增。"
+
+msgid "请启用 JavaScript 以管理通行密钥。"
+msgstr "請啟用 JavaScript 以管理通行金鑰。"
+
+msgid "登录设置"
+msgstr "登入設定"
+
+msgid "登录页外观"
+msgstr "登入頁面外觀"
+
+msgid "WordPress 原生"
+msgstr "WordPress 預設樣式"
+
+msgid "登录页标志"
+msgstr "登入頁面標誌"
+
+msgid "站点标志或图标"
+msgstr "網站標誌或圖示"
+
+msgid "自选图片"
+msgstr "自訂圖片"
+
+msgid "标志图片"
+msgstr "標誌圖片"
+
+msgid "登录页背景"
+msgstr "登入頁面背景"
+
+msgid "沿用首页封面"
+msgstr "沿用首頁封面"
+
+msgid "图库随机"
+msgstr "從圖庫隨機選取"
+
+msgid "无背景图"
+msgstr "不使用背景圖片"
+
+msgid "首页使用轮播时，每次打开登录页只选一张。"
+msgstr "首頁使用輪播時，每次開啟登入頁面只會顯示其中一張圖片。"
+
+msgid "背景图片"
+msgstr "背景圖片"
+
+msgid "HTTPS 图片地址"
+msgstr "HTTPS 圖片網址"
+
+msgid "默认登录方式"
+msgstr "預設登入方式"
+
+msgid "密码"
+msgstr "密碼"
+
+msgid "通行密钥需要 HTTPS 单站点，首页、登录页与后台必须使用同一域名和端口。"
+msgstr "通行金鑰僅適用於使用 HTTPS 的單一網站。首頁、登入頁面與管理後台必須使用相同的網域和連接埠。"
+
+msgid "检测到通行密钥、双重验证或其他登录服务。为避免冲突，主题通行密钥已停用。"
+msgstr "偵測到通行金鑰、雙因素驗證或其他登入服務。為避免衝突，已停用佈景主題的通行金鑰功能。"
+
+msgid "服务器缺少通行密钥所需的组件。请检查主题文件与 PHP 扩展。"
+msgstr "伺服器缺少通行金鑰所需的元件。請檢查佈景主題檔案與 PHP 擴充模組。"
+
+msgid "无法验证通行密钥。请重试，或使用密码登录。"
+msgstr "無法驗證通行金鑰。請再試一次或使用密碼登入。"

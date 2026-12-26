@@ -15,6 +15,7 @@ function snowlight_admin_tabs() {
         'comments' => array( __( '评论', 'snowlight' ), 'dashicons-admin-comments' ),
         'performance' => array( __( '性能', 'snowlight' ), 'dashicons-performance' ),
     );
+    if (current_user_can('manage_options')) $tabs['login'] = array( __( '登录设置', 'snowlight' ), 'dashicons-lock' );
     if (current_user_can('manage_options')) $tabs['ai'] = array( __('AI 功能','snowlight'), 'dashicons-format-aside' );
     if (snowlight_update_settings_access()) $tabs['updates'] = array( __('更新设置','snowlight'), 'dashicons-update' );
     if ( snowlight_backup_access() ) $tabs['backup'] = array( __( '备份与恢复', 'snowlight' ), 'dashicons-backup' );
@@ -74,6 +75,42 @@ function snowlight_admin_gallery_fields( $scope, $allow_gallery = true ) {
 function snowlight_admin_fields( $tab ) {
     $f = 'snowlight_admin_field';
     switch ( $tab ) {
+        case 'login':
+            if ( ! current_user_can( 'manage_options' ) ) return array();
+            $choice = static function ( $title, $default, $options, $hint = '' ) use ( $f ) {
+                $clean = static function ( $value ) use ( $options, $default ) {
+                    return is_string( $value ) && isset( $options[ $value ] ) ? $value : $default;
+                };
+                return $f( $title, 'select', $default, $clean, $hint, $options );
+            };
+            return array(
+                'snowlight_login_design' => $choice( __( '登录页外观', 'snowlight' ), 'snowlight', array(
+                    'snowlight' => 'SnowLight', 'native' => __( 'WordPress 原生', 'snowlight' ),
+                ) ),
+                'snowlight_login_logo' => $choice( __( '登录页标志', 'snowlight' ), 'site', array(
+                    'site' => __( '站点标志或图标', 'snowlight' ), 'media' => __( '自选图片', 'snowlight' ), 'wordpress' => 'WordPress',
+                ) ),
+                'snowlight_login_logo_id' => $f( __( '标志图片', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id' ),
+                'snowlight_login_background' => $choice( __( '登录页背景', 'snowlight' ), 'hero', array(
+                    'hero' => __( '沿用首页封面', 'snowlight' ), 'media' => __( '固定图片', 'snowlight' ),
+                    'gallery' => __( '图库随机', 'snowlight' ), 'external' => __( '外部地址', 'snowlight' ), 'none' => __( '无背景图', 'snowlight' ),
+                ), __( '首页使用轮播时，每次打开登录页只选一张。', 'snowlight' ) ),
+                'snowlight_login_image' => $f( __( '背景图片', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id' ),
+                'snowlight_login_gallery_ids' => $f( __( '图库', 'snowlight' ), 'gallery', '', 'snowlight_gallery_csv_hero' ),
+                'snowlight_login_external_url' => $f( __( 'HTTPS 图片地址', 'snowlight' ), 'image_url', '', 'snowlight_gallery_external_url', __( '由访客浏览器加载，会向外部服务发起请求。', 'snowlight' ) ),
+                'snowlight_passkeys' => $f( __( '通行密钥', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox',
+                    __( '用户可在个人资料中添加，登录时通过设备验证。密码登录始终可用。', 'snowlight' ) ),
+                'snowlight_passkey_username' => $f( __( '先输入用户名或邮箱', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox',
+                    __( '关闭后，可直接在设备上选择已绑定的通行密钥。密码登录仍需用户名或邮箱。', 'snowlight' ) ),
+                'snowlight_login_method' => $choice( __( '默认登录方式', 'snowlight' ), 'passkey', array(
+                    'passkey' => __( '通行密钥', 'snowlight' ), 'password' => __( '密码', 'snowlight' ),
+                ) ),
+                'snowlight_login_captcha_mode' => $f( __( '登录人机验证', 'snowlight' ), 'select', 'off', 'snowlight_captcha_mode_sanitize',
+                    __( '同时用于密码和通行密钥登录，与评论验证分开。内置验证可拦截简单脚本，Turnstile 会连接 Cloudflare。', 'snowlight' ),
+                    snowlight_captcha_fields()['snowlight_captcha_mode']['choices'] ),
+                'snowlight_login_site_key' => $f( __( '登录页站点公钥', 'snowlight' ), 'text', '', 'snowlight_turnstile_key_shape',
+                    __( '请填写登录页的 Turnstile 密钥。保存后，请保持后台登录，在隐私窗口测试。', 'snowlight' ) ),
+            );
         case 'identity':
             $out = array(
                 'site_icon' => $f( __( '站点图标', 'snowlight' ), 'media', 0, 'snowlight_admin_sanitize_site_icon', __( '浏览器标签与设备快捷方式使用的 WordPress 原生图标。建议选择至少 512×512 的正方形图片。', 'snowlight' ) ),
@@ -372,6 +409,21 @@ function snowlight_admin_field_context_label( $spec ) {
  * '*' means a non-empty field, including a selected media attachment.
  */
 function snowlight_admin_field_rules( $tab ) {
+    if ( 'login' === $tab ) {
+        $design = array( 'snowlight_login_design' => 'snowlight' );
+        return array(
+            'snowlight_login_logo' => array( $design ),
+            'snowlight_login_logo_id' => array( $design + array( 'snowlight_login_logo' => 'media' ) ),
+            'snowlight_login_background' => array( $design ),
+            'snowlight_login_image' => array( $design + array( 'snowlight_login_background' => 'media' ) ),
+            'snowlight_login_gallery_ids' => array( $design + array( 'snowlight_login_background' => 'gallery' ) ),
+            'snowlight_login_external_url' => array( $design + array( 'snowlight_login_background' => 'external' ) ),
+            'snowlight_login_method' => array( array( 'snowlight_passkeys' => '1' ) ),
+            'snowlight_passkey_username' => array( array( 'snowlight_passkeys' => '1' ) ),
+            'snowlight_login_site_key' => array( array( 'snowlight_login_captcha_mode' => 'turnstile' ) ),
+            'snowlight_login_secret' => array( array( 'snowlight_login_captcha_mode' => 'turnstile' ) ),
+        );
+    }
     if ( 'reading' === $tab ) {
         $on = array( 'snowlight_reader_tracking' => '1' );
         return array(
@@ -649,6 +701,10 @@ function snowlight_admin_save() {
         $changes[ $key ] = $value;
     }
     if ( ! $reset ) {
+        if ( 'login' === $tab && ! empty( $changes['snowlight_passkeys'] ) && snowlight_pk_unavailable() ) {
+            $invalid_fields[] = 'snowlight_passkeys';
+            unset( $changes['snowlight_passkeys'], $changes['snowlight_login_method'], $changes['snowlight_passkey_username'] );
+        }
         $state = $changes + $values;
         foreach ( $invalid_fields as $bad_key ) $state[ $bad_key ] = null;
         // A tracking or CDN mode and its required identifier form one unit.
@@ -666,6 +722,17 @@ function snowlight_admin_save() {
                 if ( ! snowlight_admin_field_active( $key, $rules, $state ) ) unset( $changes[ $key ] );
             }
             snowlight_admin_save_home( $fields, $values, $changes, false );
+        }
+        if ( 'login' === $tab ) {
+            if ( isset( $submitted['snowlight_login_captcha_mode'] ) ) {
+                try {
+                    snowlight_login_captcha_save( $changes );
+                } catch ( Throwable $error ) {
+                    wp_safe_redirect( add_query_arg( 'sl_notice', 'login_check', snowlight_admin_page_url( 'login' ) ) );
+                    exit;
+                }
+            }
+            unset( $changes['snowlight_login_captcha_mode'], $changes['snowlight_login_site_key'] );
         }
         if ( 'comments' === $tab && current_user_can( 'manage_options' ) && isset( $submitted['snowlight_captcha_mode'] ) ) {
             try {
@@ -708,7 +775,7 @@ add_action('admin_enqueue_scripts',static function($hook) {
     $tab=snowlight_admin_tab(isset($_GET['tab'])?wp_unslash($_GET['tab']):'overview');
     $css='assets/css/admin-settings.css';$js='assets/js/admin-settings.js';
     wp_enqueue_style('snowlight-settings-admin',get_template_directory_uri().'/'.$css,array(),snowlight_asset_version(get_template_directory().'/'.$css,'1.0'));
-    if (in_array($tab,array('identity','home'),true) && current_user_can('upload_files')) wp_enqueue_media();
+    if (in_array($tab,array('identity','home','login'),true) && current_user_can('upload_files')) wp_enqueue_media();
     wp_enqueue_script('snowlight-settings-admin',get_template_directory_uri().'/'.$js,array(),snowlight_asset_version(get_template_directory().'/'.$js,'1.0'),true);
     wp_localize_script('snowlight-settings-admin','snowlightAdminI18n',array('rules'=>snowlight_admin_field_rules($tab),'choose'=>__('选择图片','snowlight'),'select'=>__('使用此图片','snowlight'),'empty'=>__('未选择图片','snowlight'),'galleryChoose'=>__('多选媒体库图片','snowlight'),'galleryCount'=>__('已选择 %d 张','snowlight'),'galleryLimit'=>__('最多选择 60 张图片。','snowlight'),'iconInvalid'=>__('站点图标需为至少 512×512 的正方形图片。','snowlight')));
     if ( 'backup' === $tab ) {
@@ -1046,6 +1113,7 @@ function snowlight_admin_render() {
     $notice=isset($_GET['sl_notice'])&&is_string($_GET['sl_notice'])?sanitize_key(wp_unslash($_GET['sl_notice'])):'';
     $notices=array('saved'=>__('设置已保存。','snowlight'),'reset'=>__('当前分组已恢复默认值。','snowlight'),'partial'=>__('部分值无效，已保留原设置；其他有效值已保存。','snowlight'),'confirm'=>__('请先确认恢复当前分组。','snowlight'));
     $notices += array(
+        'login_check' => __( '登录设置未保存。请检查 Turnstile 公钥、私钥与站点安全密钥。', 'snowlight' ),
         'turnstile' => __( '未能保存评论验证设置。请检查公钥、私钥和 WordPress 安全密钥。', 'snowlight' ),
         'invalid' => __( '提交的数据无效，已保留原有设置。', 'snowlight' ),
         'stale' => __( '设置已在其他页面更改。请核对最新内容后再保存。', 'snowlight' ),
@@ -1066,7 +1134,7 @@ function snowlight_admin_render() {
     }
     echo '<div class="wrap sl-admin"><header class="sl-admin-hero"><div><p class="sl-admin-kicker">SNOWLIGHT · WORDPRESS</p><h1>'.esc_html__('主题设置','snowlight').'</h1><p>'.esc_html__('把站点外观和阅读体验集中在这里。更改与 WordPress 原生自定义器自动同步。','snowlight').'</p></div><div class="sl-admin-version">'.esc_html($theme->get('Version')).'</div></header>';
     if(isset($notices[$notice])) {
-        $warn=in_array($notice,array('partial','confirm','invalid','stale','write_error','turnstile'),true);
+        $warn=in_array($notice,array('partial','confirm','invalid','stale','write_error','turnstile','login_check'),true);
         echo '<div class="notice '.($warn?'notice-warning':'notice-success').' inline" role="'.($warn?'alert':'status').'"><p>'.esc_html($notices[$notice]).'</p>';
         if(!empty($invalid_labels))echo '<p><strong>'.esc_html(sprintf(__('无效设置项：%s','snowlight'),implode(__('、','snowlight'),$invalid_labels))).'</strong></p>';
         echo '</div>';
@@ -1152,8 +1220,18 @@ function snowlight_admin_render() {
         } else {
             foreach ( snowlight_admin_fields( $tab ) as $key => $spec ) {
                 if ( 'snowlight_use_site_icon_as_logo' === $key ) continue;
+                if ( 'snowlight_passkeys' === $key ) {
+                    $reason = snowlight_pk_unavailable();
+                    if ( $reason ) {
+                        echo '<div class="notice notice-warning inline" role="status"><p>' . esc_html( $reason ) . '</p></div>';
+                        // Keep the stored preference intact while the environment is incompatible.
+                        continue;
+                    }
+                }
+                if ( in_array( $key, array( 'snowlight_login_method', 'snowlight_passkey_username' ), true ) && ! empty( $reason ) ) continue;
                 snowlight_admin_render_field( $key, $spec, in_array( $key, $invalid_keys, true ) );
                 if ( 'snowlight_turnstile_site_key' === $key ) snowlight_turnstile_admin_field();
+                if ( 'snowlight_login_site_key' === $key ) snowlight_login_secret_field();
             }
             echo '<div class="sl-admin-save"><button type="submit" class="button button-primary">'.esc_html__('保存更改','snowlight').'</button>';
             if('identity'!==$tab)echo '<div class="sl-admin-reset"><label><input type="checkbox" name="sl_confirm_reset" value="1"> '.esc_html__('仅恢复当前分组','snowlight').'</label><button name="sl_reset" value="1" type="submit" formnovalidate class="button">'.esc_html__('恢复默认','snowlight').'</button></div>';

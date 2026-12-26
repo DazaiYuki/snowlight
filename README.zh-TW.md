@@ -14,7 +14,9 @@ SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈�
 
 [檢視預覽圖](docs/brand/site-preview.zh-TW.webp) · [宣傳封面](docs/brand/snowlight-cover.webp) · [全螢幕封面預覽](docs/brand/fullscreen-preview.zh-TW.webp) · [手機版全螢幕預覽](docs/brand/fullscreen-mobile.zh-TW.webp)
 
-> **1.3.1** · 正式版本
+> **1.3.2** · 正式版本
+
+「登入設定」可沿用網站標誌與首頁封面、另選圖片，或切回 WordPress 原生外觀。通行密鑰預設關閉。HTTPS 單一網站啟用後，使用者可在個人資料中新增。預設先輸入使用者名稱或電子郵件地址，再由裝置驗證。也可直接在裝置上選取已綁定的通行金鑰。登入與留言的人機驗證各自設定，預設皆關閉。仍可使用密碼登入。若已有外掛管理驗證，請沿用外掛。佈景主題設定備份不含憑證。
 
 大圖支援雙指縮放、拖曳檢視及鍵盤切換。文末作者資訊可在「閱讀」中關閉。「留言」可啟用單次點擊驗證、數字加減或 Cloudflare Turnstile，預設不驗證。管理員可在「備份與還原」匯出本站設定。請保留原媒體庫、網站網址和 WordPress 安全金鑰，備份不含服務金鑰。
 
@@ -36,7 +38,7 @@ SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈�
 
 在「外觀 → SnowLight → 更新設定」可啟用或停用 GitHub 穩定版更新檢查，安裝及自動更新由 WordPress 原生機制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1) 下載 `snowlight-php83-v1.3.1.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.2) 下載 `snowlight-php83-v1.3.2.zip`，在 WordPress 後台的「外觀 → 佈景主題 → 安裝佈景主題 → 上傳佈景主題」安裝。
 2. 在後台「外觀 → 佈景主題」啟用 SnowLight。
 3. 在「外觀 → SnowLight」設定首頁、閱讀、留言、頁尾及選用的統計與 AI 功能；選單、網站識別與媒體沿用 WordPress 原生設定。
 

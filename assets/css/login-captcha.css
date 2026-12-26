@@ -1,0 +1,97 @@
+/* Scope also covers the classic WordPress skin, where SnowLight tokens are absent. */
+#sl-login-captcha {
+	--sl-check-fg: var(--sl-login-fg, #2c3338);
+	--sl-check-link: var(--sl-login-accent, #135e96);
+	--sl-check-edge: var(--sl-login-edge, #757575);
+	--sl-check-field: var(--sl-login-field, #fff);
+	--sl-check-tint: var(--sl-login-tint, #eef6fb);
+	clear: both;
+	margin: 0 0 16px;
+	color: var(--sl-check-fg);
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+#sl-login-captcha [hidden] { display: none !important; }
+#sl-login-captcha :is(.sl-login-check,.sl-login-confirm,.sl-login-sum) {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	box-sizing: border-box;
+}
+#sl-login-captcha .sl-login-confirm {
+	width: 100%;
+	min-height: 48px;
+	padding: 8px 12px;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	color: var(--sl-check-fg);
+	background: var(--sl-check-tint);
+	cursor: pointer;
+}
+#sl-login-captcha .sl-login-confirm svg {
+	flex: none;
+	color: var(--sl-check-link);
+	margin-inline-start: auto;
+}
+#login #sl-login-captcha .sl-login-confirm input {
+	flex: none;
+	margin: 0;
+	width: 19px;
+	height: 19px;
+	appearance: auto;
+	accent-color: var(--sl-login-button, #2271b1);
+}
+#sl-login-captcha .sl-login-confirm input::before { content: none; }
+#sl-login-captcha .sl-login-sum {
+	flex: 1;
+	color: var(--sl-check-fg);
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+#sl-login-captcha .sl-login-sum span { flex: none; }
+#login #sl-login-captcha .sl-login-sum input {
+	flex: 1;
+	width: 0;
+	min-width: 0;
+	min-height: 44px;
+	margin: 0;
+	border-radius: 11px;
+	border: 1px solid var(--sl-check-edge);
+	background: var(--sl-check-field);
+	color: var(--sl-check-fg);
+	font-size: 16px;
+	text-align: center;
+}
+#sl-login-captcha .sl-login-sum input::placeholder { color: var(--sl-login-muted,#50575e); }
+#sl-login-captcha button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	box-sizing: border-box;
+	min-height: 44px;
+	min-width: 44px;
+	max-width: 100%;
+	border: 1px solid transparent;
+	border-radius: 11px;
+	background: var(--sl-check-tint);
+	color: var(--sl-check-link);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 550;
+}
+#sl-login-captcha .sl-login-retry { padding-inline: 12px; margin-top: 6px; }
+#sl-login-captcha button[aria-disabled="true"] { cursor: progress; }
+#sl-login-captcha button:hover { border-color: var(--sl-check-link); }
+#sl-login-captcha :is(button,input,[tabindex]):focus-visible {
+	outline: 2px solid var(--sl-check-link);
+	outline-offset: 2px;
+}
+#sl-login-captcha .sl-login-widget { margin: auto; max-width: 100%; }
+#sl-login-check-status:not(:empty) { margin-top: 6px; }
+@media (forced-colors: active) {
+	#sl-login-captcha button { border-color: ButtonText; }
+	#sl-login-captcha :is(button,input,[tabindex]):focus-visible { outline-color: Highlight; }
+}

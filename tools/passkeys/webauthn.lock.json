@@ -1,0 +1,28 @@
+{
+  "package": "lbuchs/webauthn",
+  "version": "v2.2.0",
+  "commit": "20adb4a240c3997bd8cac7dc4dde38ab0bea0ed1",
+  "license": "MIT",
+  "sources": {
+    "LICENSE": "2b0936c64a2f78bae10ac2f88361cd7e638fe5f3364ea5e9e633f6945bfd5ecc",
+    "Attestation/AttestationObject.php": "1dd9541e45c5d07cdac8a118b5eed7aec6d3d1d2f4442beae9d8701d5556d1d6",
+    "Attestation/AuthenticatorData.php": "4539fc9eab08ec38835b332c0afbd09832985c57a421043d12d92bc42e66762d",
+    "Attestation/Format/FormatBase.php": "426b68c571fbdbc880dc5eea85e61b37738293c6fd49aaa363ed0f1e0f495301",
+    "Attestation/Format/None.php": "c1db089954f2450f632b07f95491549ef50112f8cc822d21f72ee49ac1bc4771",
+    "Binary/ByteBuffer.php": "ffc0a9efec90b9744cb2c7e91653b3c57c4bda75fee48cd2c3b4a44583eb227a",
+    "CBOR/CborDecoder.php": "3c4d302ce63b76c80350318cfa664db3d0b28fabff73a4560f009ec1ad6acb1f",
+    "WebAuthn.php": "6676f1bbdd8daf0b99a57ebd9855c92d36ddf99494106a4e35e5664e6ceb7c75",
+    "WebAuthnException.php": "9564ae6ae79a0c201971b7c6f691c76e50a925076d1f4a5a7b0fcf5645bb442c"
+  },
+  "outputs": {
+    "LICENSE": "2b0936c64a2f78bae10ac2f88361cd7e638fe5f3364ea5e9e633f6945bfd5ecc",
+    "Attestation/AttestationObject.php": "f3cf4550f9360852f60d6dd38981a938fbe3c7dc946d7e198762fb5bf6955eaa",
+    "Attestation/AuthenticatorData.php": "9f055a9406b2fc46809f1becbdedb57f92a0165f41fc65ce5b33156dda1bd256",
+    "Attestation/Format/FormatBase.php": "1411a64ab8c639a0033303fcc60482eea3b9fe18771d36bb9ae10e50f35354fa",
+    "Attestation/Format/None.php": "98985838b9f886222a7c751572b7c1b41dac4f5cd2ba91ea5bf267e8c338c504",
+    "Binary/ByteBuffer.php": "24c76d44d42e9df3deb0df72e7f64609bfbe9514101987ab36f3c79e17965a93",
+    "CBOR/CborDecoder.php": "98055a2c1ec7c2ad7023dac1ee8eb168649b20aed9bb0128023e6fec70ca8dce",
+    "WebAuthn.php": "11862fd26e88e09a9c77cc31a78f853d076596eabcca69efc35b48fc7bbcd1d5",
+    "WebAuthnException.php": "28eda49aeba404f9ba1d651528793755fae1b760fda6b747b7aac7512a152136"
+  }
+}

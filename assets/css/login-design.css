@@ -1,0 +1,353 @@
+/* Native wp-login.php only. Core owns field visibility, validation and focus. */
+body.snowlight-login {
+	--sl-login-opacity: .89;
+	--sl-login-glass: blur(17px) saturate(125%);
+	--sl-login-pad: clamp(20px, 6vw, 32px);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: auto;
+	min-height: 100%;
+	min-height: 100svh;
+	padding: max(24px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+	isolation: isolate;
+	background: radial-gradient(ellipse at 12% 8%, var(--sl-login-tint), transparent 66%), var(--sl-login-canvas);
+	color: var(--sl-login-fg);
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	-webkit-text-size-adjust: 100%;
+}
+.snowlight-login.sl-glass-off {
+	--sl-login-glass: none;
+	--sl-login-opacity: 1;
+}
+.snowlight-login.sl-glass-light {
+	--sl-login-glass: blur(9px);
+	--sl-login-opacity: .95;
+}
+.snowlight-login.sl-glass-high {
+	--sl-login-glass: blur(24px) saturate(145%);
+	--sl-login-opacity: .81;
+}
+.sl-login-scene,
+.sl-login-scene::after {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+}
+.sl-login-scene { z-index: -1; }
+.sl-login-scene::after {
+	content: "";
+	background: linear-gradient(145deg, rgb(14 26 40 / .13), rgb(14 26 40 / .34));
+}
+.sl-login-scene .sl-login-photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* A failed decorative image has no replacement content. Cover the UA's broken-image glyph. */
+.sl-login-photo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--sl-login-canvas);
+}
+.snowlight-login #login,
+.snowlight-login .language-switcher {
+	box-sizing: border-box;
+	flex: none;
+	width: min(100%, 392px);
+	color: var(--sl-login-fg);
+	border: 1px solid rgb(255 255 255 / .24);
+	background: var(--sl-login-bg);
+	box-shadow: 0 18px 52px rgb(9 23 42 / .14), 0 2px 6px rgb(9 23 42 / .06), inset 0 1px rgb(255 255 255 / .15);
+}
+.snowlight-login #login {
+	margin: 0 auto;
+	border-radius: 26px;
+	padding: var(--sl-login-pad) var(--sl-login-pad) 18px;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+	.snowlight-login #login {
+		background: rgb(var(--sl-login-rgb) / var(--sl-login-opacity));
+		-webkit-backdrop-filter: var(--sl-login-glass);
+		backdrop-filter: var(--sl-login-glass);
+	}
+}
+.snowlight-login #login h1 a {
+	width: 60px;
+	height: 60px;
+	background-size: contain;
+	border-radius: 14px;
+	margin: 0 auto 24px;
+}
+.snowlight-login #login h1 a:has(.sl-login-logo) {
+	width: fit-content;
+	max-width: 100%;
+	background: none;
+	text-indent: 0;
+}
+.sl-login-logo {
+	display: block;
+	width: auto;
+	max-width: min(190px, 100%);
+	height: 60px;
+	object-fit: contain;
+}
+.snowlight-login #login form {
+	background: transparent;
+	overflow: visible;
+	padding: 0;
+	border: none;
+	margin: 0 0 10px;
+	box-shadow: none;
+	color: inherit;
+}
+.snowlight-login #login label,
+.snowlight-login #login .admin-email__heading {
+	color: var(--sl-login-fg);
+	font-weight: 550;
+}
+.snowlight-login #login form .input {
+	box-sizing: border-box;
+	background: var(--sl-login-field);
+	color: var(--sl-login-fg);
+	border: 1px solid var(--sl-login-edge);
+	border-radius: 12px;
+	width: 100%;
+	min-height: 46px;
+	font: inherit;
+	font-size: max(16px, 1rem);
+	line-height: 1.5;
+	margin: 6px 0 16px;
+	padding: 10px 12px;
+	box-shadow: inset 0 1px 2px rgb(0 17 36 / .03);
+	scroll-margin-block: 60px;
+}
+.snowlight-login #login .wp-pwd { margin-top: 6px; }
+.snowlight-login #login .wp-pwd .password-input { margin-top: 0; padding-inline-end: 48px; }
+.snowlight-login #login .button.wp-hide-pw:not([hidden]) {
+	inset-block-start: 1px;
+	inset-inline-end: 1px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	min-height: 44px;
+	color: var(--sl-login-muted);
+	border-radius: 11px;
+	padding: 0;
+}
+.snowlight-login.no-js #login .button.wp-hide-pw.hide-if-no-js { display: none; }
+.snowlight-login #login .button.wp-hide-pw .dashicons {
+	display: grid;
+	place-content: center;
+	line-height: 1;
+}
+.snowlight-login #login .wp-hide-pw:hover { color: var(--sl-login-accent); }
+/* Keep the core toggle state and label. No image request or data URL is needed. */
+@media (forced-colors: none) {
+	.snowlight-login .wp-hide-pw .dashicons {
+		position: relative;
+	}
+	.snowlight-login .wp-hide-pw :is(.dashicons-visibility,.dashicons-hidden)::before {
+		content: "";
+		box-sizing: border-box;
+		width: 16px;
+		height: 16px;
+		border: 1.7px solid currentColor;
+		border-radius: 75% 13%;
+		transform: rotate(45deg);
+		background: radial-gradient(circle, currentColor 2.6px, transparent 3.2px);
+	}
+	.snowlight-login .wp-hide-pw .dashicons-hidden::after {
+		content: "";
+		position: absolute;
+		inset: 9px -2px;
+		border-radius: 2px;
+		background: currentColor;
+		transform: rotate(45deg);
+		box-shadow: 0 -1.5px var(--sl-login-bg);
+	}
+}
+.snowlight-login #login .forgetmenot .wp-tooltip__toggle {
+	width: 44px;
+	height: 44px;
+	color: var(--sl-login-muted);
+	border-radius: 10px;
+}
+.snowlight-login #login .forgetmenot .wp-tooltip__toggle .dashicons { color: inherit; }
+.snowlight-login #login form .forgetmenot {
+	gap: 7px;
+	float: none;
+	margin: -8px 0 8px;
+}
+.snowlight-login #login .forgetmenot label {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 8px;
+	color: var(--sl-login-muted);
+	font-weight: 400;
+	font-size: 14px;
+}
+.snowlight-login #login input[type="checkbox"] {
+	appearance: auto;
+	accent-color: var(--sl-login-button);
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	box-shadow: none;
+}
+.snowlight-login #login input[type="checkbox"]::before { content: none; }
+.snowlight-login #login form p.submit {
+	margin: 0;
+	padding: 0;
+	clear: both;
+}
+.snowlight-login #login #wp-submit,
+.snowlight-login #login .wp-generate-pw,
+.snowlight-login #language-switcher .button {
+	box-sizing: border-box;
+	color: var(--sl-login-accent);
+	background: var(--sl-login-tint);
+	border: 1px solid transparent;
+	border-radius: 12px;
+	box-shadow: none;
+	text-shadow: none;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	min-height: 44px;
+	max-width: 100%;
+	padding: 10px 16px;
+	margin: 0;
+	white-space: normal;
+	transition: background-color .16s ease-out, transform .16s ease-out;
+}
+.snowlight-login #login #wp-submit {
+	float: none;
+	width: 100%;
+	min-height: 46px;
+	background: var(--sl-login-button);
+	color: var(--sl-login-button-text);
+}
+.snowlight-login #login #wp-submit:enabled:hover { background: var(--sl-login-accent); }
+.snowlight-login :is(#wp-submit,.wp-generate-pw,#language-switcher .button):enabled:active { transform: scale(.983); }
+.snowlight-login #login .reset-pass-submit { flex-wrap: wrap; gap: 10px; }
+.snowlight-login #login .wp-generate-pw { width: 100%; }
+.snowlight-login #login #pass-strength-result { margin: -8px 0 12px; border-radius: 8px; }
+.snowlight-login #login .indicator-hint,
+.snowlight-login #login #reg_passmail { color: var(--sl-login-muted); margin: 0 0 16px; }
+.snowlight-login #login :is(.message,.notice,.success,#login_error) {
+	color: var(--sl-login-fg);
+	background: var(--sl-login-field);
+	border-radius: 10px;
+	box-shadow: none;
+	padding: 10px 14px;
+	margin: 0 0 18px;
+}
+.snowlight-login #login .notice-info { border-inline-start-color: var(--sl-login-button); }
+.snowlight-login #login :is(.message,.notice,.success,#login_error) p { font-size: 14px; margin: 0; }
+.snowlight-login #login a { color: var(--sl-login-accent); }
+.snowlight-login #login :is(#nav,#backtoblog,.privacy-policy-page-link) {
+	font-size: 14px;
+	text-align: center;
+	padding: 0;
+	margin: 0;
+	color: var(--sl-login-edge);
+}
+.snowlight-login #login :is(#nav,#backtoblog,.privacy-policy-page-link) a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	max-width: 100%;
+	padding-inline: 5px;
+	box-sizing: border-box;
+	text-decoration: none;
+	text-underline-offset: .24em;
+}
+.snowlight-login #login #backtoblog a { color: var(--sl-login-muted); }
+.snowlight-login #login :is(#nav,#backtoblog) a:hover { text-decoration: underline; }
+.snowlight-login .language-switcher {
+	padding: 6px;
+	margin: 12px auto 0;
+	border-radius: 18px;
+	background: var(--sl-login-field);
+}
+.snowlight-login #language-switcher {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 0;
+}
+.snowlight-login #language-switcher label {
+	padding-inline-start: 8px;
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+	color: var(--sl-login-muted);
+}
+.snowlight-login #language-switcher label .dashicons { margin: 0; }
+.snowlight-login #language-switcher select {
+	flex: 1 1 100px;
+	appearance: auto;
+	background-image: none;
+	padding-inline: 8px;
+	min-width: 100px;
+	max-width: 100%;
+	min-height: 44px;
+	color: var(--sl-login-fg);
+	background-color: transparent;
+	border: 0;
+	font-size: 16px;
+	border-radius: 10px;
+	margin: 0;
+}
+.snowlight-login #language-switcher option { color: var(--sl-login-fg); background: var(--sl-login-bg); }
+.snowlight-login #login :is(a,button,input,select,textarea):focus-visible,
+.snowlight-login #language-switcher :is(select,.button):focus-visible,
+.snowlight-login #login form .input:focus,
+.snowlight-login #login #wp-submit:focus-visible {
+	outline: 2px solid var(--sl-login-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+@media (max-height: 580px) {
+	.snowlight-login #login { padding-block: 18px 12px; }
+	.snowlight-login #login h1 a { margin-bottom: 16px; }
+}
+@media (max-width: 365px) {
+	.snowlight-login #language-switcher .button { padding-inline: 10px; }
+	.snowlight-login #language-switcher label { padding-inline-start: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.snowlight-login #login form.shake { animation: none; }
+	.snowlight-login #login #wp-submit,
+	.snowlight-login #login .wp-generate-pw,
+	.snowlight-login #language-switcher .button { transition: none; transform: none; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+	.snowlight-login #login,
+	.snowlight-login .language-switcher {
+		background: var(--sl-login-bg);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}
+@media (forced-colors: active) {
+	.snowlight-login .wp-hide-pw .dashicons { color: ButtonText; }
+	.sl-login-scene { display: none; }
+	.snowlight-login #login,
+	.snowlight-login #language-switcher .button,
+	.snowlight-login #login #wp-submit,
+	.snowlight-login #login .wp-generate-pw { border-color: ButtonText; }
+}

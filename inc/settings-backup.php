@@ -21,7 +21,7 @@ function snowlight_backup_updates_access() {
 
 function snowlight_backup_fields() {
     $fields = array();
-    foreach ( array( 'identity', 'home', 'reading', 'comments', 'performance' ) as $tab ) {
+    foreach ( array( 'identity', 'home', 'reading', 'comments', 'performance', 'login' ) as $tab ) {
         $fields += snowlight_admin_fields( $tab );
     }
     foreach ( array( 'summary_show', 'summary_listing', 'annotation_show' ) as $suffix ) {
@@ -86,6 +86,10 @@ function snowlight_backup_media( $ids ) {
 /** Validate inactive controls too. Null denotes a setting that was never explicitly saved. */
 function snowlight_backup_validate_fields( $values, &$ids ) {
     $fields = snowlight_backup_fields();
+    // A complete 1.3.1 snapshot predates this group. Retain current login settings on restore.
+    if ( is_array( $values ) && ! array_key_exists( 'snowlight_login_design', $values ) ) {
+        $fields = array_diff_key( $fields, snowlight_admin_fields( 'login' ) );
+    }
     snowlight_backup_exact_keys( $values, array_keys( $fields ) );
     $resolved = array();
     foreach ( $fields as $name => $spec ) {
@@ -211,6 +215,17 @@ function snowlight_backup_restore( $code ) {
     $data = snowlight_backup_validate( snowlight_backup_decode( $code ) );
     $option = 'theme_mods_' . get_stylesheet();
     $mods = get_option( $option, array() );
+    if ( ! empty( $data['fields']['snowlight_passkeys'] ) && empty( $mods['snowlight_passkeys'] ) ) {
+        snowlight_backup_require( '' === snowlight_pk_unavailable() );
+    }
+    if ( array_key_exists( 'snowlight_login_captcha_mode', $data['fields'] ) ) {
+        $login_key = $data['fields']['snowlight_login_site_key'] ?? '';
+        if ( 'turnstile' === $data['fields']['snowlight_login_captcha_mode'] ) {
+            snowlight_backup_require( $login_key && snowlight_login_secret() && $login_key === snowlight_login_site_key(), 'captcha' );
+        } elseif ( $login_key !== snowlight_login_site_key() && get_option( 'snowlight_login_secret', '' ) ) {
+            unset( $data['fields']['snowlight_login_site_key'] );
+        }
+    }
     $icon = $data['fields']['site_icon'];
     unset( $data['fields']['site_icon'] );
     $mode = $data['fields']['snowlight_captcha_mode'] ?? 'off';
