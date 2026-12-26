@@ -39,7 +39,13 @@
 .sl-ai-manage .sl-ai-preview{margin:6px 0 0;color:#3c434a;line-height:1.5;overflow-wrap:anywhere}
 .sl-ai-manage .column-actions .button{margin:0 4px 4px 0}
 .sl-ai-manage .button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.sl-ai-manage .sl-ai-pagination .page-numbers{display:inline-block;min-width:30px;min-height:30px;box-sizing:border-box;padding:0 8px;margin:0 2px;border:1px solid #c3c4c7;border-radius:3px;background:#fff;color:#2271b1;line-height:28px;text-align:center;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.sl-ai-manage .sl-ai-pagination{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.sl-ai-manage .sl-ai-pagination a:is(.prev,.next){display:inline-flex;align-items:center;justify-content:center}
+.sl-ai-manage .sl-ai-pagination a:is(.prev,.next)::before{content:"";box-sizing:border-box;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateX(2px) rotate(135deg)}
+.sl-ai-manage .sl-ai-pagination a.next::before{transform:translateX(-2px) rotate(-45deg)}
+[dir=rtl] .sl-ai-manage .sl-ai-pagination a:is(.prev,.next)::before{scale:-1 1}
+.sl-ai-manage .sl-ai-pagination a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.sl-ai-manage .sl-ai-pagination .page-numbers{display:inline-block;min-width:30px;min-height:30px;box-sizing:border-box;padding:0 8px;margin:0;border:1px solid #c3c4c7;border-radius:5px;background:#fff;color:#2271b1;line-height:28px;text-align:center;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
 .sl-ai-manage .sl-ai-pagination a.page-numbers:hover{background:#f0f6fc;border-color:#2271b1}
 .sl-ai-manage .sl-ai-pagination .page-numbers.current{background:#2271b1;border-color:#2271b1;color:#fff;font-weight:600}
 .sl-ai-manage .sl-ai-pagination .page-numbers.dots{border-color:transparent;background:transparent;color:#50575e}
@@ -47,6 +53,8 @@
 @keyframes sl-ai-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes sl-ai-pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media screen and (max-width:782px){
+ .sl-ai-manage .tablenav.bottom{height:auto}
+ .sl-ai-manage .sl-ai-pagination .page-numbers{min-width:44px;min-height:44px;line-height:42px}
  .sl-ai-manage .sl-ai-filters select,
  .sl-ai-manage .sl-ai-filters input[type=search]{flex:1 1 160px;min-width:0;font-size:16px}
  .sl-ai-manage .tablenav .bulkactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

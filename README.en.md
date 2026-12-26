@@ -10,11 +10,13 @@ SnowLight is a modern WordPress theme for personal blogs and portfolios, built w
 
 Neon and Astra 6.3 assisted development; the author is responsible for design, testing, and maintenance.
 
-![SnowLight theme preview](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.en.png)
+![SnowLight theme preview](docs/brand/site-preview.en.webp)
 
-[View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.en.png) · [Promotional cover](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [Full-screen cover preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.en.png) · [Mobile full-screen preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
+[View full-size preview](docs/brand/site-preview.en.webp) · [Promotional cover](docs/brand/snowlight-cover.webp) · [Full-screen cover preview](docs/brand/fullscreen-preview.en.webp) · [Mobile full-screen preview](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.0** · Stable release
+> **1.3.1** · Stable release
+
+Pinch or drag to explore an image, or use the keyboard to move through a gallery. Hide the author card under Reading. Comment checks are off by default. Choose a one-click check, a short sum or Cloudflare Turnstile under Comments. Administrators can export settings under Backup and restore. Restoring requires the same site address, WordPress security keys and media library. The backup excludes service secrets.
 
 ## Features
 
@@ -34,7 +36,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-php83-v1.3.0.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.0), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-php83-v1.3.1.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 

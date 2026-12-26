@@ -14,7 +14,8 @@ add_action( 'wp_enqueue_scripts', static function () {
         'viewer' => __( '图片查看器', 'snowlight' ), 'close' => __( '关闭', 'snowlight' ),
         'prev' => __( '上一张', 'snowlight' ), 'next' => __( '下一张', 'snowlight' ),
         'minus' => __( '缩小', 'snowlight' ), 'plus' => __( '放大', 'snowlight' ),
-        'fit' => __( '适应窗口', 'snowlight' ), 'original' => __( '原图', 'snowlight' ),
+        'fit' => __( '适应窗口', 'snowlight' ), 'actual' => __( '实际大小', 'snowlight' ),
+        'original' => __( '在新窗口打开原图', 'snowlight' ),
         'open' => __( '查看大图', 'snowlight' ), 'loading' => __( '正在加载…', 'snowlight' ),
         'error' => __( '图片加载失败，可尝试打开原图。', 'snowlight' ),
     ) );

@@ -17,6 +17,7 @@ function snowlight_admin_tabs() {
     );
     if (current_user_can('manage_options')) $tabs['ai'] = array( __('AI 功能','snowlight'), 'dashicons-format-aside' );
     if (snowlight_update_settings_access()) $tabs['updates'] = array( __('更新设置','snowlight'), 'dashicons-update' );
+    if ( snowlight_backup_access() ) $tabs['backup'] = array( __( '备份与恢复', 'snowlight' ), 'dashicons-backup' );
     return $tabs;
 }
 
@@ -322,6 +323,7 @@ function snowlight_admin_fields( $tab ) {
                 'snowlight_reader_dwell' => $f( __( '阅读停留时间限制', 'snowlight' ), 'check', false, 'snowlight_hero_sanitize_checkbox', __( '仅作用于站内去重。开启后需累计可见约12秒；默认关闭，打开可见文章即计数。两种方式均每日去重。', 'snowlight' ) ),
                 'snowlight_article_auto_toc' => $f( __( '自动生成文章目录', 'snowlight' ), 'check', true, 'snowlight_sanitize_article_auto_toc', __( '文章包含至少 4 个可用标题时显示目录。', 'snowlight' ) ),
                 'snowlight_toc_side' => $f( __( '宽屏目录位置', 'snowlight' ), 'select', 'right', 'snowlight_sanitize_toc_side', __( '仅在正文两侧有足够空间时生效。', 'snowlight' ), array( 'right' => __( '正文右侧', 'snowlight' ), 'left' => __( '正文左侧', 'snowlight' ) ) ),
+                'snowlight_post_author_box' => $f( __( '文末作者信息', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '在评论和相邻文章之前显示作者的公开资料。', 'snowlight' ) ),
                 'snowlight_image_viewer_enabled' => $f( __( '图片查看器', 'snowlight' ), 'check', true, 'snowlight_hero_sanitize_checkbox', __( '点击普通文章图片可查看大图，支持缩放、键盘和触屏。不会接管滑块。', 'snowlight' ) ),
             );
         case 'comments':
@@ -329,7 +331,7 @@ function snowlight_admin_fields( $tab ) {
                 'snowlight_comment_show_avatar' => $f( __( '显示头像', 'snowlight' ), 'check', true, 'snowlight_sanitize_comment_device_checkbox', __( '还需在 WordPress 的“设置 → 讨论”中启用头像。', 'snowlight' ) ),
                 'snowlight_comment_show_browser' => $f( __( '显示浏览器类别', 'snowlight' ), 'check', true, 'snowlight_sanitize_comment_device_checkbox' ),
                 'snowlight_comment_show_os' => $f( __( '显示操作系统类别', 'snowlight' ), 'check', true, 'snowlight_sanitize_comment_device_checkbox', __( '仅显示粗略类别，不展示 IP、地理位置或详细设备型号。', 'snowlight' ) ),
-            );
+            ) + snowlight_captcha_fields();
         case 'performance':
             return array(
                 'snowlight_cdn_mode' => $f( __( '静态资源加速（可选）', 'snowlight' ), 'select', 'local', 'snowlight_sanitize_cdn_mode', __( '默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。', 'snowlight' ), snowlight_cdn_mode_choices() ),
@@ -386,7 +388,13 @@ function snowlight_admin_field_rules( $tab ) {
         return array( 'snowlight_use_site_icon_as_logo' => array( array( 'custom_logo' => '0' ) ) );
     }
     if ( 'comments' === $tab ) {
-        return get_option( 'show_avatars' ) ? array() : array( 'snowlight_comment_show_avatar' => array() );
+        $rules = get_option( 'show_avatars' ) ? array() : array( 'snowlight_comment_show_avatar' => array() );
+        $turnstile = array( array( 'snowlight_captcha_mode' => 'turnstile' ) );
+        return $rules + array(
+            'snowlight_turnstile_site_key' => $turnstile,
+            'snowlight_turnstile_secret' => $turnstile,
+            'snowlight_captcha_skip_logged_in' => array( array( 'snowlight_captcha_mode' => array( 'click', 'math', 'turnstile' ) ) ),
+        );
     }
     if ( 'appearance' === $tab ) {
         $source = 'snowlight_wallpaper_source';
@@ -659,6 +667,17 @@ function snowlight_admin_save() {
             }
             snowlight_admin_save_home( $fields, $values, $changes, false );
         }
+        if ( 'comments' === $tab && current_user_can( 'manage_options' ) && isset( $submitted['snowlight_captcha_mode'] ) ) {
+            try {
+                snowlight_captcha_save( $changes );
+                $changes = array_diff_key( $changes, snowlight_captcha_fields() );
+            } catch ( Throwable $error ) {
+                wp_safe_redirect( add_query_arg( 'sl_notice', 'turnstile', snowlight_admin_page_url( 'comments' ) ) );
+                exit;
+            }
+        } elseif ( 'comments' === $tab ) {
+            $changes = array_diff_key( $changes, snowlight_captcha_fields() );
+        }
         foreach ( $changes as $key => $value ) {
             if ( ! snowlight_admin_field_active( $key, $rules, $state ) ) continue;
             if ( 'site_icon' === $key ) update_option( 'site_icon', (int) $value );
@@ -692,6 +711,15 @@ add_action('admin_enqueue_scripts',static function($hook) {
     if (in_array($tab,array('identity','home'),true) && current_user_can('upload_files')) wp_enqueue_media();
     wp_enqueue_script('snowlight-settings-admin',get_template_directory_uri().'/'.$js,array(),snowlight_asset_version(get_template_directory().'/'.$js,'1.0'),true);
     wp_localize_script('snowlight-settings-admin','snowlightAdminI18n',array('rules'=>snowlight_admin_field_rules($tab),'choose'=>__('选择图片','snowlight'),'select'=>__('使用此图片','snowlight'),'empty'=>__('未选择图片','snowlight'),'galleryChoose'=>__('多选媒体库图片','snowlight'),'galleryCount'=>__('已选择 %d 张','snowlight'),'galleryLimit'=>__('最多选择 60 张图片。','snowlight'),'iconInvalid'=>__('站点图标需为至少 512×512 的正方形图片。','snowlight')));
+    if ( 'backup' === $tab ) {
+        foreach ( array( 'css', 'js' ) as $ext ) {
+            $asset = 'assets/' . $ext . '/admin-backup.' . $ext;
+            $url = get_template_directory_uri() . '/' . $asset;
+            $version = snowlight_asset_version( get_template_directory() . '/' . $asset, '1.0' );
+            if ( 'css' === $ext ) wp_enqueue_style( 'snowlight-backup', $url, array( 'snowlight-settings-admin' ), $version );
+            else wp_enqueue_script( 'snowlight-backup', $url, array(), $version, true );
+        }
+    }
     if ('home'===$tab) {
         $sc_js='assets/js/admin-showcase.js';
         wp_enqueue_script('snowlight-showcase-admin',get_template_directory_uri().'/'.$sc_js,array('snowlight-settings-admin'),snowlight_asset_version(get_template_directory().'/'.$sc_js,'1.0'),true);
@@ -1018,6 +1046,7 @@ function snowlight_admin_render() {
     $notice=isset($_GET['sl_notice'])&&is_string($_GET['sl_notice'])?sanitize_key(wp_unslash($_GET['sl_notice'])):'';
     $notices=array('saved'=>__('设置已保存。','snowlight'),'reset'=>__('当前分组已恢复默认值。','snowlight'),'partial'=>__('部分值无效，已保留原设置；其他有效值已保存。','snowlight'),'confirm'=>__('请先确认恢复当前分组。','snowlight'));
     $notices += array(
+        'turnstile' => __( '未能保存评论验证设置。请检查公钥、私钥和 WordPress 安全密钥。', 'snowlight' ),
         'invalid' => __( '提交的数据无效，已保留原有设置。', 'snowlight' ),
         'stale' => __( '设置已在其他页面更改。请核对最新内容后再保存。', 'snowlight' ),
         'unchanged' => __( '设置没有变化。', 'snowlight' ),
@@ -1037,7 +1066,7 @@ function snowlight_admin_render() {
     }
     echo '<div class="wrap sl-admin"><header class="sl-admin-hero"><div><p class="sl-admin-kicker">SNOWLIGHT · WORDPRESS</p><h1>'.esc_html__('主题设置','snowlight').'</h1><p>'.esc_html__('把站点外观和阅读体验集中在这里。更改与 WordPress 原生自定义器自动同步。','snowlight').'</p></div><div class="sl-admin-version">'.esc_html($theme->get('Version')).'</div></header>';
     if(isset($notices[$notice])) {
-        $warn=in_array($notice,array('partial','confirm','invalid','stale','write_error'),true);
+        $warn=in_array($notice,array('partial','confirm','invalid','stale','write_error','turnstile'),true);
         echo '<div class="notice '.($warn?'notice-warning':'notice-success').' inline" role="'.($warn?'alert':'status').'"><p>'.esc_html($notices[$notice]).'</p>';
         if(!empty($invalid_labels))echo '<p><strong>'.esc_html(sprintf(__('无效设置项：%s','snowlight'),implode(__('、','snowlight'),$invalid_labels))).'</strong></p>';
         echo '</div>';
@@ -1055,6 +1084,8 @@ function snowlight_admin_render() {
         echo '</div><div class="sl-admin-links"><a class="button" href="'.esc_url(admin_url('customize.php')).'">'.esc_html__('实时自定义','snowlight').'</a><a class="button" href="'.esc_url(home_url('/')).'" target="_blank" rel="noopener">'.esc_html__('查看站点','snowlight').'</a></div>';
     } elseif('ai'===$tab){
         snowlight_ai_admin_render();
+    } elseif('backup'===$tab){
+        snowlight_backup_render();
     } elseif('updates'===$tab){
         snowlight_update_settings_render();
     } elseif('performance'===$tab){
@@ -1122,6 +1153,7 @@ function snowlight_admin_render() {
             foreach ( snowlight_admin_fields( $tab ) as $key => $spec ) {
                 if ( 'snowlight_use_site_icon_as_logo' === $key ) continue;
                 snowlight_admin_render_field( $key, $spec, in_array( $key, $invalid_keys, true ) );
+                if ( 'snowlight_turnstile_site_key' === $key ) snowlight_turnstile_admin_field();
             }
             echo '<div class="sl-admin-save"><button type="submit" class="button button-primary">'.esc_html__('保存更改','snowlight').'</button>';
             if('identity'!==$tab)echo '<div class="sl-admin-reset"><label><input type="checkbox" name="sl_confirm_reset" value="1"> '.esc_html__('仅恢复当前分组','snowlight').'</label><button name="sl_reset" value="1" type="submit" formnovalidate class="button">'.esc_html__('恢复默认','snowlight').'</button></div>';

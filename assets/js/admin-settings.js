@@ -4,7 +4,17 @@
   var i18n=window.snowlightAdminI18n||{};
   // On narrow screens the tab strip scrolls horizontally; keep the active tab visible.
   var current=document.querySelector('.sl-admin-nav a[aria-current="page"]');
-  if(current){var nav=current.parentNode;if(nav&&nav.scrollWidth>nav.clientWidth){var cr=current.getBoundingClientRect(),nr=nav.getBoundingClientRect();nav.scrollLeft=Math.max(0,nav.scrollLeft+(cr.left-nr.left)-(nav.clientWidth-cr.width)/2);}}
+  if(current){
+    var nav=current.parentNode;
+    function revealTab(){
+      if(!nav||nav.scrollWidth<=nav.clientWidth)return;
+      var cr=current.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+      if(cr.left<nr.left||cr.right>nr.right)nav.scrollLeft+=cr.left-nr.left-(nav.clientWidth-cr.width)/2;
+    }
+    revealTab();
+    if(window.ResizeObserver)new ResizeObserver(revealTab).observe(nav);
+    else window.addEventListener('resize',revealTab);
+  }
   document.querySelectorAll('[data-sl-ai-reset]').forEach(function(button){
     button.addEventListener('click',function(){
       var field=document.getElementById(button.getAttribute('data-sl-ai-reset'));

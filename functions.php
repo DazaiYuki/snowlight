@@ -14,11 +14,13 @@ require_once get_template_directory() . '/inc/comment-device.php';
 require_once get_template_directory() . '/inc/reader-count.php';
 require_once get_template_directory() . '/inc/image-viewer.php';
 require_once get_template_directory() . '/inc/ai-secret.php';
+require_once get_template_directory() . '/inc/comment-captcha.php';
 require_once get_template_directory() . '/inc/ai-editor.php';
 require_once get_template_directory() . '/inc/ai-summary.php';
 require_once get_template_directory() . '/inc/ai-annotations.php';
 if ( is_admin() ) {
     require_once get_template_directory() . '/inc/admin-settings.php';
+    require_once get_template_directory() . '/inc/settings-backup.php';
     require_once get_template_directory() . '/inc/ai-summary-admin.php';
     require_once get_template_directory() . '/inc/ai-manage.php';
     require_once get_template_directory() . '/inc/user-avatar-admin.php';

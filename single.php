@@ -33,21 +33,36 @@ while ( have_posts() ) :
 			<div class="entry-header__inner">
 				<h1 class="entry-title"><?php echo snowlight_get_post_title(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
 				<?php
-				$snowlight_author_id   = (int) get_the_author_meta( 'ID' );
-				$snowlight_author_name = trim( (string) get_the_author() );
-				$snowlight_author_url  = ( $snowlight_author_id > 0 && '' !== $snowlight_author_name ) ? get_author_posts_url( $snowlight_author_id ) : '';
+				$snowlight_author_id   = (int) get_post_field( 'post_author', get_the_ID(), 'raw' );
+				$snowlight_author_user = $snowlight_author_id ? get_userdata( $snowlight_author_id ) : false;
+				$snowlight_author_name = '';
+				$snowlight_author_url  = '';
+				$snowlight_author_avatar = '';
+				$snowlight_show_author_box = $snowlight_author_user && ! post_password_required()
+					&& 'post' === get_post_type() && get_theme_mod( 'snowlight_post_author_box', true );
 
-				$snowlight_author_avatar         = '';
-				$snowlight_author_avatar_checked = false;
-				if ( ! post_password_required() && $snowlight_author_id > 0 && '' !== $snowlight_author_name ) {
-					$snowlight_author_avatar_checked = true;
-					if ( (bool) get_option( 'show_avatars' ) ) {
-						if ( ! isset( $snowlight_get_author_avatar_url ) || ! is_callable( $snowlight_get_author_avatar_url ) ) {
-							require get_template_directory() . '/inc/author-avatar.php';
+				if ( $snowlight_author_user ) {
+					// WordPress can default both public names and the archive slug to the login.
+					$snowlight_login = (string) $snowlight_author_user->user_login;
+					foreach ( array( get_the_author(), $snowlight_author_user->nickname ) as $snowlight_public_name ) {
+						$snowlight_public_name = trim( wp_strip_all_tags( (string) $snowlight_public_name ) );
+						if ( '' !== $snowlight_public_name && 0 !== strcasecmp( $snowlight_public_name, $snowlight_login ) && ! is_email( $snowlight_public_name ) ) {
+							$snowlight_author_name = $snowlight_public_name;
+							break;
 						}
-						if ( isset( $snowlight_get_author_avatar_url ) && is_callable( $snowlight_get_author_avatar_url ) ) {
-							$snowlight_author_avatar = trim( (string) $snowlight_get_author_avatar_url( $snowlight_author_id ) );
+					}
+					if ( '' === $snowlight_author_name ) {
+						$snowlight_author_name = __( '作者', 'snowlight' );
+					} else {
+						$snowlight_archive = get_author_posts_url( $snowlight_author_id );
+						$snowlight_path    = rawurldecode( (string) wp_parse_url( $snowlight_archive, PHP_URL_PATH ) );
+						if ( ! in_array( sanitize_title( $snowlight_login ), explode( '/', strtolower( $snowlight_path ) ), true ) ) {
+							$snowlight_author_url = wp_validate_redirect( $snowlight_archive, '' );
 						}
+					}
+					if ( ! post_password_required() && get_option( 'show_avatars' ) ) {
+						// Resolve once, at twice the larger rendered size for high-density displays.
+						$snowlight_author_avatar = snowlight_get_user_avatar_url( $snowlight_author_id, $snowlight_show_author_box ? 96 : 28 );
 					}
 				}
 				?>
@@ -95,86 +110,72 @@ while ( have_posts() ) :
 		<?php
 		$snowlight_categories = get_the_category_list( ' ' );
 		$snowlight_tags       = get_the_tag_list( '', ' ' );
+		if ( is_wp_error( $snowlight_tags ) ) {
+			$snowlight_tags = '';
+		}
 		if ( $snowlight_categories || $snowlight_tags ) :
 			?>
 			<footer class="entry-footer">
 				<?php if ( $snowlight_categories ) : ?>
-					<p class="entry-terms">
-						<?php
-						printf(
-							/* translators: %s: comma-separated category links. */
-							esc_html__( '分类：%s', 'snowlight' ),
-							wp_kses_post( $snowlight_categories )
-						);
-						?>
-					</p>
+					<div class="entry-terms entry-terms--categories" role="group" aria-label="<?php esc_attr_e( '分类', 'snowlight' ); ?>">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+							<path d="M3 8.5h18M5.5 4.5H10l2 2h6.5A2.5 2.5 0 0 1 21 9v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7a2.5 2.5 0 0 1 2.5-2.5Z"/>
+						</svg>
+						<div class="entry-terms__links"><?php echo wp_kses_post( $snowlight_categories ); ?></div>
+					</div>
 				<?php endif; ?>
 				<?php if ( $snowlight_tags ) : ?>
-					<p class="entry-terms">
-						<?php
-						printf(
-							/* translators: %s: comma-separated tag links. */
-							esc_html__( '标签：%s', 'snowlight' ),
-							wp_kses_post( $snowlight_tags )
-						);
-						?>
-					</p>
+					<div class="entry-terms entry-terms--tags" role="group" aria-label="<?php esc_attr_e( '标签', 'snowlight' ); ?>">
+						<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+							<path d="M3.5 5.5a2 2 0 0 1 2-2h6.7a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8l-6.7 6.7a2 2 0 0 1-2.8 0l-7-7a2 2 0 0 1-.6-1.4Z"/>
+							<circle cx="8.5" cy="8.5" r="1.25"/>
+						</svg>
+						<div class="entry-terms__links"><?php echo wp_kses_post( $snowlight_tags ); ?></div>
+					</div>
 				<?php endif; ?>
 			</footer>
 		<?php endif; ?>
+
 		<?php
-		if ( ! post_password_required() && ! empty( $snowlight_author_id ) && $snowlight_author_id > 0 ) :
-			$snowlight_author_display_name = trim( (string) get_the_author_meta( 'display_name', $snowlight_author_id ) );
-			$snowlight_author_bio          = trim( wp_strip_all_tags( (string) get_the_author_meta( 'description', $snowlight_author_id ), false ) );
-			$snowlight_author_bio          = str_replace( array( "\r\n", "\r" ), "\n", $snowlight_author_bio );
-			$snowlight_author_bio          = preg_replace( "/\n{3,}/", "\n\n", $snowlight_author_bio );
-			if ( ! is_string( $snowlight_author_bio ) ) {
-				$snowlight_author_bio = '';
-			}
-
-			if ( '' !== $snowlight_author_display_name && '' !== $snowlight_author_bio ) :
-				$snowlight_author_panel_url = ! empty( $snowlight_author_url ) ? $snowlight_author_url : get_author_posts_url( $snowlight_author_id );
-				if ( ! $snowlight_author_avatar_checked ) {
-					$snowlight_author_avatar         = '';
-					$snowlight_author_avatar_checked = true;
-					if ( (bool) get_option( 'show_avatars' ) ) {
-						if ( ! isset( $snowlight_get_author_avatar_url ) || ! is_callable( $snowlight_get_author_avatar_url ) ) {
-							require get_template_directory() . '/inc/author-avatar.php';
-						}
-						if ( isset( $snowlight_get_author_avatar_url ) && is_callable( $snowlight_get_author_avatar_url ) ) {
-							$snowlight_author_avatar = trim( (string) $snowlight_get_author_avatar_url( $snowlight_author_id ) );
-						}
-					}
-				}
-				?>
-				<aside class="entry-author-panel" aria-label="<?php esc_attr_e( '作者简介', 'snowlight' ); ?>">
+		if ( $snowlight_show_author_box ) :
+			$snowlight_author_bio = (string) get_the_author_meta( 'description', $snowlight_author_id );
+			$snowlight_author_bio = preg_replace( '~<br\s*/?>|</p>~i', "\n", $snowlight_author_bio );
+			$snowlight_author_bio = trim( wp_strip_all_tags( str_replace( array( "\r\n", "\r" ), "\n", $snowlight_author_bio ) ) );
+			$snowlight_author_bio = preg_replace( "/\n{3,}/", "\n\n", $snowlight_author_bio );
+			?>
+			<aside class="entry-author-panel" aria-label="<?php esc_attr_e( '作者简介', 'snowlight' ); ?>">
+				<?php if ( '' !== $snowlight_author_avatar ) : ?>
+					<span class="entry-author-panel__avatar entry-author-panel__avatar--fallback" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+							<circle cx="12" cy="8" r="4"/>
+							<path d="M4 20c1.8-3.4 4.8-5 8-5s6.2 1.6 8 5"/>
+						</svg>
+						<img class="entry-author-panel__photo" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="48" height="48" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">
+					</span>
+				<?php endif; ?>
+				<div class="entry-author-panel__copy">
 					<div class="entry-author-panel__header">
-						<span class="entry-author-panel__avatar entry-author-panel__avatar--fallback" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-									<circle cx="12" cy="8" r="4"></circle>
-									<path d="M4 20c1.8-3.4 4.8-5 8-5s6.2 1.6 8 5"></path>
+						<?php if ( __( '作者', 'snowlight' ) !== $snowlight_author_name ) : ?>
+							<span class="entry-author-panel__label"><?php esc_html_e( '作者', 'snowlight' ); ?></span>
+						<?php endif; ?>
+						<?php if ( '' !== $snowlight_author_url ) : ?>
+							<a class="entry-author-panel__name" href="<?php echo esc_url( $snowlight_author_url ); ?>" rel="author"
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: author display name. */ __( '查看作者 %s 的文章归档', 'snowlight' ), $snowlight_author_name ) ); ?>">
+								<?php echo esc_html( $snowlight_author_name ); ?>
+								<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+									<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>
 								</svg>
-                            <?php if ( '' !== $snowlight_author_avatar ) : ?>
-                                <img class="entry-author-panel__photo" src="<?php echo esc_url( $snowlight_author_avatar ); ?>" alt="" width="36" height="36" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                            <?php endif; ?>
-                        </span>
-
-						<?php if ( '' !== $snowlight_author_panel_url ) : ?>
-							<a
-								class="entry-author-panel__name"
-								href="<?php echo esc_url( $snowlight_author_panel_url ); ?>"
-								rel="author"
-								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: author display name. */ __( '查看作者 %s 的文章归档', 'snowlight' ), $snowlight_author_display_name ) ); ?>"
-							><?php echo esc_html( $snowlight_author_display_name ); ?></a>
+							</a>
 						<?php else : ?>
-							<span class="entry-author-panel__name"><?php echo esc_html( $snowlight_author_display_name ); ?></span>
+							<span class="entry-author-panel__name"><?php echo esc_html( $snowlight_author_name ); ?></span>
 						<?php endif; ?>
 					</div>
-					<p class="entry-author-panel__bio"><?php echo esc_html( $snowlight_author_bio ); ?></p>
-				</aside>
-				<?php
-			endif;
-		endif;
-		?>
+					<?php if ( '' !== $snowlight_author_bio ) : ?>
+						<p class="entry-author-panel__bio"><?php echo esc_html( $snowlight_author_bio ); ?></p>
+					<?php endif; ?>
+				</div>
+			</aside>
+		<?php endif; ?>
 	</article>
 
 	<?php
@@ -186,7 +187,7 @@ while ( have_posts() ) :
 			'class' => 'post-nav__item post-nav__item--prev',
 			'rel'   => 'prev',
 			'label' => __( '上一篇', 'snowlight' ),
-			'arrow' => '←',
+			'arrow' => 'M19 12H5m6-6-6 6 6 6',
 			'post'  => $snowlight_prev_post,
 		);
 	}
@@ -195,7 +196,7 @@ while ( have_posts() ) :
 			'class' => 'post-nav__item post-nav__item--next',
 			'rel'   => 'next',
 			'label' => __( '下一篇', 'snowlight' ),
-			'arrow' => '→',
+			'arrow' => 'M5 12h14m-6-6 6 6-6 6',
 			'post'  => $snowlight_next_post,
 		);
 	}
@@ -300,11 +301,11 @@ while ( have_posts() ) :
 						<?php endif; ?>
 						<span class="post-nav__label">
 							<?php if ( 'prev' === $snowlight_nav_item['rel'] ) : ?>
-								<span class="post-nav__arrow" aria-hidden="true"><?php echo esc_html( $snowlight_nav_item['arrow'] ); ?></span>
+								<svg class="post-nav__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="<?php echo esc_attr( $snowlight_nav_item['arrow'] ); ?>"/></svg>
 							<?php endif; ?>
 							<span><?php echo esc_html( $snowlight_nav_item['label'] ); ?></span>
 							<?php if ( 'next' === $snowlight_nav_item['rel'] ) : ?>
-								<span class="post-nav__arrow" aria-hidden="true"><?php echo esc_html( $snowlight_nav_item['arrow'] ); ?></span>
+								<svg class="post-nav__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="<?php echo esc_attr( $snowlight_nav_item['arrow'] ); ?>"/></svg>
 							<?php endif; ?>
 						</span>
 						<span class="post-nav__title"><?php echo esc_html( $snowlight_nav_title ); ?></span>

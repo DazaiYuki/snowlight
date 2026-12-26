@@ -1681,8 +1681,8 @@ function snowlight_render_home_showcase( $position = 'before_posts' ) {
 						echo '<span class="sl-showcase-card__title sl-showcase-card__title--fallback">' . esc_html__( '查看详情', 'snowlight' ) . '</span>';
 					}
 					if ( $has_link ) {
-						$cue_glyph = ( $card['new_tab'] || $card['is_external'] ) ? '↗' : '→';
-						echo '<span class="sl-showcase-card__cue" aria-hidden="true">' . esc_html( $cue_glyph ) . '</span>';
+						$cue_path = ( $card['new_tab'] || $card['is_external'] ) ? 'M6 18 18 6M7 6h11v11' : 'M5 12h14m-6-6 6 6-6 6';
+						echo '<svg class="sl-showcase-card__cue" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . esc_attr( $cue_path ) . '"/></svg>';
 					}
 					echo '</div>';
 				}

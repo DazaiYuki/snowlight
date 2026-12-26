@@ -191,7 +191,7 @@ function snowlight_ai_manage_render($kind){
         $content=$annotation?snowlight_annotation_clean($raw):snowlight_ai_plain($raw);
         $old_hash=get_post_meta($post->ID,$spec['hash'],true);
         $stale=is_string($old_hash)&&''!==$old_hash&&!hash_equals($old_hash,$h);
-        $label=$statuses[$current_state]??($stale?__('旧内容（文章已更新）','snowlight'):($content?__('已有内容（兼容 Iro）','snowlight'):__('尚未生成','snowlight')));
+        $label=$statuses[$current_state]??($stale?__('旧内容（文章已更新）','snowlight'):($content?__('已有内容','snowlight'):__('尚未生成','snowlight')));
         $badge=isset($statuses[$current_state])?sanitize_html_class((string)$current_state):($stale?'stale':($content?'has':'none'));
         $eligible=snowlight_ai_eligible($post,$config,$kind);$post_title=snowlight_ai_manage_title($post);
         echo '<tr><th scope="row" class="check-column"><input type="checkbox" name="post_ids[]" value="'.esc_attr((string)$post->ID).'" aria-label="'.esc_attr($post_title).'"'.(!$eligible?' disabled':'').'></th><td class="title column-title column-primary"><strong><a href="'.esc_url(get_edit_post_link($post->ID)).'">'.esc_html($post_title).'</a></strong><div class="sl-ai-meta">#'.esc_html((string)$post->ID).' · '.esc_html(get_the_date('',$post)).'</div><button type="button" class="toggle-row"><span class="screen-reader-text">'.esc_html__('显示更多细节','snowlight').'</span></button></td><td class="column-status" data-colname="'.esc_attr__('内容 / 状态','snowlight').'"><span class="sl-ai-status sl-ai-status--'.esc_attr($badge).'">'.esc_html($label).'</span>';
@@ -208,7 +208,15 @@ function snowlight_ai_manage_render($kind){
     echo '</tbody><tfoot><tr><td class="manage-column column-cb check-column"><input id="cb-select-all-2" type="checkbox" aria-label="'.esc_attr__('选择本页所有文章','snowlight').'"></td>'.$head.'</tr></tfoot></table></form>';
     if($q->max_num_pages>1){
         $base=str_replace('999999','%#%',snowlight_ai_manage_url($kind,array_merge($filters,array('paged'=>999999))));
-        echo '<div class="tablenav bottom"><div class="tablenav-pages"><nav class="sl-ai-pagination" aria-label="'.esc_attr__('分页','snowlight').'">'.wp_kses_post(paginate_links(array('base'=>$base,'format'=>'','current'=>$filters['paged'],'total'=>$q->max_num_pages,'prev_text'=>'‹','next_text'=>'›'))).'</nav></div></div>';
+        $links = paginate_links( array(
+            'base'      => $base,
+            'format'    => '',
+            'current'   => $filters['paged'],
+            'total'     => $q->max_num_pages,
+            'prev_text' => '<span class="screen-reader-text">' . esc_html__( '上一页', 'snowlight' ) . '</span>',
+            'next_text' => '<span class="screen-reader-text">' . esc_html__( '下一页', 'snowlight' ) . '</span>',
+        ) );
+        echo '<div class="tablenav bottom"><div class="tablenav-pages"><nav class="sl-ai-pagination" aria-label="' . esc_attr__( '分页', 'snowlight' ) . '">' . wp_kses_post( $links ) . '</nav></div></div>';
     }
     echo '</div>';
 }

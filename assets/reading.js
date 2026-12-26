@@ -1,3 +1,21 @@
+// Keep the shared icons local to the navigation and search modules.
+(() => {
+  const strokeIcon = (shape, size = 22) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    const path = document.createElementNS(ns, 'path');
+    const attrs = {
+      viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor',
+      'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      'aria-hidden': 'true', focusable: 'false'
+    };
+    Object.entries(attrs).forEach(([key, value]) => icon.setAttribute(key, value));
+    path.setAttribute('d', shape);
+    icon.append(path);
+    return icon;
+  };
+  const closeIcon = () => strokeIcon('M5.75 5.75 18.25 18.25M18.25 5.75 5.75 18.25');
+
 (() => {
   'use strict';
   const i18n = (typeof window !== 'undefined' && window.snowlightReadingI18n && typeof window.snowlightReadingI18n === 'object')
@@ -1653,26 +1671,8 @@
         tocTrigger.title = t('tocTitle', '目录');
         tocTrigger.hidden = !tocMq.matches;
 
-        var svgNs = 'http://www.w3.org/2000/svg';
-        var tocIcon = document.createElementNS(svgNs, 'svg');
-        tocIcon.setAttribute('class', 'toc-dialog-trigger__icon');
-        tocIcon.setAttribute('width', '18');
-        tocIcon.setAttribute('height', '18');
-        tocIcon.setAttribute('viewBox', '0 0 24 24');
-        tocIcon.setAttribute('fill', 'none');
-        tocIcon.setAttribute('stroke', 'currentColor');
-        tocIcon.setAttribute('stroke-width', '2');
-        tocIcon.setAttribute('stroke-linecap', 'round');
-        tocIcon.setAttribute('stroke-linejoin', 'round');
-        tocIcon.setAttribute('aria-hidden', 'true');
-        tocIcon.setAttribute('focusable', 'false');
-
-        var tocIconPath = document.createElementNS(svgNs, 'path');
-        tocIconPath.setAttribute(
-          'd',
-          'M4 6h.5M8.5 6h11.5M4 12h.5M8.5 12h11.5M4 18h.5M8.5 18h11.5'
-        );
-        tocIcon.append(tocIconPath);
+        var tocIcon = strokeIcon('M4 6h.4M8.6 6H20M4 12h.4M8.6 12H20M4 18h.4M8.6 18H20');
+        tocIcon.classList.add('toc-dialog-trigger__icon');
         tocTrigger.append(tocIcon);
         if (toolsTopBtn && toolsTopBtn.parentElement === tools) {
           toolsTopBtn.after(tocTrigger);
@@ -1698,7 +1698,7 @@
         tocCloseBtn.className = 'toc-dialog-close';
         tocCloseBtn.setAttribute('aria-label', t('closeToc', '关闭目录'));
         tocCloseBtn.setAttribute('autofocus', '');
-        tocCloseBtn.textContent = '×';
+        tocCloseBtn.append(closeIcon());
 
         tocDialogHeader.append(tocDialogHeading, tocCloseBtn);
 
@@ -2464,9 +2464,8 @@
   opener.setAttribute('aria-controls', dialogId);
   opener.setAttribute('aria-label', t('search', '搜索'));
 
-  const openerIcon = document.createElement('span');
-  openerIcon.className = 'sl-search-open__icon';
-  openerIcon.setAttribute('aria-hidden', 'true');
+  const openerIcon = strokeIcon('M17.25 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0ZM15.5 15.5l4.75 4.75');
+  openerIcon.classList.add('sl-search-open__icon');
 
   const openerText = document.createElement('span');
   openerText.className = 'sl-search-open__label';
@@ -2494,7 +2493,7 @@
   closeBtn.type = 'button';
   closeBtn.className = 'sl-search-dialog__close';
   closeBtn.setAttribute('aria-label', t('closeSearch', '关闭搜索'));
-  closeBtn.textContent = '×';
+  closeBtn.append(closeIcon());
 
   const isRefHome = header.classList.contains('site-header--reference-home');
   const refNav = isRefHome ? header.querySelector('.site-nav') : null;
@@ -2662,6 +2661,8 @@
       try { searchInput.setSelectionRange(nativeSelection[0], nativeSelection[1]); } catch (_) {}
     }
   }
+})();
+
 })();
 
 (function () {

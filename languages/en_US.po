@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.0\n"
+"Project-Id-Version: Snowlight 1.3.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -1206,8 +1206,6 @@ msgstr "Saved. Leave blank to keep the existing key."
 msgid "已加入后台生成队列。无需等待 API，稍后刷新查看结果。"
 msgstr "Queued. Refresh later to see the result."
 
-msgid "已有摘要（兼容 Iro）"
-msgstr "Existing summary (Iro compatible)"
 
 msgid "已清除"
 msgstr "Cleared"
@@ -1224,8 +1222,6 @@ msgstr "Queued"
 msgid "排除文章 ID"
 msgstr "Excluded post IDs"
 
-msgid "摘要在后台异步生成，只会发送已发布、未加密的文章标题及正文到所配置的服务。已有 Iro 摘要可直接读取，无需重新生成。"
-msgstr "Summaries are generated asynchronously. Only published, non-password-protected post titles and text are sent to the configured service. Existing Iro summaries are reused."
 
 msgid "摘要指令"
 msgstr "Summary instructions"
@@ -1329,8 +1325,6 @@ msgstr "Encrypted and saved. Leave blank to retain the key."
 msgid "已接受 %1$d 项（含已在队列中），跳过 %2$d 项。稍后刷新查看状态。"
 msgstr "Accepted %1$d (including already queued), skipped %2$d. Refresh later for status."
 
-msgid "已有内容（兼容 Iro）"
-msgstr "Existing content (Iro compatible)"
 
 msgid "已有术语注解将以轻量点线及解释卡片呈现。"
 msgstr "Existing annotations appear as dotted terms and explanation cards."
@@ -1347,8 +1341,6 @@ msgstr "Queued or generating"
 msgid "排除或不符合生成条件"
 msgstr "Excluded or ineligible"
 
-msgid "摘要与注解在后台异步生成。仅发送已发布、未加密文章的可见正文；兼容原有 Iro 元数据。"
-msgstr "Summaries and annotations run asynchronously. Only visible text of public, non-password-protected posts is sent. Existing Iro metadata is supported."
 
 msgid "文章排序"
 msgstr "Post order"
@@ -3415,3 +3407,198 @@ msgstr "Switching needs at least two images of the same orientation. Reduced mot
 
 msgid "窄屏显示竖图，宽屏显示横图。再加一张横图或竖图即可切换。"
 msgstr "Narrow screens use the portrait image and wide screens use the landscape image. Add another of either orientation to enable switching."
+
+msgid "实际大小"
+msgstr "Actual size"
+
+msgid "在新窗口打开原图"
+msgstr "Open original image in a new window"
+
+msgid "已有内容"
+msgstr "Existing content"
+
+msgid "摘要和注解在后台生成。仅向所选服务发送已公开且未设密码的文章标题和可见正文。"
+msgstr "Summaries and annotations run in the background. Only the title and visible text of public posts without a password go to your provider."
+
+msgid "文末作者信息"
+msgstr "Author at the end of posts"
+
+msgid "在评论和相邻文章之前显示作者的公开资料。"
+msgstr "Show the author’s public profile before post navigation and comments."
+
+msgid "设置已恢复，本站密钥未更改。"
+msgstr "Settings restored. Local secrets are unchanged."
+
+msgid "当前设置与备份一致。"
+msgstr "Settings already match this backup."
+
+msgid "备份无效或不属于本站。请检查备份码和文件。"
+msgstr "This backup is invalid or belongs to another site. Check the code or file."
+
+msgid "媒体库中的图片缺失或已替换，未恢复设置。"
+msgstr "A library image is missing or has been replaced. No settings were restored."
+
+msgid "备份的 API 地址与本站密钥不匹配，未恢复设置。"
+msgstr "This backup uses a different API endpoint. Local credentials and settings were left unchanged."
+
+msgid "请先配置与备份相同的 Turnstile 密钥对。"
+msgstr "Configure the Turnstile key pair used by this backup first."
+
+msgid "无法写入设置，请检查数据库后重试。"
+msgstr "Couldn’t write settings. Check the database and try again."
+
+msgid "内置验证仅用于拦截简单脚本。启用 Turnstile 后，访客浏览器会连接 Cloudflare。"
+msgstr "Built-in checks deter simple scripts. With Turnstile enabled, visitors’ browsers connect to Cloudflare."
+
+msgid "不验证"
+msgstr "No verification"
+
+msgid "单击验证"
+msgstr "One-click check"
+
+msgid "数字加减"
+msgstr "Simple arithmetic"
+
+msgid "站点公钥"
+msgstr "Site key"
+
+msgid "使用 Cloudflare 为本站签发的公钥和私钥。更换公钥时请同时输入新私钥。"
+msgstr "Use this site’s keys from Cloudflare. Enter the matching secret whenever you change the site key."
+
+msgid "已登录用户免验证"
+msgstr "Skip checks for signed-in users"
+
+msgid "Turnstile 私钥"
+msgstr "Turnstile secret key"
+
+msgid "已加密保存。留空保留当前私钥。"
+msgstr "Stored securely. Leave blank to keep the current secret."
+
+msgid "请输入私钥。保存时只检查格式，不连接外部服务。"
+msgstr "Enter the secret key. Saving checks its format locally without contacting Cloudflare."
+
+msgid "未能保存评论验证设置。请检查公钥、私钥和 WordPress 安全密钥。"
+msgstr "Couldn’t save comment verification. Check the site key, secret key and WordPress security keys."
+
+msgid "备份与恢复"
+msgstr "Backup and restore"
+
+msgid "导出设置"
+msgstr "Export settings"
+
+msgid "备份包含主题设置、站点图标、图库、首页展示区和 AI 设置。有主题更新权限时，也会包含更新设置。"
+msgstr "The backup includes theme settings, the site icon, galleries, homepage showcase and AI settings. It also includes update preferences if you can update themes."
+
+msgid "不会导出密码、API 密钥、文章、媒体文件、菜单或插件设置。"
+msgstr "Passwords, API keys, posts, media files, menus and plugin settings are excluded."
+
+msgid "生成备份"
+msgstr "Generate backup"
+
+msgid "正在生成备份…"
+msgstr "Generating backup…"
+
+msgid "备份已生成，请复制或下载。"
+msgstr "Backup ready. Copy the code or download the file."
+
+msgid "无法生成备份，请刷新页面后重试。"
+msgstr "Couldn’t generate the backup. Reload the page and try again."
+
+msgid "备份码"
+msgstr "Backup code"
+
+msgid "复制备份码"
+msgstr "Copy backup code"
+
+msgid "下载 .txt 文件"
+msgstr "Download .txt file"
+
+msgid "备份码已复制。"
+msgstr "Backup code copied."
+
+msgid "已选中备份码，请手动复制。"
+msgstr "Backup code selected. Copy it manually."
+
+msgid "恢复设置"
+msgstr "Restore settings"
+
+msgid "备份仅限本站使用。更改站点地址或 WordPress 安全密钥后，旧备份将无法解密。图片仍需保留在本站媒体库中。"
+msgstr "Backups are encrypted for this site only. Changing the site URL or WordPress security keys makes old backups unreadable. Keep the original images in this media library."
+
+msgid "恢复时会保留本站的 API 密钥。若已保存密钥且备份中的 API 地址不同，则无法恢复。"
+msgstr "Your saved API key stays on this site. If a key is saved and the backup uses a different API endpoint, the restore will be blocked."
+
+msgid "粘贴备份码"
+msgstr "Paste backup code"
+
+msgid "或选择 .txt 文件（最大 256 KiB）"
+msgstr "Or choose a .txt file (up to 256 KiB)"
+
+msgid "请粘贴备份码或选择文件，二选一。"
+msgstr "Paste a backup code or choose a file. Use only one method."
+
+msgid "请选择不超过 256 KiB 的非空 .txt 文件。"
+msgstr "Choose a non-empty .txt file no larger than 256 KiB."
+
+msgid "我确认用此备份覆盖当前设置"
+msgstr "I confirm that this backup will replace the current settings"
+
+msgid "从备份恢复"
+msgstr "Restore from backup"
+
+msgid "评论验证"
+msgstr "Comment verification"
+
+msgid "点击验证"
+msgstr "Click to verify"
+
+msgid "已验证"
+msgstr "Verified"
+
+msgid "换一题"
+msgstr "New question"
+
+msgid "答案"
+msgstr "Answer"
+
+msgid "重试验证"
+msgstr "Retry verification"
+
+msgid "正在验证…"
+msgstr "Verifying…"
+
+msgid "正在获取题目…"
+msgstr "Loading question…"
+
+msgid "暂时无法验证，请重试。"
+msgstr "Verification is unavailable. Please try again."
+
+msgid "验证已过期，请重新验证。"
+msgstr "Verification expired. Please verify again."
+
+msgid "题目已过期，请换一题。"
+msgstr "This question expired. Get a new one."
+
+msgid "请先完成评论验证。"
+msgstr "Complete verification before posting your comment."
+
+msgid "请填写算式的答案。"
+msgstr "Enter the answer to the calculation."
+
+msgid "提交评论后会进入验证页，请在那里完成验证。"
+msgstr "After submitting your comment, complete verification on the next page."
+
+msgid "此站使用 Cloudflare Turnstile 验证评论，请启用 JavaScript 后再提交。"
+msgstr "This site uses Cloudflare Turnstile to verify comments. Enable JavaScript before submitting."
+
+msgid "验证次数过多，请稍后再试。"
+msgstr "Too many verification attempts. Try again shortly."
+
+msgid "评论验证暂时不可用，请稍后再试。"
+msgstr "Comment verification is temporarily unavailable. Please try again later."
+
+msgid "无法开始评论验证，请刷新页面。"
+msgstr "Couldn’t start comment verification. Reload this page and try again."
+
+msgid "请重新完成评论验证。验证结果有效期为 5 分钟。"
+msgstr "Please verify your comment again. Verification expires after 5 minutes."

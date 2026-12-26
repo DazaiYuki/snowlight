@@ -38,6 +38,7 @@ const paths = [
 	'assets/comment-threads.js',
 	'assets/js/hero-carousel.js',
 	'assets/js/image-viewer.js',
+	'assets/js/comment-captcha.js',
 	'assets/js/annotations.js',
 	'assets/js/reader-count.js',
 	'assets/js/ga4.js',

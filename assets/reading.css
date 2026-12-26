@@ -141,8 +141,8 @@ html.sl-enhanced { scroll-padding-top: 6.5rem; }
   pointer-events: none;
 }
 .sl-tools__btn.toc-dialog-trigger svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 .sl-tools__appearance[aria-expanded="true"],
 .sl-tools__btn.toc-dialog-trigger[aria-expanded="true"] {
@@ -2612,45 +2612,139 @@ html.sl-enhanced body .site-header .site-nav__capsule {
 	outline-offset: 3px;
 }
 
-.entry .entry-footer .entry-terms {
+/* A single row when the terms fit. Each group's icon stays beside its first link. */
+body.single .entry .entry-footer {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.45rem 0.5rem;
-	margin: 0;
-	min-width: 0;
-	max-width: 100%;
-	overflow-wrap: anywhere;
+	flex-flow: row wrap;
+	align-items: flex-start;
+	gap: 0 1.125rem;
+	margin-top: 1.5rem;
+	padding-top: .625rem;
+	border-color: var(--sl-rule);
 }
 
-.entry .entry-footer a {
+body.single .entry-footer .entry-terms {
+	display: flex;
+	align-items: flex-start;
+	gap: .375rem;
+	min-width: 0;
+	max-width: 100%;
+	color: var(--sl-ink-soft);
+}
+
+body.single .entry-terms > svg {
+	flex: none;
+	margin-top: 13px;
+}
+
+body.single .entry-terms__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 .375rem;
+	min-width: 0;
+}
+
+body.single .entry-terms__links a {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	position: relative;
+	isolation: isolate;
 	min-height: 44px;
 	min-width: 44px;
 	max-width: 100%;
-	padding: 0.35rem 0.75rem;
-	box-sizing: border-box;
-	border: 1px solid var(--sl-rule-strong);
-	border-radius: 999px;
-	background-color: var(--sl-surface);
-	color: var(--sl-plum);
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.18em;
+	padding: .625rem;
+	line-height: 1.45;
+	color: var(--sl-ink);
+	text-decoration: none;
 	overflow-wrap: anywhere;
-	word-break: break-word;
 }
 
-.entry .entry-footer a:hover {
-	border-color: var(--sl-plum);
-	text-decoration: underline;
+body.single .entry-terms__links a::before {
+	content: "";
+	position: absolute;
+	inset: 6px 0;
+	z-index: -1;
+	border-radius: var(--sl-radius-sm);
+	background: var(--sl-surface);
+	background: color-mix(in srgb, var(--sl-ink) 6%, var(--sl-surface));
 }
 
-.entry .entry-footer a:focus-visible {
+body.single .entry-terms--categories,
+body.single .entry-terms--categories a {
+	color: var(--sl-plum-strong);
+	font-weight: 600;
+}
+
+body.single .entry-terms--categories a::before {
+	background: var(--sl-surface-alt);
+	background: color-mix(in srgb, var(--sl-plum) 10%, var(--sl-surface));
+}
+
+body.single .entry-terms__links a:is(:hover,:active,:focus-visible)::before {
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+body.single .entry-terms__links a:focus-visible,
+body.single .entry-author-panel a:focus-visible {
 	outline: 2px solid var(--sl-plum);
-	outline-offset: 2px;
+	outline-offset: 1px;
+}
+
+/* A short byline also works for authors without a bio or an avatar. */
+body.single .entry-author-panel {
+	display: flex;
+	align-items: flex-start;
+	gap: .875rem;
+	max-width: var(--sl-prose-measure);
+	margin-top: 1.5rem;
+	padding: .875rem clamp(.875rem, 2vw, 1.25rem);
+	border: 1px solid var(--sl-rule);
+	border-radius: var(--sl-radius-lg);
+	background: var(--sl-surface);
+	background: color-mix(in srgb, var(--sl-surface) 92%, transparent);
+}
+
+body.single .entry-footer + .entry-author-panel { margin-top: .75rem; }
+body.single .entry-author-panel__copy { min-width: 0; }
+body.single .entry-author-panel__avatar {
+	flex: 0 0 48px;
+	width: 48px;
+	height: 48px;
+	background: var(--sl-surface-alt);
+}
+
+body.single .entry-author-panel__header { align-items: baseline; gap: .625rem; }
+body.single .entry-author-panel__label {
+	flex: none;
+	color: var(--sl-ink-soft);
+	font-size: .8125rem;
+	line-height: 1.4;
+}
+body.single .entry-author-panel__name {
+	align-items: flex-start;
+	gap: .25rem;
+	padding-block: .625rem .25rem;
+	font-size: 1rem;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+body.single .entry-author-panel__name svg { flex: none; margin-top: .225em; color: var(--sl-plum); }
+body.single .entry-author-panel__bio {
+	margin: .0625rem 0 .1875rem;
+	max-width: none;
+	color: var(--sl-ink-soft);
+}
+@media (max-width: 480px) {
+	body.single .entry .entry-footer { gap: 0 .875rem; }
+	body.single .entry-author-panel { gap: .75rem; padding: .75rem .875rem; }
+	body.single .entry-author-panel__avatar { flex-basis: 44px; width: 44px; height: 44px; }
+}
+@media (forced-colors: active) {
+	body.single .entry-terms__links a::before { border: 1px solid LinkText; }
+	body.single .entry-author-panel { border-color: CanvasText; }
+	body.single .entry-terms__links a:focus-visible,
+	body.single .entry-author-panel a:focus-visible { outline-color: Highlight; }
 }
 
 @media (max-width: 767px) {
@@ -2662,9 +2756,6 @@ html.sl-enhanced body .site-header .site-nav__capsule {
 		margin-block: -0.45rem;
 	}
 
-	.entry .entry-footer .entry-terms {
-		gap: 0.5rem;
-	}
 }
 
 
@@ -2792,6 +2883,16 @@ html.sl-enhanced body .site-header .site-nav > .site-search.sl-search-enhanced .
   outline-offset: 2px;
 }
 
+.sl-search-open svg.sl-search-open__icon,
+.toc-dialog-close svg,
+.sl-search-dialog__close svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  pointer-events: none;
+}
+
 .sl-search-open__icon {
   position: relative;
   display: inline-block;
@@ -2800,7 +2901,7 @@ html.sl-enhanced body .site-header .site-nav > .site-search.sl-search-enhanced .
   flex: 0 0 auto;
 }
 
-.sl-search-open__icon::before {
+span.sl-search-open__icon::before {
   content: "";
   position: absolute;
   top: 0.05rem;
@@ -2812,7 +2913,7 @@ html.sl-enhanced body .site-header .site-nav > .site-search.sl-search-enhanced .
   box-sizing: border-box;
 }
 
-.sl-search-open__icon::after {
+span.sl-search-open__icon::after {
   content: "";
   position: absolute;
   right: 0.04rem;
@@ -3271,12 +3372,17 @@ dialog.sl-search-dialog .search-form input[type="submit"]:focus-visible {
   border-radius: 999px;
   background: transparent;
   color: var(--sl-pill-text, var(--sl-text, inherit));
-  font: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
   flex: 0 0 auto;
   cursor: pointer;
-  transition: none;
+}
+
+@media (hover: hover) {
+  .toc-dialog-close:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); }
+}
+.toc-dialog-close:active,
+.sl-search-dialog__close:active { background-color: color-mix(in srgb, currentColor 14%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .toc-dialog-close { transition: background-color .16s ease-out; }
 }
 
 .toc-dialog-body {

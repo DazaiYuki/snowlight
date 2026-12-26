@@ -10,11 +10,13 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 開発には Neon と Astra 6.3 による AI 支援を活用し、設計・テスト・保守は作者が担当しています。
 
-![SnowLight テーマプレビュー](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.ja.png)
+![SnowLight テーマプレビュー](docs/brand/site-preview.ja.webp)
 
-[プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.ja.png) · [プロモーション画像](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全画面カバープレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.ja.png) · [モバイル版全画面プレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
+[プレビューを開く](docs/brand/site-preview.ja.webp) · [プロモーション画像](docs/brand/snowlight-cover.webp) · [全画面カバープレビュー](docs/brand/fullscreen-preview.ja.webp) · [モバイル版全画面プレビュー](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.0** · 正式リリース
+> **1.3.1** · 正式リリース
+
+画像はピンチで拡大し、ドラッグで移動できます。キーボードで前後の画像にも切り替えられます。記事末の著者情報は「閲覧」で非表示にできます。コメント認証は初期状態ではオフです。ワンクリック、足し算・引き算、Cloudflare Turnstile から選べます。管理者はサイトの設定をバックアップできます。復元には同じサイトアドレス、WordPress のセキュリティキー、元のメディアライブラリが必要です。サービスの秘密鍵は含まれません。
 
 ## 主な機能
 
@@ -34,7 +36,7 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 正式版は WordPress の更新画面に表示されます。「外観 → SnowLight → 更新設定」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
-1. [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.0) から `snowlight-php83-v1.3.0.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
+1. [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1) から `snowlight-php83-v1.3.1.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。
 3. 「外観 → SnowLight」からトップ表示、フッターの内容、各種オプション機能を設定し、メニューやサイト基本情報、メディアは WordPress 標準画面で管理します。
 

@@ -10,11 +10,13 @@ SnowLight 是一款面向个人博客与作品集的现代 WordPress 主题，�
 
 本主题开发过程中使用了 Neon 和 Astra 6.3 进行 AI 辅助，由作者负责设计、测试与维护。
 
-![SnowLight 主题预览](https://raw.githubusercontent.com/DazaiYuki/snowlight/main/docs/brand/site-preview.png)
+![SnowLight 主题预览](docs/brand/site-preview.webp)
 
-[查看预览图](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.png) · [宣传封面](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全屏封面预览](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.png) · [全屏手机预览](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
+[查看预览图](docs/brand/site-preview.webp) · [宣传封面](docs/brand/snowlight-cover.webp) · [全屏封面预览](docs/brand/fullscreen-preview.webp) · [全屏手机预览](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.0** · 正式版本
+> **1.3.1** · 正式版本
+
+大图可捏合缩放、拖动查看或用键盘切换。文末作者卡可在「阅读」中关闭。「评论」可启用单击验证、数字加减或 Cloudflare Turnstile，默认不验证。管理员可在「备份与恢复」中导出本站设置。请保留原媒体库、站点地址和 WordPress 安全密钥，备份不含服务密钥。
 
 ## 特点
 
@@ -34,7 +36,7 @@ SnowLight 是一款面向个人博客与作品集的现代 WordPress 主题，�
 
 在「外观 → SnowLight → 更新设置」可开关 GitHub 稳定版更新检查；安装与自动更新由 WordPress 原生机制管理。
 
-1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.0) 下载 `snowlight-php83-v1.3.0.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
+1. 前往 [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.1) 下载 `snowlight-php83-v1.3.1.zip`，在 WordPress 后台的「外观 → 主题 → 安装主题 → 上传主题」安装。
 2. 在后台「外观 → 主题」启用 SnowLight。
 3. 在「外观 → SnowLight」配置首页、阅读、评论、页脚及可选的统计与 AI 功能，菜单、站点身份与媒体沿用 WordPress 原生设置。
 

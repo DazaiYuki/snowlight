@@ -3,7 +3,7 @@ Theme Name: SnowLight
 Author: DazaiYuki
 Description: A lightweight classic WordPress theme for personal blogs and portfolios.
 Update URI: https://github.com/DazaiYuki/snowlight
-Version: 1.3.0
+Version: 1.3.1
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -402,6 +402,7 @@ body {
 
 .entry-title {
 	margin: 0 0 0.5rem;
+	overflow-wrap: anywhere;
 	font-size: 32px;
 	line-height: 1.25;
 }
