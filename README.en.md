@@ -14,7 +14,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.en.png) · [Promotional cover](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [Full-screen cover preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.en.png) · [Mobile full-screen preview](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
 
-> **1.2.9** · Stable release
+> **1.3.0** · Stable release
 
 ## Features
 
@@ -34,7 +34,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 Stable releases appear in WordPress Updates. GitHub update checks can be enabled or disabled under Appearance → SnowLight → Update Settings; WordPress manages installation and optional automatic updates.
 
-1. Download `snowlight-php83-v1.2.9.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.2.9), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
+1. Download `snowlight-php83-v1.3.0.zip` from [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.3.0), then install it in WordPress under **Appearance → Themes → Add New → Upload Theme**.
 2. Activate SnowLight in **Appearance → Themes**.
 3. Configure layout, footer content, and optional stats/AI in **Appearance → SnowLight**, using WordPress settings for menus, site identity, and media.
 

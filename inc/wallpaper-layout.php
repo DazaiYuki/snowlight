@@ -141,6 +141,11 @@ if ( ! function_exists( 'snowlight_wallpaper_get_gallery_buckets' ) ) {
 		if ( empty( $csv_ids ) ) {
 			return $empty;
 		}
+		// Prime posts and metadata together. Each ID still goes through the
+		// visibility, file and URL checks below, including both scopes on sync.
+		if ( count( $csv_ids ) > 1 && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_map( 'intval', $csv_ids ), false, true );
+		}
 		$allowed_lookup = array_fill_keys( $csv_ids, true );
 		$valid_cache    = array();
 		$unique_seen    = array();
@@ -379,10 +384,22 @@ if ( ! function_exists( 'snowlight_wallpaper_stage_inline_js' ) ) {
    };
    img.onerror = fail;
    img.onload = async () => {
+     // A responsive image can fire load again after a viewport/DPR change.
+     // Complete this transition once, never insert and fade the image over itself.
+     img.onload = null;
      if (!initial && img.decode) {
        try { await img.decode(); } catch { fail(); return; }
      }
      if (token !== generation) return;
+     // A failed upgrade may be the original full-size URL itself. Return
+     // to the variant that actually loaded instead of retrying that URL.
+     const loadedSrc = img.currentSrc || img.src;
+     img.onerror = () => {
+       if (active !== img || !img.srcset) return;
+       img.onerror = null;
+       img.src = loadedSrc;
+       img.removeAttribute('srcset');
+     };
      if (!initial && (!visible || document.hidden || reduced.matches)) { schedule(); return; }
      let next = img;
      if (tile) {
@@ -414,6 +431,25 @@ if ( ! function_exists( 'snowlight_wallpaper_stage_inline_js' ) ) {
  }
  const saved = items.find(item => item.id === previous);
  load((!reload && saved) || choose(previous) || items[0]);
+ // Some engines suppress the error event for a srcset change on resize.
+ // Check just this gallery's current image once the viewport has settled.
+ if (!tile && items.some(item => item.s)) {
+   let width = innerWidth, ratio = devicePixelRatio, pending;
+   window.addEventListener('resize', () => {
+     if (width === innerWidth && ratio === devicePixelRatio) return;
+     width = innerWidth;
+     ratio = devicePixelRatio;
+     clearTimeout(pending);
+     pending = setTimeout(async () => {
+       const img = active;
+       if (!img?.srcset) return;
+       if (!img.complete && img.decode) {
+         try { await img.decode(); } catch {}
+       }
+       if (img.complete && !img.naturalWidth) img.onerror?.();
+     }, 180);
+   }, { passive: true });
+ }
  if (!timed) return;
  function sync() {
    if (active) { ++generation; schedule(); }

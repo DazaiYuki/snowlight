@@ -290,6 +290,24 @@ function snowlight_gallery_csv_wallpaper( $raw ) {
     return snowlight_gallery_csv( $raw, 'wallpaper' );
 }
 
+/** Keep the editor's playback options in step with the front-end image pools. */
+function snowlight_gallery_orientation( $id ) {
+    $w = 0;
+    $h = 0;
+    $m = wp_get_attachment_metadata( $id );
+    if ( is_array( $m ) && ! empty( $m['width'] ) && ! empty( $m['height'] ) ) {
+        $w = (int) $m['width'];
+        $h = (int) $m['height'];
+    } else {
+        $src = wp_get_attachment_image_src( $id, 'full' );
+        if ( is_array( $src ) && ! empty( $src[1] ) && ! empty( $src[2] ) ) {
+            $w = (int) $src[1];
+            $h = (int) $src[2];
+        }
+    }
+    return ( $w > 0 && $h > 0 && ( (float) $w / (float) $h ) < 0.9 ) ? 'long' : 'wide';
+}
+
 function snowlight_gallery_reindex( $scope ) {
     if ( ! in_array( $scope, array( 'hero', 'wallpaper' ), true ) ) return;
     $csv = get_theme_mod( "snowlight_{$scope}_gallery_ids", '' );
@@ -297,20 +315,7 @@ function snowlight_gallery_reindex( $scope ) {
     foreach ( explode( ',', (string) $csv ) as $id ) {
         $id = snowlight_gallery_valid_id( $id, $scope );
         if ( ! $id ) continue;
-        $w = 0;
-        $h = 0;
-        $m = wp_get_attachment_metadata( $id );
-        if ( is_array( $m ) && ! empty( $m['width'] ) && ! empty( $m['height'] ) ) {
-            $w = (int) $m['width'];
-            $h = (int) $m['height'];
-        } else {
-            $src = wp_get_attachment_image_src( $id, 'full' );
-            if ( is_array( $src ) && ! empty( $src[1] ) && ! empty( $src[2] ) ) {
-                $w = (int) $src[1];
-                $h = (int) $src[2];
-            }
-        }
-        $bucket = ( $w > 0 && $h > 0 && ( (float) $w / (float) $h ) < 0.9 ) ? 'long' : 'wide';
+        $bucket = snowlight_gallery_orientation( $id );
         $index[ $bucket ][] = $id;
     }
     set_theme_mod( "snowlight_{$scope}_gallery_index", $index );

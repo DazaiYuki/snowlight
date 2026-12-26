@@ -225,7 +225,7 @@
       });
       for (const type of ['pointerdown', 'focusin']) {
         document.addEventListener(type, e => {
-          if (!panel.hidden && !tools.contains(e.target)) toggle(false);
+          if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) toggle(false);
         }, { passive: true });
       }
       tools.addEventListener('keydown', e => {
@@ -257,6 +257,32 @@
         }
         target.focus({ preventScroll: true });
       }
+      // Watch only the current keyboard control within the tools' footprint.
+      // A short link can sit entirely behind a button even after native Tab
+      // scrolling. Keep the tool group in tab order; never scroll the article.
+      let focusGuard = null;
+      function clearFocusGuard() {
+        focusGuard?.disconnect();
+        focusGuard = null;
+        tools.classList.remove('sl-tools--yield');
+      }
+      function guardFocus(target) {
+        if (!narrow.matches || !('IntersectionObserver' in window) ||
+            !target.matches(':focus-visible') || !target.closest('main, footer') ||
+            !target.matches('a[href], button, input, select, textarea, summary, [role="button"]') ||
+            target.closest('dialog, .sl-tools')) return;
+        const bounds = tools.getBoundingClientRect();
+        const top = topVisible ? topBtn.getBoundingClientRect().top : bounds.top;
+        const y = Math.max(0, Math.floor(top) - 6);
+        const x = Math.max(0, Math.floor(bounds.left) - 6);
+        focusGuard?.disconnect();
+        focusGuard = new IntersectionObserver(([entry], observer) => {
+          if (focusGuard === observer) tools.classList.toggle('sl-tools--yield', entry.isIntersecting);
+        }, { rootMargin: '-' + y + 'px 0px 0px -' + x + 'px' });
+        focusGuard.observe(target);
+        target.addEventListener('blur', clearFocusGuard, { once: true });
+      }
+      document.addEventListener('focusin', event => guardFocus(event.target));
       function syncTopVisibility() {
         topRaf = 0;
         const show = window.scrollY > topThreshold;
@@ -269,12 +295,17 @@
         topBtn.setAttribute('aria-hidden', String(!show));
         topBtn.tabIndex = show ? 0 : -1;
         if ('inert' in topBtn) topBtn.inert = !show;
+        if (focusGuard) guardFocus(document.activeElement);
       }
       function onTopScroll() {
         if (!topRaf) topRaf = requestAnimationFrame(syncTopVisibility);
       }
       function onTopResize() {
         topThreshold = Math.max(360, Math.round(window.innerHeight * 0.55));
+        if (focusGuard) {
+          clearFocusGuard();
+          guardFocus(document.activeElement);
+        }
         onTopScroll();
       }
       syncTopVisibility();
@@ -447,10 +478,17 @@
       setScrollTopInstant(navReturnY);
     }
   }
-  // A menu link owns its destination. Do not restore the reading position over it.
+  // Let the browser follow same-document links after releasing the drawer's
+  // scroll lock. Never restore the previous position over a fragment jump.
   siteNav?.addEventListener('click', e => {
-    if (navViewportBound && e.target.closest('a[href]') && !e.defaultPrevented &&
-        !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) navReturnY = null;
+    if (!navViewportBound || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    if (typeof link.href === 'string' && link.href.includes('#') && link.href.split('#')[0] === location.href.split('#')[0]) {
+      navReturnY = null;
+      closeHeaderOverlays();
+    }
   });
 
   let navViewportRaf = 0;
@@ -500,6 +538,11 @@
     if (!Number.isFinite(vvHeight) || vvHeight <= 0) return;
 
     const headerRect = header.getBoundingClientRect();
+    // Measure the drawer in layout coordinates, without the opening
+    // animation's translateY. The pill is its positioned parent.
+    const drawerInset = isRefInner && siteNav
+      ? siteNav.offsetTop + (siteNav.offsetParent?.getBoundingClientRect().top ?? headerRect.top) - headerRect.top
+      : 0;
     const baseHeaderTop = headerRect.top - navVvOffsetApplied;
     const desiredVvOffset = Math.max(0, Math.round(vvOffsetTop - Math.max(0, baseHeaderTop)));
     const effectiveHeaderTopInVV = (baseHeaderTop + desiredVvOffset) - vvOffsetTop;
@@ -529,7 +572,7 @@
     }
 
     if (isRefInner) {
-      const navAvailable = Math.max(44, Math.floor(vvHeight - (effectiveHeaderTopInVV + headerRect.height)));
+      const navAvailable = Math.max(44, Math.floor(vvHeight - effectiveHeaderTopInVV - drawerInset - 10));
       const nextNavMaxH = navAvailable + 'px';
       if (nextNavMaxH !== lastNavMaxH) {
         lastNavMaxH = nextNavMaxH;
@@ -868,6 +911,14 @@
       navToggle.focus({ preventScroll: true });
       navToggle.click();
     });
+    // This is a disclosure, not a modal. Let Tab leave in either direction,
+    // releasing the scroll lock before the browser reveals the new focus.
+    document.addEventListener('focusin', e => {
+      if (!navViewportBound || e.target === navToggle || siteNav?.contains(e.target)) return;
+      if (!header.contains(e.target)) navReturnY = null;
+      navToggle.checked = false;
+      syncRefNavState();
+    });
     navToggle.addEventListener('change', syncRefNavState);
     syncRefNavState();
   }
@@ -887,7 +938,8 @@
     accountDetails.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse' || !desktopMenu.matches) return;
       clearTimeout(leaveTimer);
-      if (accountDetails.open) return;
+      // A hover preview must not compete with an explicit appearance choice.
+      if (accountDetails.open || toolsAppearanceBtn?.getAttribute('aria-expanded') === 'true') return;
       preview = true;
       accountDetails.open = true;
     });
@@ -1369,7 +1421,9 @@
         .replace(/[^\p{L}\p{N}_-]+/gu, '')
         .replace(/-+/g, '-')
         .replace(/^-+|-+$/g, '');
-      return cleaned ? 'section-' + cleaned.slice(0, 64) : 'section-' + index;
+      // Keep existing 64-code-unit anchors, but never split a surrogate pair
+      // at the boundary (encodeURIComponent would abort the entire outline).
+      return cleaned ? 'section-' + cleaned.slice(0, 64).replace(/[\uD800-\uDBFF]$/, '') : 'section-' + index;
     }
 
     const assignedIds = new Set();
@@ -1464,6 +1518,7 @@
       const tocIdToIndex = new Map();
       let clonedTocLinks = null;
       let activeTocIndex = -1;
+      let railCurrentPending = false;
 
       function setActiveTocIndex(nextIndex) {
         if (nextIndex === activeTocIndex) return;
@@ -1477,6 +1532,8 @@
           tocLinks[activeTocIndex]?.setAttribute('aria-current', 'location');
           clonedTocLinks?.[activeTocIndex]?.setAttribute('aria-current', 'location');
           if (hadActive) onReadingChapterChange?.();
+          railCurrentPending = true;
+          if (desktopToc.matches) queueRailPosition();
         }
       }
 
@@ -1666,25 +1723,24 @@
         var skipRestoreTocFocus = false;
         var restoreDesktopTocFocusOnClose = false;
 
-        function isTocTargetVisible(el) {
-          if (!el || !el.isConnected || el.getClientRects().length === 0) return false;
-          var style = window.getComputedStyle(el);
-          return style.display !== 'none' && style.visibility !== 'hidden' && style.visibility !== 'collapse';
-        }
-
         function focusDesktopTocFallback() {
-          var candidate = null;
-          if (!toc.classList.contains('sl-toc--hidden') && isTocTargetVisible(toc)) {
-            if (toc.open) {
-              var firstRailLink = sourceTocNav.querySelector('.sl-toc__link');
-              if (isTocTargetVisible(firstRailLink)) candidate = firstRailLink;
+          // A closed inline outline may be thousands of pixels above the
+          // current chapter. Restore to the adjacent tool in that case.
+          let candidate = toolsAppearanceBtn;
+          if (!toc.classList.contains('sl-toc--hidden') && toc.getClientRects().length) {
+            const bounds = toc.getBoundingClientRect();
+            const top = Math.max(0, header.getBoundingClientRect().bottom, bounds.top);
+            const bottom = Math.min(window.innerHeight, bounds.bottom);
+            const title = summary.getBoundingClientRect();
+            if (title.top >= top && title.bottom <= bottom) candidate = summary;
+            const current = toc.open && tocLinks[activeTocIndex];
+            if (current) {
+              const rect = current.getBoundingClientRect();
+              if (rect.top >= Math.max(top, title.bottom) && rect.bottom <= bottom) candidate = current;
             }
-            if (!candidate && isTocTargetVisible(summary)) candidate = summary;
           }
-          if (!candidate) candidate = document.querySelector('main#content');
-          if (candidate) candidate.focus({ preventScroll: true });
+          candidate.focus({ preventScroll: true });
         }
-
 
         tocTrigger.addEventListener('click', function () {
           if (!tocMq.matches || tocTrigger.hidden || tocDialog.open) return;
@@ -1806,7 +1862,10 @@
         function observeHeadings() {
           headingObserver?.disconnect();
           passedHeadings.fill(false);
-          const line = Math.max(100, Math.round(window.innerHeight * .25));
+          // Even in landscape the tracking line must clear a logged-in
+          // reader's toolbar and the heading's actual fragment inset.
+          const line = Math.max(100, Math.round(window.innerHeight * .25),
+            Math.ceil(getScrollTopOffset(tocItems[0].heading)) + 2);
           headingObserver = new IntersectionObserver(callback, {
             rootMargin: '1000000px 0px -' + Math.max(0, window.innerHeight - line) + 'px 0px',
             threshold: 0
@@ -1834,6 +1893,21 @@
         queueRailPosition();
       }
 
+      // Only move the outline's own scrollport, never the article. A reader
+      // inspecting links by pointer or keyboard owns the rail until they leave.
+      function revealRailChapter() {
+        if (!railCurrentPending || !toc.open || activeTocIndex < 0 ||
+            toc.matches(':hover') || toc.contains(document.activeElement)) return;
+        railCurrentPending = false;
+        if (toc.scrollHeight <= toc.clientHeight) return;
+        const link = tocLinks[activeTocIndex].getBoundingClientRect();
+        const top = summary.getBoundingClientRect().bottom + 4;
+        const bottom = toc.getBoundingClientRect().bottom - 4;
+        if (link.top < top || link.bottom > bottom) {
+          toc.scrollTop += link.top - top - Math.max(0, (bottom - top - link.height) / 2);
+        }
+      }
+
       function syncRailPosition() {
         rafId = 0;
         if (!desktopToc.matches) {
@@ -1859,10 +1933,9 @@
             toc.style.setProperty('--sl-rail-offset', offset);
           }
         }
-        if (!isIntersecting) {
-          if (!toc.contains(document.activeElement) && !toc.classList.contains('sl-toc--hidden')) {
-            toc.classList.add('sl-toc--hidden');
-          }
+        const focused = toc.contains(document.activeElement);
+        if (!isIntersecting && !focused) {
+          if (!toc.classList.contains('sl-toc--hidden')) toc.classList.add('sl-toc--hidden');
           return;
         }
         const rect = entryContent.getBoundingClientRect();
@@ -1870,21 +1943,23 @@
           ? (document.getElementById('wpadminbar')?.offsetHeight || 32)
           : 0;
         const minTop = 88 + adminBar;
-        if (rect.bottom <= minTop || rect.top >= window.innerHeight - 68) {
-          if (!toc.contains(document.activeElement) && !toc.classList.contains('sl-toc--hidden')) {
-            toc.classList.add('sl-toc--hidden');
-          }
+        if (!focused && (rect.bottom <= minTop || rect.top >= window.innerHeight - 68)) {
+          toc.classList.add('sl-toc--hidden');
           return;
         }
         if (toc.classList.contains('sl-toc--hidden')) {
           toc.classList.remove('sl-toc--hidden');
         }
         const tocHeight = toc.offsetHeight || 0;
-        const clampedTop = Math.min(Math.max(rect.top, minTop), rect.bottom - tocHeight);
+        const naturalTop = Math.min(Math.max(rect.top, minTop), rect.bottom - tocHeight);
+        const clampedTop = focused && document.activeElement.matches(':focus-visible')
+          ? Math.max(minTop, Math.min(naturalTop, window.innerHeight - tocHeight - 24))
+          : naturalTop;
         const nextTop = Math.round(clampedTop) + 'px';
         if (toc.style.getPropertyValue('--sl-rail-top') !== nextTop) {
           toc.style.setProperty('--sl-rail-top', nextTop);
         }
+        revealRailChapter();
       }
 
       function queueRailPosition() {
@@ -1914,8 +1989,15 @@
         observer.observe(entryContent);
       }
 
-      toc.addEventListener('toggle', queueRailPosition);
+      toc.addEventListener('toggle', () => {
+        if (toc.open) railCurrentPending = true;
+        queueRailPosition();
+      });
       toc.addEventListener('focusin', queueRailPosition);
+      toc.addEventListener('focusout', queueRailPosition);
+      toc.addEventListener('pointerleave', () => {
+        if (railCurrentPending && desktopToc.matches) queueRailPosition();
+      });
       window.addEventListener('scroll', onRailScroll, { passive: true });
       window.addEventListener('resize', resizeRail);
       if ('ResizeObserver' in window) new ResizeObserver(resizeRail).observe(entryContent);

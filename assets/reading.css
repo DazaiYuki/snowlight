@@ -492,7 +492,11 @@ body:is(.single, .page) .entry-content > :is(h1, h2, h3, h4, h5, h6) {
   line-height: 1.4;
   font-weight: 650;
   text-wrap: balance;
-  /* Native fragment navigation adds the root padding and the heading margin. */
+}
+
+/* Root padding and heading margins add up. Include nested Gutenberg headings
+   and supersede the no-JS admin-bar offset only once enhancement is active. */
+html.sl-enhanced body:is(.single, .page) .entry-content :is(h1,h2,h3,h4,h5,h6)[id] {
   scroll-margin-top: max(0px, 5.5rem + var(--wp-admin--admin-bar--height, 0px) - var(--sl-reading-inset, 0px));
 }
 
@@ -3320,8 +3324,14 @@ dialog.sl-search-dialog .search-form input[type="submit"]:focus-visible {
   outline-offset: -2px;
 }
 
+@media (min-width: 1500px) {
+  /* Keep reverse-Tab focus clear of the sticky outline heading. */
+  .sl-toc--rail { scroll-padding-block: 2.5rem .375rem; }
+  .sl-toc--rail .sl-toc__summary:focus-visible { outline-offset: -3px; }
+}
+
 .sl-toc__nav .sl-toc__link[aria-current="location"] {
-  color: var(--sl-accent, currentColor);
+  color: var(--sl-plum-strong, var(--sl-accent, currentColor));
   background-color: color-mix(in srgb, var(--sl-accent, currentColor) 8%, transparent);
   box-shadow: inset 2px 0 0 var(--sl-accent, currentColor);
 }
@@ -6738,8 +6748,15 @@ picture.sl-hero-picture{display:contents}
 
 @media (max-width: 959px) {
   html.sl-menu-open { overflow: hidden; overscroll-behavior: none; }
+  /* Yield to an overlapping keyboard target. The next Tab can still reach
+     the tools, which reappear as soon as the page control loses focus. */
+  .sl-tools--yield:not(:focus-within) { opacity: 0; }
+  .sl-tools--yield:not(:focus-within),
+  .sl-tools--yield:not(:focus-within) .sl-tools__btn { pointer-events: none; }
+  /* A translated or zoomed account panel may cover only part of a tool.
+     Match the other mobile disclosures without guessing a panel height. */
   html.sl-menu-open .sl-tools,
-  body:has(.toc-dialog[open]) .sl-tools {
+  body:has(.sl-ref-account[open], .toc-dialog[open]) .sl-tools {
     visibility: hidden;
     pointer-events: none;
   }

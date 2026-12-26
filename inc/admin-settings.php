@@ -130,7 +130,7 @@ function snowlight_admin_fields( $tab ) {
                         'select',
                         'random',
                         'snowlight_gallery_playback',
-                        __( '跟随封面时，背景也会同步切换。开启减少动态效果后不自动切换。', 'snowlight' ),
+                        __( '同方向的图片至少有两张时才会切换。跟随封面的背景同步切换。开启减少动态效果后暂停轮播。', 'snowlight' ),
                         array(
                             'random' => __( '每次刷新随机', 'snowlight' ),
                             'timed'  => __( '定时切换，每 30 秒', 'snowlight' ),
@@ -264,7 +264,7 @@ function snowlight_admin_fields( $tab ) {
                         'select',
                         'random',
                         'snowlight_gallery_playback',
-                        __( '开启减少动态效果后不自动切换。', 'snowlight' ),
+                        __( '同方向的图片至少有两张时才会切换。开启减少动态效果后暂停轮播。', 'snowlight' ),
                         array(
                             'random' => __( '每次刷新随机', 'snowlight' ),
                             'timed'  => __( '定时切换，每 30 秒', 'snowlight' ),
@@ -393,7 +393,7 @@ function snowlight_admin_field_rules( $tab ) {
         $rules = array(
             'snowlight_wallpaper_id'                  => array( array( $source => 'media' ) ),
             'snowlight_wallpaper_gallery_ids'         => array( array( $source => 'gallery' ) ),
-            'snowlight_wallpaper_playback'            => array( array( $source => 'gallery' ) ),
+            'snowlight_wallpaper_playback'            => array( array( $source => 'gallery', 'snowlight_wallpaper_gallery_ids' => 'multiple' ) ),
             'snowlight_wallpaper_external_url'        => array( array( $source => 'external' ) ),
             'snowlight_wallpaper_external_mobile_url' => array( array( $source => 'external' ) ),
             'snowlight_wallpaper_intensity'           => array(
@@ -437,7 +437,7 @@ function snowlight_admin_field_rules( $tab ) {
         'snowlight_hero_source'               => array( $single ),
         'snowlight_hero_image'                => array( $single + array( $source => 'media' ) ),
         'snowlight_hero_gallery_ids'          => array( $single + array( $source => 'gallery' ) ),
-        'snowlight_hero_playback'             => array( $single + array( $source => 'gallery' ) ),
+        'snowlight_hero_playback'             => array( $single + array( $source => 'gallery', 'snowlight_hero_gallery_ids' => 'multiple' ) ),
         'snowlight_hero_external_url'         => array( $single + array( $source => 'external' ) ),
         'snowlight_hero_external_mobile_url'  => array( $single + array( $source => 'external' ) ),
         'snowlight_hero_slide_count'          => array( $slides ),
@@ -479,6 +479,11 @@ function snowlight_admin_field_rules( $tab ) {
     return $rules + snowlight_admin_field_rules( 'appearance' );
 }
 
+/** A single wide/portrait pair shows one fixed image per screen type. */
+function snowlight_admin_split_pair( $ids ) {
+    return 2 === count( $ids ) && snowlight_gallery_orientation( $ids[0] ) !== snowlight_gallery_orientation( $ids[1] );
+}
+
 function snowlight_admin_field_active( $key, $rules, $values ) {
     if ( ! isset( $rules[ $key ] ) ) return true;
     foreach ( $rules[ $key ] as $branch ) {
@@ -486,6 +491,13 @@ function snowlight_admin_field_active( $key, $rules, $values ) {
             $value = $values[ $parent ] ?? null;
             if ( ! is_scalar( $value ) ) continue 2;
             $value = is_bool( $value ) ? (string) (int) $value : trim( (string) $value );
+            if ( 'multiple' === $allowed ) {
+                // A gallery must contain two candidates in at least one pool.
+                if ( ! preg_match( '/^[1-9][0-9]*(?:,[1-9][0-9]*)+$/D', $value ) ) continue 2;
+                $ids = array_values( array_unique( explode( ',', $value ) ) );
+                if ( count( $ids ) < 2 || snowlight_admin_split_pair( $ids ) ) continue 2;
+                continue;
+            }
             if ( '*' === $allowed ? ( '' === $value || '0' === $value ) : ! in_array( $value, (array) $allowed, true ) ) continue 2;
         }
         return true;
@@ -766,11 +778,13 @@ function snowlight_admin_render_field( $key, $spec, $is_invalid = false ) {
             echo '</div><p class="description">'.esc_html__('自定义强调色将在保存后生效，并自动调整对比度；上方仅预览预设颜色。','snowlight').'</p>';
         }
     } elseif ('gallery'===$spec['type']) {
-        $ids=array_filter(array_map('absint',explode(',',is_string($v)?$v:'')));
-        echo '<div class="sl-admin-gallery" data-sl-gallery role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr(implode(',',$ids)).'">';
+        $ids = array_values( array_filter( array_map( 'absint', explode( ',', is_string( $v ) ? $v : '' ) ) ) );
+        $split = snowlight_admin_split_pair( $ids );
+        echo '<div class="sl-admin-gallery" data-sl-gallery data-sl-split-pair="'.esc_attr( $split ? implode( ',', $ids ) : '' ).'" role="group" aria-labelledby="'.esc_attr($id.'-label').'"'.$described.'><input type="hidden" id="'.esc_attr($id).'" name="'.esc_attr($name).'" value="'.esc_attr(implode(',',$ids)).'">';
         echo '<div class="sl-admin-gallery-preview" data-sl-gallery-preview>';
         foreach(array_slice($ids,0,8) as $image_id) { if ($preview=wp_get_attachment_image_url($image_id,'thumbnail')) echo '<img src="'.esc_url($preview).'" alt="">'; }
         echo '</div><p data-sl-gallery-count aria-live="polite">'.esc_html(sprintf(__('已选择 %d 张','snowlight'),count($ids))).'</p>';
+        echo '<p data-sl-split-note class="description" role="status"' . ( $split ? '' : ' hidden' ) . '>' . esc_html__( '窄屏显示竖图，宽屏显示横图。再加一张横图或竖图即可切换。', 'snowlight' ) . '</p>';
         if(current_user_can('upload_files')) echo '<button type="button" class="button" data-sl-gallery-choose>'.esc_html__('多选媒体库图片','snowlight').'</button> ';
         echo '<button type="button" class="button" data-sl-gallery-clear>'.esc_html__('清空','snowlight').'</button></div>';
     } elseif ('media'===$spec['type']) {

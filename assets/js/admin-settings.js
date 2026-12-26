@@ -55,6 +55,11 @@
       return Object.keys(branch).every(function(parent){
         var allowed=branch[parent],value=setting(parent);
         if(value===null)return false;
+        if(allowed==='multiple'){
+          var gallery=rows[parent]&&rows[parent].querySelector('[data-sl-gallery]');
+          return /^[1-9][0-9]*(?:,[1-9][0-9]*)+$/.test(value)&&new Set(value.split(',')).size>1&&
+            (!gallery||gallery.dataset.slSplitPair!==value);
+        }
         return allowed==='*' ? value!==''&&value!=='0' : [].concat(allowed).indexOf(value)!==-1;
       });
     });
@@ -112,7 +117,14 @@
   });
   document.querySelectorAll('[data-sl-gallery]').forEach(function(box){
     var input=box.querySelector('input'),preview=box.querySelector('[data-sl-gallery-preview]'),count=box.querySelector('[data-sl-gallery-count]'),choose=box.querySelector('[data-sl-gallery-choose]'),clear=box.querySelector('[data-sl-gallery-clear]'),frame;
-    function show(items){input.value=items.map(function(a){return a.id;}).join(','); syncFields(); count.textContent=(i18n.galleryCount||'%d selected').replace('%d',items.length); preview.replaceChildren();items.slice(0,8).forEach(function(a){var url=a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url;if(url){var img=document.createElement('img');img.alt='';img.src=url;preview.append(img);}});}
+    function portrait(item){return item.width>0&&item.height>0&&item.width/item.height<0.9;}
+    function show(items){
+      input.value=items.map(function(a){return a.id;}).join(',');
+      var split=items.length===2&&portrait(items[0])!==portrait(items[1]);
+      box.dataset.slSplitPair=split?input.value:'';
+      box.querySelector('[data-sl-split-note]').hidden=!split;
+      syncFields();
+      count.textContent=(i18n.galleryCount||'%d selected').replace('%d',items.length); preview.replaceChildren();items.slice(0,8).forEach(function(a){var url=a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url;if(url){var img=document.createElement('img');img.alt='';img.src=url;preview.append(img);}});}
     if(choose)choose.addEventListener('click',function(){
       if(!window.wp||!wp.media)return;
       if(!frame){frame=wp.media({title:i18n.galleryChoose||'Choose images',button:{text:i18n.select||'Use images'},library:{type:'image'},multiple:true});
