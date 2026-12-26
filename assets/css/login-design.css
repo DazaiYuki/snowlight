@@ -125,6 +125,18 @@ body.snowlight-login {
 .snowlight-login #login .wfls-remember-device-wrapper { margin-bottom: 12px; }
 .snowlight-login #login .wfls-passkey-divider { color: var(--sl-login-muted); }
 .snowlight-login #login .wfls-passkey-divider-label { background: transparent; }
+.snowlight-login #login #wfls-passkey-submit {
+	min-height: 44px;
+	border-radius: 12px;
+	font-weight: 600;
+}
+.snowlight-login #login #wfls-passkey-submit:not(:disabled, .disabled) {
+	background: var(--sl-login-bg);
+	border-color: var(--sl-login-edge);
+	color: var(--sl-login-fg);
+}
+.snowlight-login #login #wfls-passkey-submit:not(:disabled, .disabled):hover { border-color: currentColor; }
+.snowlight-login #login #wfls-passkey-submit .wfls-passkey-icon { background-color: currentColor; }
 .snowlight-login #login form .input {
 	box-sizing: border-box;
 	background: var(--sl-login-field);
