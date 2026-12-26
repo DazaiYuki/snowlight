@@ -5,7 +5,11 @@
         if (!form || box.dataset.ready || !window.fetch || !window.AbortController) return;
         const text = box.dataset;
         const login = text.post === 'login';
-        const btn = box.querySelector('.sl-check-button');
+        const fallback = box.querySelector('.sl-check-fallback');
+        // Leave an already opened or partially completed arithmetic check intact.
+        if (fallback && (fallback.open || fallback.querySelector('input')?.value)) return;
+        const card = box.querySelector('.sl-check-button');
+        const btn = fallback ? document.createElement('button') : card;
         const label = box.querySelector('.sl-check-label');
         const status = box.querySelector('.sl-check-status');
         const token = box.querySelector('.sl-check-token');
@@ -80,9 +84,20 @@
         form.addEventListener('reset', () => reset());
         window.addEventListener('pageshow', event => event.persisted ? reset() : expiry());
         document.addEventListener('visibilitychange', expiry);
-        box.querySelector('.sl-check-alt').remove();
+        if (fallback) {
+            const focused = document.activeElement === card;
+            btn.type = 'button';
+            btn.className = card.className;
+            btn.setAttribute('aria-describedby', status.id);
+            btn.append(...card.childNodes);
+            fallback.replaceWith(btn);
+            if (focused) btn.focus({preventScroll: true});
+        } else {
+            // Cached markup from before the native disclosure.
+            box.querySelector('.sl-check-alt').remove();
+            btn.hidden = false;
+        }
         proof.disabled = false;
-        btn.hidden = false;
         text.ready = '1';
         reset();
     }

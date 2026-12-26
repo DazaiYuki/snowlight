@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.5\n"
+"Project-Id-Version: Snowlight 1.3.6\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3827,3 +3827,9 @@ msgstr "Other settings restored. The API endpoint differs, so this site kept its
 
 msgid "恢复时保留本站密钥。如果已保存密钥且 API 地址不同，将跳过全部 AI 设置。"
 msgstr "Restore keeps your keys. If a saved key uses a different endpoint, all AI settings are skipped."
+
+msgid "备用验证"
+msgstr "Alternative check"
+
+msgid "单击验证不可用时，请计算下方算式。"
+msgstr "If one-click verification is unavailable, solve the sum below."

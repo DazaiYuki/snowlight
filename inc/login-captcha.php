@@ -95,7 +95,8 @@ function snowlight_login_captcha_verify() {
 		if ( ! snowlight_login_captcha_configured( $mode ) ) {
 			return snowlight_login_captcha_unavailable();
 		}
-		$fields = array();
+		// Only the empty string is valid. Never coerce invalid values to an empty trap.
+		$fields = array( 'website_confirm' => $_POST['website_confirm'] ?? null );
 		foreach ( array(
 			'sl_captcha_token'      => 'sl_login_captcha_token',
 			'sl_captcha_answer'     => 'sl_login_captcha_answer',

@@ -105,7 +105,17 @@ function snowlight_comment_challenge_issue( $mode, $post_id ) {
 	$actor    = snowlight_comment_challenge_actor( $token, true, $login );
 	$answer   = 'click' === $mode ? bin2hex( random_bytes( 16 ) ) : '1';
 	$question = '';
-	if ( 'math' === $mode || 'click_sum' === $mode ) {
+	if ( 'click_sum' === $mode ) {
+		// Two small steps. Each intermediate result is non-negative, the final one at most 27.
+		$a = random_int( 4, 9 );
+		$first = random_int( 0, 1 );
+		$b = random_int( 1, $first ? 9 : $a - 1 );
+		$subtotal = $first ? $a + $b : $a - $b;
+		$second = random_int( 0, 1 );
+		$c = random_int( 1, $second ? 9 : min( 9, $subtotal ) );
+		$answer = (string) ( $second ? $subtotal + $c : $subtotal - $c );
+		$question = '(' . $a . ( $first ? ' + ' : ' − ' ) . $b . ')' . ( $second ? ' + ' : ' − ' ) . $c . ' = ?';
+	} elseif ( 'math' === $mode ) {
 		$a        = random_int( 6, 18 );
 		$b        = random_int( 1, min( $a, 9 ) );
 		$add      = random_int( 0, 1 );
@@ -208,6 +218,10 @@ function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
 	}
 	if ( 'turnstile' === $mode ) {
 		return snowlight_comment_challenge_cloudflare( $fields['cf-turnstile-response'] ?? '', $post_id . '_' . $token, $invalid, $login );
+	}
+	// Both click proofs and their no-script alternative consume a token even on a failed trap check.
+	if ( in_array( $mode, array( 'click', 'click_sum' ), true ) && '' !== ( $fields['website_confirm'] ?? null ) ) {
+		return $invalid;
 	}
 	$answer = $fields['sl_captcha_answer'] ?? '';
 	return is_string( $answer ) && hash_equals( $record[4], trim( $answer ) ) ? true : $invalid;
