@@ -15,6 +15,10 @@ function snowlight_login_captcha_assets(): void {
 	if ( ! in_array( $mode, array( 'click', 'math', 'turnstile' ), true ) ) {
 		return;
 	}
+	if ( 'click' === $mode ) {
+		snowlight_click_assets();
+		return;
+	}
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	snowlight_enqueue_optimized_style( 'snowlight-login-captcha', 'assets/css/login-captcha.css', array( 'login' ), $version );
 	snowlight_enqueue_optimized_script( 'snowlight-login-captcha', 'assets/js/login-captcha.js', array(), $version, array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -33,6 +37,10 @@ function snowlight_login_captcha_field(): void {
 		return;
 	}
 	$initial = snowlight_login_captcha_initial();
+	if ( 'click' === $mode ) {
+		snowlight_click_field( 'login', $initial );
+		return;
+	}
 	$error   = is_wp_error( $initial ) ? $initial->get_error_message() : '';
 	$initial = is_array( $initial ) ? $initial : array();
 	$token   = $initial['token'] ?? '';
@@ -64,15 +72,6 @@ function snowlight_login_captcha_field(): void {
 						<path d="M20 4.5V10h-5.5M4 19.5V14h5.5M20 10a8.3 8.3 0 0 0-15.3-2M4 14a8.3 8.3 0 0 0 15.3 2"/>
 					</svg>
 				</button>
-			<?php else : ?>
-				<label class="sl-login-confirm">
-					<input type="checkbox" name="sl_login_captcha_answer" value="1" required <?php disabled( ! $token ); ?> autocomplete="off" aria-describedby="sl-login-check-status">
-					<?php esc_html_e( '确认是本人操作', 'snowlight' ); ?>
-					<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M12 2.6c2.4 1.7 5 2.6 8 3.2v5c0 5.3-3.7 8.8-8 10.6-4.3-1.8-8-5.3-8-10.6v-5c3-.6 5.6-1.5 8-3.2Z"/>
-						<path d="m8.7 11.8 2.2 2.2 4.6-4.7"/>
-					</svg>
-				</label>
 			<?php endif; ?>
 		</div>
 		<div id="sl-login-check-status" role="status" aria-atomic="true"><?php echo esc_html( $error ); ?></div>

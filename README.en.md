@@ -14,7 +14,7 @@ Neon and Astra 6.3 assisted development; the author is responsible for design, t
 
 [View full-size preview](docs/brand/site-preview.en.webp) · [Promotional cover](docs/brand/snowlight-cover.webp) · [Full-screen cover preview](docs/brand/fullscreen-preview.en.webp) · [Mobile full-screen preview](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.3** · Stable release
+> **1.3.4** · Stable release
 
 Login settings let you keep the native WordPress screen or use your site logo and cover. Passkeys are optional and off by default. On a single HTTPS site, enable them in SnowLight, then add a key in your profile. By default, enter your username or email first. You can also allow users to choose a passkey directly on their device. Login and comment checks are separate and off by default. Password sign-in remains available. If another plugin handles authentication, keep that plugin in charge. Settings backups never include credentials.
 

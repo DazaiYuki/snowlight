@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.3\n"
+"Project-Id-Version: Snowlight 1.3.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3770,3 +3770,60 @@ msgstr "The server is missing components required for passkeys. Check the theme 
 
 msgid "无法验证通行密钥。请重试，或使用密码登录。"
 msgstr "Couldn’t verify your passkey. Try again or sign in with your password."
+
+msgid "为避免登录冲突，主题通行密钥已暂停。请检查 %s 的登录策略。若已由插件管理登录，请继续使用该插件。"
+msgstr "Theme passkeys are paused. Check the sign-in policy for %s. If a plugin manages sign-in, continue using it."
+
+msgid "默认"
+msgstr "Default"
+
+msgid "设置分享码"
+msgstr "Style sharing code"
+
+msgid "可跨站分享配色、玻璃效果、封面布局和阅读偏好。分享码可公开，不含站点内容、链接、身份或安全设置。"
+msgstr "Share colors, glass effects, cover layout and reading preferences across sites. This public code excludes content, links, site identity and security settings."
+
+msgid "首页封面图、背景图、站点标志与图标、图库和轮播图片需要自行设置。已有图片和链接会保留。"
+msgstr "Choose your own homepage cover, background, logo, site icon, gallery and slides. Existing images and links are kept."
+
+msgid "无法应用分享码。请检查内容并重新预览。"
+msgstr "Could not apply this code. Check it and preview again."
+
+msgid "已应用预览中的更改，本站图片和其他设置未变。"
+msgstr "Previewed changes applied. Your images and other settings are unchanged."
+
+msgid "生成分享码"
+msgstr "Create sharing code"
+
+msgid "已复制"
+msgstr "Copied"
+
+msgid "请手动复制选中的内容"
+msgstr "Copy the selected text manually"
+
+msgid "复制分享码"
+msgstr "Copy sharing code"
+
+msgid "粘贴分享码"
+msgstr "Paste a sharing code"
+
+msgid "预览更改"
+msgstr "Preview changes"
+
+msgid "为保留本站图片来源或轮播内容，已跳过以下设置。"
+msgstr "These settings were skipped to keep your image sources or slides."
+
+msgid "我确认应用以上更改"
+msgstr "I confirm these changes"
+
+msgid "应用分享码"
+msgstr "Apply sharing code"
+
+msgid "没有需要更改的设置。"
+msgstr "No settings need to change."
+
+msgid "其他设置已恢复。备份中的 API 地址不同，已保留本站的地址、密钥、模型、提示词、生成与显示选项、排除列表、字数及超时限制。"
+msgstr "Other settings restored. The API endpoint differs, so this site kept its endpoint, key, model, prompts, generation and display options, exclusions, text limit and timeout."
+
+msgid "恢复时保留本站密钥。如果已保存密钥且 API 地址不同，将跳过全部 AI 设置。"
+msgstr "Restore keeps your keys. If a saved key uses a different endpoint, all AI settings are skipped."

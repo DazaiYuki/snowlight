@@ -51,7 +51,7 @@ function snowlight_login_captcha_initial() {
 	}
 	try {
 		$initial = snowlight_login_captcha_configured( $mode )
-			? snowlight_login_captcha_result( snowlight_comment_challenge_issue( $mode, 'login' ) )
+			? snowlight_login_captcha_result( snowlight_comment_challenge_issue( 'click' === $mode ? 'click_sum' : $mode, 'login' ) )
 			: snowlight_login_captcha_unavailable();
 	} catch ( Throwable $ignored ) {
 		$initial = snowlight_login_captcha_unavailable();
@@ -76,7 +76,7 @@ function snowlight_login_captcha_ajax(): void {
 		|| ( ! empty( $_SERVER['HTTP_ORIGIN'] ) && ! str_starts_with( site_url( 'wp-login.php', 'login_post' ), get_http_origin() . '/' ) ) ) {
 		wp_send_json_error( array( 'message' => __( '无法开始登录验证，请刷新页面。', 'snowlight' ) ), 403 );
 	}
-	$result = snowlight_login_captcha_initial();
+	$result = 'click' === snowlight_login_captcha_mode() ? snowlight_login_captcha_result( snowlight_click_exchange( 'login' ) ) : snowlight_login_captcha_initial();
 	if ( is_wp_error( $result ) ) {
 		wp_send_json_error( array( 'message' => $result->get_error_message() ), $result->get_error_data()['status'] );
 	}

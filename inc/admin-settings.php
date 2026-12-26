@@ -90,7 +90,7 @@ function snowlight_admin_fields( $tab ) {
                 'snowlight_login_logo' => $choice( __( '登录页标志', 'snowlight' ), 'site', array(
                     'site' => __( '站点标志或图标', 'snowlight' ), 'media' => __( '自选图片', 'snowlight' ), 'wordpress' => 'WordPress',
                 ) ),
-                'snowlight_login_logo_id' => $f( __( '标志图片', 'snowlight' ), 'media', 0, 'snowlight_hero_sanitize_attachment_id' ),
+                'snowlight_login_logo_id' => $f( __( '标志图片', 'snowlight' ), 'media', 0, 'snowlight_login_logo_id' ),
                 'snowlight_login_background' => $choice( __( '登录页背景', 'snowlight' ), 'hero', array(
                     'hero' => __( '沿用首页封面', 'snowlight' ), 'media' => __( '固定图片', 'snowlight' ),
                     'gallery' => __( '图库随机', 'snowlight' ), 'external' => __( '外部地址', 'snowlight' ), 'none' => __( '无背景图', 'snowlight' ),

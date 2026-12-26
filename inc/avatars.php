@@ -121,6 +121,12 @@ function snowlight_known_avatar_plugins(): array {
  * @return string[]
  */
 function snowlight_active_plugin_basenames(): array {
+	// Use Core's valid plugin list, including network activations but excluding stale rows.
+	if ( function_exists( 'wp_get_active_and_valid_plugins' ) ) {
+		$files = wp_get_active_and_valid_plugins();
+		if ( is_multisite() ) $files = array_merge( $files, wp_get_active_network_plugins() );
+		return array_values( array_unique( array_map( 'plugin_basename', $files ) ) );
+	}
 	$active = get_option( 'active_plugins', array() );
 	$list   = is_array( $active ) ? array_values( array_filter( $active, 'is_string' ) ) : array();
 

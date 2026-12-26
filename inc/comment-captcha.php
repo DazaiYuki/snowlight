@@ -19,6 +19,10 @@ function snowlight_comment_challenge_site_key() {
 }
 
 function snowlight_comment_challenge_assets( $mode ) {
+	if ( 'click' === $mode ) {
+		snowlight_click_assets();
+		return;
+	}
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	snowlight_enqueue_optimized_style( 'snowlight-comment-captcha', 'assets/css/comment-captcha.css', array(), $version );
 	snowlight_enqueue_optimized_script( 'snowlight-comment-captcha', 'assets/js/comment-captcha.js', array(), $version, array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -90,29 +94,32 @@ function snowlight_comment_challenge_actor( $token, $issue = false, $login = fal
 /** Comments always pass an integer. Only the native login adapter supplies the literal login scope. */
 function snowlight_comment_challenge_issue( $mode, $post_id ) {
 	$login = 'login' === $post_id;
-	if ( snowlight_comment_challenge_limited( 'issue', $login ) ) {
+	if ( snowlight_comment_challenge_limited( in_array( $mode, array( 'click_start', 'click_sum' ), true ) ? $mode : 'issue', $login ) ) {
 		return snowlight_comment_challenge_limit_error();
 	}
-	if ( ! in_array( $mode, array( 'click', 'math', 'turnstile' ), true )
+	if ( ! in_array( $mode, array( 'click', 'click_start', 'click_sum', 'math', 'turnstile' ), true )
 		|| ( 'turnstile' === $mode && ! $login && ( ! snowlight_comment_challenge_site_key() || ! snowlight_turnstile_secret() ) ) ) {
 		return snowlight_comment_challenge_unavailable();
 	}
 	$token    = bin2hex( random_bytes( 24 ) );
 	$actor    = snowlight_comment_challenge_actor( $token, true, $login );
-	$answer   = '1';
+	$answer   = 'click' === $mode ? bin2hex( random_bytes( 16 ) ) : '1';
 	$question = '';
-	if ( 'math' === $mode ) {
+	if ( 'math' === $mode || 'click_sum' === $mode ) {
 		$a        = random_int( 6, 18 );
 		$b        = random_int( 1, min( $a, 9 ) );
 		$add      = random_int( 0, 1 );
 		$answer   = (string) ( $add ? $a + $b : $a - $b );
 		$question = $a . ( $add ? ' + ' : ' − ' ) . $b . ' = ?';
 	}
-	$record = array( $mode, $post_id, $actor, time() + 300, $answer );
-	if ( ! $actor || ! set_transient( ( $login ? 'sl_lc_token_' : 'sl_cc_token_' ) . $token, $record, 300 ) ) {
+	$ttl = 'click_start' === $mode ? 45 : 300;
+	$record = array( $mode, $post_id, $actor, time() + $ttl, $answer );
+	if ( ! $actor || ! set_transient( ( $login ? 'sl_lc_token_' : 'sl_cc_token_' ) . $token, $record, $ttl ) ) {
 		return snowlight_comment_challenge_unavailable();
 	}
-	return array( 'token' => $token, 'question' => $question, 'ttl' => 300 );
+	$result = array( 'token' => $token, 'question' => $question, 'ttl' => $ttl );
+	if ( 'click' === $mode ) $result['proof'] = $answer;
+	return $result;
 }
 
 /** Public, read-only form bootstrap. A nonce embedded in a cached post would expire. */
@@ -131,7 +138,7 @@ function snowlight_comment_challenge_ajax() {
 		|| ! comments_open( $post ) || post_password_required( $post ) ) {
 		wp_send_json_error( array( 'message' => __( '无法开始评论验证，请刷新页面。', 'snowlight' ) ), 403 );
 	}
-	$result = snowlight_comment_challenge_issue( $mode, $post->ID );
+	$result = 'click' === $mode ? snowlight_click_exchange( $post->ID ) : snowlight_comment_challenge_issue( $mode, $post->ID );
 	if ( is_wp_error( $result ) ) {
 		wp_send_json_error( array( 'message' => $result->get_error_message() ), $result->get_error_data()['status'] );
 	}
@@ -175,7 +182,7 @@ function snowlight_comment_challenge_cloudflare( $response, $context, $invalid, 
 /** Consume before checking the answer, including on failure and concurrent attempts. */
 function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
 	$login = 'login' === $post_id;
-	if ( snowlight_comment_challenge_limited( 'submit', $login ) ) {
+	if ( snowlight_comment_challenge_limited( 'click_start' === $mode ? 'click_exchange' : 'submit', $login ) ) {
 		return snowlight_comment_challenge_limit_error();
 	}
 	$token   = $fields['sl_captcha_token'] ?? '';
@@ -186,6 +193,14 @@ function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
 	}
 	$key    = ( $login ? 'sl_lc_token_' : 'sl_cc_token_' ) . $token;
 	$record = get_transient( $key );
+	// Only a server-issued fallback can select arithmetic. Reject legacy checkbox tokens.
+	if ( 'click' === $mode && is_array( $record ) ) {
+		if ( 'click_sum' === ( $record[0] ?? '' ) ) {
+			$mode = 'click_sum';
+		} elseif ( ! is_string( $record[4] ?? null ) || 32 !== strlen( $record[4] ) ) {
+			return $invalid;
+		}
+	}
 	if ( ! is_array( $record ) || count( $record ) !== 5 || $mode !== $record[0] || $post_id !== $record[1]
 		|| time() >= $record[3] || ! hash_equals( $record[2], snowlight_comment_challenge_actor( $token, false, $login ) )
 		|| ! delete_transient( $key ) ) {
@@ -206,10 +221,12 @@ function snowlight_comment_challenge_verify( $mode, $post_id, $fields ) {
 function snowlight_comment_challenge_retry( $mode, $post_id, $error, $fields ) {
 	$cloud = 'turnstile' === $mode;
 	$retry = null;
+	$click = 'click' === $mode;
+	if ( $cloud || $click ) snowlight_comment_challenge_assets( $mode );
 	if ( $cloud ) {
-		snowlight_comment_challenge_assets( $mode );
+		// The external widget obtains its own challenge.
 	} elseif ( 'sl_captcha_rate' !== $error->get_error_code() ) {
-		$retry = snowlight_comment_challenge_issue( $mode, $post_id );
+		$retry = snowlight_comment_challenge_issue( $click ? 'click_sum' : $mode, $post_id );
 		if ( is_wp_error( $retry ) ) {
 			$error = $retry;
 			$retry = null;
@@ -253,11 +270,14 @@ function snowlight_comment_challenge_retry( $mode, $post_id, $error, $fields ) {
 	if ( ! $cloud ) {
 		remove_filter( 'comment_form_submit_field', 'snowlight_comment_challenge_field' );
 		if ( $retry ) {
-			add_filter( 'comment_form_submit_field', static function ( $field ) use ( $mode, $retry ) {
+			add_filter( 'comment_form_submit_field', static function ( $field ) use ( $mode, $retry, $post_id ) {
+				if ( 'click' === $mode ) {
+					ob_start();
+					snowlight_click_field( $post_id, $retry );
+					return ob_get_clean() . $field;
+				}
 				$token = '<input type="hidden" name="sl_captcha_token" value="' . esc_attr( $retry['token'] ) . '">';
-				$input = 'math' === $mode
-					? '<bdi dir="ltr">' . esc_html( $retry['question'] ) . '</bdi> <input inputmode="numeric" maxlength="2" size="3" name="sl_captcha_answer" required autocomplete="off">'
-					: '<input type="checkbox" name="sl_captcha_answer" value="1" required> ' . esc_html__( '点击验证', 'snowlight' );
+				$input = '<bdi dir="ltr">' . esc_html( $retry['question'] ) . '</bdi> <input inputmode="numeric" maxlength="2" size="3" name="sl_captcha_answer" required autocomplete="off">';
 				return $token . '<label>' . $input . '</label>' . $field;
 			} );
 		}
@@ -273,7 +293,7 @@ function snowlight_comment_challenge_retry( $mode, $post_id, $error, $fields ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>"><meta name="viewport" content="width=device-width,initial-scale=1">
 	<title><?php esc_html_e( '评论验证', 'snowlight' ); ?></title>
 	<style>html{color-scheme:light dark}body{max-width:36rem;margin:5vh auto;padding:0 1rem;font:1rem/1.6 system-ui,sans-serif}input,textarea{font:inherit;max-width:100%;box-sizing:border-box;padding:.45rem;border:1px solid;border-radius:.55rem}textarea{width:100%;display:block}input[type=submit],label{display:inline-block;min-height:44px;cursor:pointer}input[type=submit]{padding:.55rem 1.25rem}</style>
-	<?php if ( $cloud ) { wp_print_styles( 'snowlight-comment-captcha' ); } ?>
+	<?php if ( $click ) wp_print_styles( 'snowlight-click' ); if ( $cloud ) { wp_print_styles( 'snowlight-comment-captcha' ); } ?>
 	</head><body><main>
 	<h1><?php esc_html_e( '评论验证', 'snowlight' ); ?></h1>
 	<p role="alert"><?php echo esc_html( $error->get_error_message() ); ?></p>
@@ -284,7 +304,7 @@ function snowlight_comment_challenge_retry( $mode, $post_id, $error, $fields ) {
 	), $post_id );
 	?>
 	<a href="<?php echo esc_url( get_permalink( $post_id ) . '#respond' ); ?>"><?php echo esc_html( get_the_title( $post_id ) ); ?></a>
-	</main><?php if ( $cloud ) { wp_print_scripts( array( 'snowlight-comment-captcha', 'snowlight-turnstile' ) ); } ?></body></html>
+	</main><?php if ( $click ) wp_print_scripts( 'snowlight-click' ); if ( $cloud ) { wp_print_scripts( array( 'snowlight-comment-captcha', 'snowlight-turnstile' ) ); } ?></body></html>
 	<?php
 	exit;
 }
@@ -318,6 +338,10 @@ add_filter( 'preprocess_comment', 'snowlight_comment_challenge_check', 1 );
 add_filter( 'rest_pre_insert_comment', 'snowlight_comment_challenge_check', 1, 2 );
 
 function snowlight_captcha_render( $mode, $post_id, $site_key ) {
+    if ( 'click' === $mode ) {
+        snowlight_click_field( (int) $post_id );
+        return;
+    }
     if ( ! in_array( $mode, array( 'click', 'math', 'turnstile' ), true ) ) {
         return;
     }

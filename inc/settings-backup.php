@@ -110,6 +110,11 @@ function snowlight_backup_validate_fields( $values, &$ids ) {
         } else {
             snowlight_backup_require( is_string( $value ) && ( 'richtext' !== $type || strlen( $raw ) <= 12000 ) );
         }
+        // Core may already use an offloaded logo or a legacy icon below today's upload size.
+        // Only retain the very same public attachment, still bound to its media fingerprint.
+        if ( in_array( $name, array( 'custom_logo', 'site_icon' ), true ) && $value
+            && $raw === (string) snowlight_admin_get_value( $name, $spec )
+            && snowlight_login_logo_url( $value, 'site_icon' === $name ) ) continue;
         $clean = call_user_func( $spec['sanitize'], $raw );
         $normalized = is_bool( $clean ) ? (string) (int) $clean : (string) $clean;
         snowlight_backup_require( null !== $clean && $normalized === $raw, in_array( $type, array( 'media', 'gallery' ), true ) ? 'media' : 'invalid' );
@@ -137,10 +142,12 @@ function snowlight_backup_validate_ai( $ai ) {
         snowlight_backup_require( 'model' === $key ? ( $len <= 150 && $text === sanitize_text_field( $text ) ) : ( $len <= 6000 && $text === sanitize_textarea_field( $text ) ) );
     }
     snowlight_backup_require( is_string( $c['exclude'] ) && implode( ',', array_unique( array_filter( array_map( 'absint', explode( ',', $c['exclude'] ) ) ) ) ) === $c['exclude'] );
+}
+
+function snowlight_backup_keep_local_ai( $ai ) {
     $local = snowlight_ai_config();
-    if ( defined( 'SNOWLIGHT_AI_API_KEY' ) || ! empty( $local['key_cipher'] ) || ! empty( $local['key'] ) ) {
-        snowlight_backup_require( $local['endpoint'] === $c['endpoint'], 'endpoint' );
-    }
+    $saved = defined( 'SNOWLIGHT_AI_API_KEY' ) || ! empty( $local['key_cipher'] ) || ! empty( $local['key'] );
+    return $saved && $local['endpoint'] !== ( $ai['endpoint'] ?? snowlight_ai_defaults()['endpoint'] );
 }
 
 function snowlight_backup_validate( $data, $export = false ) {
@@ -226,6 +233,11 @@ function snowlight_backup_restore( $code ) {
             unset( $data['fields']['snowlight_login_site_key'] );
         }
     }
+    // Validate even skipped fields first. Never pair a retained secret with another service.
+    $skip_ai = snowlight_backup_keep_local_ai( $data['ai'] );
+    if ( $skip_ai ) {
+        unset( $data['fields']['snowlight_ai_summary_show'], $data['fields']['snowlight_ai_summary_listing'], $data['fields']['snowlight_ai_annotation_show'] );
+    }
     $icon = $data['fields']['site_icon'];
     unset( $data['fields']['site_icon'] );
     $mode = $data['fields']['snowlight_captcha_mode'] ?? 'off';
@@ -260,6 +272,7 @@ function snowlight_backup_restore( $code ) {
         'snowlight_ai_settings' => $ai ?: null,
         'site_icon' => $icon ? (string) $icon : null,
     );
+    if ( $skip_ai ) unset( $plan['snowlight_ai_settings'] );
     if ( null !== $data['updates'] ) $plan['snowlight_github_updates'] = $data['updates'];
     $changed = snowlight_backup_write( $plan );
     if ( in_array( 'snowlight_github_updates', $changed, true ) ) {
@@ -267,6 +280,7 @@ function snowlight_backup_restore( $code ) {
         delete_site_transient( 'update_themes' );
     }
     if ( $changed ) snowlight_admin_expire_home_cache();
+    if ( $skip_ai ) return 'ai_skipped';
     return $changed ? 'restored' : 'unchanged';
 }
 
@@ -305,7 +319,7 @@ function snowlight_backup_post() {
         $notice = snowlight_backup_restore( snowlight_backup_input() );
     } catch ( Throwable $error ) {
         if ( $ajax ) wp_send_json_error( null, 400 );
-        $notice = in_array( $error->getMessage(), array( 'endpoint', 'media', 'write', 'captcha' ), true ) ? $error->getMessage() : 'invalid';
+        $notice = in_array( $error->getMessage(), array( 'media', 'write', 'captcha' ), true ) ? $error->getMessage() : 'invalid';
     }
     wp_safe_redirect( add_query_arg( 'sl_backup', $notice, snowlight_admin_page_url( 'backup' ) ) );
     exit;
@@ -318,15 +332,16 @@ function snowlight_backup_render() {
         'unchanged' => __( '当前设置与备份一致。', 'snowlight' ),
         'invalid' => __( '备份无效或不属于本站。请检查备份码和文件。', 'snowlight' ),
         'media' => __( '媒体库中的图片缺失或已替换，未恢复设置。', 'snowlight' ),
-        'endpoint' => __( '备份的 API 地址与本站密钥不匹配，未恢复设置。', 'snowlight' ),
+        'ai_skipped' => __( '其他设置已恢复。备份中的 API 地址不同，已保留本站的地址、密钥、模型、提示词、生成与显示选项、排除列表、字数及超时限制。', 'snowlight' ),
         'captcha' => __( '请先配置与备份相同的 Turnstile 密钥对。', 'snowlight' ),
         'write' => __( '无法写入设置，请检查数据库后重试。', 'snowlight' ),
     );
     $notice = $_GET['sl_backup'] ?? '';
     if ( is_string( $notice ) && isset( $messages[ $notice ] ) ) {
-        $ok = in_array( $notice, array( 'restored', 'unchanged' ), true );
+        $ok = in_array( $notice, array( 'restored', 'unchanged', 'ai_skipped' ), true );
         echo '<div class="sl-backup-notice notice inline ' . ( $ok ? 'notice-success' : 'notice-error' ) . '" role="' . ( $ok ? 'status' : 'alert' ) . '"><p>' . esc_html( $messages[ $notice ] ) . '</p></div>';
     }
+    snowlight_share_render();
     $url = admin_url( 'admin-post.php' );
     ?>
     <form class="sl-backup" id="sl-backup-export" method="post" action="<?php echo esc_url( $url ); ?>" aria-labelledby="sl-backup-export-title">
@@ -361,7 +376,7 @@ function snowlight_backup_render() {
             <input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'snowlight_backup' ) ); ?>">
             <input type="hidden" name="action" value="snowlight_backup">
             <input type="hidden" name="op" value="restore">
-            <p class="description"><?php esc_html_e( '恢复时会保留本站的 API 密钥。若已保存密钥且备份中的 API 地址不同，则无法恢复。', 'snowlight' ); ?></p>
+            <p class="description"><?php esc_html_e( '恢复时保留本站密钥。如果已保存密钥且 API 地址不同，将跳过全部 AI 设置。', 'snowlight' ); ?></p>
             <div>
                 <label for="sl-backup-input"><?php esc_html_e( '粘贴备份码', 'snowlight' ); ?></label>
                 <textarea id="sl-backup-input" name="code" rows="3" maxlength="262144" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"

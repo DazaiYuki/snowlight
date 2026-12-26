@@ -85,7 +85,7 @@ body.snowlight-login {
 	border-radius: 14px;
 	margin: 0 auto 24px;
 }
-.snowlight-login #login h1 a:has(.sl-login-logo) {
+.snowlight-login.sl-login-branded #login h1 a {
 	width: fit-content;
 	max-width: 100%;
 	background: none;

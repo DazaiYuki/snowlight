@@ -98,6 +98,45 @@ function snowlight_login_render_background(): void {
 	echo '</div>';
 }
 
+/**
+ * Resolve only an explicitly selected login identity image. Offload plugins may
+ * keep a storage URI instead of a filesystem path. Consume Core's filtered URL,
+ * never that private locator or the attachment GUID, and make no server request.
+ */
+function snowlight_login_logo_url( $value, bool $icon = false ): string {
+	$id = snowlight_wallpaper_parse_id( $value );
+	$image = $id ? get_post( $id ) : null;
+	if ( ! $image instanceof WP_Post || 'attachment' !== $image->post_type
+		|| ! in_array( $image->post_status, array( 'inherit', 'publish' ), true )
+		|| '' !== $image->post_password || ! wp_attachment_is_image( $id )
+		|| ! in_array( $image->post_mime_type, snowlight_gallery_allowed_mime_map(), true ) ) {
+		return '';
+	}
+	if ( $image->post_parent ) {
+		$parent = get_post( $image->post_parent );
+		if ( ! $parent || 'publish' !== $parent->post_status || '' !== $parent->post_password || ! is_post_type_viewable( $parent->post_type ) ) {
+			return '';
+		}
+	}
+	if ( $icon ) {
+		if ( $id !== (int) get_option( 'site_icon' ) ) return '';
+		$url = get_site_icon_url( 192 );
+	} else {
+		$url = wp_get_attachment_image_url( $id, 'medium' ) ?: wp_get_attachment_image_url( $id, 'full' );
+	}
+	$url = snowlight_gallery_validate_media_url( $url );
+	if ( ! $url || ( is_ssl() && 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) ) ) return '';
+	$path = rawurldecode( wp_parse_url( $url, PHP_URL_PATH ) );
+	if ( preg_match( '~%[a-f0-9]{2}|[?#]~i', $path ) ) return '';
+	$ext = pathinfo( $path, PATHINFO_EXTENSION );
+	if ( '' !== $ext && ! wp_check_filetype( $path, snowlight_gallery_allowed_mime_map() )['type'] ) return '';
+	return $url;
+}
+
+function snowlight_login_logo_id( $value ): int {
+	return snowlight_login_logo_url( $value ) ? snowlight_wallpaper_parse_id( $value ) : 0;
+}
+
 /** Keep the login stylesheet independent of front-end styles while sharing their palette. */
 function snowlight_login_colors( array $settings, bool $dark ): string {
 	$tokens = snowlight_palette_tokens( $settings['preset'], $settings['custom'], $dark );
@@ -149,18 +188,22 @@ function snowlight_login_design_enqueue(): void {
 
 	$logo = get_theme_mod( 'snowlight_login_logo', 'site' );
 	if ( 'site' === $logo ) {
-		$url = snowlight_gallery_attachment_url( get_theme_mod( 'custom_logo', 0 ), 'hero', 'medium' );
-		if ( ! $url ) {
-			$url = snowlight_gallery_attachment_url( get_option( 'site_icon', 0 ), 'hero', 'medium' );
-		}
+		$url = snowlight_login_logo_url( get_theme_mod( 'custom_logo', 0 ) )
+			?: snowlight_login_logo_url( get_option( 'site_icon', 0 ), true );
 	} elseif ( 'media' === $logo ) {
-		$url = snowlight_gallery_attachment_url( get_theme_mod( 'snowlight_login_logo_id', 0 ), 'hero', 'medium' );
+		$url = snowlight_login_logo_url( get_theme_mod( 'snowlight_login_logo_id', 0 ) );
 	} else {
 		return;
 	}
 	if ( ! $url ) {
 		return;
 	}
+
+	// Avoid relying on :has() for Core's indented, background-image logo.
+	add_filter( 'login_body_class', static function ( $classes ) {
+		$classes[] = 'sl-login-branded';
+		return $classes;
+	} );
 
 	// Keep core's link and accessible text. Earlier priority leaves the last word to plugins.
 	add_filter( 'login_headerurl', static fn() => home_url( '/' ), 5 );

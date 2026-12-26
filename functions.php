@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/reader-count.php';
 require_once get_template_directory() . '/inc/image-viewer.php';
 require_once get_template_directory() . '/inc/ai-secret.php';
 require_once get_template_directory() . '/inc/comment-captcha.php';
+require_once get_template_directory() . '/inc/click-check.php';
 require_once get_template_directory() . '/inc/login-design.php';
 require_once get_template_directory() . '/inc/login-guard.php';
 require_once get_template_directory() . '/inc/login-captcha.php';
@@ -27,6 +28,7 @@ require_once get_template_directory() . '/inc/ai-annotations.php';
 if ( is_admin() ) {
     require_once get_template_directory() . '/inc/admin-settings.php';
     require_once get_template_directory() . '/inc/settings-backup.php';
+    require_once get_template_directory() . '/inc/settings-share.php';
     require_once get_template_directory() . '/inc/ai-summary-admin.php';
     require_once get_template_directory() . '/inc/ai-manage.php';
     require_once get_template_directory() . '/inc/user-avatar-admin.php';

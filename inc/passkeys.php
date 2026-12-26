@@ -22,33 +22,95 @@ function snowlight_pk_site() {
     return $origin;
 }
 
-/** Check active code at point of use, not just when saving the preference. */
-function snowlight_pk_conflict() {
-    if ( apply_filters( 'snowlight_passkey_conflict', false ) || false !== has_filter( 'check_password' )
-        || false === has_filter( 'authenticate', 'wp_authenticate_username_password' )
-        || false === has_filter( 'authenticate', 'wp_authenticate_email_password' ) ) return true;
-    // A replacement password/authentication backend has its own account policy.
+/** Show only the plugin slug, never a server path, object, username or callback arguments. */
+function snowlight_pk_source( $file ) {
+    if ( ! is_string( $file ) || '' === $file ) return '';
+    $file = wp_normalize_path( $file );
+    foreach ( array( WPMU_PLUGIN_DIR, WP_PLUGIN_DIR ) as $root ) {
+        $prefix = trailingslashit( wp_normalize_path( $root ) );
+        if ( str_starts_with( $file, $prefix ) ) {
+            $slug = explode( '/', substr( $file, strlen( $prefix ) ) )[0];
+            return preg_match( '/^[a-zA-Z0-9_.-]{1,90}$/D', $slug ) ? $slug : '';
+        }
+    }
+    return '';
+}
+
+/** Unknown authentication callbacks may implement a password-dependent policy. Fail closed. */
+function snowlight_pk_policy_hook() {
+    global $wp_filter;
+    $core = array(
+        'authenticate' => array( 'wp_authenticate_username_password', 'wp_authenticate_email_password',
+            'wp_authenticate_application_password', 'wp_authenticate_spam_check', 'wp_authenticate_cookie' ),
+        'wp_authenticate' => array(),
+        'wp_authenticate_user' => array(),
+        'check_password' => array(),
+        'login_form_login' => array( 'snowlight_login_gate' ),
+    );
+    foreach ( $core as $hook => $allowed ) {
+        if ( ! isset( $wp_filter[ $hook ] ) ) continue;
+        if ( ! $wp_filter[ $hook ] instanceof WP_Hook ) return $hook;
+        foreach ( $wp_filter[ $hook ]->callbacks as $callbacks ) {
+            foreach ( $callbacks as $entry ) {
+                $callback = $entry['function'] ?? null;
+                if ( in_array( $callback, $allowed, true ) ) continue;
+                try {
+                    $file = ( new ReflectionFunction( Closure::fromCallable( $callback ) ) )->getFileName();
+                } catch ( Throwable $error ) {
+                    return $hook;
+                }
+                // SnowLight registers the assertion and final veto only on an explicit login POST.
+                if ( $callback instanceof Closure && __FILE__ === $file ) continue;
+                $slug = snowlight_pk_source( $file );
+                return $slug ? $hook . ' (' . $slug . ')' : $hook;
+            }
+        }
+    }
+    return '';
+}
+
+/** Resolve current evidence on every check, including both ends of a ceremony. */
+function snowlight_pk_conflict_reason() {
+    if ( apply_filters( 'snowlight_passkey_conflict', false ) ) return 'snowlight_passkey_conflict';
+    if ( false === has_filter( 'authenticate', 'wp_authenticate_username_password' )
+        || false === has_filter( 'authenticate', 'wp_authenticate_email_password' ) ) return 'authenticate';
     foreach ( array( 'wp_authenticate', 'wp_check_password', 'wp_set_auth_cookie' ) as $name ) {
         if ( ! function_exists( $name ) || ! class_exists( 'ReflectionFunction' )
-            || ( new ReflectionFunction( $name ) )->getFileName() !== realpath( ABSPATH . WPINC . '/pluggable.php' ) ) return true;
+            || ( new ReflectionFunction( $name ) )->getFileName() !== realpath( ABSPATH . WPINC . '/pluggable.php' ) ) return $name;
     }
-    static $headers = array();
-    $files = array();
-    foreach ( (array) get_option( 'active_plugins', array() ) as $file ) $files[] = WP_PLUGIN_DIR . '/' . $file;
-    if ( function_exists( 'wp_get_mu_plugins' ) ) $files = array_merge( $files, wp_get_mu_plugins() );
+    $hook = snowlight_pk_policy_hook();
+    if ( $hook ) return $hook;
+
+    // Dedicated authentication providers can install their filters only on a particular route.
+    // Inspect valid plugin entry points, never database remnants, product copy or descriptions.
+    $files = array_merge( wp_get_active_and_valid_plugins(), wp_get_mu_plugins() );
     foreach ( $files as $file ) {
-        if ( ! is_readable( $file ) ) return true;
-        $info = $headers[ $file ] ??= get_file_data( $file, array( 'name' => 'Plugin Name', 'description' => 'Description' ) );
-        $slug = str_replace( array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR ), '', $file );
-        $identity = strtolower( $slug . ' ' . implode( ' ', $info ) );
-        if ( preg_match( '~web[\s_-]*authn?|pass[\s_-]*keys?|fido2?|passwordless|two[\s_-]*(?:factor|step)|multi[\s_-]*factor|2[\s_-]*fa|mfa\b|(?:^|[^a-z])sso(?:[^a-z]|$)|mini.?orange|wp.cerber|magic.login|social.login|login.security|otp.login|duo.login|shield.security|jetpack.sso|wp.simple.firewall|ithem[e]s.security|single[\s_-]*sign[\s_-]*on|openid|saml|oauth|duo.security|authenticator|wordfence|solid.security|better.wp.security|aiowps|all.in.one.wp.security|通行密[钥鑰]|兩步|两步|双因素|雙因素|パスキー|二段階~iu', $identity ) ) return true;
+        if ( ! is_readable( $file ) ) return snowlight_pk_source( $file ) ?: 'plugin_loaded';
+        $path = strtolower( plugin_basename( $file ) );
+        $slug = explode( '/', $path )[0];
+        if ( in_array( $slug, array( 'wordfence', 'wordfence-login-security', 'wp-cerber', 'wp-simple-firewall',
+            'better-wp-security', 'better-wp-security-pro', 'solid-security', 'ithemes-security-pro',
+            'all-in-one-wp-security-and-firewall', 'jetpack-sso', 'shield-security', 'duo-wordpress',
+            'google-authenticator', 'wp-2fa', 'two-factor', 'webauthn', 'wp-webauthn', 'wp-passkeys',
+            'passwordless-login', 'miniorange-2-factor-authentication' ), true )
+            || preg_match( '~(?:^|[-_/.])(?:webauthn|web-authn|pass[-_]?keys?|fido2?|two[-_]?(?:factor|step)|2fa|mfa|sso|saml|openid[-_]connect|multi[-_]factor|single[-_]sign[-_]on|passwordless|(?:otp|social|magic|oauth2?|duo)[-_]login|login[-_]security|authenticator|wordfence)(?:$|[-_/.])~D', $path ) ) {
+            return snowlight_pk_source( $file ) ?: 'plugin_loaded';
+        }
     }
-    return false;
+    return '';
+}
+
+function snowlight_pk_conflict() {
+    return '' !== snowlight_pk_conflict_reason();
 }
 
 function snowlight_pk_unavailable() {
     if ( ! snowlight_pk_site() ) return __( '通行密钥需要 HTTPS 单站点，首页、登录页与后台必须使用同一域名和端口。', 'snowlight' );
-    if ( snowlight_pk_conflict() ) return __( '检测到通行密钥、双重验证或其他登录服务。为避免冲突，主题通行密钥已停用。', 'snowlight' );
+    $reason = snowlight_pk_conflict_reason();
+    if ( $reason ) {
+        /* translators: %s: plugin slug or WordPress authentication hook. */
+        return sprintf( __( '为避免登录冲突，主题通行密钥已暂停。请检查 %s 的登录策略。若已由插件管理登录，请继续使用该插件。', 'snowlight' ), $reason );
+    }
     try {
         if ( function_exists( 'dbDelta' ) || is_readable( ABSPATH . 'wp-admin/includes/upgrade.php' ) ) {
             if ( ! is_readable( __DIR__ . '/passkey-protocol.php' ) ) throw new RuntimeException();

@@ -78,3 +78,19 @@
   });
   window.addEventListener('pageshow', function () { submit.disabled = false; });
 })();
+
+(function () {
+  const copy = document.getElementById('sl-style-copy');
+  const text = document.getElementById('sl-style-output');
+  if (!copy || !text) return;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text.value);
+      copy.textContent = copy.dataset.done;
+    } catch {
+      text.select();
+      copy.textContent = copy.dataset.manual;
+    }
+  });
+})();
