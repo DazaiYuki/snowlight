@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.6\n"
+"Project-Id-Version: Snowlight 1.3.7\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3832,4 +3832,22 @@ msgid "备用验证"
 msgstr ""
 
 msgid "单击验证不可用时，请计算下方算式。"
+msgstr ""
+
+msgid "Wordfence 已启用通行密钥。请在 Wordfence 中管理，主题不会重复接管登录。"
+msgstr ""
+
+msgid "Wordfence 已接管登录表单的密码预检。请使用密码和 Wordfence 验证，主题通行密钥已暂停。"
+msgstr ""
+
+msgid "请使用密码登录并完成 Wordfence 的验证码。主题通行密钥已暂停。"
+msgstr ""
+
+msgid "无法确认 Wordfence 的版本或登录策略。主题通行密钥已暂停，请继续使用原有登录方式。"
+msgstr ""
+
+msgid "Wordfence 仍负责登录安全。已绑定或必须使用双重验证、需要检查泄露密码的账号请用密码登录。Wordfence 开始全站密码预检时，主题通行密钥会自动暂停。"
+msgstr ""
+
+msgid "此账号受 Wordfence 登录策略保护。请使用密码并按提示完成验证。"
 msgstr ""

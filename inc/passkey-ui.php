@@ -23,6 +23,8 @@ add_action( 'login_form', static function () {
     }
     $username = (bool) get_theme_mod( 'snowlight_passkey_username', true );
     $default  = 'password' === get_theme_mod( 'snowlight_login_method', 'passkey' ) ? 'password' : 'passkey';
+    // Offer the native password path after any rejected assertion, regardless of account existence.
+    if ( defined( 'WORDFENCE_VERSION' ) && isset( $_POST['sl_pk_assertion'] ) ) $default = 'password';
     if ( ! $username && 'passkey' === $default ) {
         // Core schedules focus on #user_login or #user_pass even when both are hidden.
         add_filter( 'enable_login_autofocus', '__return_false' );
@@ -56,6 +58,10 @@ add_action( 'admin_enqueue_scripts', static function ( $page ) {
 
 add_action( 'show_user_profile', static function ( $user ) {
     if ( ! $user instanceof WP_User || ! $user->ID || (int) $user->ID !== get_current_user_id() || ! snowlight_passkeys_enabled() ) {
+        return;
+    }
+    if ( ! snowlight_pk_wf_account( $user ) ) {
+        echo '<h2>' . esc_html__( '通行密钥', 'snowlight' ) . '</h2><p>' . esc_html__( '此账号受 Wordfence 登录策略保护。请使用密码并按提示完成验证。', 'snowlight' ) . '</p>';
         return;
     }
     $keys = snowlight_passkey_list( $user->ID );

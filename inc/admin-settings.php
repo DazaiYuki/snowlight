@@ -1227,6 +1227,9 @@ function snowlight_admin_render() {
                         // Keep the stored preference intact while the environment is incompatible.
                         continue;
                     }
+                    if ( defined( 'WORDFENCE_VERSION' ) ) {
+                        echo '<p class="description">' . esc_html__( 'Wordfence 仍负责登录安全。已绑定或必须使用双重验证、需要检查泄露密码的账号请用密码登录。Wordfence 开始全站密码预检时，主题通行密钥会自动暂停。', 'snowlight' ) . '</p>';
+                    }
                 }
                 if ( in_array( $key, array( 'snowlight_login_method', 'snowlight_passkey_username' ), true ) && ! empty( $reason ) ) continue;
                 snowlight_admin_render_field( $key, $spec, in_array( $key, $invalid_keys, true ) );

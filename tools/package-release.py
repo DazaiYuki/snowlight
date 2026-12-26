@@ -82,6 +82,7 @@ RUNTIME = TOP | {
     'inc/login-design.php',
     'inc/passkey-ui.php',
     'inc/passkeys.php',
+    'inc/passkey-wordfence.php',
     'inc/passkey-protocol.php',
     'inc/passkey-store.php',
     'assets/js/passkeys.js',
