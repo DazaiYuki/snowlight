@@ -112,6 +112,19 @@ body.snowlight-login {
 	color: var(--sl-login-fg);
 	font-weight: 550;
 }
+/* Wordfence places its challenge over the password form. Keep the surface opaque in both palettes. */
+.snowlight-login #login #loginform #wfls-prompt-overlay {
+	background-color: var(--sl-login-bg);
+	color: var(--sl-login-fg);
+	border-radius: 12px 12px 0 0;
+	padding: 12px 6px;
+	overflow: auto;
+	align-items: safe center;
+}
+.snowlight-login #login #wfls-prompt-wrapper { min-width: 0; }
+.snowlight-login #login .wfls-remember-device-wrapper { margin-bottom: 12px; }
+.snowlight-login #login .wfls-passkey-divider { color: var(--sl-login-muted); }
+.snowlight-login #login .wfls-passkey-divider-label { background: transparent; }
 .snowlight-login #login form .input {
 	box-sizing: border-box;
 	background: var(--sl-login-field);
@@ -209,7 +222,7 @@ body.snowlight-login {
 	padding: 0;
 	clear: both;
 }
-.snowlight-login #login #wp-submit,
+.snowlight-login #login :is(#wp-submit, #wfls-token-submit),
 .snowlight-login #login .wp-generate-pw,
 .snowlight-login #language-switcher .button {
 	box-sizing: border-box;
@@ -229,14 +242,14 @@ body.snowlight-login {
 	white-space: normal;
 	transition: background-color .16s ease-out, transform .16s ease-out;
 }
-.snowlight-login #login #wp-submit {
+.snowlight-login #login :is(#wp-submit, #wfls-token-submit) {
 	float: none;
 	width: 100%;
 	min-height: 46px;
 	background: var(--sl-login-button);
 	color: var(--sl-login-button-text);
 }
-.snowlight-login #login #wp-submit:enabled:hover { background: var(--sl-login-accent); }
+.snowlight-login #login :is(#wp-submit, #wfls-token-submit):enabled:hover { background: var(--sl-login-accent); }
 .snowlight-login :is(#wp-submit,.wp-generate-pw,#language-switcher .button):enabled:active { transform: scale(.983); }
 .snowlight-login #login .reset-pass-submit { flex-wrap: wrap; gap: 10px; }
 .snowlight-login #login .wp-generate-pw { width: 100%; }
@@ -316,7 +329,7 @@ body.snowlight-login {
 .snowlight-login #login :is(a,button,input,select,textarea):focus-visible,
 .snowlight-login #language-switcher :is(select,.button):focus-visible,
 .snowlight-login #login form .input:focus,
-.snowlight-login #login #wp-submit:focus-visible {
+.snowlight-login #login :is(#wp-submit, #wfls-token-submit):focus-visible {
 	outline: 2px solid var(--sl-login-accent);
 	outline-offset: 2px;
 	box-shadow: none;
@@ -331,7 +344,7 @@ body.snowlight-login {
 }
 @media (prefers-reduced-motion: reduce) {
 	.snowlight-login #login form.shake { animation: none; }
-	.snowlight-login #login #wp-submit,
+	.snowlight-login #login :is(#wp-submit, #wfls-token-submit),
 	.snowlight-login #login .wp-generate-pw,
 	.snowlight-login #language-switcher .button { transition: none; transform: none; }
 }
@@ -348,6 +361,6 @@ body.snowlight-login {
 	.sl-login-scene { display: none; }
 	.snowlight-login #login,
 	.snowlight-login #language-switcher .button,
-	.snowlight-login #login #wp-submit,
+	.snowlight-login #login :is(#wp-submit, #wfls-token-submit),
 	.snowlight-login #login .wp-generate-pw { border-color: ButtonText; }
 }
