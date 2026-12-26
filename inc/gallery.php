@@ -352,6 +352,10 @@ function snowlight_gallery_media( $scope ) {
         }
         // Sample each orientation once. A missing orientation reuses the
         // original pick, rather than drawing a second image from that pool.
+        if ( 'hero' === $scope && snowlight_wallpaper_is_follow_mode_active() ) {
+            $matched = snowlight_wallpaper_pick_gallery_media( 'hero', true );
+            if ( $matched ) return $picks[ $cache_key ] = $matched;
+        }
         $id     = snowlight_gallery_pick( $scope, 'wide', false );
         $mobile = snowlight_gallery_pick( $scope, 'long', false ) ?: $id;
         $id     = $id ?: $mobile;
@@ -428,11 +432,20 @@ function snowlight_gallery_image( $media, $fallback_id, $size, $icon, $attrs, $s
     if ( '' === $img ) {
         return '';
     }
-    if ( '' === $srcset ) {
-        return $img;
+    if ( '' !== $srcset ) {
+        $sizes_attr = $has_widths ? ' sizes="100vw"' : '';
+        $img = '<picture class="sl-hero-picture"><source media="(max-width: 768px)" srcset="' . esc_attr( $srcset ) . '"' . $sizes_attr . '>' . $img . '</picture>';
     }
-    $sizes_attr = $has_widths ? ' sizes="100vw"' : '';
-    return '<picture class="sl-hero-picture"><source media="(max-width: 768px)" srcset="' . esc_attr( $srcset ) . '"' . $sizes_attr . '>' . $img . '</picture>';
+    if ( 'hero' === $scope && ! empty( $media['id'] ) && 'gallery' === get_theme_mod( 'snowlight_hero_source' )
+        && in_array( $attrs['class'] ?? '', array( 'site-hero__image', 'sl-hero-cinematic__image', 'sl-hero-editorial__image' ), true ) ) {
+        $config = snowlight_wallpaper_build_gallery_config( 'hero', 'cover', $attrs['fetchpriority'] ?? 'high' );
+        if ( $config ) {
+            $config['hero'] = $attrs['class'];
+            $config['sizes'] = $attrs['sizes'] ?? '100vw';
+            return snowlight_gallery_markup( $config, $img, true );
+        }
+    }
+    return $img;
 }
 
 add_action( 'rest_api_init', static function() {
@@ -456,3 +469,5 @@ add_action( 'rest_api_init', static function() {
         },
     ) );
 } );
+
+require_once __DIR__ . '/wallpaper-layout.php';

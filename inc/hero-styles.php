@@ -1055,10 +1055,8 @@ function snowlight_hero_render_cinematic( $model ) {
 		</div>
 		<?php endif; ?>
 		<?php if ( $synced_backdrop ) : ?>
-			<?php $icon_only = 'follow_hero_compact' === snowlight_wallpaper_get_source() || ! snowlight_hero_show_text(); ?>
-			<a class="sl-fullscreen-cover-next<?php echo $icon_only ? ' sl-cover-next-icon' : ''; ?>" href="#content" aria-label="<?php esc_attr_e( '向下阅读', 'snowlight' ); ?>">
-				<?php if ( ! $icon_only ) : ?><span><?php esc_html_e( '向下阅读', 'snowlight' ); ?></span><?php endif; ?>
-				<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+			<a class="sl-fullscreen-cover-next sl-cover-next-icon" href="#content" aria-label="<?php esc_attr_e( '向下阅读', 'snowlight' ); ?>">
+				<svg class="sl-cover-next-chevron" viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><path id="sl-cover-next-v" d="M4.5 7 10 12.5 15.5 7"/></defs><use class="sl-cover-next-chevron__under" href="#sl-cover-next-v" stroke="#081018" stroke-opacity=".72" stroke-width="4.2"/><use class="sl-cover-next-chevron__fg" href="#sl-cover-next-v" stroke="currentColor" stroke-width="2.1"/></svg>
 			</a>
 		<?php endif; ?>
 	</section>

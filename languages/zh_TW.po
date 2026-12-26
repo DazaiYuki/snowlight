@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.2.8\n"
+"Project-Id-Version: Snowlight 1.2.9\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3314,3 +3314,93 @@ msgstr "只用於首頁分享，與封面和背景無關。啟用 SEO 外掛時�
 
 msgid "默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。"
 msgstr "預設從本站載入。只加速已驗證的非關鍵資源，載入失敗時改由本站提供。效果取決於訪客網路和 CDN 節點，可隨時切回本站。"
+
+msgid "固定图片"
+msgstr "固定圖片"
+
+msgid "外部地址"
+msgstr "外部網址"
+
+msgid "图库"
+msgstr "圖庫"
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备。"
+msgstr "從媒體庫選取最多 60 張 JPEG、PNG、WebP、AVIF 或 GIF 圖片，依螢幕方向選用直式或橫式圖片。"
+
+msgid "选择独立背景，或沿用首页的电影感封面。"
+msgstr "選擇獨立背景，或沿用首頁的電影感封面。"
+
+msgid "跟随封面（全屏）"
+msgstr "沿用封面（全螢幕）"
+
+msgid "跟随封面（半屏）"
+msgstr "沿用封面（半螢幕）"
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备。"
+msgstr "從媒體庫選取最多 60 張 JPEG、PNG、WebP 或 AVIF 圖片，依螢幕方向選圖。不支援 SVG 與 GIF。"
+
+msgid "图库切换方式"
+msgstr "圖庫切換方式"
+
+msgid "跟随封面时，背景也会同步切换。开启减少动态效果后不自动切换。"
+msgstr "沿用封面時，背景會同步切換。開啟減少動態效果後不會自動切換。"
+
+msgid "每次刷新随机"
+msgstr "每次重新整理時隨機選圖"
+
+msgid "定时切换，每 30 秒"
+msgstr "每 30 秒切換"
+
+msgid "毛玻璃强度"
+msgstr "毛玻璃強度"
+
+msgid "控制手机导航、卡片标签和工具按钮的透明与模糊程度。"
+msgstr "調整手機導覽列、卡片標籤和工具按鈕的透明與模糊程度。"
+
+msgid "关闭（纯色）"
+msgstr "關閉（純色）"
+
+msgid "轻柔"
+msgstr "輕柔"
+
+msgid "适中（默认）"
+msgstr "適中（預設）"
+
+msgid "增强"
+msgstr "增強"
+
+msgid "开启减少动态效果后不自动切换。"
+msgstr "開啟減少動態效果後不會自動切換。"
+
+msgid "背景图片显示方式"
+msgstr "背景圖片顯示方式"
+
+msgid "填充会裁切边缘，适应保留整张图，平铺适合小图案。"
+msgstr "填滿會裁切邊緣，適合會保留整張圖片，並排適用於小圖案。"
+
+msgid "填充"
+msgstr "填滿"
+
+msgid "适应"
+msgstr "適合"
+
+msgid "平铺"
+msgstr "並排"
+
+msgid "背景滚动方式"
+msgstr "背景捲動方式"
+
+msgid "固定时背景不动，随页面滚动时图片会移出视口。"
+msgstr "固定時背景不動，隨頁面捲動時圖片會移出畫面。"
+
+msgid "固定在屏幕"
+msgstr "固定在螢幕上"
+
+msgid "随页面滚动"
+msgstr "隨頁面捲動"
+
+msgid "全屏占满首屏，半屏约占六成。全站沿用封面图片和图库切换方式。"
+msgstr "全螢幕會填滿首屏，半螢幕約佔六成。全站沿用封面圖片和圖庫切換方式。"
+
+msgid "仅电影感全幅图支持跟随。当前使用纯色背景，原设置已保留。"
+msgstr "僅電影感全幅圖支援沿用封面。目前使用純色背景，原設定已保留。"

@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.2.8\n"
+"Project-Id-Version: Snowlight 1.2.9\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3316,3 +3316,93 @@ msgstr "For homepage sharing only. This does not change the cover or background.
 
 msgid "默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。"
 msgstr "Local by default. Only verified, non-critical assets use the CDN, with local fallback on failure. Performance depends on the visitor’s network and CDN node. Switch back to local delivery at any time."
+
+msgid "固定图片"
+msgstr "Single image"
+
+msgid "外部地址"
+msgstr "External URL"
+
+msgid "图库"
+msgstr "Gallery"
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备。"
+msgstr "Choose up to 60 JPEG, PNG, WebP, AVIF or GIF images. Portrait and landscape images are matched to the screen."
+
+msgid "选择独立背景，或沿用首页的电影感封面。"
+msgstr "Choose a separate background or use the cinematic homepage cover."
+
+msgid "跟随封面（全屏）"
+msgstr "Use cover (full screen)"
+
+msgid "跟随封面（半屏）"
+msgstr "Use cover (compact)"
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备。"
+msgstr "Choose up to 60 JPEG, PNG, WebP or AVIF images. Orientation follows the screen. SVG and GIF are not supported."
+
+msgid "图库切换方式"
+msgstr "Gallery playback"
+
+msgid "跟随封面时，背景也会同步切换。开启减少动态效果后不自动切换。"
+msgstr "A linked background changes with the cover. Reduced motion stops automatic changes."
+
+msgid "每次刷新随机"
+msgstr "Random on reload"
+
+msgid "定时切换，每 30 秒"
+msgstr "Change every 30 seconds"
+
+msgid "毛玻璃强度"
+msgstr "Glass effect"
+
+msgid "控制手机导航、卡片标签和工具按钮的透明与模糊程度。"
+msgstr "Adjust transparency and blur on mobile navigation, card labels and tools."
+
+msgid "关闭（纯色）"
+msgstr "Off (solid)"
+
+msgid "轻柔"
+msgstr "Light"
+
+msgid "适中（默认）"
+msgstr "Medium (default)"
+
+msgid "增强"
+msgstr "High"
+
+msgid "开启减少动态效果后不自动切换。"
+msgstr "Reduced motion stops automatic changes."
+
+msgid "背景图片显示方式"
+msgstr "Background fit"
+
+msgid "填充会裁切边缘，适应保留整张图，平铺适合小图案。"
+msgstr "Fill crops the edges. Fit shows the entire image. Tile repeats a pattern."
+
+msgid "填充"
+msgstr "Fill"
+
+msgid "适应"
+msgstr "Fit"
+
+msgid "平铺"
+msgstr "Tile"
+
+msgid "背景滚动方式"
+msgstr "Background scrolling"
+
+msgid "固定时背景不动，随页面滚动时图片会移出视口。"
+msgstr "Keep the background in view or let it scroll off the screen with the page."
+
+msgid "固定在屏幕"
+msgstr "Fixed to screen"
+
+msgid "随页面滚动"
+msgstr "Scroll with page"
+
+msgid "全屏占满首屏，半屏约占六成。全站沿用封面图片和图库切换方式。"
+msgstr "Full screen fills the first view. Compact uses about 60%. The site shares the cover image and playback setting."
+
+msgid "仅电影感全幅图支持跟随。当前使用纯色背景，原设置已保留。"
+msgstr "Only a cinematic cover can be shared. A solid background is in use. Your settings are saved."

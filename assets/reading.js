@@ -5,6 +5,23 @@
     : {};
   const t = (key, fallback) => (typeof i18n[key] === 'string' && i18n[key]) ? i18n[key] : fallback;
   const root = document.documentElement;
+  // A CSP may allow this file but block the inline gallery selector. Restore
+  // one static, server-validated image without parsing fallback markup as HTML.
+  document.querySelectorAll('noscript[data-sl-wp-cfg]:not([data-sl-picked])').forEach(marker => {
+    try {
+      const cfg = JSON.parse(marker.dataset.slWpCfg);
+      const mobile = matchMedia('(max-width:768px)').matches;
+      const item = (mobile && cfg.long[0]) || cfg.wide[0] || cfg.long[0];
+      if (!item || !/^https?:\/\//i.test(item.u)) return;
+      const img = new Image();
+      img.alt = '';
+      img.className = cfg.hero || 'sl-wallpaper-stage__image';
+      if (item.s) { img.sizes = cfg.sizes || '100vw'; img.srcset = item.s; }
+      img.src = item.u;
+      marker.dataset.slPicked = '1';
+      marker.after(img);
+    } catch {}
+  });
   const tools = document.querySelector('.sl-tools');
   const header = document.querySelector('.site-header');
   const narrow = matchMedia('(max-width: 959px)');
@@ -143,6 +160,7 @@
       setScrollTopInstant(nextY);
       quickScrollLastY = window.scrollY;
       if (progress >= 1) {
+        if (header) reveal();
         cancelQuickScroll();
         return;
       }
@@ -277,9 +295,14 @@
   if (!header) return;
   let anchor = window.scrollY;
   let pending = false;
+  let syncReadingProgress = null;
+  let onReadingChapterChange = null;
+  let hideReadingProgress = null;
   function reveal() {
-    if (header.classList.contains('sl-away')) header.classList.remove('sl-away');
+    const wasAway = header.classList.contains('sl-away');
+    if (wasAway) header.classList.remove('sl-away');
     anchor = window.scrollY;
+    if (wasAway) syncReadingProgress?.(false, false);
   }
   function update() {
     pending = false;
@@ -288,7 +311,7 @@
     if (header.classList.contains('sl-raised') !== raised) {
       header.classList.toggle('sl-raised', raised);
     }
-    if (!narrow.matches || y < 96 || header.querySelector(':focus-visible') ||
+    if (!narrow.matches || y < 96 || quickScrollActive || header.querySelector(':focus-visible') ||
         (header.dataset.slReadingFocusHandoff === '1' && document.activeElement === header.querySelector('.site-nav-checkbox')) ||
         header.querySelector('input[type=checkbox]:checked, details[open], [aria-expanded="true"]')) {
       reveal();
@@ -299,6 +322,7 @@
       }
       anchor = y;
     }
+    syncReadingProgress?.(true, false);
   }
   function queue() {
     if (!pending) {
@@ -708,6 +732,7 @@
       }
     }
     if (navOpen) {
+      hideReadingProgress?.();
       reveal();
       bindNavViewport();
     } else {
@@ -899,6 +924,7 @@
           syncRefNavState();
         }
         closeOtherMenus(null);
+        hideReadingProgress?.();
         reveal();
       }
     });
@@ -958,6 +984,143 @@
   window.addEventListener('pagehide', unbindNavViewport);
   window.addEventListener('pageshow', e => { if (e.persisted) syncRefNavState(); });
   window.addEventListener('pageshow', () => { syncRefNavState(); reveal(); update(); });
+  const readingArticle = (document.body?.classList.contains('single') && !document.body.classList.contains('home'))
+    ? document.querySelector('article.entry > .entry-content')
+    : null;
+  const readingBrand = readingArticle ? header.querySelector('.site-brand') : null;
+  if (readingArticle && readingBrand) {
+    const progressChip = document.createElement('span');
+    progressChip.className = 'sl-reading-pill-progress';
+    progressChip.setAttribute('aria-hidden', 'true');
+    readingBrand.append(progressChip);
+
+    const phoneMQ = narrow;
+    let rangeStartY = 0;
+    let rangeEndY = 1;
+    let rangeValid = false;
+    let lastPct = -1;
+    let shownPct = -1;
+    let pendingReveal = false;
+    let hasScrolled = false;
+    let initialScrollY = window.scrollY;
+    let hideTimer = 0;
+
+    const clearHideTimer = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = 0;
+      }
+    };
+
+    hideReadingProgress = () => {
+      clearHideTimer();
+      progressChip.classList.remove('is-active');
+    };
+
+    const scheduleHide = () => {
+      clearHideTimer();
+      hideTimer = window.setTimeout(() => {
+        hideTimer = 0;
+        progressChip.classList.remove('is-active');
+      }, 1800);
+    };
+
+    const measureReadingRange = () => {
+      const rect = readingArticle.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const height = rect.height;
+      const viewH = window.innerHeight || 1;
+      if (!Number.isFinite(height) || height <= Math.max(240, viewH * 0.65)) {
+        rangeValid = false;
+        hideReadingProgress();
+        return;
+      }
+      rangeStartY = Math.max(0, top - Math.round(viewH * 0.2));
+      rangeEndY = Math.max(rangeStartY + 1, top + height - Math.round(viewH * 0.8));
+      rangeValid = true;
+    };
+
+    const computeReadingPct = () => {
+      if (!rangeValid) return -1;
+      const y = Math.max(0, window.scrollY);
+      const ratio = (y - rangeStartY) / (rangeEndY - rangeStartY);
+      return Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    };
+
+    syncReadingProgress = (fromScroll, forceChapter) => {
+      if (!narrow.matches || !rangeValid) {
+        pendingReveal = false;
+        hideReadingProgress();
+        return;
+      }
+      if (navToggle?.checked || accountDetails?.open || header.classList.contains('sl-ref-nav-open')) {
+        hideReadingProgress();
+        return;
+      }
+      const y = Math.max(0, window.scrollY);
+      if (fromScroll && !hasScrolled && (y >= 48 || Math.abs(y - initialScrollY) >= 16)) {
+        hasScrolled = true;
+      }
+      const pct = computeReadingPct();
+      if (pct < 0) {
+        hideReadingProgress();
+        return;
+      }
+      const pctChanged = pct !== lastPct;
+      if (pctChanged) {
+        lastPct = pct;
+        progressChip.textContent = pct + '%';
+      }
+      if (!forceChapter && (!hasScrolled || pct <= 0)) {
+        if (!progressChip.classList.contains('is-active')) pendingReveal = false;
+        return;
+      }
+      const shouldShow = forceChapter || pendingReveal || (fromScroll && pctChanged && pct !== shownPct);
+      if (!shouldShow) return;
+      if (header.classList.contains('sl-away') && phoneMQ.matches) {
+        pendingReveal = true;
+        clearHideTimer();
+        progressChip.classList.remove('is-active');
+        return;
+      }
+      if (pct <= 0 && !forceChapter) return;
+      pendingReveal = false;
+      shownPct = pct;
+      progressChip.textContent = pct + '%';
+      progressChip.classList.add('is-active');
+      scheduleHide();
+    };
+
+    onReadingChapterChange = () => {
+      syncReadingProgress(false, true);
+    };
+
+    const remeasureReading = () => {
+      measureReadingRange();
+      syncReadingProgress(false, false);
+    };
+
+    measureReadingRange();
+    window.addEventListener('resize', remeasureReading, { passive: true });
+    window.addEventListener('load', remeasureReading, { once: true });
+    window.addEventListener('pageshow', () => {
+      initialScrollY = window.scrollY;
+      remeasureReading();
+    });
+    window.addEventListener('pagehide', clearHideTimer);
+    if ('ResizeObserver' in window) new ResizeObserver(remeasureReading).observe(readingArticle);
+    if (typeof narrow.addEventListener === 'function') {
+      narrow.addEventListener('change', () => {
+        if (!narrow.matches) {
+          pendingReveal = false;
+          hideReadingProgress();
+        } else {
+          remeasureReading();
+        }
+      });
+    }
+  }
+
   update();
   root.classList.add('sl-enhanced');
 
@@ -965,21 +1128,82 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const nextCover = document.querySelector('.sl-fullscreen-cover-next[href="#content"]');
   if (nextCover) {
-    let endJump;
-    const resetJump = () => {
-      clearTimeout(endJump);
-      root.classList.remove('sl-cover-jump');
+    const isCoverTargetVisible = (el) => {
+      if (!el || !el.isConnected || el.hidden || el.closest('[hidden], [inert]')) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
     };
-    // Leave focus transfer, fragment history and user interruption to the browser.
-    nextCover.addEventListener('click', e => {
-      if (!motion.matches || e.defaultPrevented || e.button !== 0 ||
+    const resolveCoverTarget = () => {
+      const selectors = ['.listing-header .listing-title', '.post-grid', '.listing-empty', '#content'];
+      for (const selector of selectors) {
+        for (const candidate of document.querySelectorAll(selector)) {
+          if (isCoverTargetVisible(candidate)) return candidate;
+        }
+      }
+      return document.getElementById('content');
+    };
+    const getCoverScrollOffset = () => {
+      const vv = window.visualViewport;
+      const vvTop = vv && Number.isFinite(vv.offsetTop) ? Math.max(0, vv.offsetTop) : 0;
+      let fixedTop = vvTop;
+      const adminBar = document.getElementById('wpadminbar');
+      if (adminBar) {
+        const adminStyle = window.getComputedStyle(adminBar);
+        const adminRect = adminBar.getBoundingClientRect();
+        if (adminStyle.position === 'fixed' && adminStyle.display !== 'none' &&
+            adminStyle.visibility !== 'hidden' && adminRect.height > 0 && adminRect.bottom > 0) {
+          fixedTop = Math.max(fixedTop, adminRect.bottom);
+        }
+      }
+      if (header) {
+        const headerStyle = window.getComputedStyle(header);
+        const headerRect = header.getBoundingClientRect();
+        if ((headerStyle.position === 'fixed' || headerStyle.position === 'sticky') &&
+            headerStyle.display !== 'none' && headerStyle.visibility !== 'hidden' && headerRect.height > 0) {
+          const pill = header.querySelector('.site-header__inner') || header;
+          const pillRect = pill.getBoundingClientRect();
+          const cssTop = (parseFloat(headerStyle.top) || 0) + (parseFloat(headerStyle.marginTop) || 0);
+          const restingTop = Math.max(cssTop, fixedTop);
+          const pillOffset = pillRect.height > 0 ? (pillRect.bottom - headerRect.top) : headerRect.height;
+          const isAway = header.classList.contains('sl-away') || headerRect.top < -1;
+          const isUnstuckSticky = headerStyle.position === 'sticky' && headerRect.top > restingTop + 1;
+          const headerBottom = (isAway || isUnstuckSticky)
+            ? restingTop + Math.max(headerRect.height, pillOffset)
+            : Math.max(headerRect.bottom, pillRect.bottom);
+          if (headerBottom > fixedTop) fixedTop = headerBottom;
+        }
+      }
+      return Math.ceil(fixedTop + 12);
+    };
+    const focusCoverTarget = (target) => {
+      if (!target) return;
+      if (!target.hasAttribute('tabindex') &&
+          !target.matches('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')) {
+        target.setAttribute('tabindex', '-1');
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+      }
+      target.focus({ preventScroll: true });
+    };
+    nextCover.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 ||
           e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      clearTimeout(endJump);
-      root.classList.add('sl-cover-jump');
-      endJump = setTimeout(resetJump, 850);
-    }, {passive:true});
-    document.addEventListener('scrollend', resetJump);
-    window.addEventListener('pagehide', resetJump);
+      const target = resolveCoverTarget();
+      if (!target) return;
+      e.preventDefault();
+      const targetHash = target.id ? '#' + encodeURIComponent(target.id) : '#content';
+      if (location.hash !== targetHash) {
+        try {
+          history.pushState(history.state, '', location.href.split('#')[0] + targetHash);
+        } catch {}
+      }
+      closeHeaderOverlays?.();
+      focusCoverTarget(target);
+      const destY = target.getBoundingClientRect().top + window.scrollY - getCoverScrollOffset();
+      quickScrollTo(destY);
+      if (!quickScrollActive) reveal();
+    });
   }
   const grid = document.querySelector('.snowlight--has-hero .post-grid');
   if (grid && motion.matches && 'IntersectionObserver' in window &&
@@ -1243,7 +1467,8 @@
 
       function setActiveTocIndex(nextIndex) {
         if (nextIndex === activeTocIndex) return;
-        if (activeTocIndex >= 0) {
+        const hadActive = activeTocIndex >= 0;
+        if (hadActive) {
           tocLinks[activeTocIndex]?.removeAttribute('aria-current');
           clonedTocLinks?.[activeTocIndex]?.removeAttribute('aria-current');
         }
@@ -1251,6 +1476,7 @@
         if (activeTocIndex >= 0) {
           tocLinks[activeTocIndex]?.setAttribute('aria-current', 'location');
           clonedTocLinks?.[activeTocIndex]?.setAttribute('aria-current', 'location');
+          if (hadActive) onReadingChapterChange?.();
         }
       }
 

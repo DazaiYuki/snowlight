@@ -77,6 +77,7 @@ RUNTIME = TOP | {
     'inc/comment-device.php',
     'inc/friend-links.php',
     'inc/gallery.php',
+    'inc/wallpaper-layout.php',
     'inc/hero-options.php',
     'inc/hero-styles.php',
     'inc/image-viewer.php',

@@ -113,7 +113,7 @@ if ( function_exists( 'snowlight_render_home_showcase' ) ) {
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
-		<h1 class="listing-title">
+		<h1 id="sl-posts" class="listing-title">
 			<?php if ( $snowlight_compact_heading ) : ?>
 				<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none">
 					<path d="M3.5 1.5h11v15L9 12l-5.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>

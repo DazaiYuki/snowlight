@@ -811,6 +811,10 @@ function snowlight_customize_reading_register( $wp_customize ) {
 }
 add_action( 'customize_register', 'snowlight_customize_reading_register' );
 
+function snowlight_sanitize_glass_strength( $value ) {
+	return is_string( $value ) && in_array( $value, array( 'off', 'light', 'medium', 'high' ), true ) ? $value : 'medium';
+}
+
 function snowlight_appearance_class( $classes ) {
 	if ( apply_filters( 'snowlight_use_apple_appearance', true ) ) {
 		$classes[] = 'snowlight--apple';
@@ -823,6 +827,7 @@ function snowlight_appearance_class( $classes ) {
 	} elseif ( is_singular() && 'left' === get_theme_mod( 'snowlight_toc_side', 'right' ) ) {
 		$classes[] = 'sl-toc-left';
 	}
+	$classes[] = 'sl-glass-' . snowlight_sanitize_glass_strength( get_theme_mod( 'snowlight_glass_strength', 'medium' ) );
 	return $classes;
 }
 add_filter( 'body_class', 'snowlight_appearance_class' );
@@ -1441,7 +1446,7 @@ if ( ! function_exists( 'snowlight_build_wallpaper_data' ) ) {
         }
 
         $mobile_id = ( is_array( $media ) && ! empty( $media['mobile_id'] ) )
-            ? snowlight_sanitize_wallpaper_id( $media['mobile_id'] )
+            ? snowlight_gallery_valid_id( $media['mobile_id'], 'wallpaper' )
             : 0;
         if ( $mobile_id <= 0 ) {
             $mobile_id = $attachment_id;
@@ -1584,8 +1589,17 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
                     } elseif ( ! empty( $hero_data['image_id'] ) ) {
                         $result = snowlight_build_wallpaper_data( $hero_data['media'] ?? null, (int) $hero_data['image_id'], $intensity, true );
                     }
-                    if ( is_array( $result ) && empty( $hero_data['is_custom'] ) ) {
-                        $result['featured_id'] = (int) ( $hero_data['post_id'] ?? 0 );
+                    if ( is_array( $result ) ) {
+                        if ( empty( $hero_data['is_custom'] ) ) {
+                            $result['featured_id'] = (int) ( $hero_data['post_id'] ?? 0 );
+                        } elseif (
+                            'gallery' === snowlight_gallery_source( get_theme_mod( 'snowlight_hero_source', 'media' ) ) &&
+                            empty( $hero_data['media']['desktop'] ) &&
+                            ! empty( $hero_data['media']['id'] ) &&
+                            empty( $hero_data['slides'] )
+                        ) {
+                            $result['gallery_pool'] = 'hero';
+                        }
                     }
                 } else {
                     $hero_source = snowlight_gallery_source( get_theme_mod( 'snowlight_hero_source', 'media' ) );
@@ -1593,6 +1607,15 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
                         $hero_media = snowlight_gallery_media( 'hero' );
                         if ( is_array( $hero_media ) ) {
                             $result = snowlight_build_wallpaper_data( $hero_media, (int) ( $hero_media['id'] ?? 0 ), $intensity, false );
+                        }
+                        if ( ! is_array( $result ) && 'gallery' === $hero_source ) {
+                            $fallback_media = snowlight_wallpaper_pick_gallery_media( 'hero', true );
+                            if ( is_array( $fallback_media ) ) {
+                                $result = snowlight_build_wallpaper_data( $fallback_media, (int) ( $fallback_media['id'] ?? 0 ), $intensity, false );
+                            }
+                        }
+                        if ( is_array( $result ) && 'gallery' === $hero_source ) {
+                            $result['gallery_pool'] = 'hero';
                         }
                     } else {
                         $hero_id = apply_filters( 'snowlight_hero_image_id', get_theme_mod( 'snowlight_hero_image', 0 ) );
@@ -1606,6 +1629,9 @@ if ( ! function_exists( 'snowlight_get_wallpaper_data' ) ) {
             $media = snowlight_gallery_media( 'wallpaper' );
             if ( is_array( $media ) ) {
                 $result = snowlight_build_wallpaper_data( $media, (int) ( $media['id'] ?? 0 ), $intensity, false );
+                if ( is_array( $result ) && 'gallery' === $source ) {
+                    $result['gallery_pool'] = 'wallpaper';
+                }
             }
         } else {
             $result = snowlight_build_wallpaper_data( null, get_theme_mod( 'snowlight_wallpaper_id', 0 ), $intensity, false );
@@ -1645,32 +1671,11 @@ function snowlight_compact_image_priority() {
 
 if ( ! function_exists( 'snowlight_render_synced_wallpaper_stage' ) ) {
     function snowlight_render_synced_wallpaper_stage() {
-        if ( ! snowlight_is_front_hero_wallpaper_synced() ) {
-            return;
-        }
         $wallpaper = snowlight_get_wallpaper_data();
         if ( ! is_array( $wallpaper ) ) {
             return;
         }
-        $img_html = snowlight_gallery_image(
-            $wallpaper['media'] ?? null,
-            (int) ( $wallpaper['id'] ?? 0 ),
-            'full',
-            false,
-            array(
-                'class'         => 'sl-wallpaper-stage__image',
-                'alt'           => '',
-                'sizes'         => '100vw',
-                'loading'       => 'eager',
-                'fetchpriority' => snowlight_compact_image_priority() ? 'auto' : 'high',
-                'decoding'      => 'async',
-            ),
-            'wallpaper'
-        );
-        if ( '' === $img_html ) {
-            return;
-        }
-        echo '<div class="sl-wallpaper-stage" aria-hidden="true">' . $img_html . '</div>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        snowlight_render_wallpaper_stage( $wallpaper );
     }
 }
 add_action( 'wp_body_open', 'snowlight_render_synced_wallpaper_stage', 5 );
@@ -1760,16 +1765,7 @@ if ( ! function_exists( 'snowlight_wallpaper_body_class' ) ) {
             return $classes;
         }
 
-        $classes[] = 'sl-has-wallpaper';
-        $classes[] = 'sl-wallpaper-' . $wallpaper['intensity'];
-        $effect = snowlight_wallpaper_filter( get_theme_mod( 'snowlight_wallpaper_filter', 'none' ) );
-        if ( 'none' !== $effect ) $classes[] = 'sl-wallpaper-filter-' . $effect;
-        if ( ! empty( $wallpaper['is_synced_front'] ) ) {
-            $classes[] = 'sl-wallpaper-hero-sync';
-            if ( 'follow_hero_compact' === snowlight_wallpaper_get_source() ) $classes[] = 'sl-wallpaper-compact';
-        }
-
-        return $classes;
+        return array_merge( $classes, snowlight_wallpaper_get_body_classes( $wallpaper ) );
     }
 }
 add_filter( 'body_class', 'snowlight_wallpaper_body_class' );
@@ -1781,22 +1777,15 @@ if ( ! function_exists( 'snowlight_enqueue_wallpaper_style' ) ) {
         }
 
         $wallpaper = snowlight_get_wallpaper_data();
-        if ( ! is_array( $wallpaper ) || ! empty( $wallpaper['is_synced_front'] ) ) {
+        if ( ! is_array( $wallpaper ) ) {
             return;
         }
 
+        // All wallpaper URLs are rendered once via the unified stage; avoid duplicate CSS URL requests.
         $css = sprintf(
-            'body.sl-has-wallpaper{--sl-wallpaper-image:url("%s");--sl-wallpaper-ratio:%s;}',
-            $wallpaper['small'],
+            'body.sl-has-wallpaper{--sl-wallpaper-ratio:%s;}',
             sprintf( '%.4F', $wallpaper['ratio'] )
         );
-
-        if ( $wallpaper['medium'] !== $wallpaper['small'] ) {
-            $css .= sprintf(
-                '@media (min-width:769px){body.sl-has-wallpaper{--sl-wallpaper-image:url("%s");}}',
-                $wallpaper['medium']
-            );
-        }
 
         wp_add_inline_style( 'snowlight-reading', $css );
     }

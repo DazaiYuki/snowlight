@@ -14,7 +14,7 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 [プレビューを開く](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/site-preview.ja.png) · [プロモーション画像](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/snowlight-cover.png) · [全画面カバープレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-preview.ja.png) · [モバイル版全画面プレビュー](https://github.com/DazaiYuki/snowlight/blob/main/docs/brand/fullscreen-mobile.png)
 
-> **1.2.8** · 正式リリース
+> **1.2.9** · 正式リリース
 
 ## 主な機能
 
@@ -34,7 +34,7 @@ SnowLight は、個人ブログやポートフォリオ向けのモダンな Wor
 
 正式版は WordPress の更新画面に表示されます。「外観 → SnowLight → 更新設定」で GitHub の更新確認を切り替えられ、インストールと自動更新の設定は WordPress が管理します。
 
-1. [Releases](https://github.com/DazaiYuki/snowlight/releases) から `snowlight-php83-v1.2.8.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
+1. [Releases](https://github.com/DazaiYuki/snowlight/releases/tag/v1.2.9) から `snowlight-php83-v1.2.9.zip` をダウンロードし、WordPress の「外観 → テーマ → 新規追加 → テーマのアップロード」でインストールします。
 2. 管理画面の「外観 → テーマ」で SnowLight を有効化します。
 3. 「外観 → SnowLight」からトップ表示、フッターの内容、各種オプション機能を設定し、メニューやサイト基本情報、メディアは WordPress 標準画面で管理します。
 

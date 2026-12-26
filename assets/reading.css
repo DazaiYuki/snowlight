@@ -3595,16 +3595,10 @@ body.sl-has-wallpaper {
   --sl-wallpaper-fade: 42rem;
 }
 
-body.sl-has-wallpaper .site-main {
+body.sl-has-stage {
+  position: relative;
+  isolation: isolate;
   background-color: var(--sl-bg);
-  background-image:
-    linear-gradient(to bottom, var(--sl-bg), var(--sl-wallpaper-veil-top) 12%, var(--sl-wallpaper-veil-top) 88%, var(--sl-bg)),
-    var(--sl-wallpaper-overlay, none),
-    var(--sl-wallpaper-image, none);
-  --sl-image-size: max(100vw, 44rem) calc(max(100vw, 44rem) * var(--sl-wallpaper-ratio, 0.5625));
-  background-repeat: repeat-y, repeat, repeat-y;
-  background-position: center top;
-  background-size: var(--sl-image-size), var(--sl-overlay-size, 100% 100%), var(--sl-image-size);
 }
 
 body.sl-has-wallpaper.sl-wallpaper-medium {
@@ -3720,21 +3714,82 @@ body.sl-has-wallpaper.sl-wallpaper-strong {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
+    pointer-events: none;
     background-image: var(--sl-wallpaper-overlay);
     background-size: var(--sl-overlay-size, 100% 100%);
   }
 }
 .sl-wallpaper-compact .sl-wallpaper-stage__image { object-position: 50% 35%; }
 
-/* Synchronized hero and page background share one image. */
+/* Unified background wallpaper stage for all active modes. */
 .sl-wallpaper-stage {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background-color: var(--sl-bg);
+  background-image: none;
+}
+body.sl-has-stage .sl-wallpaper-stage {
+  z-index: -1;
+}
+body.sl-wallpaper-hero-sync .sl-wallpaper-stage {
   background-color: var(--sl-hero-bg, #26394a);
   background-image: linear-gradient(145deg, #17202b 0%, var(--sl-hero-bg, #2f3a46) 54%, #121a24 100%);
+}
+body.admin-bar.sl-has-stage.sl-wallpaper-motion-fixed .sl-wallpaper-stage {
+  top: 0;
+}
+@media screen and (min-width: 601px) {
+  body.admin-bar.sl-has-stage.sl-wallpaper-motion-fixed .sl-wallpaper-stage {
+    top: 46px;
+  }
+}
+@media screen and (min-width: 783px) {
+  body.admin-bar.sl-has-stage.sl-wallpaper-motion-fixed .sl-wallpaper-stage {
+    top: 32px;
+  }
+}
+body.sl-has-stage.sl-wallpaper-motion-scroll .sl-wallpaper-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  height: 100vh;
+  height: 100svh;
+  max-height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+}
+body.sl-wallpaper-hero-sync.sl-wallpaper-motion-scroll .sl-wallpaper-stage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+}
+body.admin-bar.sl-has-stage.sl-wallpaper-motion-scroll .sl-wallpaper-stage {
+  height: calc(100vh - 46px);
+  height: calc(100svh - 46px);
+}
+@media screen and (min-width: 783px) {
+  body.admin-bar.sl-has-stage.sl-wallpaper-motion-scroll .sl-wallpaper-stage {
+    height: calc(100vh - 32px);
+    height: calc(100svh - 32px);
+  }
+}
+@supports not ((mask-image: linear-gradient(#000, transparent)) or (-webkit-mask-image: linear-gradient(#000, transparent))) {
+  body.sl-has-stage.sl-wallpaper-motion-scroll .sl-wallpaper-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 66%, var(--sl-bg) 100%);
+  }
+  body.sl-wallpaper-hero-sync.sl-wallpaper-motion-scroll .sl-wallpaper-stage::before {
+    background: linear-gradient(to bottom, transparent 76%, var(--sl-bg) 100%);
+  }
 }
 .sl-wallpaper-stage.has-image-failed .sl-wallpaper-stage__image.is-image-failed {
   visibility: hidden;
@@ -3749,14 +3804,44 @@ body.sl-has-wallpaper.sl-wallpaper-strong {
   object-position: center;
   display: block;
 }
+body.sl-has-stage.sl-wallpaper-fit-contain .sl-wallpaper-stage__image {
+  object-fit: contain;
+  object-position: center;
+}
+body.sl-has-stage.sl-wallpaper-fit-contain.sl-wallpaper-motion-scroll .sl-wallpaper-stage__image,
+body.sl-has-stage.sl-wallpaper-fit-contain.sl-wallpaper-hero-sync .sl-wallpaper-stage__image {
+  object-position: center top;
+}
+.sl-wallpaper-stage__tile {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: auto;
+  background-image: var(--sl-tile-sm, none);
+}
+@media (min-width: 769px) {
+  .sl-wallpaper-stage__tile {
+    background-image: var(--sl-tile-md, var(--sl-tile-sm, none));
+  }
+}
+.sl-wallpaper-stage__image.is-entering,
+.sl-wallpaper-stage__tile.is-entering {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sl-wallpaper-stage__image.is-transitioning,
+  .sl-wallpaper-stage__tile.is-transitioning {
+    transition: opacity 0.45s ease;
+  }
+}
 body.sl-wallpaper-hero-sync .site-hero.site-hero--synced-backdrop {
   z-index: 1;
   background-color: transparent;
   background-image: none;
 }
-body.sl-wallpaper-hero-sync .site-main {
+body.sl-has-wallpaper.sl-has-stage .site-main {
   position: relative;
-  z-index: 1;
   background-color: transparent;
   background-image: linear-gradient(
     to bottom,
@@ -3768,15 +3853,22 @@ body.sl-wallpaper-hero-sync .site-main {
   background-repeat: no-repeat;
   background-size: 100% 100%;
 }
-body.sl-wallpaper-hero-sync .site-footer {
-  position: relative;
+body.sl-wallpaper-hero-sync .site-main {
   z-index: 1;
+}
+body.sl-has-stage .site-footer {
+  position: relative;
   background-color: var(--sl-wallpaper-veil-top);
+}
+body.sl-wallpaper-hero-sync .site-footer {
+  z-index: 1;
 }
 @media (forced-colors: active), print {
   .sl-wallpaper-stage {
     display: none;
   }
+  body.sl-has-stage .site-main,
+  body.sl-has-stage .site-footer,
   body.sl-wallpaper-hero-sync .site-hero.site-hero--synced-backdrop,
   body.sl-wallpaper-hero-sync .site-main,
   body.sl-wallpaper-hero-sync .site-footer {
@@ -6457,7 +6549,6 @@ body.single .entry-content > .sl-ai-summary p { margin: 0; font-size: .96rem; li
   background: color-mix(in srgb, var(--sl-accent) 10%, transparent);
 }
 @media (max-width: 480px) {
-  .post-grid .post-card .post-card__summary-text { -webkit-line-clamp: 4; }
   .post-grid .post-card .post-card__excerpt { font-size: .875rem; }
 }
 @media (forced-colors: active) {

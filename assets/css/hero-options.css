@@ -63,6 +63,19 @@ html:root body.snowlight--hero-style-editorial .site-header.site-header.site-hea
   --sl-ref-input-border: var(--sl-editorial-nav-border);
   --sl-ref-avatar-bg: var(--sl-editorial-nav-hover);
 }
+@media (max-width: 959px) and (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  html:root body.snowlight--hero-style-editorial:not(.sl-glass-off) .site-header.site-header.site-header.site-header.site-header.site-header.site-header--reference-home:not(.sl-raised):not(.site-header--reference-inner):not(.sl-ref-nav-open):not(.sl-ref-nav-closing):not(:has(.site-nav-checkbox:checked)) {
+    --sl-mob-hero-tint: var(--sl-editorial-nav-panel);
+    --sl-mob-pill-bg: var(--sl-editorial-nav-panel);
+    --sl-mob-pill-ink: var(--sl-editorial-nav-ink);
+    --sl-mob-pill-border: var(--sl-editorial-nav-border);
+    --sl-mob-pill-control-hover: var(--sl-editorial-nav-hover);
+    --sl-mob-pill-focus: var(--sl-editorial-nav-ink);
+    --sl-mob-pill-focus-halo: 0 0 0 2px var(--sl-editorial-nav-panel);
+    --sl-mob-chip-bg: var(--sl-editorial-nav-hover);
+    --sl-mob-chip-ink: var(--sl-editorial-nav-ink);
+  }
+}
 
 /* Only the explicit existing synchronized fullscreen cover, and only when its
  * actual image resolved. A minimum rather than fixed height allows long copy,
@@ -110,29 +123,41 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
   justify-self: center;
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: .35rem;
+  min-width: 44px;
   min-height: 44px;
   padding: .25rem .75rem;
-  border: 1px solid rgba(255,255,255,.65);
+  border: 0;
   border-radius: 999px;
   color: #fff;
-  background: rgba(10,15,19,.78);
-  font-size: .85rem;
+  background: transparent;
+  box-shadow: none;
+  font-size: .875rem;
+  font-weight: 500;
   line-height: 1.3;
   text-decoration: none;
+  text-shadow: 0 1px 3px rgba(8,16,24,.82), 0 0 8px rgba(8,16,24,.45);
   box-sizing: border-box;
 }
-.sl-fullscreen-cover-next:hover { color: #fff; background: #101820; text-decoration: underline; }
-.sl-fullscreen-cover-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow:0 0 0 2px #101820; }
+.sl-fullscreen-cover-next:hover { color: #fff; background: transparent; text-decoration: none; }
+.sl-fullscreen-cover-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 4px rgba(8,16,24,.72); background: transparent; }
 .sl-cover-next-icon {
   width: 44px;
+  height: 44px;
   justify-content: center;
   padding: 0;
   bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
-  background: rgba(10,24,39,.65);
-  border-color: rgba(255,255,255,.56);
+  background: transparent;
+  border: 0;
 }
-.sl-cover-next-icon svg { width: 22px; height: 22px; }
+.sl-fullscreen-cover-next svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 1px 2px rgba(8,16,24,.55));
+}
+.sl-cover-next-icon svg { width: 24px; height: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes sl-cover-next-enter {
     from { opacity: 0; transform: translateY(4px); }
@@ -140,7 +165,7 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
   }
   .sl-fullscreen-cover-next {
     animation: sl-cover-next-enter 240ms cubic-bezier(.22,1,.36,1);
-    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(.22,1,.36,1), opacity 180ms ease;
+    transition: transform 180ms cubic-bezier(.22,1,.36,1), opacity 180ms ease;
   }
   .sl-fullscreen-cover-next svg {
     transition: transform 180ms cubic-bezier(.22,1,.36,1);
@@ -149,13 +174,6 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
     .sl-fullscreen-cover-next:hover svg { transform: translateY(2px); }
   }
   .sl-fullscreen-cover-next:active { transform: scale(.96); }
-  html.sl-cover-jump { scroll-behavior: smooth; }
-  .sl-cover-jump .sl-fullscreen-cover-next {
-    animation: none;
-    opacity: 0;
-    transform: translateY(4px) scale(.96);
-    transition-duration: 140ms;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sl-fullscreen-cover-next,
@@ -173,7 +191,9 @@ html:root body.sl-wallpaper-hero-sync .site-hero--synced-backdrop .sl-hero-cinem
   .sl-fullscreen-cover-next { bottom: max(.65rem, env(safe-area-inset-bottom, 0px)); }
 }
 @media (forced-colors: active) {
-  .sl-fullscreen-cover-next { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+  .sl-fullscreen-cover-next { border: 1px solid transparent; color: ButtonText; background: transparent; text-shadow: none; }
+  .sl-fullscreen-cover-next svg { filter: none; }
+  .sl-cover-next-chevron__under { display: none; }
   .sl-fullscreen-cover-next:focus-visible,
   html:root body.snowlight--hero-style-editorial .site-hero.site-hero--editorial :is(.sl-hero__link,.sl-hero__cta):focus-visible { outline-color: Highlight; box-shadow: none; }
 }

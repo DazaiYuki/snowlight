@@ -32,13 +32,13 @@ function snowlight_admin_field( $label, $type, $default, $sanitize, $description
 
 function snowlight_admin_gallery_fields( $scope, $allow_gallery = true ) {
     $choices = array(
-        'media'    => __( '单张媒体库图片', 'snowlight' ),
-        'external' => __( '外链图片 / 随机图 API', 'snowlight' ),
+        'media'    => __( '固定图片', 'snowlight' ),
+        'external' => __( '外部地址', 'snowlight' ),
     );
     if ( $allow_gallery ) {
         $choices = array(
             'media'    => $choices['media'],
-            'gallery'  => __( '媒体库随机图库', 'snowlight' ),
+            'gallery'  => __( '图库', 'snowlight' ),
             'external' => $choices['external'],
         );
     }
@@ -46,25 +46,25 @@ function snowlight_admin_gallery_fields( $scope, $allow_gallery = true ) {
     $source_desc     = '';
     $source_sanitize = 'snowlight_gallery_source';
     $gallery_sanitize = 'snowlight_gallery_csv_hero';
-    $gallery_desc    = __( '从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。', 'snowlight' );
+    $gallery_desc    = __( '从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备。', 'snowlight' );
     if ( 'hero' === $scope ) {
         $source_label = __( '图片来源', 'snowlight' );
         $source_desc  = __( '选好图片后，两种模式都会优先使用这张图和站点文字。', 'snowlight' );
     } elseif ( 'wallpaper' === $scope ) {
         $source_label     = __( '全站背景图源', 'snowlight' );
-        $source_desc      = __( '选择独立背景图，或在「电影感全幅图」布局下沿用首页封面。', 'snowlight' );
-        $choices['follow_hero'] = __( '跟随首页封面（全屏）', 'snowlight' );
-        $choices['follow_hero_compact'] = __( '跟随首页封面（非全屏）', 'snowlight' );
+        $source_desc      = __( '选择独立背景，或沿用首页的电影感封面。', 'snowlight' );
+        $choices['follow_hero'] = __( '跟随封面（全屏）', 'snowlight' );
+        $choices['follow_hero_compact'] = __( '跟随封面（半屏）', 'snowlight' );
         $source_sanitize  = 'snowlight_wallpaper_sanitize_source';
         $gallery_sanitize = 'snowlight_gallery_csv_wallpaper';
-        $gallery_desc     = __( '从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备；页面缓存可能固定本次选择。', 'snowlight' );
+        $gallery_desc     = __( '从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备。', 'snowlight' );
     }
     $prefix = 'snowlight_' . $scope . '_';
     $out = array(
         $prefix . 'source' => snowlight_admin_field( $source_label, 'select', 'media', $source_sanitize, $source_desc, $choices ),
     );
     if ( $allow_gallery ) {
-        $out[ $prefix . 'gallery_ids' ] = snowlight_admin_field( __( '随机图库', 'snowlight' ), 'gallery', '', $gallery_sanitize, $gallery_desc );
+        $out[ $prefix . 'gallery_ids' ] = snowlight_admin_field( __( '图库', 'snowlight' ), 'gallery', '', $gallery_sanitize, $gallery_desc );
     }
     $out[ $prefix . 'external_url' ] = snowlight_admin_field( __( '桌面端 HTTPS 图片 / API 地址', 'snowlight' ), 'image_url', '', 'snowlight_gallery_external_url', __( '由访客浏览器加载，会向外部服务发起请求。', 'snowlight' ) );
     $out[ $prefix . 'external_mobile_url' ] = snowlight_admin_field( __( '移动端 HTTPS 地址（可选）', 'snowlight' ), 'image_url', '', 'snowlight_gallery_external_url', __( '留空沿用桌面端地址。', 'snowlight' ) );
@@ -123,6 +123,19 @@ function snowlight_admin_fields( $tab ) {
             foreach ( array( 'snowlight_hero_gallery_ids', 'snowlight_hero_external_url', 'snowlight_hero_external_mobile_url' ) as $g_key ) {
                 if ( isset( $hero_gallery[ $g_key ] ) ) {
                     $out[ $g_key ] = $hero_gallery[ $g_key ];
+                }
+                if ( 'snowlight_hero_gallery_ids' === $g_key ) {
+                    $out['snowlight_hero_playback'] = $f(
+                        __( '图库切换方式', 'snowlight' ),
+                        'select',
+                        'random',
+                        'snowlight_gallery_playback',
+                        __( '跟随封面时，背景也会同步切换。开启减少动态效果后不自动切换。', 'snowlight' ),
+                        array(
+                            'random' => __( '每次刷新随机', 'snowlight' ),
+                            'timed'  => __( '定时切换，每 30 秒', 'snowlight' ),
+                        )
+                    );
                 }
             }
             $out['snowlight_hero_slide_count'] = $f(
@@ -225,11 +238,59 @@ function snowlight_admin_fields( $tab ) {
             );
             return $out + snowlight_admin_fields( 'appearance' );
         case 'appearance':
-            return array(
+            $wallpaper_gallery = snowlight_admin_gallery_fields( 'wallpaper' );
+            $appearance = array(
                 'snowlight_palette' => $f( __( '站点配色', 'snowlight' ), 'select', 'snow', 'snowlight_sanitize_palette', __( '预设同时适配浅色和深色显示；不会改变访客的明暗模式选择。', 'snowlight' ), snowlight_palette_choices() ),
                 'snowlight_palette_accent' => $f( __( '自定义强调色（可选）', 'snowlight' ), 'text', '', 'snowlight_sanitize_palette_accent', __( '输入 #RRGGBB，留空沿用配色预设。颜色将自动调整饱和度与明暗对比，以保持阅读清晰。', 'snowlight' ) ),
-            ) + snowlight_admin_gallery_fields('wallpaper') + array(
+                'snowlight_glass_strength' => $f(
+                    __( '毛玻璃强度', 'snowlight' ),
+                    'select',
+                    'medium',
+                    'snowlight_sanitize_glass_strength',
+                    __( '控制手机导航、卡片标签和工具按钮的透明与模糊程度。', 'snowlight' ),
+                    array(
+                        'off'    => __( '关闭（纯色）', 'snowlight' ),
+                        'light'  => __( '轻柔', 'snowlight' ),
+                        'medium' => __( '适中（默认）', 'snowlight' ),
+                        'high'   => __( '增强', 'snowlight' ),
+                    )
+                ),
+            );
+            foreach ( $wallpaper_gallery as $w_key => $w_spec ) {
+                $appearance[ $w_key ] = $w_spec;
+                if ( 'snowlight_wallpaper_gallery_ids' === $w_key ) {
+                    $appearance['snowlight_wallpaper_playback'] = $f(
+                        __( '图库切换方式', 'snowlight' ),
+                        'select',
+                        'random',
+                        'snowlight_gallery_playback',
+                        __( '开启减少动态效果后不自动切换。', 'snowlight' ),
+                        array(
+                            'random' => __( '每次刷新随机', 'snowlight' ),
+                            'timed'  => __( '定时切换，每 30 秒', 'snowlight' ),
+                        )
+                    );
+                }
+            }
+            return $appearance + array(
                 'snowlight_wallpaper_id' => $f( __( '站点背景壁纸', 'snowlight' ), 'media', 0, 'snowlight_sanitize_wallpaper_id', __( '从媒体库选择 JPEG、PNG、WebP 或 AVIF 图片（不支持 SVG 与 GIF）。', 'snowlight' ) ),
+                'snowlight_wallpaper_fit' => $f(
+                    __( '背景图片显示方式', 'snowlight' ), 'select', 'cover', 'snowlight_wallpaper_fit',
+                    __( '填充会裁切边缘，适应保留整张图，平铺适合小图案。', 'snowlight' ),
+                    array(
+                        'cover'   => __( '填充', 'snowlight' ),
+                        'contain' => __( '适应', 'snowlight' ),
+                        'tile'    => __( '平铺', 'snowlight' ),
+                    )
+                ),
+                'snowlight_wallpaper_motion' => $f(
+                    __( '背景滚动方式', 'snowlight' ), 'select', 'fixed', 'snowlight_wallpaper_motion',
+                    __( '固定时背景不动，随页面滚动时图片会移出视口。', 'snowlight' ),
+                    array(
+                        'fixed'  => __( '固定在屏幕', 'snowlight' ),
+                        'scroll' => __( '随页面滚动', 'snowlight' ),
+                    )
+                ),
                 'snowlight_wallpaper_filter' => $f(
                     __( '背景图片滤镜', 'snowlight' ), 'select', 'none', 'snowlight_wallpaper_filter',
                     __( '只改变背景图片。跟随封面时也用于封面图，不影响文字和按钮。', 'snowlight' ),
@@ -288,6 +349,7 @@ function snowlight_admin_sanitize_site_icon( $value ) {
 
 function snowlight_admin_get_value( $key, $spec ) {
     if ( 'snowlight_registered_avatar_source' === $key ) return snowlight_sanitize_registered_avatar_source( get_theme_mod( $key, $spec['default'] ) );
+    if ( 'snowlight_glass_strength' === $key ) return snowlight_sanitize_glass_strength( get_theme_mod( $key, $spec['default'] ) );
     return 'site_icon' === $key ? get_option( 'site_icon', 0 ) : get_theme_mod( $key, $spec['default'] );
 }
 function snowlight_admin_page_url( $tab = 'overview' ) {
@@ -331,6 +393,7 @@ function snowlight_admin_field_rules( $tab ) {
         $rules = array(
             'snowlight_wallpaper_id'                  => array( array( $source => 'media' ) ),
             'snowlight_wallpaper_gallery_ids'         => array( array( $source => 'gallery' ) ),
+            'snowlight_wallpaper_playback'            => array( array( $source => 'gallery' ) ),
             'snowlight_wallpaper_external_url'        => array( array( $source => 'external' ) ),
             'snowlight_wallpaper_external_mobile_url' => array( array( $source => 'external' ) ),
             'snowlight_wallpaper_intensity'           => array(
@@ -354,6 +417,8 @@ function snowlight_admin_field_rules( $tab ) {
             }
         }
         $rules['snowlight_wallpaper_filter'] = $rules['snowlight_wallpaper_intensity'];
+        $rules['snowlight_wallpaper_fit']    = $rules['snowlight_wallpaper_intensity'];
+        $rules['snowlight_wallpaper_motion'] = $rules['snowlight_wallpaper_intensity'];
         if ( ! get_option( 'show_avatars' ) ) {
             $rules['snowlight_registered_avatar_source'] = array();
         }
@@ -372,6 +437,7 @@ function snowlight_admin_field_rules( $tab ) {
         'snowlight_hero_source'               => array( $single ),
         'snowlight_hero_image'                => array( $single + array( $source => 'media' ) ),
         'snowlight_hero_gallery_ids'          => array( $single + array( $source => 'gallery' ) ),
+        'snowlight_hero_playback'             => array( $single + array( $source => 'gallery' ) ),
         'snowlight_hero_external_url'         => array( $single + array( $source => 'external' ) ),
         'snowlight_hero_external_mobile_url'  => array( $single + array( $source => 'external' ) ),
         'snowlight_hero_slide_count'          => array( $slides ),
@@ -668,7 +734,11 @@ function snowlight_admin_render_field( $key, $spec, $is_invalid = false ) {
         echo '<button type="button" class="button" data-sl-palette-clear>'.esc_html__('清除','snowlight').'</button></div>';
     } elseif ('select'===$spec['type']) {
         $is_palette = 'snowlight_palette'===$key;
+        $is_fit     = 'snowlight_wallpaper_fit'===$key;
         $presets = $is_palette ? snowlight_palette_presets() : array();
+        if ( $is_fit ) {
+            echo '<div class="sl-admin-fit-control">';
+        }
         echo '<select id="'.esc_attr($id).'" name="'.esc_attr($name).'"'.$described.'>';
         foreach($spec['choices'] as $k=>$label) {
             $attrs = '';
@@ -681,6 +751,10 @@ function snowlight_admin_render_field( $key, $spec, $is_invalid = false ) {
             echo '<option value="'.esc_attr($k).'"'.selected((string)$v,(string)$k,false).$attrs.'>'.esc_html($label).'</option>';
         }
         echo '</select>';
+        if ( $is_fit ) {
+            $fit_preview = array_key_exists( (string) $v, $spec['choices'] ) ? (string) $v : 'cover';
+            echo '<div class="sl-admin-fit-preview" data-sl-fit="'.esc_attr($fit_preview).'" aria-hidden="true"><span class="sl-admin-fit-frame"><span class="sl-admin-fit-art"></span></span></div></div>';
+        }
         if($is_palette) {
             $chosen=$presets[snowlight_sanitize_palette($v)];
             echo '<p class="description sl-admin-palette-preview-title">'.esc_html__('预设配色预览','snowlight').'</p>';
@@ -785,7 +859,7 @@ function snowlight_admin_render_home_fields( $fields, $invalid_keys ) {
     echo '</section>';
 
     echo '<section class="sl-admin-group" data-sl-home-group="images"><h3 class="sl-admin-group-title">' . esc_html__( '封面图片', 'snowlight' ) . '</h3>';
-    foreach ( array( 'snowlight_hero_source', 'snowlight_hero_image', 'snowlight_hero_gallery_ids', 'snowlight_hero_external_url', 'snowlight_hero_external_mobile_url' ) as $key ) {
+    foreach ( array( 'snowlight_hero_source', 'snowlight_hero_image', 'snowlight_hero_gallery_ids', 'snowlight_hero_playback', 'snowlight_hero_external_url', 'snowlight_hero_external_mobile_url' ) as $key ) {
         if ( isset( $fields[ $key ] ) ) {
             snowlight_admin_render_field( $key, $fields[ $key ], in_array( $key, $invalid_keys, true ) );
         }
@@ -852,9 +926,9 @@ function snowlight_admin_render_background( $fields, $invalid_keys ) {
         if ( 0 !== strpos( $key, 'snowlight_wallpaper_' ) ) continue;
         snowlight_admin_render_field( $key, $spec, in_array( $key, $invalid_keys, true ) );
         if ( 'snowlight_wallpaper_source' === $key ) {
-                    $wp_sync_active = __( '全屏铺满首屏，非全屏约占六成高度。内页沿用指定的封面图，未指定时使用纯色背景。', 'snowlight' );
-                    $wp_sync_slideshow = __( '跟随封面只适用于电影感全幅图。当前布局使用纯色背景，已选的图片会保留。', 'snowlight' );
-                    $wp_sync_other = __( '跟随封面只适用于电影感全幅图。当前布局使用纯色背景，已选的图片会保留。', 'snowlight' );
+                    $wp_sync_active = __( '全屏占满首屏，半屏约占六成。全站沿用封面图片和图库切换方式。', 'snowlight' );
+                    $wp_sync_slideshow = __( '仅电影感全幅图支持跟随。当前使用纯色背景，原设置已保留。', 'snowlight' );
+                    $wp_sync_other = __( '仅电影感全幅图支持跟随。当前使用纯色背景，原设置已保留。', 'snowlight' );
                     $wp_sync_msg = 'cinematic' === $hero_style ? $wp_sync_active : ( 'slideshow' === $hero_style ? $wp_sync_slideshow : $wp_sync_other );
                     $wp_sync_warn = 'cinematic' !== $hero_style;
                     echo '<div class="sl-admin-sync-note'.($wp_sync_warn?' sl-admin-sync-note--warn':'').'" data-sl-wallpaper-sync-note data-hero-style="'.esc_attr($hero_style).'" data-msg-active="'.esc_attr($wp_sync_active).'" data-msg-slideshow="'.esc_attr($wp_sync_slideshow).'" data-msg-other="'.esc_attr($wp_sync_other).'" role="'.($wp_sync_warn?'alert':'status').'"'.($wallpaper_follow?'':' hidden').'><p data-sl-sync-text>'.esc_html($wp_sync_msg).'</p><p><a href="#sl-cover">'.esc_html__('封面布局','snowlight').'</a></p></div>';

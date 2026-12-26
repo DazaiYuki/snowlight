@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.2.8\n"
+"Project-Id-Version: Snowlight 1.2.9\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3315,4 +3315,94 @@ msgid "只用于首页分享，与封面和背景无关。启用 SEO 插件时�
 msgstr ""
 
 msgid "默认从本站加载。仅加速已校验的非关键资源，加载失败会回退本站。加速效果取决于访客网络和 CDN 节点，可随时切回本站。"
+msgstr ""
+
+msgid "固定图片"
+msgstr ""
+
+msgid "外部地址"
+msgstr ""
+
+msgid "图库"
+msgstr ""
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF、GIF）。横图和竖图会智能匹配设备。"
+msgstr ""
+
+msgid "选择独立背景，或沿用首页的电影感封面。"
+msgstr ""
+
+msgid "跟随封面（全屏）"
+msgstr ""
+
+msgid "跟随封面（半屏）"
+msgstr ""
+
+msgid "从媒体库多选，最多60张（支持 JPEG、PNG、WebP、AVIF，不支持 SVG 与 GIF）。横图和竖图会智能匹配设备。"
+msgstr ""
+
+msgid "图库切换方式"
+msgstr ""
+
+msgid "跟随封面时，背景也会同步切换。开启减少动态效果后不自动切换。"
+msgstr ""
+
+msgid "每次刷新随机"
+msgstr ""
+
+msgid "定时切换，每 30 秒"
+msgstr ""
+
+msgid "毛玻璃强度"
+msgstr ""
+
+msgid "控制手机导航、卡片标签和工具按钮的透明与模糊程度。"
+msgstr ""
+
+msgid "关闭（纯色）"
+msgstr ""
+
+msgid "轻柔"
+msgstr ""
+
+msgid "适中（默认）"
+msgstr ""
+
+msgid "增强"
+msgstr ""
+
+msgid "开启减少动态效果后不自动切换。"
+msgstr ""
+
+msgid "背景图片显示方式"
+msgstr ""
+
+msgid "填充会裁切边缘，适应保留整张图，平铺适合小图案。"
+msgstr ""
+
+msgid "填充"
+msgstr ""
+
+msgid "适应"
+msgstr ""
+
+msgid "平铺"
+msgstr ""
+
+msgid "背景滚动方式"
+msgstr ""
+
+msgid "固定时背景不动，随页面滚动时图片会移出视口。"
+msgstr ""
+
+msgid "固定在屏幕"
+msgstr ""
+
+msgid "随页面滚动"
+msgstr ""
+
+msgid "全屏占满首屏，半屏约占六成。全站沿用封面图片和图库切换方式。"
+msgstr ""
+
+msgid "仅电影感全幅图支持跟随。当前使用纯色背景，原设置已保留。"
 msgstr ""

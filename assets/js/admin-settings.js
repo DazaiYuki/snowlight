@@ -38,6 +38,7 @@
   var articleNote=document.querySelector('[data-sl-auto-copy-note]');
   var modeGroup=document.querySelector('[data-sl-home-group="mode"]');
   var avatarInfo=document.querySelector('[data-sl-avatar-info]');
+  var fitPreview=document.querySelector('[data-sl-fit]');
   var rules=i18n.rules||{};
   var rows={};
   document.querySelectorAll('[data-sl-setting]').forEach(function(row){
@@ -77,6 +78,7 @@
     Object.keys(rules).forEach(function(key){
       disclose(rows[key],active(key),trigger);
     });
+    if(fitPreview)fitPreview.setAttribute('data-sl-fit',setting('snowlight_wallpaper_fit')||'cover');
     if(modeGroup)modeGroup.hidden=!active('snowlight_hero_display');
     if(avatarInfo)avatarInfo.hidden=setting('snowlight_registered_avatar_source')==='gravatar';
     if(hero){
