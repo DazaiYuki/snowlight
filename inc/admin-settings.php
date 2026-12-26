@@ -1221,6 +1221,10 @@ function snowlight_admin_render() {
             foreach ( snowlight_admin_fields( $tab ) as $key => $spec ) {
                 if ( 'snowlight_use_site_icon_as_logo' === $key ) continue;
                 if ( 'snowlight_passkeys' === $key ) {
+                    if ( is_admin() && current_user_can( 'manage_options' ) ) {
+                        require_once __DIR__ . '/admin-wordfence.php';
+                        snowlight_admin_wf_panel();
+                    }
                     $reason = snowlight_pk_unavailable();
                     if ( $reason ) {
                         echo '<div class="notice notice-warning inline" role="status"><p>' . esc_html( $reason ) . '</p></div>';

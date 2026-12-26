@@ -14,7 +14,7 @@ SnowLight 是一款面向个人博客与作品集的现代 WordPress 主题，�
 
 [查看预览图](docs/brand/site-preview.webp) · [宣传封面](docs/brand/snowlight-cover.webp) · [全屏封面预览](docs/brand/fullscreen-preview.webp) · [全屏手机预览](docs/brand/fullscreen-mobile.webp)
 
-> **1.3.7** · 正式版本
+> **1.3.8**
 
 在「登录设置」里，可以沿用站点标志和首页封面、另选图片，或切回 WordPress 原生外观。通行密钥默认关闭。HTTPS 单站点启用后，用户可在个人资料中添加，默认先输入用户名或邮箱，再通过设备验证。也可直接在设备上选择已绑定的通行密钥。登录与评论的人机验证可分别设置，默认均关闭。始终保留密码登录。如果插件已经接管验证，请继续使用插件。主题设置备份不含凭据。
 

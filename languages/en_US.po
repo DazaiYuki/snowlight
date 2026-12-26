@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.7\n"
+"Project-Id-Version: Snowlight 1.3.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3851,3 +3851,45 @@ msgstr "Wordfence still protects sign-in. Use a password if your account has 2FA
 
 msgid "此账号受 Wordfence 登录策略保护。请使用密码并按提示完成验证。"
 msgstr "This account is protected by Wordfence. Use your password and follow the verification prompts."
+
+msgid "Wordfence 登录安全"
+msgstr "Wordfence Login Security"
+
+msgid "Wordfence 未启用。"
+msgstr "Wordfence is inactive."
+
+msgid "只读"
+msgstr "Read only"
+
+msgid "通行密钥状态未知。当前版本或接口尚未核实，请到 Wordfence 的登录安全设置中确认。"
+msgstr "Passkey status unknown. This version or interface is unverified. Check Login Security in Wordfence."
+
+msgid "双重验证"
+msgstr "Two-factor authentication"
+
+msgid "未知"
+msgstr "Unknown"
+
+msgid "已开启"
+msgstr "On"
+
+msgid "已关闭"
+msgstr "Off"
+
+msgid "必须使用"
+msgstr "Required"
+
+msgid "可选"
+msgstr "Optional"
+
+msgid "未开放"
+msgstr "Not allowed"
+
+msgid "查看各角色的通行密钥设置"
+msgstr "Passkey settings by role"
+
+msgid "无法确认各角色的设置，请在 Wordfence 中查看。"
+msgstr "Role settings are unavailable here. Check them in Wordfence."
+
+msgid "这里只显示 Wordfence 的站点设置，不代表具体账号已绑定或可用。"
+msgstr "These site settings do not indicate whether an individual account has set up or can use a passkey."

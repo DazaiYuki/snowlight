@@ -449,3 +449,22 @@
 @media(forced-colors:active){
  .sl-admin-fit-frame{border-color:CanvasText}
 }
+
+/* Login settings only. The Wordfence panel has no inputs or save state. */
+.sl-admin .sl-wf-panel{margin:18px 0;padding:16px 18px;border:1px solid var(--sl-a-border);border-radius:14px;background:var(--sl-a-bg);color:var(--sl-a-text);overflow-wrap:anywhere}
+.sl-admin .sl-wf-panel h3{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:15px;line-height:1.5;color:inherit}
+.sl-admin .sl-wf-panel h3 span,.sl-admin .sl-wf-panel p,.sl-admin .sl-wf-inactive{color:var(--sl-a-muted);font-size:13px;font-weight:400;line-height:1.6}
+.sl-admin .sl-wf-panel p,.sl-admin .sl-wf-panel dl{margin:10px 0 0}
+.sl-admin .sl-wf-switches{display:flex;gap:8px 24px;flex-wrap:wrap}
+.sl-admin .sl-wf-switches>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.sl-admin .sl-wf-panel dd{margin:0}
+.sl-admin .sl-wf-switches dd{font-weight:600;color:var(--sl-a-muted)}
+.sl-admin .sl-wf-switches dd.is-on{color:var(--sl-a-accent)}
+.sl-admin .sl-wf-panel details{margin-top:8px}
+.sl-admin .sl-wf-panel summary{padding-block:12px;color:var(--sl-a-accent);font-weight:600;line-height:20px;cursor:pointer}
+.sl-admin .sl-wf-panel summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+.sl-admin .sl-wf-panel details+p{margin-top:0}
+.sl-admin .sl-wf-panel .sl-wf-roles{margin:0 0 12px;padding-top:8px;border-top:1px solid var(--sl-a-border)}
+.sl-admin .sl-wf-roles>div{display:grid;grid-template-columns:minmax(5.75em,24%) minmax(0,1fr);gap:12px;padding-block:3px;line-height:1.6}
+.sl-admin .sl-wf-roles dt{color:var(--sl-a-muted)}
+@media(max-width:520px){.sl-admin .sl-wf-panel{padding:13px}.sl-admin .sl-wf-switches{display:grid}.sl-admin .sl-wf-switches>div{justify-content:space-between}}

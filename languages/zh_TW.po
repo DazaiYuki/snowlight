@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.7\n"
+"Project-Id-Version: Snowlight 1.3.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3849,3 +3849,45 @@ msgstr "Wordfence 仍會保護登入。已設定或必須使用雙重驗證，�
 
 msgid "此账号受 Wordfence 登录策略保护。请使用密码并按提示完成验证。"
 msgstr "此帳號受 Wordfence 登入原則保護。請使用密碼並依照提示完成驗證。"
+
+msgid "Wordfence 登录安全"
+msgstr "Wordfence 登入安全"
+
+msgid "Wordfence 未启用。"
+msgstr "Wordfence 尚未啟用。"
+
+msgid "只读"
+msgstr "唯讀"
+
+msgid "通行密钥状态未知。当前版本或接口尚未核实，请到 Wordfence 的登录安全设置中确认。"
+msgstr "通行金鑰狀態不明。目前版本或介面尚未確認，請到 Wordfence 的登入安全設定查看。"
+
+msgid "双重验证"
+msgstr "雙重驗證"
+
+msgid "未知"
+msgstr "未知"
+
+msgid "已开启"
+msgstr "已開啟"
+
+msgid "已关闭"
+msgstr "已關閉"
+
+msgid "必须使用"
+msgstr "必須使用"
+
+msgid "可选"
+msgstr "選用"
+
+msgid "未开放"
+msgstr "不開放"
+
+msgid "查看各角色的通行密钥设置"
+msgstr "查看各角色的通行金鑰設定"
+
+msgid "无法确认各角色的设置，请在 Wordfence 中查看。"
+msgstr "無法確認各角色的設定，請在 Wordfence 中查看。"
+
+msgid "这里只显示 Wordfence 的站点设置，不代表具体账号已绑定或可用。"
+msgstr "這裡只顯示 Wordfence 的網站設定，無法判斷個別帳號是否已設定或可使用通行金鑰。"

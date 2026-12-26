@@ -14,7 +14,7 @@ SnowLight 是一款為個人部落格與作品集打造的現代 WordPress 佈�
 
 [檢視預覽圖](docs/brand/site-preview.zh-TW.webp) · [宣傳封面](docs/brand/snowlight-cover.webp) · [全螢幕封面預覽](docs/brand/fullscreen-preview.zh-TW.webp) · [手機版全螢幕預覽](docs/brand/fullscreen-mobile.zh-TW.webp)
 
-> **1.3.7** · 正式版本
+> **1.3.8**
 
 「登入設定」可沿用網站標誌與首頁封面、另選圖片，或切回 WordPress 原生外觀。通行密鑰預設關閉。HTTPS 單一網站啟用後，使用者可在個人資料中新增。預設先輸入使用者名稱或電子郵件地址，再由裝置驗證。也可直接在裝置上選取已綁定的通行金鑰。登入與留言的人機驗證各自設定，預設皆關閉。仍可使用密碼登入。若已有外掛管理驗證，請沿用外掛。佈景主題設定備份不含憑證。
 

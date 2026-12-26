@@ -72,6 +72,7 @@ RUNTIME = TOP | {
     'assets/reading.singular.min.css',
     'docs/usage.md',
     'inc/admin-settings.php',
+    'inc/admin-wordfence.php',
     'inc/settings-backup.php',
     'inc/settings-share.php',
     'inc/login-guard.php',

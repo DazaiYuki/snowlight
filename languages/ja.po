@@ -1,7 +1,7 @@
 # Snowlight theme UI catalog.
 msgid ""
 msgstr ""
-"Project-Id-Version: Snowlight 1.3.7\n"
+"Project-Id-Version: Snowlight 1.3.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 00:00+0800\n"
 "PO-Revision-Date: 2026-12-22 00:00+0800\n"
@@ -3849,3 +3849,45 @@ msgstr "Wordfence のログイン保護は有効です。2 段階認証を設定
 
 msgid "此账号受 Wordfence 登录策略保护。请使用密码并按提示完成验证。"
 msgstr "このアカウントには Wordfence のログインポリシーが適用されます。パスワードを入力し、案内に従って認証を完了してください。"
+
+msgid "Wordfence 登录安全"
+msgstr "Wordfence のログインセキュリティ"
+
+msgid "Wordfence 未启用。"
+msgstr "Wordfence は無効です。"
+
+msgid "只读"
+msgstr "読み取り専用"
+
+msgid "通行密钥状态未知。当前版本或接口尚未核实，请到 Wordfence 的登录安全设置中确认。"
+msgstr "パスキーの状態は不明です。未確認のバージョンまたはインターフェースのため、Wordfence のログインセキュリティ設定でご確認ください。"
+
+msgid "双重验证"
+msgstr "2 要素認証"
+
+msgid "未知"
+msgstr "不明"
+
+msgid "已开启"
+msgstr "有効"
+
+msgid "已关闭"
+msgstr "無効"
+
+msgid "必须使用"
+msgstr "必須"
+
+msgid "可选"
+msgstr "任意"
+
+msgid "未开放"
+msgstr "利用不可"
+
+msgid "查看各角色的通行密钥设置"
+msgstr "権限グループ別のパスキー設定"
+
+msgid "无法确认各角色的设置，请在 Wordfence 中查看。"
+msgstr "権限グループの設定は Wordfence でご確認ください。"
+
+msgid "这里只显示 Wordfence 的站点设置，不代表具体账号已绑定或可用。"
+msgstr "サイト全体の設定です。個々のアカウントでの登録状況や利用可否は示しません。"
